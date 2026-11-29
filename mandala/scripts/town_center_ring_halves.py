@@ -48,9 +48,9 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
 SOURCE = PROJECT.parent / "input_data" / "tc-dark"
-OUTPUT = PROJECT.parent / "output" / "tc-dark-versions" / "9_tc-dark-ranges-quarters"
+OUTPUT = PROJECT.parent / "output" / "tc-dark-versions" / "10_tc-dark-ranges-quarters-astra3"
 
-MAIN = "b_dark_town_center_age1_main_x2-astra2/b_dark_town_center_age1_main_x2.sld"
+MAIN = "b_dark_town_center_age1_main_x2-astra3/b_dark_town_center_age1_main_x2.sld"
 MAIN_NAME = "b_dark_town_center_age1_main_x2"
 # Which part of every ring each of the game's other sprites gets: "left" or
 # "right" half, or a quarter such as "lower-right"; None for nothing at all.
