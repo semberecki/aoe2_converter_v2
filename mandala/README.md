@@ -2,8 +2,9 @@
 
 Sprite tools for Age of Empires II DE mods. A clean rewrite of the old mandala
 project, one feature at a time. So far: the **range ring** (mangonel), the
-**farm outlines** (town center) and **icons** above units (monks, boar, rhino,
-elephant).
+**farm outlines** (town center), **icons** above units (monks, boar, rhino,
+elephant) and **another number of frames** for an animation (heroes shown for
+the Mameluke).
 
 Every tool is a step in the same pipeline:
 
@@ -359,6 +360,80 @@ All 108 animations (82,901 frames) take 2.3 minutes on super with 32
 processes. Their SLD files are 662 MB together; the SLX projects beside them
 are 332,000 small files, 3.7 GB.
 
+## Another number of frames
+
+The game is told elsewhere how many frames a unit's animation has. A sprite
+that takes the place of another - a hero's, shown for an ordinary unit - has
+to have as many frames as the one it replaces, whatever its own animation has.
+So some of its frames are shown several times in a row, or some are left out.
+
+A file holds its frames direction by direction: 16 directions with the same
+number of frames, and in the game's files one frame more at the end (16 x 60
++ 1 = 961 for the Mameluke). What is to happen is written down for one
+direction, as the list of its frames in the order they are shown, numbered
+from 1:
+
+```python
+from mandala import each, evenly, retime
+
+each(1, 30, times=2)                    # 1 1 2 2 3 3 ... 30 30
+each(1, 20) + each(21, 30, times=4)     # 1 2 ... 20, then 21 21 21 21 22 ... 30
+each(1, times=60)                       # the first frame 60 times: standing still
+evenly(45, 60)                          # 60 spread over 45: 1 2 3 3 4 5 6 6 ... 45 45
+evenly(60, 30)                          # fewer: every second frame
+
+retime("u_cav_hero_jarl_walkA_x2.sld", "out/u_cam_mameluke_walkA_x2.sld", evenly(30, 60))
+```
+
+Every direction gets the same list, and what follows the last direction stays
+at the end. `retime` writes the new SLD and names it as it is told to.
+
+**The frames are not packed anew.** Each is taken from the source's SLD as it
+is stored there, block for block, so the result holds the very pixels of the
+source - picture, player colour and shadow. Only the canvas of a frame is cut
+down to what is drawn in it. `retime` returns how many blocks it wrote and how
+many of them it could not take over as they were (`packed_anew`; none, for the
+game's files).
+
+A range ring or an icon comes afterwards, with `run` on the new SLD: the
+frames are in their final order then, and the unit still comes back exactly.
+
+### As a Python script
+
+`scripts/mameluke_heroes.py` shows the Mameluke as the old Jarl
+(`u_cav_hero_jarl_...`, the game's files from before the Jarl became a unit of
+its own) and the Elite Mameluke as Shah Ismail, both with a range ring of
+3 tiles. The lists are those of the earlier mod, read off its files:
+
+| The Mameluke's | from the Jarl's (frames a direction) | from Ismail's | Ring |
+|----------------|--------------------------------------|---------------|------|
+| idle           | 60: the first frame all along        | 45: every third frame twice | yes |
+| walk           | 30: every frame twice                | 30: every frame twice | yes |
+| attack A and B | 30: 1-20 once, 21-30 four times each | 30: 1-2 twice, 3-16 once, 17-30 three times each | yes |
+| death          | 60: as it is                         | 45: every third frame twice | no |
+| decay          | 30: every frame twice                | 30: every frame twice | no |
+
+The heroes have one attack and the Mameluke two, so both of its attack files
+show the same. The Jarl's idling has 60 frames of its own; `AS_IT_IS` in place
+of `STILL` shows them.
+
+```powershell
+.venv\Scripts\python.exe scripts\mameluke_heroes.py
+```
+
+The script reads the number of frames from the game's own Mameluke file
+(`input_data/mameluke/mame`, `mame_elite`) and stops when a list would give
+another. The results go to `output/mameluke`, named as the Mameluke's files:
+`<name>.sld` for the game, `retimed/<name>.sld` the same without a ring, and
+the SLX projects of the animations with a ring. Lists, range, darkness and
+width are settings at the top of the file. The ring is a faint shadow there
+(darkness 51 of 255), as in the earlier mod; 255 makes it black like the
+mangonel's.
+
+All twelve animations take 3.8 minutes on the PC with 12 processes: 27 s for
+one with a ring, 3 to 5 s for one without. The twelve SLD files are 152 MB
+together, the whole output folder with its SLX projects 800 MB.
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
@@ -467,7 +542,9 @@ SLD to an SLD, and checks that the unit comes back pixel for pixel and the ring
 as drawn - and a building with its damage mask. `tests/test_icon.py` checks an
 icon's pixels at its own size and scaled, its place on the frame, and its way
 through an SLD: the unit exact, the icon's blue the player's colour at full
-strength.
+strength. `tests/test_retime.py` checks the lists of frames, that frames
+picked from an SLD are the source's in every layer with no block packed anew,
+and that a ring drawn afterwards leaves them so.
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests
@@ -476,11 +553,12 @@ strength.
 ## Using it from Python
 
 ```python
-from mandala import FarmOutlines, Icon, RangeRing, run
+from mandala import FarmOutlines, Icon, RangeRing, evenly, retime, run
 
 run("unit.sld", "out", [RangeRing(tiles=7)], to_sld=True, log=print)
 run("town_center.sld", "out", [FarmOutlines()], to_sld=True, log=print)
 run("monk.sld", "out", [Icon("icons/folded-hands.256x247_blue.png", width=62)], to_sld=True)
+retime("hero_walk.sld", "out/unit_walk.sld", evenly(30, 60))   # 30 frames a direction as 60
 ```
 
 An operation is anything that takes a `Frame` (`image`, `mask`, `anchor`, and
@@ -503,13 +581,15 @@ mandala/
   range_ring.py   the range ring: which pixels it covers, the operation
   farms.py        the farm outlines: which pixels they cover, the operation
   icon.py         an icon above a unit: reading and scaling it, the operation
+  retime.py       another number of frames: the lists of frames, the step
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
   workers.py      sharing the frames out between several processes
-  sld.py          the SLD steps, handed to the smx-converter
+  sld.py          the SLD steps, handed to the smx-converter; picking frames from an SLD
   compare.py      comparing two SLX projects
   cli.py          the command line
 scripts/
   mangonel_range.py       the mangonel's three animations with their range ring
+  mameluke_heroes.py      the Mameluke as the old Jarl, the elite one as Shah Ismail, with a ring
   town_center_farms.py    the dark age town center with the outlines of its farms
   buildings_farms.py      the game's other town centers, mills and folwarks with farms
   town_center_ranges.py   the same with three range rings around it
@@ -522,5 +602,8 @@ tests/
 
 * Only x2 graphics (tile 192 x 96).
 * From the old range tools: the second, dashed ring (onager with siege
-  engineers) and the other units (mameluke, priest, trebuchet, ...).
+  engineers) and the other units (priest, trebuchet, ...).
+* Another number of frames starts from an SLD file; a sprite that exists only
+  as an SLX project cannot be given one yet. No command for it on the command
+  line either: it is used from Python.
 * From the old farm tools: the farms around the mill and the folwark.

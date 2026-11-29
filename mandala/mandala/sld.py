@@ -8,13 +8,16 @@ parent folders.
 from __future__ import annotations
 
 import os
+import struct
 import sys
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable, Optional, Sequence
 
 from .slx import PathLike
 
 ENV_VAR = "SMX_CONVERTER_DIR"
+SIGNATURE = b"SLDX"                     # the first bytes of every SLD file
 
 
 class SldError(RuntimeError):
@@ -95,3 +98,79 @@ def slx_to_sld(source: PathLike, out_dir: PathLike, overwrite: bool = False,
     return _convert("slx_to_sld", source, out_dir, overwrite,
                     original=None if original is None else os.fspath(original), log=log,
                     workers=_several(workers))
+
+
+def frame_count(source: PathLike) -> int:
+    """How many frames an SLD file has, as its first bytes say."""
+    try:
+        with open(source, "rb") as handle:
+            head = handle.read(8)
+    except OSError as problem:
+        raise SldError(f"{source}: cannot be read ({problem.strerror})") from problem
+    if len(head) < 8 or head[:4] != SIGNATURE:
+        raise SldError(f"{source}: not an SLD file")
+    return struct.unpack_from("<H", head, 6)[0]
+
+
+@dataclass(frozen=True)
+class Picked:
+    """An SLD written by :func:`pick_frames`."""
+    path: Path
+    frames: int
+    blocks: int             # the blocks of 4 x 4 pixels it holds
+    packed_anew: int        # those of them that are not, byte for byte, the source's
+
+
+def pick_frames(source: PathLike, target: PathLike, frames: Sequence[int],
+                overwrite: bool = False) -> Picked:
+    """Write the SLD ``target`` from frames of the SLD ``source``.
+
+    ``frames`` lists the source's frames, counted from 0, in the order the new
+    file is to have them. A frame can be listed several times, or not at all.
+
+    Every frame is written as the source has it: its blocks of 4 x 4 pixels
+    are taken over byte for byte, nothing is packed a second time. Only its
+    canvas is cut down to what is drawn in it, along the grid of those blocks.
+    ``Picked.packed_anew`` counts the blocks for which that was not possible -
+    none, for the game's files.
+    """
+    source, target, frames = Path(source), Path(target), list(frames)
+    if target.suffix.lower() != ".sld":
+        raise ValueError(f"{target}: the file to write must end in .sld")
+    if not frames:
+        raise ValueError("no frames were picked")
+    if not source.is_file():
+        raise SldError(f"{source}: no such file")
+    if target.exists() and not overwrite:
+        raise FileExistsError(f"{target} already exists - it was not replaced. "
+                              f"Allow overwriting or choose another output folder.")
+    smxconv = _smxconv()
+    try:
+        from smxconv import sld as files            # the converter's reader and writer
+        sprite = files.read_sld(os.fspath(source), keep_raw=True, crop=True)
+        take_over = files.Original
+    except (ImportError, AttributeError, TypeError) as problem:
+        raise SldError(f"the smx-converter that was found is too old for this ({problem}); "
+                       f"update it") from problem
+    except (ValueError, IndexError, OSError, struct.error) as problem:
+        raise SldError(f"cannot read {source}: {problem}") from problem
+    there = len(sprite.frames)
+    for index in frames:
+        if not 0 <= index < there:
+            raise ValueError(f"{source.name} has the frames 0 to {there - 1}; "
+                             f"there is no frame {index}")
+    picked = smxconv.Sprite([sprite.frames[index] for index in frames], sprite.opacity)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # written under another name first, so that a run that is stopped does not
+    # leave half a file behind
+    part = target.with_name(target.name + ".part")
+    try:
+        tally = files.write_sld(os.fspath(part), picked,
+                                originals=lambda _index, frame: (frame, take_over(frame.raw)))
+        os.replace(part, target)
+    finally:
+        if part.exists():
+            part.unlink()
+    blocks = sum(total for _kept, total in tally.values())
+    kept = sum(kept for kept, _total in tally.values())
+    return Picked(target, len(frames), blocks, blocks - kept)
