@@ -17,6 +17,15 @@ MASK_PLAYER: Colour = (0, 255, 0)
 MASK_SHADOW: Colour = (255, 0, 0)
 MASK_OUTLINE: Colour = (0, 0, 255)
 
+# An SLD stores its pictures in blocks of 4 x 4 pixels, counted from the top
+# left corner of the frame, each with only a few colours of its own. A picture
+# that is moved by a whole number of blocks is written back as it was; moved by
+# anything else, its pixels are grouped into different blocks and every one of
+# them changes colour a little. (Measured on the mangonel: moved by whole
+# blocks, 4.5% of the unit's pixels change, by 0.09 of 255 on average - what
+# SLD -> SLX -> SLD does on its own; moved otherwise, 92% change, by 6.7.)
+SLD_BLOCK = 4
+
 
 def shadow_colour(darkness: int) -> Colour:
     """Picture colour of a shadow pixel: magenta, darker the stronger the shadow.
@@ -65,13 +74,22 @@ class Frame:
         mask[rows, columns] = self.mask
         return Frame(image, mask, (self.anchor[0] + left, self.anchor[1] + top))
 
-    def with_room(self, left: int, top: int, right: int, bottom: int) -> "Frame":
+    def with_room(self, left: int, top: int, right: int, bottom: int,
+                  grid: int = SLD_BLOCK) -> "Frame":
         """Grow the canvas until it reaches at least this many pixels from the anchor.
 
         Afterwards the columns ``anchor x - left`` up to (not including)
         ``anchor x + right`` exist, and the same for the rows. Nothing is cut off.
+
+        On the left and on top the canvas grows ``grid`` pixels at a time, so
+        it may get up to ``grid - 1`` pixels more than asked for. That keeps
+        the picture on the SLD's grid of blocks (see :data:`SLD_BLOCK`).
         """
         x, y = self.anchor
-        return self.padded(left=max(0, left - x), top=max(0, top - y),
+
+        def whole_blocks(pixels: int) -> int:
+            return -(-max(0, pixels) // grid) * grid
+
+        return self.padded(left=whole_blocks(left - x), top=whole_blocks(top - y),
                            right=max(0, x + right - self.width),
                            bottom=max(0, y + bottom - self.height))

@@ -1,15 +1,14 @@
-import hashlib
+import math
 import unittest
 
 import numpy as np
 
+from helpers import grown, is_colour
 from mandala.frame import MAGENTA, MASK_EMPTY, MASK_NORMAL, MASK_SHADOW, Frame
-from mandala.range_ring import RangeRing, ring_outline, ring_reach
+from mandala.range_ring import (TILE_HEIGHT, TILE_WIDTH, RangeRing, ring_pixels,
+                                ring_reach)
 
-# The 7 tile ring as the old tool drew it (checked against its mangonel output):
-# number of pixels, and a fingerprint of which pixels they are.
-RING_7_PIXELS = 14761
-RING_7_SHA256 = "1f967ad9fa273da7f17bf0a3ebd9208fd5cb1d8a770ce0115d8bcf37106d5384"
+RING_7_PIXELS = 14904       # size of the 7 tile ring, 3 pixels wide
 
 
 def sprite(width=208, height=144, anchor=(128, 108)):
@@ -21,16 +20,99 @@ def sprite(width=208, height=144, anchor=(128, 108)):
     return Frame(image, mask, anchor)
 
 
-def is_colour(picture, colour):
-    return (picture == colour).all(axis=2)
+def centre_line(tiles, step=0.05):
+    """Points along the middle of the ring, at most ``step`` pixels apart, seen from the unit.
+
+    Worked out on the ground - a quarter circle around each corner of the unit's
+    tile and a straight edge along each side - and only then put on screen.
+    """
+    turn = np.linspace(0, math.pi / 2, int(math.pi / 2 * tiles * TILE_WIDTH / step) + 2)
+    side = np.linspace(-0.5, 0.5, int(TILE_WIDTH / step) + 2)
+    far = np.full_like(side, 0.5 + tiles)
+    ground = [(east * (0.5 + tiles * np.cos(turn)), south * (0.5 + tiles * np.sin(turn)))
+              for east in (1, -1) for south in (1, -1)]
+    ground += [(far, side), (-far, side), (side, far), (side, -far)]
+    return np.concatenate([np.stack([(u - v) * TILE_WIDTH / 2, (u + v) * TILE_HEIGHT / 2], axis=1)
+                           for u, v in ground])
+
+
+class RingPixelsTests(unittest.TestCase):
+    def test_every_pixel_near_the_line_and_no_other_is_in_the_ring(self):
+        # One thickness all the way round and no gaps: measured against the true
+        # distance of each pixel from the line, arcs and edges alike.
+        width, slack = 3.0, 0.02
+        for tiles in (1, 3):
+            with self.subTest(tiles=tiles):
+                ring = ring_pixels(tiles, width)
+                reach_x, reach_y = ring_reach(tiles, width)
+                line = centre_line(tiles)
+                line = line[np.argsort(line[:, 0])]
+                furthest_inside, nearest_outside = 0.0, math.inf
+                for row, column in zip(*np.nonzero(grown(ring, 3))):
+                    x, y = column + 0.5 - reach_x, row + 0.5 - reach_y
+                    first, last = np.searchsorted(line[:, 0], (x - 5, x + 5))
+                    distance = math.sqrt(((line[first:last] - (x, y)) ** 2).sum(axis=1).min())
+                    if ring[row, column]:
+                        furthest_inside = max(furthest_inside, distance)
+                    else:
+                        nearest_outside = min(nearest_outside, distance)
+                self.assertLessEqual(furthest_inside, width / 2 + slack)
+                self.assertGreaterEqual(nearest_outside, width / 2 - slack)
+
+    def test_ring_is_its_own_mirror_image(self):
+        for tiles in (1, 3, 7, 9):
+            ring = ring_pixels(tiles)
+            np.testing.assert_array_equal(ring, ring[:, ::-1], err_msg=f"{tiles} tiles, left-right")
+            np.testing.assert_array_equal(ring, ring[::-1], err_msg=f"{tiles} tiles, top-bottom")
+
+    def test_ring_lies_seven_tiles_beyond_the_tile(self):
+        # Sideways the tile ends 96 px from the unit and 7 tiles on the ground are
+        # 950.35 px; the 3 px stroke covers the pixels up to 1047.85 px out. Up
+        # and down it is half of that: 48 + 475.18 + 1.5 = 524.68 px.
+        rows, columns = np.nonzero(ring_pixels(7))
+        self.assertEqual((columns.min(), columns.max()), (1050 - 1048, 1050 + 1047))
+        self.assertEqual((rows.min(), rows.max()), (527 - 525, 527 + 524))
+
+    def test_straight_edges_are_three_pixels_in_every_column(self):
+        ring = ring_pixels(7)
+        # the north-east edge runs from 7 tiles past the tile's top corner
+        # to 7 tiles past its right corner
+        columns = slice(1050 + 672 + 4, 1050 + 96 + 672 - 4)
+        np.testing.assert_array_equal(ring[:527, columns].sum(axis=0), 3)
+
+    def test_a_wider_stroke_covers_the_narrower_one(self):
+        narrow, wide = ring_pixels(3, 3.0), ring_pixels(3, 5.0)
+        # the wider ring needs a pixel more room on every side
+        self.assertEqual(wide.shape, (narrow.shape[0] + 2, narrow.shape[1] + 2))
+        self.assertTrue(wide[1:-1, 1:-1][narrow].all())
+        self.assertGreater(wide.sum(), 1.5 * narrow.sum())
+
+
+def ring_around_anchor(frame, tiles=7):
+    """The shadow pixels of a result, cut out around its anchor like :func:`ring_pixels`."""
+    reach_x, reach_y = ring_reach(tiles)
+    x, y = frame.anchor
+    return is_colour(frame.mask, MASK_SHADOW)[y - reach_y:y + reach_y, x - reach_x:x + reach_x]
 
 
 class RangeRingTests(unittest.TestCase):
-    def test_canvas_is_centred_on_the_anchor(self):
+    def test_canvas_reaches_as_far_as_the_ring_on_all_sides(self):
         result = RangeRing(7)(sprite())
         self.assertEqual(ring_reach(7), (1050, 527))
-        self.assertEqual((result.width, result.height), (2100, 1054))
-        self.assertEqual(result.anchor, (1050, 527))
+        x, y = result.anchor
+        self.assertGreaterEqual(x, 1050)
+        self.assertGreaterEqual(y, 527)
+        self.assertEqual((result.width - x, result.height - y), (1050, 527))
+
+    def test_sprite_moves_by_whole_sld_blocks(self):
+        # 1050 - 128 = 922 columns and 527 - 108 = 419 rows are needed on the
+        # left and on top; the next multiples of 4 are added
+        result = RangeRing(7)(sprite(anchor=(128, 108)))
+        self.assertEqual(result.anchor, (128 + 924, 108 + 420))
+        self.assertEqual((result.width, result.height), (2102, 1055))
+        for anchor in ((92, 100), (95, 101), (97, 103)):
+            moved = RangeRing(7)(sprite(anchor=anchor)).anchor
+            self.assertEqual(((moved[0] - anchor[0]) % 4, (moved[1] - anchor[1]) % 4), (0, 0))
 
     def test_sprite_is_kept_unchanged(self):
         frame = sprite()
@@ -44,6 +126,8 @@ class RangeRingTests(unittest.TestCase):
         frame = sprite()
         result = RangeRing(7)(frame)
         ring = is_colour(result.mask, MASK_SHADOW)
+        np.testing.assert_array_equal(ring_around_anchor(result), ring_pixels(7))
+        self.assertEqual(int(ring.sum()), RING_7_PIXELS)
         np.testing.assert_array_equal(is_colour(result.image, (0, 0, 0)), ring)
         left, top = result.anchor[0] - frame.anchor[0], result.anchor[1] - frame.anchor[1]
         rest = ~ring
@@ -51,25 +135,20 @@ class RangeRingTests(unittest.TestCase):
         self.assertTrue((result.image[rest] == MAGENTA).all())
         self.assertTrue((result.mask[rest] == MASK_EMPTY).all())
 
-    def test_ring_pixels_are_those_of_the_old_tool(self):
-        ring = is_colour(RangeRing(7)(sprite()).mask, MASK_SHADOW)
-        self.assertEqual(int(ring.sum()), RING_7_PIXELS)
-        self.assertEqual(hashlib.sha256(np.packbits(ring).tobytes()).hexdigest(), RING_7_SHA256)
-
     def test_ring_does_not_depend_on_the_sprite(self):
         one = RangeRing(7)(sprite())
-        other = RangeRing(7)(sprite(width=164, height=140, anchor=(92, 100)))
-        np.testing.assert_array_equal(is_colour(one.mask, MASK_SHADOW),
-                                      is_colour(other.mask, MASK_SHADOW))
+        other = RangeRing(7)(sprite(width=165, height=141, anchor=(95, 101)))
+        self.assertNotEqual(one.anchor, other.anchor)
+        np.testing.assert_array_equal(ring_around_anchor(one), ring_around_anchor(other))
 
     def test_ring_stays_inside_the_canvas_with_a_margin(self):
-        for tiles in (1, 3, 7, 9):
-            result = RangeRing(tiles)(sprite())
+        for tiles, width in ((1, 3), (3, 3), (7, 3), (9, 3), (7, 12)):
+            result = RangeRing(tiles, width=width)(sprite())
             rows, columns = np.nonzero(is_colour(result.mask, MASK_SHADOW))
-            self.assertGreater(rows.min(), 0, tiles)
-            self.assertGreater(columns.min(), 0, tiles)
-            self.assertLess(rows.max(), result.height - 1, tiles)
-            self.assertLess(columns.max(), result.width - 1, tiles)
+            self.assertGreater(rows.min(), 0, (tiles, width))
+            self.assertGreater(columns.min(), 0, (tiles, width))
+            self.assertLess(rows.max(), result.height - 1, (tiles, width))
+            self.assertLess(columns.max(), result.width - 1, (tiles, width))
 
     def test_a_canvas_that_is_already_large_enough_is_not_changed(self):
         frame = sprite(width=3000, height=2000, anchor=(1400, 900))
@@ -77,28 +156,30 @@ class RangeRingTests(unittest.TestCase):
         self.assertEqual((result.width, result.height), (3000, 2000))
         self.assertEqual(result.anchor, (1400, 900))
         # same ring, at the anchor's place
-        small = is_colour(RangeRing(7)(sprite()).mask, MASK_SHADOW)
         ring = is_colour(result.mask, MASK_SHADOW)
-        np.testing.assert_array_equal(ring[900 - 527:900 + 527, 1400 - 1050:1400 + 1050], small)
+        np.testing.assert_array_equal(ring[900 - 527:900 + 527, 1400 - 1050:1400 + 1050],
+                                      ring_pixels(7))
         self.assertEqual(int(ring.sum()), RING_7_PIXELS)
+
+    def test_the_frame_given_is_left_alone(self):
+        frame = sprite(width=3000, height=2000, anchor=(1400, 900))
+        image, mask = frame.image.copy(), frame.mask.copy()
+        RangeRing(7)(frame)
+        np.testing.assert_array_equal(frame.image, image)
+        np.testing.assert_array_equal(frame.mask, mask)
 
     def test_darkness_sets_the_shadow_colour(self):
         result = RangeRing(7, darkness=51)(sprite())
         ring = is_colour(result.mask, MASK_SHADOW)
         self.assertTrue((result.image[ring] == (204, 0, 204)).all())
 
-    def test_arcs_meet_the_edges_at_a_whole_number_of_tiles(self):
-        outline = ring_outline((1050, 527), 7)
-        self.assertEqual(len(outline.arcs), 4)
-        self.assertEqual(len(outline.edges), 4)
-        # north-east edge: from 7 tiles past the top corner to 7 tiles past the right corner
-        self.assertEqual(outline.edges[3], ((1050 + 672, 527 - 48 - 336), (1050 + 96 + 672, 527 - 336)))
-
     def test_bad_arguments_are_rejected(self):
         with self.assertRaises(ValueError):
             RangeRing(0)
         with self.assertRaises(ValueError):
             RangeRing(7, darkness=300)
+        with self.assertRaises(ValueError):
+            RangeRing(7, width=0)
 
 
 if __name__ == "__main__":

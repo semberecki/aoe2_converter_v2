@@ -30,11 +30,22 @@ class FrameTests(unittest.TestCase):
 
     def test_with_room_grows_only_where_needed(self):
         frame = small_frame(width=6, height=4, anchor=(2, 1))
-        grown = frame.with_room(left=5, top=1, right=3, bottom=10)
+        grown = frame.with_room(left=5, top=1, right=3, bottom=10, grid=1)
         # left: 5 - 2 = 3 more; top: enough; right: 2 + 3 - 6 < 0; bottom: 1 + 10 - 4 = 7 more
         self.assertEqual((grown.width, grown.height), (9, 11))
         self.assertEqual(grown.anchor, (5, 1))
         np.testing.assert_array_equal(grown.image[0:4, 3:9], frame.image)
+
+    def test_with_room_moves_the_picture_by_whole_sld_blocks(self):
+        frame = small_frame(width=6, height=4, anchor=(2, 1))
+        grown = frame.with_room(left=5, top=10, right=3, bottom=10)
+        # left: 3 more are needed, 4 are added; top: 9 are needed, 12 are added;
+        # right and bottom grow by exactly what is missing
+        self.assertEqual(grown.anchor, (2 + 4, 1 + 12))
+        self.assertEqual((grown.width, grown.height), (4 + 6, 12 + 4 + 7))
+        np.testing.assert_array_equal(grown.image[12:16, 4:10], frame.image)
+        # nothing is added where there is room already
+        self.assertIs(frame.with_room(left=2, top=1, right=4, bottom=3), frame)
 
     def test_image_and_mask_must_have_the_same_size(self):
         with self.assertRaises(ValueError):

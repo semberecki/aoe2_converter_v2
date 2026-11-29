@@ -7,7 +7,7 @@ import time
 from typing import List, Optional
 
 from . import compare, pipeline, sld, slx
-from .range_ring import RangeRing
+from .range_ring import STROKE_WIDTH, RangeRing
 
 
 def _add_pipeline_options(parser: argparse.ArgumentParser) -> None:
@@ -34,23 +34,29 @@ def _run_pipeline(args: argparse.Namespace, operations) -> int:
 
 
 def _range(args: argparse.Namespace) -> int:
-    return _run_pipeline(args, [RangeRing(args.tiles, args.darkness)])
+    return _run_pipeline(args, [RangeRing(args.tiles, args.darkness, args.width)])
 
 
 def _compare(args: argparse.Namespace) -> int:
-    different = 0
+    different = other_layout = 0
     for diff in compare.compare_projects(args.first, args.second):
-        if diff.identical:
+        other_layout += not diff.same_layout
+        if diff.same_pixels:
             continue
         different += 1
-        if not diff.same_layout:
-            print(f"frame {diff.index}: size or anchor differs")
-        else:
-            left, top, right, bottom = diff.box
-            print(f"frame {diff.index}: {diff.image_pixels} image and {diff.mask_pixels} mask "
-                  f"pixels differ, all within x {left}..{right}, y {top}..{bottom} of the anchor")
-    print("identical" if not different else f"{different} frames differ")
-    return 1 if different else 0
+        left, top, right, bottom = diff.box
+        print(f"frame {diff.index}: {diff.image_pixels} image and {diff.mask_pixels} mask "
+              f"pixels differ, all within x {left}..{right}, y {top}..{bottom} of the anchor")
+    if other_layout:
+        print(f"{other_layout} frames differ in size or anchor; "
+              f"they were laid over each other at the anchor")
+    if different:
+        print(f"{different} frames differ in their pixels")
+    elif other_layout:
+        print("the pixels are the same")
+    else:
+        print("identical")
+    return 1 if different or other_layout else 0
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -64,6 +70,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                       help="the unit's range in tiles (mangonel: 7)")
     ring.add_argument("--darkness", type=int, default=255,
                       help="how dark the ring is, 0-255 (default: 255, black)")
+    ring.add_argument("--width", type=float, default=STROKE_WIDTH,
+                      help="thickness of the ring in pixels (default: %(default)g)")
     ring.set_defaults(run=_range)
 
     cmp_ = commands.add_parser("compare", help="compare two SLX projects frame by frame")

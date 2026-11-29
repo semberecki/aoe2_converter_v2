@@ -1,4 +1,8 @@
-"""Compare two SLX projects frame by frame, e.g. a new result against an old one."""
+"""Compare two SLX projects frame by frame, e.g. a new result against an old one.
+
+Frames are laid over each other at their anchors, so two frames showing the
+same thing on canvases of different sizes still compare pixel by pixel.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -17,14 +21,18 @@ Box = Tuple[int, int, int, int]
 class FrameDifference:
     index: int                      # frame number, from 1
     same_layout: bool               # same size and anchor
-    image_pixels: int               # differing pixels; 0 when the layout differs
-    mask_pixels: int
+    image_pixels: int               # differing pixels, the frames laid over each other
+    mask_pixels: int                # at their anchors
     box: Optional[Box]              # left, top, right, bottom of all differing pixels,
                                     # measured from the anchor (right and bottom included)
 
     @property
+    def same_pixels(self) -> bool:
+        return not self.image_pixels and not self.mask_pixels
+
+    @property
     def identical(self) -> bool:
-        return self.same_layout and not self.image_pixels and not self.mask_pixels
+        return self.same_layout and self.same_pixels
 
 
 def differing(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -32,9 +40,19 @@ def differing(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return (a != b).any(axis=2)
 
 
+def on_common_canvas(a: Frame, b: Frame) -> Tuple[Frame, Frame]:
+    """Both frames on canvases of one size, with one anchor (empty where a frame had nothing)."""
+    left, top = max(a.anchor[0], b.anchor[0]), max(a.anchor[1], b.anchor[1])
+    right = max(a.width - a.anchor[0], b.width - b.anchor[0])
+    bottom = max(a.height - a.anchor[1], b.height - b.anchor[1])
+    return (a.with_room(left, top, right, bottom, grid=1),
+            b.with_room(left, top, right, bottom, grid=1))
+
+
 def compare_frames(index: int, a: Frame, b: Frame) -> FrameDifference:
-    if a.image.shape != b.image.shape or a.anchor != b.anchor:
-        return FrameDifference(index, False, 0, 0, None)
+    same_layout = a.image.shape == b.image.shape and a.anchor == b.anchor
+    if not same_layout:
+        a, b = on_common_canvas(a, b)
     image, mask = differing(a.image, b.image), differing(a.mask, b.mask)
     rows, columns = np.nonzero(image | mask)
     box = None
@@ -42,7 +60,7 @@ def compare_frames(index: int, a: Frame, b: Frame) -> FrameDifference:
         x, y = a.anchor
         box = (int(columns.min()) - x, int(rows.min()) - y,
                int(columns.max()) - x, int(rows.max()) - y)
-    return FrameDifference(index, True, int(image.sum()), int(mask.sum()), box)
+    return FrameDifference(index, same_layout, int(image.sum()), int(mask.sum()), box)
 
 
 def compare_projects(a: PathLike, b: PathLike) -> Iterator[FrameDifference]:
