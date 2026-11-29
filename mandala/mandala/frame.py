@@ -1,0 +1,77 @@
+"""One sprite frame the way an SLX project stores it: picture, data mask, anchor."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Tuple
+
+import numpy as np
+
+Colour = Tuple[int, int, int]
+
+MAGENTA: Colour = (255, 0, 255)         # "nothing here", in the picture and in the mask
+
+# what the colours of the data mask mean
+MASK_EMPTY: Colour = MAGENTA
+MASK_NORMAL: Colour = (255, 255, 255)
+MASK_PLAYER: Colour = (0, 255, 0)
+MASK_SHADOW: Colour = (255, 0, 0)
+MASK_OUTLINE: Colour = (0, 0, 255)
+
+
+def shadow_colour(darkness: int) -> Colour:
+    """Picture colour of a shadow pixel: magenta, darker the stronger the shadow.
+
+    ``darkness`` runs from 0 (no shadow) to 255 (black).
+    """
+    if not 0 <= darkness <= 255:
+        raise ValueError(f"shadow darkness must be 0-255, not {darkness}")
+    level = 255 - darkness
+    return (level, 0, level)
+
+
+@dataclass(frozen=True)
+class Frame:
+    image: np.ndarray               # (h, w, 3) uint8 - the picture on magenta
+    mask: np.ndarray                # (h, w, 3) uint8 - what every pixel is
+    anchor: Tuple[int, int]         # (x, y) of the pixel that sits on the unit's position
+
+    def __post_init__(self) -> None:
+        for name, picture in (("image", self.image), ("mask", self.mask)):
+            if picture.ndim != 3 or picture.shape[2] != 3 or picture.dtype != np.uint8:
+                raise ValueError(f"{name} must be a (height, width, 3) uint8 array")
+        if self.image.shape != self.mask.shape:
+            raise ValueError(f"image is {self.width}x{self.height} but the mask is "
+                             f"{self.mask.shape[1]}x{self.mask.shape[0]}")
+
+    @property
+    def width(self) -> int:
+        return self.image.shape[1]
+
+    @property
+    def height(self) -> int:
+        return self.image.shape[0]
+
+    def padded(self, left: int = 0, top: int = 0, right: int = 0, bottom: int = 0) -> "Frame":
+        """Add empty columns and rows. The anchor stays on the same pixel of the picture."""
+        if min(left, top, right, bottom) < 0:
+            raise ValueError("padding cannot be negative")
+        if not (left or top or right or bottom):
+            return self
+        size = (top + self.height + bottom, left + self.width + right, 3)
+        rows, columns = slice(top, top + self.height), slice(left, left + self.width)
+        image = np.full(size, MAGENTA, np.uint8)
+        image[rows, columns] = self.image
+        mask = np.full(size, MASK_EMPTY, np.uint8)
+        mask[rows, columns] = self.mask
+        return Frame(image, mask, (self.anchor[0] + left, self.anchor[1] + top))
+
+    def with_room(self, left: int, top: int, right: int, bottom: int) -> "Frame":
+        """Grow the canvas until it reaches at least this many pixels from the anchor.
+
+        Afterwards the columns ``anchor x - left`` up to (not including)
+        ``anchor x + right`` exist, and the same for the rows. Nothing is cut off.
+        """
+        x, y = self.anchor
+        return self.padded(left=max(0, left - x), top=max(0, top - y),
+                           right=max(0, x + right - self.width),
+                           bottom=max(0, y + bottom - self.height))

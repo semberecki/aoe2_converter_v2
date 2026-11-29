@@ -1,0 +1,83 @@
+"""Command line: ``python -m mandala <command> ...``."""
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+from typing import List, Optional
+
+from . import compare, pipeline, sld, slx
+from .range_ring import RangeRing
+
+
+def _add_pipeline_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("sources", nargs="+", metavar="SOURCE",
+                        help="an .slx file, a folder holding one, or an .sld file")
+    parser.add_argument("-o", "--out", required=True, metavar="FOLDER",
+                        help="output folder; each result goes to FOLDER/<name>/<name>.slx")
+    parser.add_argument("--sld", action="store_true",
+                        help="also write the result as FOLDER/<name>.sld")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="replace existing files (without it nothing existing is touched)")
+
+
+def _run_pipeline(args: argparse.Namespace, operations) -> int:
+    for source in args.sources:
+        started = time.perf_counter()
+        result = pipeline.run(source, args.out, operations, to_sld=args.sld,
+                              overwrite=args.overwrite, log=print)
+        print(f"  -> {result.slx}")
+        if result.sld:
+            print(f"  -> {result.sld}")
+        print(f"  {result.frames} frames in {time.perf_counter() - started:.1f} s")
+    return 0
+
+
+def _range(args: argparse.Namespace) -> int:
+    return _run_pipeline(args, [RangeRing(args.tiles, args.darkness)])
+
+
+def _compare(args: argparse.Namespace) -> int:
+    different = 0
+    for diff in compare.compare_projects(args.first, args.second):
+        if diff.identical:
+            continue
+        different += 1
+        if not diff.same_layout:
+            print(f"frame {diff.index}: size or anchor differs")
+        else:
+            left, top, right, bottom = diff.box
+            print(f"frame {diff.index}: {diff.image_pixels} image and {diff.mask_pixels} mask "
+                  f"pixels differ, all within x {left}..{right}, y {top}..{bottom} of the anchor")
+    print("identical" if not different else f"{different} frames differ")
+    return 1 if different else 0
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(prog="mandala", description="Sprite tools for AoE2 DE mods.")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    ring = commands.add_parser("range", help="draw a range ring around a unit",
+                               description="Draw a range ring on every frame of a sprite.")
+    _add_pipeline_options(ring)
+    ring.add_argument("--tiles", type=float, required=True,
+                      help="the unit's range in tiles (mangonel: 7)")
+    ring.add_argument("--darkness", type=int, default=255,
+                      help="how dark the ring is, 0-255 (default: 255, black)")
+    ring.set_defaults(run=_range)
+
+    cmp_ = commands.add_parser("compare", help="compare two SLX projects frame by frame")
+    cmp_.add_argument("first", help="an .slx file or a folder holding one")
+    cmp_.add_argument("second")
+    cmp_.set_defaults(run=_compare)
+
+    args = parser.parse_args(argv)
+    try:
+        return args.run(args)
+    except (slx.SlxError, sld.SldError, FileExistsError, ValueError) as problem:
+        print(f"error: {problem}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

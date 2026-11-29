@@ -1,0 +1,52 @@
+import unittest
+
+import numpy as np
+
+from mandala.frame import MAGENTA, MASK_EMPTY, MASK_NORMAL, Frame, shadow_colour
+
+
+def small_frame(width=6, height=4, anchor=(2, 1)):
+    image = np.arange(height * width * 3, dtype=np.uint8).reshape(height, width, 3)
+    mask = np.full((height, width, 3), MASK_NORMAL, np.uint8)
+    return Frame(image, mask, anchor)
+
+
+class FrameTests(unittest.TestCase):
+    def test_padding_keeps_the_picture_and_moves_the_anchor(self):
+        frame = small_frame()
+        padded = frame.padded(left=3, top=2, right=1, bottom=5)
+        self.assertEqual((padded.width, padded.height), (10, 11))
+        self.assertEqual(padded.anchor, (5, 3))
+        np.testing.assert_array_equal(padded.image[2:6, 3:9], frame.image)
+        np.testing.assert_array_equal(padded.mask[2:6, 3:9], frame.mask)
+        outside = np.ones((11, 10), bool)
+        outside[2:6, 3:9] = False
+        self.assertTrue((padded.image[outside] == MAGENTA).all())
+        self.assertTrue((padded.mask[outside] == MASK_EMPTY).all())
+
+    def test_no_padding_returns_the_frame_itself(self):
+        frame = small_frame()
+        self.assertIs(frame.padded(), frame)
+
+    def test_with_room_grows_only_where_needed(self):
+        frame = small_frame(width=6, height=4, anchor=(2, 1))
+        grown = frame.with_room(left=5, top=1, right=3, bottom=10)
+        # left: 5 - 2 = 3 more; top: enough; right: 2 + 3 - 6 < 0; bottom: 1 + 10 - 4 = 7 more
+        self.assertEqual((grown.width, grown.height), (9, 11))
+        self.assertEqual(grown.anchor, (5, 1))
+        np.testing.assert_array_equal(grown.image[0:4, 3:9], frame.image)
+
+    def test_image_and_mask_must_have_the_same_size(self):
+        with self.assertRaises(ValueError):
+            Frame(np.zeros((4, 6, 3), np.uint8), np.zeros((4, 5, 3), np.uint8), (0, 0))
+
+    def test_shadow_colour(self):
+        self.assertEqual(shadow_colour(255), (0, 0, 0))
+        self.assertEqual(shadow_colour(0), MAGENTA)
+        self.assertEqual(shadow_colour(51), (204, 0, 204))
+        with self.assertRaises(ValueError):
+            shadow_colour(256)
+
+
+if __name__ == "__main__":
+    unittest.main()
