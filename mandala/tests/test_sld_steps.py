@@ -1,0 +1,119 @@
+"""The whole pipeline with the smx-converter: SLD -> pictures -> range ring -> SLD.
+
+Skipped when the smx-converter is not found.
+
+What it is about: the SLD that comes out holds the unit exactly as the SLD that
+went in, pixel for pixel in every layer - also what the pictures in between
+cannot show (how strong the player colour is, the shadow under the unit) - and
+the ring exactly as it was drawn.
+"""
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+from mandala import RangeRing, run, sld, slx
+from mandala.range_ring import ring_pixels, ring_reach
+
+try:
+    smxconv = sld._smxconv()
+except sld.ConverterNotFound:
+    smxconv = None
+
+TILES = 0.5             # a small ring keeps the pictures small
+
+
+def write_unit(path: Path) -> None:
+    """A small SLD of two frames: a blob with player colour of every strength
+    and a shadow that runs on under it."""
+    height, width = 48, 64
+    yy, xx = np.mgrid[0:height, 0:width]
+    frames = []
+    for shift in (0, 5):
+        alpha = ((xx - 30 - shift) ** 2 / 20 ** 2 + (yy - 20) ** 2 / 14 ** 2) < 1.0
+        rgb = np.zeros((height, width, 3), np.uint8)
+        rgb[..., 0] = 40 + xx * 3
+        rgb[..., 1] = 200 - yy * 3
+        rgb[..., 2] = 70 + (xx * 7 + yy * 3) % 20
+        player = np.where(alpha & (xx < 26), 40 + xx * 5, 0).astype(np.uint8)
+        grey = (60 + yy * 3).astype(np.uint8)
+        rgb[player > 0] = np.repeat(grey[player > 0][:, None], 3, axis=1)
+        rgb[~alpha] = 0
+        shadow = np.where(yy > 24, np.clip(xx * 3, 1, 200), 0).astype(np.uint8)
+        frames.append(smxconv.Frame(32, 30, rgb, alpha, player, shadow))
+    smxconv.write_sprite(smxconv.Sprite(frames), path)
+
+
+def laid(array, frame, like):
+    """A layer of ``frame`` cut to the canvas of the frame ``like``, by their anchors."""
+    left, top = frame.anchor_x - like.anchor_x, frame.anchor_y - like.anchor_y
+    return array[top:top + like.height, left:left + like.width]
+
+
+@unittest.skipUnless(smxconv is not None, "the smx-converter was not found")
+class SldStepsTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.temp = Path(temp.name)
+        self.source = self.temp / "unit.sld"
+        write_unit(self.source)
+
+    def check_result(self, result_sld: Path, exact: bool) -> None:
+        was, now = smxconv.read_sprite(self.source), smxconv.read_sprite(result_sld)
+        self.assertEqual(len(now.frames), len(was.frames))
+        reach_x, reach_y = ring_reach(TILES)
+        for old, new in zip(was.frames, now.frames):
+            alpha = laid(new.alpha, new, old)
+            np.testing.assert_array_equal(alpha, old.alpha)
+            same = (np.array_equal(laid(new.rgb, new, old)[alpha], old.rgb[alpha])
+                    and np.array_equal(laid(new.player, new, old)[alpha], old.player[alpha])
+                    and np.array_equal(laid(new.shadow, new, old), old.shadow))
+            self.assertEqual(same, exact)
+            # everything outside the unit's own frame is the ring, as it was drawn
+            ring = np.zeros(new.alpha.shape, bool)
+            ring[new.anchor_y - reach_y:new.anchor_y + reach_y,
+                 new.anchor_x - reach_x:new.anchor_x + reach_x] = ring_pixels(TILES)
+            outside = np.ones(new.alpha.shape, bool)
+            left, top = new.anchor_x - old.anchor_x, new.anchor_y - old.anchor_y
+            outside[top:top + old.height, left:left + old.width] = False
+            self.assertTrue((ring & outside).any())
+            np.testing.assert_array_equal(new.shadow[outside], np.where(ring, 255, 0)[outside])
+            self.assertFalse(new.alpha[outside].any())
+
+    def test_from_sld_to_sld_the_unit_comes_back_exactly(self):
+        lines = []
+        result = run(self.source, self.temp / "out", [RangeRing(TILES)], to_sld=True,
+                     log=lines.append)
+        self.assertEqual(result.sld, self.temp / "out" / "unit.sld")
+        for project in (self.temp / "out" / "org" / "unit", self.temp / "out" / "unit"):
+            self.assertEqual({path.suffix for path in project.iterdir()},
+                             {".png", ".slx", ".original"})
+            self.assertEqual((project / "unit.sld.original").read_bytes(), self.source.read_bytes())
+        self.assertTrue(any("taken unchanged" in line for line in lines), lines)
+        self.assertFalse(any("no copy of the original" in line for line in lines), lines)
+        self.check_result(result.sld, exact=True)
+
+    def test_bmp_on_request(self):
+        result = run(self.source, self.temp / "out", [RangeRing(TILES)], to_sld=True, png=False)
+        for project in (self.temp / "out" / "org" / "unit", self.temp / "out" / "unit"):
+            self.assertEqual({path.suffix for path in project.iterdir()},
+                             {".bmp", ".slx", ".original"})
+        self.check_result(result.sld, exact=True)
+
+    def test_a_project_without_its_sld_is_packed_anew(self):
+        project = sld.sld_to_slx(self.source, self.temp / "org", png=False)
+        slx.read_project(project).original.unlink()
+        lines = []
+        result = run(project, self.temp / "out", [RangeRing(TILES)], to_sld=True, log=lines.append)
+        self.assertTrue(any("no copy of the original" in line for line in lines), lines)
+        self.assertEqual({path.suffix for path in result.slx.parent.iterdir()}, {".png", ".slx"})
+        self.check_result(result.sld, exact=False)
+        # the converter can still be told where the SLD is
+        again = sld.slx_to_sld(result.slx, self.temp / "named", original=self.source)
+        self.check_result(again, exact=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

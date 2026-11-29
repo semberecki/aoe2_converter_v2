@@ -17,6 +17,9 @@ def _add_pipeline_options(parser: argparse.ArgumentParser) -> None:
                         help="output folder; each result goes to FOLDER/<name>/<name>.slx")
     parser.add_argument("--sld", action="store_true",
                         help="also write the result as FOLDER/<name>.sld")
+    parser.add_argument("--bmp", action="store_true",
+                        help="store the pictures as BMP instead of PNG (the same pixels in "
+                             "far larger files)")
     parser.add_argument("--overwrite", action="store_true",
                         help="replace existing files (without it nothing existing is touched)")
 
@@ -25,7 +28,7 @@ def _run_pipeline(args: argparse.Namespace, operations) -> int:
     for source in args.sources:
         started = time.perf_counter()
         result = pipeline.run(source, args.out, operations, to_sld=args.sld,
-                              overwrite=args.overwrite, log=print)
+                              overwrite=args.overwrite, log=print, png=not args.bmp)
         print(f"  -> {result.slx}")
         if result.sld:
             print(f"  -> {result.sld}")

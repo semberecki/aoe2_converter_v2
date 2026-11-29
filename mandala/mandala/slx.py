@@ -1,20 +1,29 @@
-"""SLX projects: an ``.slx`` text file plus two bitmaps per frame.
+"""SLX projects: an ``.slx`` text file plus two pictures per frame.
 
     SLX 0.5
     <number of frames>
     <anchor x>,<anchor y>
-    <data mask bitmap>
-    <image bitmap>
+    <data mask picture>
+    <image picture>
     ...
+
+The pictures are BMP or PNG files, as their names say. A PNG holds the same
+pixels as the BMP would - magenta background, nothing see-through - in a much
+smaller file.
 
 Frames are read and written one at a time, so a project never has to fit into
 memory as a whole (an animation can have close to a thousand frames).
+
+A project made from an SLD by the smx-converter also holds a copy of that SLD,
+``<name>.sld.original``. With it the converter can write the project back to an
+SLD without loss, so the copy is passed on to every project made from this one.
 """
 from __future__ import annotations
 
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterator, List, Tuple, Union
+from typing import Iterator, List, Optional, Tuple, Union
 
 import numpy as np
 from PIL import Image
@@ -25,10 +34,21 @@ PathLike = Union[str, Path]
 
 HEADER = "SLX 0.5"
 CRLF = "\r\n"                           # SLX Studio writes Windows line ends
+PICTURE_ENDINGS = (".bmp", ".png")
+ORIGINAL_SUFFIX = ".sld.original"       # the smx-converter's name for its copy of the SLD
 
 
 class SlxError(ValueError):
     pass
+
+
+def with_ending(name: str, ending: Optional[str]) -> str:
+    """A picture's file name with another ending (".png", ".bmp"); None leaves it as it is."""
+    if ending is None:
+        return name
+    if ending not in PICTURE_ENDINGS:
+        raise ValueError(f"pictures are stored as .bmp or .png, not '{ending}'")
+    return str(Path(name).with_suffix(ending))
 
 
 @dataclass(frozen=True)
@@ -53,6 +73,11 @@ class SlxProject:
     def folder(self) -> Path:
         return self.path.parent
 
+    @property
+    def original(self) -> Path:
+        """Where the copy of the SLD this project was made from lies, if there is one."""
+        return self.folder / (self.name + ORIGINAL_SUFFIX)
+
     def load(self, entry: FrameEntry) -> Frame:
         return Frame(_read_bitmap(self.folder / entry.image_name),
                      _read_bitmap(self.folder / entry.mask_name), entry.anchor)
@@ -62,9 +87,10 @@ class SlxProject:
             yield entry, self.load(entry)
 
     def has_damage_masks(self) -> bool:
-        """Do the frames come with damage bitmaps (buildings)?"""
-        return any((self.folder / (Path(entry.mask_name).stem + suffix)).is_file()
-                   for entry in self.entries[:1] for suffix in ("_dmg.bmp", "_dmg_sld.bmp"))
+        """Do the frames come with damage pictures (buildings)?"""
+        return any((self.folder / (Path(entry.mask_name).stem + kind + ending)).is_file()
+                   for entry in self.entries[:1] for kind in ("_dmg", "_dmg_sld")
+                   for ending in PICTURE_ENDINGS)
 
 
 def find_slx(source: PathLike) -> Path:
@@ -120,11 +146,28 @@ class SlxWriter:
         self.folder.mkdir(parents=True, exist_ok=True)
 
     def add(self, frame: Frame, image_name: str, mask_name: str) -> None:
+        """Write a frame's two pictures; the ending of each name picks BMP or PNG."""
         for name, picture in ((image_name, frame.image), (mask_name, frame.mask)):
             target = self.folder / name
+            if target.suffix.lower() not in PICTURE_ENDINGS:
+                raise SlxError(f"{name}: pictures are stored as .bmp or .png")
             self._check_free(target)
             Image.fromarray(picture).save(target)
+            if self.overwrite:
+                # the same picture in the other format, from the project being
+                # replaced, would only take up room next to the new one
+                for ending in PICTURE_ENDINGS:
+                    twin = target.with_suffix(ending)
+                    if ending != target.suffix.lower() and twin.is_file():
+                        twin.unlink()
         self.entries.append(FrameEntry(frame.anchor, mask_name, image_name))
+
+    def keep_original(self, source: PathLike) -> Path:
+        """Put a copy of the SLD the frames come from into the project (see the module's notes)."""
+        target = self.folder / (self.path.stem + ORIGINAL_SUFFIX)
+        self._check_free(target)
+        shutil.copyfile(source, target)
+        return target
 
     def close(self) -> Path:
         write_index(self.path, self.header, self.entries)

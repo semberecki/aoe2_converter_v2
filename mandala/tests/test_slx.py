@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 from mandala import slx
 from mandala.compare import compare_projects
@@ -89,6 +90,49 @@ class SlxTests(unittest.TestCase):
         source = write_project(self.temp / "unit")
         with self.assertRaises(slx.SlxError):
             process_slx(source, self.temp, [], overwrite=True)
+
+    def endings(self, folder: Path):
+        return {path.suffix for path in folder.iterdir()}
+
+    def test_pictures_can_be_stored_as_png(self):
+        source = write_project(self.temp / "in" / "unit", frames=2)
+        result = process_slx(source, self.temp / "out", [], pictures=".png")
+        self.assertEqual([(entry.image_name, entry.mask_name)
+                          for entry in slx.read_project(result).entries],
+                         [("unit_01.png", "unit_01d.png"), ("unit_02.png", "unit_02d.png")])
+        self.assertEqual(self.endings(result.parent), {".png", ".slx"})
+        with Image.open(result.parent / "unit_01.png") as picture:
+            self.assertEqual((picture.format, picture.mode), ("PNG", "RGB"))   # nothing see-through
+        self.assertTrue(all(diff.identical for diff in compare_projects(source, result)))
+        with self.assertRaises(ValueError):
+            process_slx(source, self.temp / "other", [], pictures=".gif")
+
+    def test_replacing_a_result_leaves_one_kind_of_picture(self):
+        source = write_project(self.temp / "in" / "unit")
+        result = process_slx(source, self.temp / "out", [])             # named as the source: BMP
+        self.assertEqual(self.endings(result.parent), {".bmp", ".slx"})
+        with self.assertRaises(FileExistsError):
+            process_slx(source, self.temp / "out", [], pictures=".png")
+        process_slx(source, self.temp / "out", [], overwrite=True, pictures=".png")
+        self.assertEqual(self.endings(result.parent), {".png", ".slx"})
+        process_slx(source, self.temp / "out", [], overwrite=True, pictures=".bmp")
+        self.assertEqual(self.endings(result.parent), {".bmp", ".slx"})
+
+    def test_the_copy_of_the_sld_goes_along(self):
+        source = write_project(self.temp / "in" / "unit")
+        project = slx.read_project(source)
+        self.assertEqual(project.original, source.parent / "unit.sld.original")
+        project.original.write_bytes(b"the sld")
+        result = process_slx(source, self.temp / "out", [], pictures=".png")
+        self.assertEqual((result.parent / "unit.sld.original").read_bytes(), b"the sld")
+        with self.assertRaises(FileExistsError):
+            process_slx(source, self.temp / "out", [], pictures=".png")
+
+    def test_damage_masks_are_noticed_in_either_format(self):
+        project = slx.read_project(write_project(self.temp / "unit"))
+        self.assertFalse(project.has_damage_masks())
+        (project.folder / "unit_01d_dmg.png").write_bytes(b"")
+        self.assertTrue(project.has_damage_masks())
 
 
 if __name__ == "__main__":

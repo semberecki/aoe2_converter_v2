@@ -29,29 +29,58 @@ Run the commands below from this folder.
 ## Range ring
 
 Draws a ring around the unit on every frame, showing how far it shoots, and
-grows each frame so the ring fits. The mangonel's range is 7 tiles:
+grows each frame so the ring fits. The mangonel's range is 7 tiles. From the
+game's SLD to an SLD with the ring:
 
 ```powershell
-.venv\Scripts\python.exe -m mandala range ..\input_data\mango\org\u_sie_mangonel_idleA_x2 -o ..\output\mango --tiles 7
+.venv\Scripts\python.exe -m mandala range ..\input_data\mango\org\u_sie_mangonel_idleA_x2.sld -o ..\output\mango --tiles 7 --sld
 ```
 
 | Argument      | Meaning                                                              |
 |---------------|----------------------------------------------------------------------|
-| `SOURCE ...`  | an `.slx` file, a folder holding one, or an `.sld` file; several allowed |
+| `SOURCE ...`  | an `.sld` file, an `.slx` file or a folder holding one; several allowed |
 | `-o FOLDER`   | output folder                                                        |
 | `--tiles N`   | the unit's range in tiles                                            |
 | `--darkness N`| how dark the ring is, 0-255; default 255 (black)                     |
 | `--width N`   | thickness of the ring in pixels; default 3                           |
 | `--sld`       | also write the result as an SLD                                      |
+| `--bmp`       | store the pictures as BMP instead of PNG                             |
 | `--overwrite` | replace existing files (without it nothing existing is touched)      |
 
 What is written to the output folder:
 
 ```
-<name>/<name>.slx + bitmaps     the result (bitmaps named as in the source)
+<name>/<name>.slx + pictures    the result
 <name>.sld                      with --sld
 org/<name>/<name>.slx           the unchanged frames, when the source was an .sld
 ```
+
+**The pictures are PNG files.** They hold the same pixels as BMP files would –
+magenta background, nothing see-through – and are far smaller, because a frame
+with a ring is mostly empty. `--bmp` writes BMP files instead. Replacing a
+result (`--overwrite`) also removes its pictures in the other format.
+
+| Mangonel, 7 tiles     | PNG     | BMP     |
+|-----------------------|---------|---------|
+| idle, 16 frames       | 1 MB    | 203 MB  |
+| walk, 960 frames      | 62 MB   | 11.9 GB |
+
+**The unit comes back exactly.** Starting from an `.sld`, the converter puts a
+copy of it into the project (`<name>.sld.original`), and the copy goes along
+into the result. With it the converter writes the result back to an SLD without
+packing the unit a second time: every pixel of the unit, its player colour and
+its shadow is the same as in the game's file, and the ring is exactly as drawn.
+The run says so:
+
+```
+20987 of 54139 blocks were taken unchanged from u_sie_mangonel_idleA_x2.sld.original;
+the other 33152 hold pixels that are new or changed and were packed anew (shadow 33152)
+```
+
+(The 33152 new blocks are the ring.) A source project without that copy – one
+made before the converter kept it, or by another tool – still works, but its
+SLD is packed anew as a whole, which changes a few percent of the unit's pixels
+a little; the run says that too. Start from the `.sld` to avoid it.
 
 The ring is the outline of everything within N tiles of the tile the unit
 stands on: four arcs around the corners of that tile, joined by four straight
@@ -63,17 +92,14 @@ stroke width of that outline belongs to it. So it is equally thick all the way
 round, the arcs run into the edges without a seam, and its left half mirrors
 the right half and its top the bottom.
 
-Every frame becomes as large as the ring: 2100 x 1054 pixels for 7 tiles, 6.6 MB
-per bitmap. The 16 idle frames take 212 MB as an SLX project; an animation of
-960 frames (mangonel walk, attack) takes 11.9 GB. The SLD made from it is small
-again, because empty space costs nothing there.
+Every frame becomes as large as the ring: 2100 x 1054 pixels for 7 tiles. The
+SLD made from it is small again, because empty space costs nothing there.
 
 On the left and on top the canvas grows 4 pixels at a time, so it can be up to
 3 pixels larger than that (the mangonel's frames come out as 2102 x 1055 with
 the anchor at 1052,528). An SLD stores its pictures in blocks of 4 x 4 pixels;
-moving the unit by anything but whole blocks would regroup its pixels and
-change nearly all of them a little. This way drawing the ring changes nothing
-about the unit beyond what SLD -> SLX -> SLD does on its own.
+moving the unit by anything but whole blocks would regroup its pixels, and
+then nothing of it could be taken over unchanged from the original SLD.
 
 ## Comparing two SLX projects
 
@@ -107,7 +133,9 @@ extraction of it (colours from the SMX palette). Here it is carried over from
 the source without change.
 
 `tests/test_range_ring.py` checks the ring against its definition: every pixel
-is measured against the true outline.
+is measured against the true outline. `tests/test_sld_steps.py` runs the whole
+pipeline with the converter, from an SLD to an SLD, and checks that the unit
+comes back pixel for pixel and the ring as drawn.
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests
@@ -123,6 +151,8 @@ run("unit.sld", "out", [RangeRing(tiles=7)], to_sld=True, log=print)
 
 An operation is anything that takes a `Frame` (`image`, `mask`, `anchor`) and
 returns one; `run` and `process_slx` apply a list of them to every frame.
+`run(..., png=False)` writes BMP pictures. `process_slx` names the result's
+pictures as the source's unless told otherwise (`pictures=".png"`).
 
 ## Layout
 
@@ -141,7 +171,7 @@ tests/
 ## Not handled yet
 
 * Only x2 graphics (tile 192 x 96).
-* Damage masks of buildings (`*_dmg.bmp`) are not carried over to the result;
-  the tool says so when a project has them.
+* Damage masks of buildings (`*_dmg.bmp`, `*_dmg.png`) are not carried over to
+  the result; the tool says so when a project has them.
 * From the old range tools: the second, dashed ring (onager with siege
   engineers) and the other units (mameluke, priest, trebuchet, ...).

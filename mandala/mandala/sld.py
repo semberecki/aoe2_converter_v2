@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import sys
 from pathlib import Path
+from typing import Callable, Optional
 
 from .slx import PathLike
 
@@ -47,19 +48,41 @@ def _smxconv():
         f"or set {ENV_VAR} to its folder.")
 
 
-def _convert(function: str, source: PathLike, out_dir: PathLike, overwrite: bool) -> Path:
+def _convert(function: str, source: PathLike, out_dir: PathLike, overwrite: bool,
+             **options) -> Path:
     smxconv = _smxconv()
+    options = {name: value for name, value in options.items() if value is not None}
     try:
-        return Path(getattr(smxconv, function)(source, out_dir, overwrite=overwrite))
+        return Path(getattr(smxconv, function)(source, out_dir, overwrite=overwrite, **options))
     except smxconv.ConvertError as problem:
         raise SldError(str(problem)) from problem
+    except TypeError as problem:
+        if "unexpected keyword argument" not in str(problem):
+            raise
+        # an smx-converter from before PNG pictures and exact write-back
+        raise SldError(f"the smx-converter that was found is too old for this ({problem}); "
+                       f"update it") from problem
 
 
-def sld_to_slx(source: PathLike, out_dir: PathLike, overwrite: bool = False) -> Path:
-    """SLD -> SLX project ``out_dir/<name>/<name>.slx``. Returns the ``.slx`` path."""
-    return _convert("sld_to_slx", source, out_dir, overwrite)
+def sld_to_slx(source: PathLike, out_dir: PathLike, overwrite: bool = False,
+               png: bool = True) -> Path:
+    """SLD -> SLX project ``out_dir/<name>/<name>.slx``. Returns the ``.slx`` path.
+
+    The pictures are PNG files, or BMP with ``png=False``. The converter also
+    puts a copy of the SLD into the project (``<name>.sld.original``).
+    """
+    return _convert("sld_to_slx", source, out_dir, overwrite, png=True if png else None)
 
 
-def slx_to_sld(source: PathLike, out_dir: PathLike, overwrite: bool = False) -> Path:
-    """SLX project -> ``out_dir/<name>.sld``. Returns the SLD path."""
-    return _convert("slx_to_sld", source, out_dir, overwrite)
+def slx_to_sld(source: PathLike, out_dir: PathLike, overwrite: bool = False,
+               original: Optional[PathLike] = None,
+               log: Optional[Callable[[str], None]] = None) -> Path:
+    """SLX project -> ``out_dir/<name>.sld``. Returns the SLD path.
+
+    With the SLD the project was made from, everything that was not changed
+    comes back exactly. The converter finds the copy in the project folder on
+    its own; ``original`` names another file. ``log`` gets the converter's
+    messages, which say how much was taken over unchanged.
+    """
+    return _convert("slx_to_sld", source, out_dir, overwrite,
+                    original=None if original is None else os.fspath(original), log=log)
