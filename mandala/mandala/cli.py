@@ -8,6 +8,7 @@ from typing import List, Optional
 
 from . import compare, pipeline, sld, slx
 from .farms import LAYOUTS, LINE_WIDTH, FarmOutlines
+from .icon import TOP, Icon
 from .range_ring import STROKE_WIDTH, RangeRing
 
 
@@ -54,6 +55,10 @@ def _range(args: argparse.Namespace) -> int:
 def _farms(args: argparse.Namespace) -> int:
     return _run_pipeline(args, [FarmOutlines(farms=LAYOUTS[args.around], darkness=args.darkness,
                                              width=args.width)])
+
+
+def _icon(args: argparse.Namespace) -> int:
+    return _run_pipeline(args, [Icon(args.picture, args.width, args.top)])
 
 
 def _compare(args: argparse.Namespace) -> int:
@@ -113,6 +118,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     farms.add_argument("--width", type=float, default=LINE_WIDTH,
                        help="thickness of the lines in pixels (default: %(default)g)")
     farms.set_defaults(run=_farms)
+
+    icon = commands.add_parser("icon", help="draw an icon above a unit",
+                               description="Draw an icon above the unit on every frame of a "
+                                           "sprite.")
+    _add_pipeline_options(icon)
+    icon.add_argument("--picture", required=True, metavar="FILE",
+                      help="the icon: a PNG file, see-through around the icon; pure blue "
+                           "(0,0,255) in it becomes the player's colour")
+    icon.add_argument("--width", type=int, metavar="N",
+                      help="scale the icon to N pixels across (default: as large as it is)")
+    icon.add_argument("--top", type=int, default=TOP, metavar="N",
+                      help="the icon's top edge is N pixels above the anchor "
+                           "(default: %(default)s)")
+    icon.set_defaults(run=_icon)
 
     cmp_ = commands.add_parser("compare", help="compare two SLX projects frame by frame")
     cmp_.add_argument("first", help="an .slx file or a folder holding one")

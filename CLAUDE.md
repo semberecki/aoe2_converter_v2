@@ -61,5 +61,12 @@ hold the same pixels but are packed differently by the two Pillow versions, so
 compare those with `python -m mandala compare`, not by checksum. A whole output
 folder comes back with `scp -r super:intel/aoe2-mods-ai/new_mandala/output/<folder> output/`.
 
+The same day, icons above units (`scripts/unit_icons.py`): the 108 animations
+of `input_data/priests` and `input_data/animals`, 82,901 frames, in 2.3 minutes
+on super. Its output there is 332,000 files, nearly all of them the pictures of
+the SLX projects, so only the SLD files were fetched (662 MB, a few seconds):
+`scp 'super:intel/aoe2-mods-ai/new_mandala/output/priests/*.sld' output/priests/`,
+and the same for `animals`. The SLX projects of that run exist on super only.
+
 When checking for a running job over ssh, do not wait on `pgrep -f <name>`:
 it also matches the remote shell that runs the check, and never ends.

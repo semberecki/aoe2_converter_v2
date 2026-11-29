@@ -1,8 +1,9 @@
 # mandala
 
 Sprite tools for Age of Empires II DE mods. A clean rewrite of the old mandala
-project, one feature at a time. So far: the **range ring** (mangonel) and the
-**farm outlines** (town center).
+project, one feature at a time. So far: the **range ring** (mangonel), the
+**farm outlines** (town center) and **icons** above units (monks, boar, rhino,
+elephant).
 
 Every tool is a step in the same pipeline:
 
@@ -260,6 +261,104 @@ the other 23821 hold pixels that are new or changed and were packed anew (shadow
 
 One frame of that size takes 1.2 GB of memory while it is worked on.
 
+## Icons
+
+Draws a small picture above the unit on every frame, so that it is told apart
+at a glance, and grows the frame so the picture fits. Folded hands above a
+monk, from the game's SLD to an SLD with the icon:
+
+```powershell
+.venv\Scripts\python.exe -m mandala icon ..\input_data\priests\u_monk_west_idleA_x2.sld -o ..\output\priests --picture icons\folded-hands.256x247_blue.png --width 62 --sld
+```
+
+`SOURCE`, `-o`, `--sld`, `--bmp`, `--name`, `--overwrite` and `--workers` are
+those of the range ring.
+
+| Argument         | Meaning                                                           |
+|------------------|-------------------------------------------------------------------|
+| `--picture FILE` | the icon: a PNG file, see-through around the icon                 |
+| `--width N`      | the icon is scaled to N pixels across, its height following; left out, it is drawn as large as it is in the file |
+| `--top N`        | the icon's top edge is N pixels above the anchor; default 182     |
+
+The icon's middle is above the anchor. What becomes of its pixels:
+
+* **A pixel that is at least half solid is drawn**, in its own colour, as a
+  normal pixel (white in the data mask). The others are left out: a sprite has
+  no half see-through pixels.
+* **Pure blue `(0,0,255)` is the player's colour.** A pixel that is mostly
+  that blue becomes a player colour pixel (green in the data mask), and the
+  game shows it in the colour of whoever owns the unit: the sleeves of the
+  folded hands, the rim of the sun. "Mostly" is: its blue has at least 128
+  over its red and its green. That takes in the soft edge of a blue shape,
+  where the blue runs into black or into the colour beside it (`(0,0,220)`,
+  `(44,36,216)`), as a darker or weaker shade of the player's colour, and
+  leaves navy and sky blue as they are.
+* The icon is drawn over whatever is there.
+
+Scaling weighs every colour by how solid it is, so the see-through
+surroundings of an icon - black, in these files - do not darken its edge.
+
+**From an SLD the unit comes back exactly**, as with the range ring; only the
+blocks the icon lies on are packed anew:
+
+```
+383011 of 547342 blocks were taken unchanged from u_monk_west_idleA_x2.sld.original;
+the other 164331 hold pixels that are new or changed and were packed anew (picture 128774, player colour 35557)
+```
+
+### As a Python script
+
+`scripts/unit_icons.py` runs whole groups of the game's SLD files, each with
+its icon. The icons are in `icons/`; sizes and places are the old tool's:
+
+| Who                                   | Animations                    | Icon (`icons/`)                              | Drawn at  | Top edge above the anchor |
+|---------------------------------------|-------------------------------|----------------------------------------------|-----------|-----|
+| monks, priests, priestess, warrior priest (`input_data/priests`) | idle, attack, walk, task | `folded-hands.256x247_blue.png`   | 62 x 60   | 182 |
+| the same, carrying a relic            | carryidle, carrywalk          | `0001_no_alpha3_cropped_borderize_alpha255.png` | 120 x 120 | 250 |
+| boar (`input_data/animals`)           | idle, attack, run, walk       | `5896_floink_contour2_0.png`                 | 84 x 84   | 182 |
+| rhino                                 | idle, attack, run, walk       | `rhinoceros.256x168_contour1.png`            | 76 x 50   | 182 |
+| elephant                              | idle, attack, run, walk       | `elephant.256x178_contour1.png`              | 80 x 56   | 182 |
+
+Dying and dead units get no icon. The results go to `output/priests` and
+`output/animals`, named as the game's files:
+
+```powershell
+.venv\Scripts\python.exe scripts\unit_icons.py
+```
+
+Groups, icons, widths and places are settings at the top of the file. For
+another unit, add a line to `GROUPS`; for another icon, put its PNG into
+`icons/`.
+
+How this differs from the old tool (`boar.py`), on purpose:
+
+* **The icon keeps its place.** The old tool put the icon at the top of the
+  frame after growing the frame to 182 pixels above the anchor. A frame that
+  was taller already - an elephant rearing up reaches 207 - had its icon
+  higher, at its own top. Here the top edge is 182 pixels above the anchor on
+  every frame.
+* **The size is given as a width.** The old tool took a scale, but mixed up
+  width and height when it worked out the size, so "0.45" of the elephant's
+  256 x 178 gave 80 x 56, not 115 x 80. The widths in the script are what the
+  old tool really drew.
+* **No fringe.** The old tool mixed half see-through pixels of the icon with
+  the magenta background, in the picture and in the data mask. Here a pixel is
+  drawn or it is not.
+* **A blue shape is the player's colour up to its edge.** The old tool took
+  only exactly `(0,0,255)` for the player's colour. The 150 pixels on the edge
+  of the sun's rim that are a little darker stayed blue for every player; now
+  they are the player's colour like the rest of the rim.
+
+The elephant's icon lies over the elephant: its lower edge is 126 pixels above
+the anchor and the animal's back reaches 172 (207 when it rears up), so about a
+tenth of the icon covers it on an average frame. That is the old tool's place
+for it; a larger `top` for `ELEPHANT` in the script lifts it clear. The monks'
+hands touch the raised staff on a few frames of their attack, by a few pixels.
+
+All 108 animations (82,901 frames) take 2.3 minutes on super with 32
+processes. Their SLD files are 662 MB together; the SLX projects beside them
+are 332,000 small files, 3.7 GB.
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
@@ -365,7 +464,10 @@ damage mask come back exactly, with the lines black on the ground around it.
 against their definitions: every pixel is measured against the true line.
 `tests/test_sld_steps.py` runs the whole pipeline with the converter, from an
 SLD to an SLD, and checks that the unit comes back pixel for pixel and the ring
-as drawn - and a building with its damage mask.
+as drawn - and a building with its damage mask. `tests/test_icon.py` checks an
+icon's pixels at its own size and scaled, its place on the frame, and its way
+through an SLD: the unit exact, the icon's blue the player's colour at full
+strength.
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests
@@ -374,10 +476,11 @@ as drawn - and a building with its damage mask.
 ## Using it from Python
 
 ```python
-from mandala import FarmOutlines, RangeRing, run
+from mandala import FarmOutlines, Icon, RangeRing, run
 
 run("unit.sld", "out", [RangeRing(tiles=7)], to_sld=True, log=print)
 run("town_center.sld", "out", [FarmOutlines()], to_sld=True, log=print)
+run("monk.sld", "out", [Icon("icons/folded-hands.256x247_blue.png", width=62)], to_sld=True)
 ```
 
 An operation is anything that takes a `Frame` (`image`, `mask`, `anchor`, and
@@ -399,6 +502,7 @@ mandala/
   tiles.py        the size of a tile, and where a place on the ground is on screen
   range_ring.py   the range ring: which pixels it covers, the operation
   farms.py        the farm outlines: which pixels they cover, the operation
+  icon.py         an icon above a unit: reading and scaling it, the operation
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
   workers.py      sharing the frames out between several processes
   sld.py          the SLD steps, handed to the smx-converter
@@ -409,6 +513,8 @@ scripts/
   town_center_farms.py    the dark age town center with the outlines of its farms
   buildings_farms.py      the game's other town centers, mills and folwarks with farms
   town_center_ranges.py   the same with three range rings around it
+  unit_icons.py           monks, boar, rhino and elephant with an icon above them
+icons/            the icons' PNG files
 tests/
 ```
 
