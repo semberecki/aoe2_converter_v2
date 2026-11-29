@@ -124,14 +124,15 @@ another unit, copy the file and change the settings.
 ## Farm outlines
 
 Draws, around a town center, the outlines of the eight farms that fit there,
-and grows the frame so they fit:
+and grows the frame so they fit. From the town center's SLD to an SLD with the
+farms:
 
 ```powershell
-.venv\Scripts\python.exe -m mandala farms ..\input_data	c-dark_dark_town_center_age1_main_x2-astra -o ..\output	c-dark
+.venv\Scripts\python.exe -m mandala farms ..\input_data\tc-dark\b_dark_town_center_age1_main_x2-astra2\b_dark_town_center_age1_x2.sld -o ..\output\tc-dark --sld
 ```
 
 `SOURCE`, `-o`, `--sld`, `--bmp` and `--overwrite` are those of the range ring.
-`--darkness N` sets how dark the outlines are (0-255, default 255: black),
+`--darkness N` sets how dark the lines are (0-255, default 255: black),
 `--width N` how thick (default 6 pixels).
 
 A farm is 3 x 3 tiles. Two lie against each side of the building (4 x 4
@@ -151,18 +152,50 @@ E E E T T T T B B B
 . D D D C C C . . .
 ```
 
-Each outline is a band along the four edges of its farm, inside the farm, so
-where two farms meet there are two bands side by side. Like the range ring it
-is a shadow (black in the picture, red in the data mask) and every pixel is
-tested on its own: it belongs to the outline when it lies in the farm and
-within the band's width of an edge.
+The outlines are lines along the edges of the farms. Like the range ring they
+are a shadow (black in the picture, red in the data mask), and every pixel is
+tested on its own: it belongs to a line when it lies within half the line's
+width of an edge of a farm. So:
 
-The outlines are drawn only where the ground shows - where the picture is
-empty or has a faint shadow - and never over the building.
+* every line is equally thick, half of it inside the farm and half outside;
+* two farms that lie against each other have one line between them, as thick
+  as any other.
 
-The frame becomes as large as the eight farms: 1728 x 864 pixels, the anchor
-in the middle (plus up to 3 pixels on the left and on top, as for the range
-ring). The damage mask grows along and is otherwise left as it is.
+**The lines are drawn on the ground only**: where the data mask says there is
+nothing, and through shadows (where a shadow is darker than the line, it
+stays). The building itself is never drawn over.
+
+The frame becomes as large as the eight farms and their lines: 1734 x 870
+pixels with the anchor in the middle, plus up to 3 pixels on the left and on
+top, as for the range ring. The damage mask grows along and is otherwise left
+as it is.
+
+**From an SLD the building comes back exactly**, as a unit does: its colours,
+its player colour and its damage mask are those of the source file, and only
+the shadow next to the lines is packed anew. The run says so:
+
+```
+11774 of 16834 blocks were taken unchanged from b_dark_town_center_age1_x2.sld.original;
+the other 5060 hold pixels that are new or changed and were packed anew (shadow 5060)
+```
+
+A town center that exists only as an SLX project (give its folder as `SOURCE`)
+gets the same lines, but its SLD is made from the pictures alone, which changes
+the building's colours a little.
+
+### As a Python script
+
+`scripts/town_center_farms.py` does the same from Python: from the town
+center's SLD file to an SLD file with the farms. The settings – folders, town
+centers, darkness, width – are at the top of the file:
+
+```powershell
+.venv\Scripts\python.exe scripts\town_center_farms.py
+```
+
+It replaces what an earlier run left in its output folder (`OVERWRITE`). For
+another town center, add its SLD file (or the folder of its SLX project) to the
+list.
 
 ## Damage masks
 
@@ -205,22 +238,31 @@ the source without change.
 
 `tests/test_town_center_reference.py` runs the farm outlines on
 `input_data/tc-dark/b_dark_town_center_age1_main_x2-astra` and compares with
-the old tool's output in `...-farms`. Laid over each other at the anchors, **the
-two are the same pixel for pixel**: picture, data mask and damage mask. Only
-the canvas differs: ours is one row higher on top (see the range ring), 1728 x
-865 with the anchor at 864,433.
+the old tool's output in `...-farms`:
 
-To get there, three things were kept as the old tool did them:
+* the damage mask is the same;
+* the frame is the old one and half a line more on every side: 3 pixels on the
+  right and at the bottom, 3 to 6 on the left and on top (whole SLD blocks);
+* laid over each other at the anchors, nothing differs further than 4 pixels
+  from the lines.
 
-* The two lower edges of a farm are one step thicker than the two upper ones
-  (about 6.2 against 5.8 pixels). The old tool measured them from lines that
-  lay half a step off the farm's edge, in opposite directions.
-* Whether the ground shows is told from the picture alone: red and blue both
-  above 220. A shadow darker than that interrupts the outline (617 pixels of
-  this town center), and a pixel of the building that bright is drawn over (4
-  pixels).
-* Each farm has its own outline, so the line between two farms is twice as
-  thick as a line on the outside.
+The lines differ on purpose. The first port drew them as the old tool did and
+gave the same pictures pixel for pixel; then three flaws of the old tool were
+put right:
+
+* Every farm had a band of its own, inside the farm, so the line between two
+  farms was twice as thick as a line on the outside. Now there is one line on
+  the farms' edges, as thick between two farms as anywhere else.
+* The two lower edges of a farm were a step thicker than the two upper ones
+  (about 6.2 against 5.8 pixels). Now all four are the same.
+* Where to draw was told from the picture's colour alone (red and blue above
+  220). The lines stopped at the building's darker shadows (617 pixels of this
+  town center), and 4 bright pixels of the building were drawn over. Now the
+  data mask tells: the lines go through shadows and leave the building alone.
+
+The same test runs `...-astra2`, the town center with its final damage masks,
+from its SLD to an SLD and checks that the building, its player colour and its
+damage mask come back exactly, with the lines black on the ground around it.
 
 `tests/test_range_ring.py` and `tests/test_farms.py` check ring and outlines
 against their definitions: every pixel is measured against the true line.
@@ -238,7 +280,7 @@ as drawn - and a building with its damage mask.
 from mandala import FarmOutlines, RangeRing, run
 
 run("unit.sld", "out", [RangeRing(tiles=7)], to_sld=True, log=print)
-run("town_center/town_center.slx", "out", [FarmOutlines()], log=print)
+run("town_center.sld", "out", [FarmOutlines()], to_sld=True, log=print)
 ```
 
 An operation is anything that takes a `Frame` (`image`, `mask`, `anchor`, and
@@ -262,7 +304,8 @@ mandala/
   compare.py      comparing two SLX projects
   cli.py          the command line
 scripts/
-  mangonel_range.py   the mangonel's three animations with their range ring
+  mangonel_range.py       the mangonel's three animations with their range ring
+  town_center_farms.py    the dark age town center with the outlines of its farms
 tests/
 ```
 

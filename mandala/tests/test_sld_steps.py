@@ -156,10 +156,11 @@ class BuildingSldStepsTests(unittest.TestCase):
         np.testing.assert_array_equal(laid(new.damage_alpha, new, old), old.damage_alpha)
         np.testing.assert_array_equal(laid(new.damage, new, old)[alpha], old.damage[alpha])
         self.assertGreater(len(np.unique(old.damage[alpha].reshape(-1, 3), axis=0)), 50)
-        # around it lies the farm's outline, as it was drawn
+        # around it lies the farm's outline, as it was drawn: the farm reaches
+        # 96 and 48 pixels from the anchor, its line 3 pixels further
         outline = np.zeros(new.alpha.shape, bool)
-        outline[new.anchor_y - 48:new.anchor_y + 48,
-                new.anchor_x - 96:new.anchor_x + 96] = outline_pixels(1)
+        outline[new.anchor_y - 51:new.anchor_y + 51,
+                new.anchor_x - 99:new.anchor_x + 99] = outline_pixels(1)
         self.assertFalse((outline & new.alpha).any())
         np.testing.assert_array_equal(new.shadow, np.where(outline, 255, 0))
 

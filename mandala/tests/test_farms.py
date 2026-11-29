@@ -3,27 +3,24 @@ import unittest
 
 import numpy as np
 
-from helpers import is_colour
-from mandala.farms import (TOWN_CENTER, FarmOutlines, farm_reach, ground_shows,
+from helpers import grown, is_colour
+from mandala.farms import (TOWN_CENTER, FarmOutlines, farm_reach, line_margin,
                            outline_pixels)
-from mandala.frame import MAGENTA, MASK_EMPTY, MASK_NORMAL, MASK_SHADOW, Frame
+from mandala.frame import (MAGENTA, MASK_EMPTY, MASK_NORMAL, MASK_OUTLINE, MASK_PLAYER,
+                           MASK_SHADOW, Frame)
 
-FARM_PIXELS = 7594          # size of one farm's outline, 6 pixels wide
+FARM_PIXELS = 8048              # size of one farm's outline, 6 pixels wide
+TOWN_CENTER_PIXELS = 50656      # size of the eight outlines around a town center
 
 
-def depth_in_farm(reach_x, reach_y):
-    """How far the centre of every pixel lies inside a farm, in pixels; negative outside.
-
-    Worked out from the farm's four corners: the distance to the nearest edge.
-    """
-    x = np.arange(-reach_x, reach_x) + 0.5
-    y = (np.arange(-reach_y, reach_y) + 0.5)[:, np.newaxis]
+def edge_points(reach_x, reach_y, step=0.05):
+    """Points along the four edges of a farm, at most ``step`` pixels apart, seen from its middle."""
     corners = [(-reach_x, 0), (0, -reach_y), (reach_x, 0), (0, reach_y)]       # W, N, E, S
-    depth = np.full((2 * reach_y, 2 * reach_x), math.inf)
+    edges = []
     for (x1, y1), (x2, y2) in zip(corners, corners[1:] + corners[:1]):
-        along = math.hypot(x2 - x1, y2 - y1)
-        depth = np.minimum(depth, ((x2 - x1) * (y - y1) - (y2 - y1) * (x - x1)) / along)
-    return depth
+        share = np.linspace(0, 1, int(math.hypot(x2 - x1, y2 - y1) / step) + 2)
+        edges.append(np.stack([x1 + share * (x2 - x1), y1 + share * (y2 - y1)], axis=1))
+    return np.concatenate(edges)
 
 
 def empty_frame(width, height, anchor):
@@ -36,43 +33,64 @@ def one_farm(**options):
     return FarmOutlines(farms=((0, 0),), size=1, **options)
 
 
+def tile_frame():
+    """An empty frame just large enough for :func:`one_farm`."""
+    return empty_frame(198, 102, (99, 51))
+
+
 class OutlinePixelsTests(unittest.TestCase):
-    def test_outline_is_a_band_along_the_edges_inside_the_farm(self):
-        # Measured against the true distance of every pixel from the farm's
-        # edge. The slack is the quarter pixel the old tool's edges are off by.
-        slack = 0.25
-        for size, width in ((3, 6.0), (1, 6.0), (2, 3.0)):
+    def test_every_pixel_near_an_edge_and_no_other_is_in_the_outline(self):
+        # One thickness all the way round: measured against the true distance
+        # of every pixel from the farm's edges.
+        slack = 0.02
+        for size, width in ((1, 6.0), (2, 3.0), (3, 6.0)):
             with self.subTest(size=size, width=width):
                 outline = outline_pixels(size, width)
                 reach_x, reach_y = farm_reach(size)
-                self.assertEqual(outline.shape, (2 * reach_y, 2 * reach_x))
-                depth = depth_in_farm(reach_x, reach_y)
-                self.assertTrue((depth[outline] > 0).all())
-                self.assertLessEqual(depth[outline].max(), width + slack)
-                self.assertTrue(outline[(depth > 0) & (depth < width - slack)].all())
+                margin = line_margin(width)
+                self.assertEqual(outline.shape, (2 * (reach_y + margin), 2 * (reach_x + margin)))
+                edges = edge_points(reach_x, reach_y)
+                edges = edges[np.argsort(edges[:, 0])]
+                furthest_inside, nearest_outside = 0.0, math.inf
+                for row, column in zip(*np.nonzero(grown(outline, 2))):
+                    x, y = column + 0.5 - reach_x - margin, row + 0.5 - reach_y - margin
+                    first, last = np.searchsorted(edges[:, 0], (x - 6, x + 6))
+                    distance = math.sqrt(((edges[first:last] - (x, y)) ** 2).sum(axis=1).min())
+                    if outline[row, column]:
+                        furthest_inside = max(furthest_inside, distance)
+                    else:
+                        nearest_outside = min(nearest_outside, distance)
+                self.assertLessEqual(furthest_inside, width / 2 + slack)
+                self.assertGreaterEqual(nearest_outside, width / 2 - slack)
 
-    def test_a_farm_is_three_tiles_wide(self):
+    def test_a_farm_is_three_tiles_wide_and_its_line_lies_on_its_edges(self):
         self.assertEqual(farm_reach(), (288, 144))
+        self.assertEqual(line_margin(), 3)
         outline = outline_pixels()
         self.assertEqual(int(outline.sum()), FARM_PIXELS)
+        # the line reaches 3 pixels beyond the farm's four corners
         rows, columns = np.nonzero(outline)
-        # it reaches the top and the bottom of the picture at the farm's corners
-        # there, and the sides but for the one pixel a corner is too pointed for
-        self.assertEqual((columns.min(), columns.max(), rows.min(), rows.max()), (1, 574, 0, 287))
-        self.assertFalse(outline[144 - 80:144 + 80, 288 - 100:288 + 100].any())       # hollow
+        self.assertEqual((columns.min(), columns.max(), rows.min(), rows.max()), (0, 581, 0, 293))
+        self.assertFalse(outline[147 - 80:147 + 80, 291 - 100:291 + 100].any())       # hollow
 
-    def test_left_half_mirrors_the_right_and_the_lower_edges_are_a_step_thicker(self):
+    def test_outline_is_its_own_mirror_image(self):
+        for size, width in ((3, 6.0), (1, 6.0), (2, 3.0)):
+            outline = outline_pixels(size, width)
+            np.testing.assert_array_equal(outline, outline[:, ::-1], err_msg="left-right")
+            np.testing.assert_array_equal(outline, outline[::-1], err_msg="top-bottom")
+
+    def test_edges_are_seven_pixels_in_every_column(self):
+        # 6 pixels straight across an edge are 6.7 pixels up and down
         outline = outline_pixels()
-        np.testing.assert_array_equal(outline, outline[:, ::-1])
-        # as in the old tool: what the outline has and its picture turned upside
-        # down has not is one step along each of the two lower edges
-        more = outline & ~outline[::-1]
-        self.assertEqual(int(more.sum()), 274)
-        self.assertGreaterEqual(np.nonzero(more)[0].min(), 144)
+        columns = slice(291 + 20, 291 + 268)        # the NE edge, away from its ends
+        np.testing.assert_array_equal(outline[:147, columns].sum(axis=0), 7)
+        np.testing.assert_array_equal(outline[147:, columns].sum(axis=0), 7)
 
-    def test_a_wider_outline_covers_the_narrower_one(self):
+    def test_a_wider_line_covers_the_narrower_one(self):
         narrow, wide = outline_pixels(3, 6.0), outline_pixels(3, 12.0)
-        self.assertTrue(wide[narrow].all())
+        # the wider line needs 3 pixels more room on every side
+        self.assertEqual(wide.shape, (narrow.shape[0] + 6, narrow.shape[1] + 6))
+        self.assertTrue(wide[3:-3, 3:-3][narrow].all())
         self.assertGreater(wide.sum(), 1.8 * narrow.sum())
 
 
@@ -98,25 +116,28 @@ class TownCenterTests(unittest.TestCase):
         self.assertEqual(quarter_turn, set(TOWN_CENTER))
         self.assertNotEqual({(sw, se) for se, sw in TOWN_CENTER}, set(TOWN_CENTER))    # no mirror
 
-    def test_the_farms_reach_four_and_a_half_tiles_from_the_anchor(self):
-        self.assertEqual(FarmOutlines().reach(), (864, 432, 864, 432))
+    def test_the_lines_reach_four_and_a_half_tiles_and_half_a_line_from_the_anchor(self):
+        self.assertEqual(FarmOutlines().reach(), (864 + 3, 432 + 3, 864 + 3, 432 + 3))
+        self.assertEqual(FarmOutlines(width=12).reach(), (870, 438, 870, 438))
 
 
 class FarmOutlinesTests(unittest.TestCase):
-    def test_canvas_grows_to_hold_the_farms_by_whole_sld_blocks(self):
+    def test_canvas_grows_to_hold_the_lines_by_whole_sld_blocks(self):
         frame = empty_frame(8, 8, (5, 6))
         farms = FarmOutlines(farms=((1, 0), (-1, 0)), size=1)
-        # the middles are 96, 48 and -96, -48 from the anchor; a farm reaches 96 and 48
-        self.assertEqual(farms.reach(), (192, 96, 192, 96))
+        # the middles are 96, 48 and -96, -48 from the anchor; a farm reaches 96
+        # and 48 from its middle and its line 3 pixels further
+        self.assertEqual(farms.reach(), (195, 99, 195, 99))
         result = farms(frame)
-        # 187 columns and 90 rows are needed on the left and on top; 188 and 92 are added
-        self.assertEqual(result.anchor, (5 + 188, 6 + 92))
+        # 190 columns and 93 rows are needed on the left and on top; 192 and 96 are added
+        self.assertEqual(result.anchor, (5 + 192, 6 + 96))
         self.assertEqual((result.width - result.anchor[0], result.height - result.anchor[1]),
-                         (192, 96))
+                         (195, 99))
         expected = np.zeros((result.height, result.width), bool)
         x, y = result.anchor
-        expected[y:y + 96, x:x + 192] |= outline_pixels(1)
-        expected[y - 96:y, x - 192:x] |= outline_pixels(1)
+        expected[y + 48 - 51:y + 48 + 51, x + 96 - 99:x + 96 + 99] |= outline_pixels(1)
+        expected[y - 48 - 51:y - 48 + 51, x - 96 - 99:x - 96 + 99] |= outline_pixels(1)
+        np.testing.assert_array_equal(farms.lines(result), expected)
         np.testing.assert_array_equal(is_colour(result.mask, MASK_SHADOW), expected)
         np.testing.assert_array_equal(is_colour(result.image, (0, 0, 0)), expected)
         self.assertTrue((result.image[~expected] == MAGENTA).all())
@@ -124,66 +145,90 @@ class FarmOutlinesTests(unittest.TestCase):
 
     def test_town_center_farms_are_drawn_around_the_anchor(self):
         result = FarmOutlines()(empty_frame(40, 40, (20, 20)))
-        self.assertEqual(result.anchor, (864, 432))
-        self.assertEqual((result.width, result.height), (1728, 864))
-        outlines = is_colour(result.mask, MASK_SHADOW)
+        self.assertEqual(result.anchor, (868, 436))
+        self.assertEqual((result.width, result.height), (1735, 871))
+        lines = is_colour(result.mask, MASK_SHADOW)
         # farm A: its middle is 3.5 tiles to the SE and half a tile to the NE
-        np.testing.assert_array_equal(
-            outlines[432 + 144 - 144:432 + 144 + 144, 864 + 384 - 288:864 + 384 + 288]
-            & outline_pixels(), outline_pixels())
+        around_a = (slice(436 + 144 - 147, 436 + 144 + 147), slice(868 + 384 - 291, 868 + 384 + 291))
+        self.assertTrue(lines[around_a][outline_pixels()].all())
         # the building's own ground stays empty
-        self.assertFalse(outlines[432 - 80:432 + 80, 864 - 160:864 + 160].any())
-        # eight outlines, and no pixel belongs to two of them
-        self.assertEqual(int(outlines.sum()), 8 * FARM_PIXELS)
+        self.assertFalse(lines[436 - 80:436 + 80, 868 - 160:868 + 160].any())
+        self.assertEqual(int(lines.sum()), TOWN_CENTER_PIXELS)
 
-    def test_outline_is_drawn_only_where_the_ground_shows(self):
-        frame = empty_frame(192, 96, (96, 48))
-        building, faint, dark = (120, 90, 60), (230, 0, 230), (150, 0, 150)
-        frame.image[:, 0:40], frame.mask[:, 0:40] = building, MASK_NORMAL
-        frame.image[:, 80:120], frame.mask[:, 80:120] = faint, MASK_SHADOW
-        frame.image[:, 150:192], frame.mask[:, 150:192] = dark, MASK_SHADOW
+    def test_two_farms_have_one_line_between_them(self):
+        result = FarmOutlines()(empty_frame(40, 40, (20, 20)))
+        lines = is_colour(result.mask, MASK_SHADOW)
+        x, y = result.anchor
+        # A and B meet along the line from 96, 144 to 384, 288; the far edge of
+        # B, with nothing beyond it, runs from 0, 336 to 288, 480
+        for middle in ((240, 216), (144, 408)):
+            column = lines[y + middle[1] - 30:y + middle[1] + 30, x + middle[0]]
+            self.assertEqual(int(column.sum()), 7, middle)
+        self.assertLess(TOWN_CENTER_PIXELS, 7 * FARM_PIXELS)
+
+    def test_lines_are_drawn_on_the_ground_only(self):
+        frame = tile_frame()
+        building, player, bright = (120, 90, 60), (40, 60, 200), (250, 240, 250)
+        frame.image[:, 0:30], frame.mask[:, 0:30] = building, MASK_NORMAL
+        frame.image[:, 30:50], frame.mask[:, 30:50] = player, MASK_PLAYER
+        frame.image[:, 50:60], frame.mask[:, 50:60] = bright, MASK_NORMAL
+        frame.image[:, 60:70], frame.mask[:, 60:70] = (0, 0, 255), MASK_OUTLINE
         result = one_farm()(frame)
         self.assertEqual(result.anchor, frame.anchor)
+        ground = np.ones((102, 198), bool)
+        ground[:, 0:70] = False
         drawn = (result.image != frame.image).any(axis=2)
-        free = np.ones((96, 192), bool)
-        free[:, 0:40] = free[:, 150:192] = False
-        np.testing.assert_array_equal(drawn, outline_pixels(1) & free)
+        np.testing.assert_array_equal(drawn, outline_pixels(1) & ground)
+        self.assertTrue(outline_pixels(1)[:, 0:70].any())       # there was something to leave out
         self.assertTrue((result.image[drawn] == (0, 0, 0)).all())
         self.assertTrue((result.mask[drawn] == MASK_SHADOW).all())
         np.testing.assert_array_equal(result.mask[~drawn], frame.mask[~drawn])
 
-    def test_the_picture_alone_tells_where_the_ground_shows(self):
-        picture = np.array([[MAGENTA, (221, 0, 221), (220, 0, 220), (10, 20, 30),
-                             # as in the old tool, a pixel of the building this bright passes
-                             (250, 240, 250)]], np.uint8)
-        np.testing.assert_array_equal(ground_shows(picture), [[True, True, False, False, True]])
-
-    def test_darkness_sets_the_shadow_colour(self):
-        result = one_farm(darkness=100)(empty_frame(192, 96, (96, 48)))
-        outline = is_colour(result.mask, MASK_SHADOW)
-        np.testing.assert_array_equal(outline, outline_pixels(1))
-        self.assertTrue((result.image[outline] == (155, 0, 155)).all())
+    def test_lines_go_on_through_shadows(self):
+        frame = tile_frame()
+        faint, dark = (230, 0, 230), (90, 0, 90)
+        frame.image[:, 0:60], frame.mask[:, 0:60] = faint, MASK_SHADOW
+        frame.image[:, 140:198], frame.mask[:, 140:198] = dark, MASK_SHADOW
+        outline = outline_pixels(1)
+        result = one_farm()(frame)
+        self.assertTrue((result.image[outline] == (0, 0, 0)).all())
+        np.testing.assert_array_equal(result.image[~outline], frame.image[~outline])
+        np.testing.assert_array_equal(is_colour(result.mask, MASK_SHADOW),
+                                      outline | is_colour(frame.mask, MASK_SHADOW))
+        # a line fainter than a shadow leaves that shadow as it is
+        result = one_farm(darkness=100)(frame)
+        self.assertTrue((result.image[:, 0:60][outline[:, 0:60]] == (155, 0, 155)).all())
+        self.assertTrue((result.image[:, 60:140][outline[:, 60:140]] == (155, 0, 155)).all())
+        np.testing.assert_array_equal(result.image[:, 140:198], frame.image[:, 140:198])
 
     def test_damage_masks_grow_along_and_stay_as_they_are(self):
         frame = empty_frame(8, 8, (4, 4))
         damage = np.full((8, 8, 3), (0, 255, 255), np.uint8)
         sld_damage = np.full((8, 8, 3), (90, 80, 70), np.uint8)
         result = one_farm()(Frame(frame.image, frame.mask, frame.anchor, damage, sld_damage))
-        self.assertEqual(result.anchor, (96, 48))
-        for grown, was, empty in ((result.damage, damage, MAGENTA),
-                                  (result.sld_damage, sld_damage, (0, 0, 0))):
-            self.assertEqual(grown.shape, result.image.shape)
-            np.testing.assert_array_equal(grown[44:52, 92:100], was)
-            outside = np.ones(grown.shape[:2], bool)
-            outside[44:52, 92:100] = False
-            self.assertTrue((grown[outside] == empty).all())
+        # 95 columns and 47 rows are needed on the left and on top; 96 and 48 are added
+        self.assertEqual(result.anchor, (100, 52))
+        for grown_mask, was, empty in ((result.damage, damage, MAGENTA),
+                                       (result.sld_damage, sld_damage, (0, 0, 0))):
+            self.assertEqual(grown_mask.shape, result.image.shape)
+            np.testing.assert_array_equal(grown_mask[48:56, 96:104], was)
+            outside = np.ones(grown_mask.shape[:2], bool)
+            outside[48:56, 96:104] = False
+            self.assertTrue((grown_mask[outside] == empty).all())
 
     def test_the_frame_given_is_left_alone(self):
-        frame = empty_frame(192, 96, (96, 48))
+        frame = tile_frame()
         image, mask = frame.image.copy(), frame.mask.copy()
         one_farm()(frame)
         np.testing.assert_array_equal(frame.image, image)
         np.testing.assert_array_equal(frame.mask, mask)
+
+    def test_lines_need_a_frame_that_holds_them(self):
+        np.testing.assert_array_equal(one_farm().lines(tile_frame()), outline_pixels(1))
+        with self.assertRaises(ValueError):
+            one_farm().lines(empty_frame(197, 102, (99, 51)))
+        with self.assertRaises(ValueError):
+            one_farm().lines(empty_frame(198, 102, (98, 51)))
 
     def test_bad_arguments_are_rejected(self):
         for bad in (dict(farms=()), dict(size=0), dict(width=0), dict(darkness=300),

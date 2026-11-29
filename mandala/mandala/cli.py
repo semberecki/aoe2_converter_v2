@@ -7,7 +7,7 @@ import time
 from typing import List, Optional
 
 from . import compare, pipeline, sld, slx
-from .farms import OUTLINE_WIDTH, FarmOutlines
+from .farms import LINE_WIDTH, FarmOutlines
 from .range_ring import STROKE_WIDTH, RangeRing
 
 
@@ -92,9 +92,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                     "frame of its sprite.")
     _add_pipeline_options(farms)
     farms.add_argument("--darkness", type=int, default=255,
-                       help="how dark the outlines are, 0-255 (default: 255, black)")
-    farms.add_argument("--width", type=float, default=OUTLINE_WIDTH,
-                       help="thickness of the outlines in pixels (default: %(default)g)")
+                       help="how dark the lines are, 0-255 (default: 255, black)")
+    farms.add_argument("--width", type=float, default=LINE_WIDTH,
+                       help="thickness of the lines in pixels (default: %(default)g)")
     farms.set_defaults(run=_farms)
 
     cmp_ = commands.add_parser("compare", help="compare two SLX projects frame by frame")

@@ -10,12 +10,15 @@ A farm covers 3 x 3 tiles, which the game's camera shows as a diamond::
           SW  .  SE
               S
 
-Its outline is a band along the four edges, inside the farm. Every pixel is
-tested on its own: it belongs to the outline when its centre lies in the farm
-and no further than the band's width from one of the edges.
+The outlines are lines along the edges of the farms. Every pixel is tested on
+its own: it belongs to a line when its centre lies within half the line's width
+of an edge of a farm. Every line is therefore equally thick, half of it inside
+the farm and half outside, and two farms that lie against each other have one
+line between them, as thick as any other.
 
-The outline is a shadow - a darkened pixel in the picture, red in the data
-mask - and is drawn only where the ground shows, never over the building.
+The lines are a shadow - a darkened pixel in the picture, red in the data
+mask. They are drawn on the ground only: where the data mask says there is
+nothing, and through shadows. The building itself is never drawn over.
 
 Around a town center (4 x 4 tiles) fit eight farms, two on each side, each
 pair moved along by a tile so that the eight turn like a pinwheel. Seen from
@@ -41,11 +44,11 @@ from typing import Iterator, Sequence, Tuple
 
 import numpy as np
 
-from .frame import MASK_SHADOW, Frame, shadow_colour
+from .frame import MASK_EMPTY, MASK_SHADOW, Colour, Frame, shadow_colour
 from .tiles import TILE_HEIGHT, TILE_WIDTH, on_screen
 
 FARM_SIZE = 3           # tiles along each side of a farm
-OUTLINE_WIDTH = 6.0     # thickness of the outline, in pixels
+LINE_WIDTH = 6.0        # thickness of the lines, in pixels
 
 # The middle of every farm around a town center, in tiles from the building's
 # anchor (the middle of its 4 x 4 tiles): A and B, C and D, E and F, G and H.
@@ -55,11 +58,6 @@ TOWN_CENTER: Tuple[Tuple[float, float], ...] = (
     (-3.5, 0.5), (-3.5, -2.5),      # NW
     (-0.5, -3.5), (2.5, -3.5),      # NE
 )
-
-# The ground shows where the picture is empty or holds only a faint shadow.
-# The old tool told that from the picture alone - red and blue both brighter
-# than this, which is magenta or nearly so - and so it is done here.
-GROUND_SHOWS_ABOVE = 220
 
 
 def _whole(pixels: float, what: str) -> int:
@@ -74,58 +72,60 @@ def farm_reach(size: float = FARM_SIZE) -> Tuple[int, int]:
             _whole(size * TILE_HEIGHT / 2, f"a farm of {size} tiles"))
 
 
-@lru_cache(maxsize=8)
-def outline_pixels(size: float = FARM_SIZE, width: float = OUTLINE_WIDTH) -> np.ndarray:
-    """The outline of one farm: booleans, ``2 * reach_y`` rows of ``2 * reach_x``.
+def line_margin(width: float = LINE_WIDTH) -> int:
+    """How many pixels the line around a farm reaches beyond the farm."""
+    return math.ceil(width / 2)
 
-    The middle of the farm is the corner where the four middle pixels meet.
+
+@lru_cache(maxsize=8)
+def outline_pixels(size: float = FARM_SIZE, width: float = LINE_WIDTH) -> np.ndarray:
+    """The outline of one farm: booleans, a picture of the farm and the margin around it.
+
+    That is ``2 * (reach_y + margin)`` rows of ``2 * (reach_x + margin)``, see
+    :func:`farm_reach` and :func:`line_margin`. The middle of the farm is the
+    corner where the four middle pixels meet, so the left half is the mirror
+    image of the right half and the top half that of the bottom half.
     """
     reach_x, reach_y = farm_reach(size)
+    margin = line_margin(width)
     # pixel centres, measured from the middle of the farm
-    x = np.arange(-reach_x, reach_x) + 0.5
-    y = (np.arange(-reach_y, reach_y) + 0.5)[:, np.newaxis]
-    # How far each lies from the middle towards the SE edge and towards the NE
-    # edge, in pixels straight across those edges; the edges are `edge` away.
-    slope = TILE_WIDTH / TILE_HEIGHT
-    across = math.hypot(1, slope)
-    to_se = (x + slope * y) / across
-    to_ne = (x - slope * y) / across
-    edge = reach_x / across
-    inside = (np.abs(to_se) < edge) & (np.abs(to_ne) < edge)
-    # The old tool measured the two upper edges from a line half a step outside
-    # the farm and the two lower edges from a line half a step inside it (a
-    # step: one pixel sideways, which is 0.45 pixels straight across an edge).
-    # Its lower edges are therefore one step thicker than its upper ones. Kept
-    # as it was, so that the pictures are the old tool's, pixel for pixel.
-    lean = 0.5 / across
-    upper = (edge + to_se < width - lean) | (edge - to_ne < width - lean)       # NW, NE
-    lower = (edge - to_se < width + lean) | (edge + to_ne < width + lean)       # SE, SW
-    pixels = inside & (upper | lower)
+    x = np.arange(-reach_x - margin, reach_x + margin) + 0.5
+    y = (np.arange(-reach_y - margin, reach_y + margin) + 0.5)[:, np.newaxis]
+    corners = [(-reach_x, 0), (0, -reach_y), (reach_x, 0), (0, reach_y)]       # W, N, E, S
+    distance = np.full((y.size, x.size), np.inf)
+    for (x1, y1), (x2, y2) in zip(corners, corners[1:] + corners[:1]):
+        # the point of this edge nearest to each pixel, as a share of the way along it
+        along_x, along_y = x2 - x1, y2 - y1
+        share = ((x - x1) * along_x + (y - y1) * along_y) / (along_x ** 2 + along_y ** 2)
+        share = np.clip(share, 0.0, 1.0)
+        distance = np.minimum(distance, np.hypot(x - (x1 + share * along_x),
+                                                 y - (y1 + share * along_y)))
+    pixels = distance <= width / 2
     pixels.setflags(write=False)        # shared by every farm it is drawn for
     return pixels
 
 
-def ground_shows(image: np.ndarray) -> np.ndarray:
-    """(h, w) bool: where an outline may be drawn (see :data:`GROUND_SHOWS_ABOVE`)."""
-    return (image[..., 0] > GROUND_SHOWS_ABOVE) & (image[..., 2] > GROUND_SHOWS_ABOVE)
+def _is(picture: np.ndarray, colour: Colour) -> np.ndarray:
+    return (picture == colour).all(axis=2)
 
 
 @dataclass(frozen=True)
 class FarmOutlines:
     """Frame operation: draw the outlines of the farms around a building.
 
-    The canvas grows until all farms fit, by whole SLD blocks on the left and
-    on top (see :meth:`Frame.with_room`). A damage mask grows along.
+    The canvas grows until all farms and their lines fit, by whole SLD blocks
+    on the left and on top (see :meth:`Frame.with_room`). A damage mask grows
+    along.
 
     farms      the middle of every farm, in tiles from the anchor: (se, sw)
     size       tiles along each side of a farm
-    darkness   how dark the outline's shadow is, 0-255 (255 = black)
-    width      thickness of the outline in pixels
+    darkness   how dark the lines' shadow is, 0-255 (255 = black)
+    width      thickness of the lines in pixels
     """
     farms: Sequence[Tuple[float, float]] = TOWN_CENTER
     size: float = FARM_SIZE
     darkness: int = 255
-    width: float = OUTLINE_WIDTH
+    width: float = LINE_WIDTH
 
     def __post_init__(self) -> None:
         if not self.farms:
@@ -133,7 +133,7 @@ class FarmOutlines:
         if self.size <= 0:
             raise ValueError(f"a farm must be more than 0 tiles wide, not {self.size}")
         if self.width <= 0:
-            raise ValueError(f"the outline must be more than 0 pixels wide, not {self.width}")
+            raise ValueError(f"the lines must be more than 0 pixels wide, not {self.width}")
         shadow_colour(self.darkness)            # rejects a darkness out of range
         farm_reach(self.size)                   # rejects farms that do not end on whole pixels
         list(self.middles())                    # and farms that do not lie on them
@@ -146,21 +146,39 @@ class FarmOutlines:
             yield _whole(x, what), _whole(y, what)
 
     def reach(self) -> Tuple[int, int, int, int]:
-        """How far the farms reach from the anchor: left, up, right, down, in pixels."""
+        """How far the lines reach from the anchor: left, up, right, down, in pixels."""
         reach_x, reach_y = farm_reach(self.size)
+        margin = line_margin(self.width)
         xs, ys = zip(*self.middles())
-        return reach_x - min(xs), reach_y - min(ys), reach_x + max(xs), reach_y + max(ys)
+        return (reach_x + margin - min(xs), reach_y + margin - min(ys),
+                reach_x + margin + max(xs), reach_y + margin + max(ys))
+
+    def lines(self, frame: Frame) -> np.ndarray:
+        """(h, w) bool: the pixels of all lines on the canvas of a frame, whatever is there.
+
+        The frame must reach as far as the lines do (see :meth:`reach`).
+        """
+        left, top, right, bottom = self.reach()
+        x, y = frame.anchor
+        if x < left or y < top or frame.width - x < right or frame.height - y < bottom:
+            raise ValueError("the frame is too small for the farms")
+        farm = outline_pixels(self.size, self.width)
+        half_y, half_x = farm.shape[0] // 2, farm.shape[1] // 2
+        lines = np.zeros((frame.height, frame.width), bool)
+        for middle_x, middle_y in self.middles():
+            middle_x, middle_y = x + middle_x, y + middle_y
+            lines[middle_y - half_y:middle_y + half_y, middle_x - half_x:middle_x + half_x] |= farm
+        return lines
 
     def __call__(self, frame: Frame) -> Frame:
         frame = frame.with_room(*self.reach())
-        farm = outline_pixels(self.size, self.width)
-        reach_x, reach_y = farm_reach(self.size)
-        outlines = np.zeros((frame.height, frame.width), bool)
-        for x, y in self.middles():
-            x, y = frame.anchor[0] + x, frame.anchor[1] + y
-            outlines[y - reach_y:y + reach_y, x - reach_x:x + reach_x] |= farm
-        outlines &= ground_shows(frame.image)
+        lines = self.lines(frame)
+        colour = shadow_colour(self.darkness)
         image, mask = frame.image.copy(), frame.mask.copy()
-        image[outlines] = shadow_colour(self.darkness)
-        mask[outlines] = MASK_SHADOW
+        on_empty_ground = lines & _is(frame.mask, MASK_EMPTY)
+        image[on_empty_ground] = colour
+        mask[on_empty_ground] = MASK_SHADOW
+        # through a shadow the line goes on; where the shadow is the darker one, it stays
+        in_shadow = lines & _is(frame.mask, MASK_SHADOW)
+        image[in_shadow] = np.minimum(image[in_shadow], colour)
         return frame.drawn(image, mask)
