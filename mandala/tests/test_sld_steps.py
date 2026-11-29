@@ -13,7 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
-from mandala import RangeRing, run, sld, slx
+from mandala import FarmOutlines, RangeRing, run, sld, slx
+from mandala.farms import outline_pixels
 from mandala.range_ring import ring_pixels, ring_reach
 
 try:
@@ -43,6 +44,24 @@ def write_unit(path: Path) -> None:
         shadow = np.where(yy > 24, np.clip(xx * 3, 1, 200), 0).astype(np.uint8)
         frames.append(smxconv.Frame(32, 30, rgb, alpha, player, shadow))
     smxconv.write_sprite(smxconv.Sprite(frames), path)
+
+
+def write_building(path: Path) -> None:
+    """A small SLD of one frame: a block with a damage mask of many colours."""
+    height, width = 48, 64
+    yy, xx = np.mgrid[0:height, 0:width]
+    alpha = (np.abs(xx - 32) < 20) & (np.abs(yy - 24) < 14)
+    rgb = np.zeros((height, width, 3), np.uint8)
+    rgb[..., 0] = 40 + xx * 2
+    rgb[..., 1] = 190 - yy * 3
+    rgb[..., 2] = 60 + (xx * 5 + yy * 3) % 30
+    rgb[~alpha] = 0
+    damage = np.zeros((height, width, 3), np.uint8)
+    damage[..., 0] = xx * 3
+    damage[..., 1] = yy * 5
+    damage[..., 2] = 255 - xx * 3
+    frame = smxconv.Frame(32, 24, rgb, alpha, damage=damage, damage_alpha=alpha.copy())
+    smxconv.write_sprite(smxconv.Sprite([frame]), path)
 
 
 def laid(array, frame, like):
@@ -113,6 +132,36 @@ class SldStepsTests(unittest.TestCase):
         # the converter can still be told where the SLD is
         again = sld.slx_to_sld(result.slx, self.temp / "named", original=self.source)
         self.check_result(again, exact=True)
+
+
+@unittest.skipUnless(smxconv is not None, "the smx-converter was not found")
+class BuildingSldStepsTests(unittest.TestCase):
+    """SLD -> pictures -> farm outlines -> SLD, for a building with a damage mask."""
+
+    def test_the_building_and_its_damage_mask_come_back_exactly(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "house.sld"
+            write_building(source)
+            farm = FarmOutlines(farms=((0, 0),), size=1)        # one tile around the anchor
+            result = run(source, Path(temp) / "out", [farm], to_sld=True)
+            pictures = {path.name for path in result.slx.parent.iterdir()}
+            old = smxconv.read_sprite(source).frames[0]
+            new = smxconv.read_sprite(result.sld).frames[0]
+        # the damage mask went through the pictures, in both of its forms
+        self.assertLessEqual({"house_01d_dmg.png", "house_01d_dmg_sld.png"}, pictures)
+        alpha = laid(new.alpha, new, old)
+        np.testing.assert_array_equal(alpha, old.alpha)
+        np.testing.assert_array_equal(laid(new.rgb, new, old)[alpha], old.rgb[alpha])
+        self.assertTrue(old.damage_alpha[alpha].all())
+        np.testing.assert_array_equal(laid(new.damage_alpha, new, old), old.damage_alpha)
+        np.testing.assert_array_equal(laid(new.damage, new, old)[alpha], old.damage[alpha])
+        self.assertGreater(len(np.unique(old.damage[alpha].reshape(-1, 3), axis=0)), 50)
+        # around it lies the farm's outline, as it was drawn
+        outline = np.zeros(new.alpha.shape, bool)
+        outline[new.anchor_y - 48:new.anchor_y + 48,
+                new.anchor_x - 96:new.anchor_x + 96] = outline_pixels(1)
+        self.assertFalse((outline & new.alpha).any())
+        np.testing.assert_array_equal(new.shadow, np.where(outline, 255, 0))
 
 
 if __name__ == "__main__":

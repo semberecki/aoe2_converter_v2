@@ -82,8 +82,6 @@ def run(source: PathLike, out_dir: PathLike, operations: Sequence[Operation],
         say(f"{source.name}: SLD -> SLX")
         source = sld.sld_to_slx(source, out_dir / "org", overwrite, png=png)
     project = slx.read_project(source)
-    if project.has_damage_masks():
-        say(f"{project.name}: damage masks are not carried over to the result")
     say(f"{project.name}: {len(project.entries)} frames")
     new_slx = process_slx(project.path, out_dir, operations, overwrite,
                           pictures=".png" if png else ".bmp")

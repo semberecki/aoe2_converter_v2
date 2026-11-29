@@ -128,11 +128,76 @@ class SlxTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             process_slx(source, self.temp / "out", [], pictures=".png")
 
-    def test_damage_masks_are_noticed_in_either_format(self):
-        project = slx.read_project(write_project(self.temp / "unit"))
-        self.assertFalse(project.has_damage_masks())
-        (project.folder / "unit_01d_dmg.png").write_bytes(b"")
-        self.assertTrue(project.has_damage_masks())
+    def building(self, damage=True) -> Frame:
+        """A frame with both damage masks, or with none."""
+        image = np.full((6, 8, 3), (10, 20, 30), np.uint8)
+        mask = np.full((6, 8, 3), MASK_NORMAL, np.uint8)
+        if not damage:
+            return Frame(image, mask, (3, 2))
+        return Frame(image, mask, (3, 2), np.full((6, 8, 3), (0, 255, 255), np.uint8),
+                     np.full((6, 8, 3), (90, 80, 70), np.uint8))
+
+    def write_building(self, folder: Path, ending: str = ".bmp", **options) -> Path:
+        with slx.SlxWriter(folder, "house", overwrite=True) as writer:
+            writer.add(self.building(**options), "house_01" + ending, "house_01d" + ending)
+        return writer.path
+
+    def test_damage_masks_are_named_after_the_data_mask(self):
+        self.assertEqual(slx.damage_name("house_01d.bmp"), "house_01d_dmg.bmp")
+        self.assertEqual(slx.sld_damage_name("house_01d.png"), "house_01d_dmg_sld.png")
+
+    def test_damage_masks_are_written_and_read_with_the_frame(self):
+        path = self.write_building(self.temp / "house")
+        self.assertEqual({file.name for file in path.parent.iterdir()},
+                         {"house.slx", "house_01.bmp", "house_01d.bmp", "house_01d_dmg.bmp",
+                          "house_01d_dmg_sld.bmp"})
+        self.assertEqual(path.read_text().split(),          # the .slx file does not list them
+                         ["SLX", "0.5", "1", "3,2", "house_01d.bmp", "house_01.bmp"])
+        project = slx.read_project(path)
+        frame = project.load(project.entries[0])
+        np.testing.assert_array_equal(frame.damage, self.building().damage)
+        np.testing.assert_array_equal(frame.sld_damage, self.building().sld_damage)
+        # a frame without them comes back without them
+        plain = slx.read_project(write_project(self.temp / "unit"))
+        frame = plain.load(plain.entries[0])
+        self.assertIsNone(frame.damage)
+        self.assertIsNone(frame.sld_damage)
+
+    def test_pipeline_carries_damage_masks_along(self):
+        source = self.write_building(self.temp / "in" / "house")
+        result = process_slx(source, self.temp / "out", [lambda frame: frame.padded(left=4)],
+                             pictures=".png")
+        self.assertEqual({file.name for file in result.parent.iterdir()},
+                         {"house.slx", "house_01.png", "house_01d.png", "house_01d_dmg.png",
+                          "house_01d_dmg_sld.png"})
+        project = slx.read_project(result)
+        frame = project.load(project.entries[0])
+        self.assertEqual(frame.damage.shape, (6, 12, 3))
+        np.testing.assert_array_equal(frame.damage[:, 4:], self.building().damage)
+        self.assertTrue((frame.damage[:, :4] == MAGENTA).all())
+        np.testing.assert_array_equal(frame.sld_damage[:, 4:], self.building().sld_damage)
+        self.assertTrue((frame.sld_damage[:, :4] == 0).all())
+
+    def test_a_replaced_project_does_not_leave_its_damage_masks_behind(self):
+        folder = self.temp / "house"
+        self.write_building(folder, ".bmp")
+        # replaced by the same building in the other format, then by one without damage masks
+        self.write_building(folder, ".png")
+        self.assertEqual(self.endings(folder), {".png", ".slx"})
+        path = self.write_building(folder, ".png", damage=False)
+        self.assertEqual({file.name for file in folder.iterdir()},
+                         {"house.slx", "house_01.png", "house_01d.png"})
+        project = slx.read_project(path)
+        self.assertIsNone(project.load(project.entries[0]).damage)
+
+    def test_a_damage_mask_in_the_way_is_not_replaced_unasked(self):
+        folder = self.temp / "house"
+        folder.mkdir()
+        (folder / "house_01d_dmg.bmp").write_bytes(b"left over")
+        with self.assertRaises(FileExistsError):
+            with slx.SlxWriter(folder, "house") as writer:
+                writer.add(self.building(damage=False), "house_01.bmp", "house_01d.bmp")
+        self.assertEqual((folder / "house_01d_dmg.bmp").read_bytes(), b"left over")
 
 
 if __name__ == "__main__":

@@ -122,6 +122,17 @@ class RangeRingTests(unittest.TestCase):
         np.testing.assert_array_equal(result.image[rows, columns], frame.image)
         np.testing.assert_array_equal(result.mask[rows, columns], frame.mask)
 
+    def test_a_damage_mask_grows_with_the_canvas(self):
+        frame = sprite()
+        damage = np.full(frame.image.shape, (0, 255, 255), np.uint8)
+        result = RangeRing(7)(Frame(frame.image, frame.mask, frame.anchor, damage))
+        self.assertEqual(result.damage.shape, result.image.shape)
+        left, top = result.anchor[0] - frame.anchor[0], result.anchor[1] - frame.anchor[1]
+        own = np.zeros(result.damage.shape[:2], bool)
+        own[top:top + frame.height, left:left + frame.width] = True
+        self.assertTrue((result.damage[own] == (0, 255, 255)).all())
+        self.assertTrue((result.damage[~own] == MAGENTA).all())
+
     def test_ring_is_a_black_shadow_and_the_rest_is_empty(self):
         frame = sprite()
         result = RangeRing(7)(frame)

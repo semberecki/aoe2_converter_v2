@@ -31,10 +31,7 @@ from typing import Tuple
 import numpy as np
 
 from .frame import MASK_SHADOW, Frame, shadow_colour
-
-# Size of one terrain tile on screen, for the game's "x2" (UHD) graphics.
-TILE_WIDTH = 192
-TILE_HEIGHT = 96
+from .tiles import TILE_HEIGHT, TILE_WIDTH
 
 STROKE_WIDTH = 3.0      # thickness of the ring, in pixels
 STROKE_MARGIN = 4       # room the canvas keeps beyond the ring for the stroke
@@ -128,4 +125,4 @@ class RangeRing:
         image, mask = frame.image.copy(), frame.mask.copy()
         image[around_anchor][ring] = shadow_colour(self.darkness)
         mask[around_anchor][ring] = MASK_SHADOW
-        return Frame(image, mask, frame.anchor)
+        return frame.drawn(image, mask)

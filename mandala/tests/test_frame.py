@@ -24,6 +24,31 @@ class FrameTests(unittest.TestCase):
         self.assertTrue((padded.image[outside] == MAGENTA).all())
         self.assertTrue((padded.mask[outside] == MASK_EMPTY).all())
 
+    def test_padding_takes_the_damage_masks_along(self):
+        frame = small_frame()
+        damage = np.full((4, 6, 3), (0, 255, 255), np.uint8)
+        sld_damage = np.full((4, 6, 3), (90, 80, 70), np.uint8)
+        padded = Frame(frame.image, frame.mask, frame.anchor, damage, sld_damage).padded(
+            left=3, top=2, right=1, bottom=5)
+        outside = np.ones((11, 10), bool)
+        outside[2:6, 3:9] = False
+        np.testing.assert_array_equal(padded.damage[2:6, 3:9], damage)
+        self.assertTrue((padded.damage[outside] == MAGENTA).all())
+        np.testing.assert_array_equal(padded.sld_damage[2:6, 3:9], sld_damage)
+        self.assertTrue((padded.sld_damage[outside] == (0, 0, 0)).all())
+        # a frame without them stays without them
+        self.assertIsNone(frame.padded(left=3).damage)
+        self.assertIsNone(frame.padded(left=3).sld_damage)
+
+    def test_drawing_keeps_everything_but_picture_and_mask(self):
+        frame = small_frame()
+        damage = np.zeros((4, 6, 3), np.uint8)
+        drawn = Frame(frame.image, frame.mask, frame.anchor, damage).drawn(frame.mask, frame.image)
+        self.assertIs(drawn.image, frame.mask)
+        self.assertIs(drawn.mask, frame.image)
+        self.assertIs(drawn.damage, damage)
+        self.assertEqual(drawn.anchor, frame.anchor)
+
     def test_no_padding_returns_the_frame_itself(self):
         frame = small_frame()
         self.assertIs(frame.padded(), frame)
@@ -50,6 +75,13 @@ class FrameTests(unittest.TestCase):
     def test_image_and_mask_must_have_the_same_size(self):
         with self.assertRaises(ValueError):
             Frame(np.zeros((4, 6, 3), np.uint8), np.zeros((4, 5, 3), np.uint8), (0, 0))
+
+    def test_damage_masks_must_have_the_size_of_the_image(self):
+        picture, other = np.zeros((4, 6, 3), np.uint8), np.zeros((4, 5, 3), np.uint8)
+        with self.assertRaises(ValueError):
+            Frame(picture, picture, (0, 0), other)
+        with self.assertRaises(ValueError):
+            Frame(picture, picture, (0, 0), picture, other)
 
     def test_shadow_colour(self):
         self.assertEqual(shadow_colour(255), (0, 0, 0))

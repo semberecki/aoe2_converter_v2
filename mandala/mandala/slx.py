@@ -11,6 +11,12 @@ The pictures are BMP or PNG files, as their names say. A PNG holds the same
 pixels as the BMP would - magenta background, nothing see-through - in a much
 smaller file.
 
+A building's frame can have a damage mask as well. It is not listed in the
+``.slx`` file but found by its name, the data mask's with ``_dmg`` added
+(``house_01d.bmp`` -> ``house_01d_dmg.bmp``); the smx-converter's own picture
+of an SLD's damage colours is named ``..._dmg_sld``. Both are read with the
+frame and written with it.
+
 Frames are read and written one at a time, so a project never has to fit into
 memory as a whole (an animation can have close to a thousand frames).
 
@@ -40,6 +46,18 @@ ORIGINAL_SUFFIX = ".sld.original"       # the smx-converter's name for its copy 
 
 class SlxError(ValueError):
     pass
+
+
+def damage_name(mask_name: str) -> str:
+    """SLX Studio's name for a frame's damage mask: the data mask's, with ``_dmg``."""
+    mask = Path(mask_name)
+    return str(mask.with_name(mask.stem + "_dmg" + mask.suffix))
+
+
+def sld_damage_name(mask_name: str) -> str:
+    """The smx-converter's name for a frame's SLD damage colours."""
+    mask = Path(mask_name)
+    return str(mask.with_name(mask.stem + "_dmg_sld" + mask.suffix))
 
 
 def with_ending(name: str, ending: Optional[str]) -> str:
@@ -79,18 +97,18 @@ class SlxProject:
         return self.folder / (self.name + ORIGINAL_SUFFIX)
 
     def load(self, entry: FrameEntry) -> Frame:
+        def if_there(name: str) -> Optional[np.ndarray]:
+            path = self.folder / name
+            return _read_bitmap(path) if path.is_file() else None
+
         return Frame(_read_bitmap(self.folder / entry.image_name),
-                     _read_bitmap(self.folder / entry.mask_name), entry.anchor)
+                     _read_bitmap(self.folder / entry.mask_name), entry.anchor,
+                     if_there(damage_name(entry.mask_name)),
+                     if_there(sld_damage_name(entry.mask_name)))
 
     def frames(self) -> Iterator[Tuple[FrameEntry, Frame]]:
         for entry in self.entries:
             yield entry, self.load(entry)
-
-    def has_damage_masks(self) -> bool:
-        """Do the frames come with damage pictures (buildings)?"""
-        return any((self.folder / (Path(entry.mask_name).stem + kind + ending)).is_file()
-                   for entry in self.entries[:1] for kind in ("_dmg", "_dmg_sld")
-                   for ending in PICTURE_ENDINGS)
 
 
 def find_slx(source: PathLike) -> Path:
@@ -146,13 +164,23 @@ class SlxWriter:
         self.folder.mkdir(parents=True, exist_ok=True)
 
     def add(self, frame: Frame, image_name: str, mask_name: str) -> None:
-        """Write a frame's two pictures; the ending of each name picks BMP or PNG."""
-        for name, picture in ((image_name, frame.image), (mask_name, frame.mask)):
+        """Write a frame's pictures; the ending of each name picks BMP or PNG.
+
+        The damage masks, if the frame has any, are named after the data mask.
+        """
+        for name, picture in ((image_name, frame.image), (mask_name, frame.mask),
+                              (damage_name(mask_name), frame.damage),
+                              (sld_damage_name(mask_name), frame.sld_damage)):
             target = self.folder / name
             if target.suffix.lower() not in PICTURE_ENDINGS:
                 raise SlxError(f"{name}: pictures are stored as .bmp or .png")
             self._check_free(target)
-            Image.fromarray(picture).save(target)
+            if picture is not None:
+                Image.fromarray(picture).save(target)
+            elif target.is_file():
+                # a damage mask of the project being replaced: left there, it
+                # would be taken for this frame's
+                target.unlink()
             if self.overwrite:
                 # the same picture in the other format, from the project being
                 # replaced, would only take up room next to the new one

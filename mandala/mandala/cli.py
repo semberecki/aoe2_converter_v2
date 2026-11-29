@@ -7,6 +7,7 @@ import time
 from typing import List, Optional
 
 from . import compare, pipeline, sld, slx
+from .farms import OUTLINE_WIDTH, FarmOutlines
 from .range_ring import STROKE_WIDTH, RangeRing
 
 
@@ -40,6 +41,10 @@ def _range(args: argparse.Namespace) -> int:
     return _run_pipeline(args, [RangeRing(args.tiles, args.darkness, args.width)])
 
 
+def _farms(args: argparse.Namespace) -> int:
+    return _run_pipeline(args, [FarmOutlines(darkness=args.darkness, width=args.width)])
+
+
 def _compare(args: argparse.Namespace) -> int:
     different = other_layout = 0
     for diff in compare.compare_projects(args.first, args.second):
@@ -48,8 +53,12 @@ def _compare(args: argparse.Namespace) -> int:
             continue
         different += 1
         left, top, right, bottom = diff.box
-        print(f"frame {diff.index}: {diff.image_pixels} image and {diff.mask_pixels} mask "
-              f"pixels differ, all within x {left}..{right}, y {top}..{bottom} of the anchor")
+        counts = f"{diff.image_pixels} image and {diff.mask_pixels} mask"
+        if diff.damage_pixels:
+            counts = (f"{diff.image_pixels} image, {diff.mask_pixels} mask and "
+                      f"{diff.damage_pixels} damage mask")
+        print(f"frame {diff.index}: {counts} pixels differ, all within "
+              f"x {left}..{right}, y {top}..{bottom} of the anchor")
     if other_layout:
         print(f"{other_layout} frames differ in size or anchor; "
               f"they were laid over each other at the anchor")
@@ -76,6 +85,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     ring.add_argument("--width", type=float, default=STROKE_WIDTH,
                       help="thickness of the ring in pixels (default: %(default)g)")
     ring.set_defaults(run=_range)
+
+    farms = commands.add_parser(
+        "farms", help="draw the farms that fit around a town center",
+        description="Draw the outlines of the eight farms around a town center on every "
+                    "frame of its sprite.")
+    _add_pipeline_options(farms)
+    farms.add_argument("--darkness", type=int, default=255,
+                       help="how dark the outlines are, 0-255 (default: 255, black)")
+    farms.add_argument("--width", type=float, default=OUTLINE_WIDTH,
+                       help="thickness of the outlines in pixels (default: %(default)g)")
+    farms.set_defaults(run=_farms)
 
     cmp_ = commands.add_parser("compare", help="compare two SLX projects frame by frame")
     cmp_.add_argument("first", help="an .slx file or a folder holding one")
