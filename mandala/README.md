@@ -77,7 +77,12 @@ The run says so:
 the other 33152 hold pixels that are new or changed and were packed anew (shadow 33152)
 ```
 
-(The 33152 new blocks are the ring.) A source project without that copy – one
+(The 33152 new blocks are the ring.) The mangonel's walk, 960 frames, takes
+7 minutes from the game's SLD to the SLD with the ring – a quarter of a minute
+for the pictures, 3.7 minutes for the ring, 3.1 minutes back to the SLD – and
+0.36 GB of memory at most.
+
+A source project without that copy – one
 made before the converter kept it, or by another tool – still works, but its
 SLD is packed anew as a whole, which changes a few percent of the unit's pixels
 a little; the run says that too. Start from the `.sld` to avoid it.
