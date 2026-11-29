@@ -106,6 +106,20 @@ the anchor at 1052,528). An SLD stores its pictures in blocks of 4 x 4 pixels;
 moving the unit by anything but whole blocks would regroup its pixels, and
 then nothing of it could be taken over unchanged from the original SLD.
 
+### As a Python script
+
+`scripts/mangonel_range.py` runs the range ring from Python for the mangonel's
+idle, walk and attack animations, one after another, from the game's SLD files
+to SLD files with the ring. The settings – folders, animations, range,
+darkness, width – are at the top of the file:
+
+```powershell
+.venv\Scripts\python.exe scripts\mangonel_range.py
+```
+
+It replaces what an earlier run left in its output folder (`OVERWRITE`). For
+another unit, copy the file and change the settings.
+
 ## Comparing two SLX projects
 
 ```powershell
@@ -170,6 +184,8 @@ mandala/
   sld.py          the SLD steps, handed to the smx-converter
   compare.py      comparing two SLX projects
   cli.py          the command line
+scripts/
+  mangonel_range.py   the mangonel's three animations with their range ring
 tests/
 ```
 
