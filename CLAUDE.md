@@ -66,7 +66,13 @@ of `input_data/priests` and `input_data/animals`, 82,901 frames, in 2.3 minutes
 on super. Its output there is 332,000 files, nearly all of them the pictures of
 the SLX projects, so only the SLD files were fetched (662 MB, a few seconds):
 `scp 'super:intel/aoe2-mods-ai/new_mandala/output/priests/*.sld' output/priests/`,
-and the same for `animals`. The SLX projects of that run exist on super only.
+and the same for `animals`. The priests' SLX projects exist on super only.
+
+On 2026-11-30 the other animals got icons too (157 animations, 117,252
+frames, 2.7 minutes on super). The whole `output/animals` - SLD files and SLX
+projects, 513,000 files, 5.7 GB - was then copied to this PC with
+`ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/output && tar -cf - animals' | tar -xf -`
+(run from `output/`): 6.5 minutes. For files that many, a tar pipe beats `scp -r`.
 
 When checking for a running job over ssh, do not wait on `pgrep -f <name>`:
 it also matches the remote shell that runs the check, and never ends.

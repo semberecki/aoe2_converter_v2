@@ -84,6 +84,16 @@ def sld_to_slx(source: PathLike, out_dir: PathLike, overwrite: bool = False,
                     workers=_several(workers))
 
 
+def read_frames(source: PathLike) -> list:
+    """The frames of an SLD file as the smx-converter reads them, each cut down
+    to what is drawn in it: ``anchor_x``, ``anchor_y``, ``alpha`` (which pixels
+    belong to the picture), ``rgb``, ``player``, ``shadow``.
+    """
+    _smxconv()
+    from smxconv import sld as sld_format
+    return sld_format.read_sld(os.fspath(source), crop=True).frames
+
+
 def slx_to_sld(source: PathLike, out_dir: PathLike, overwrite: bool = False,
                original: Optional[PathLike] = None,
                log: Optional[Callable[[str], None]] = None, workers: int = 1) -> Path:

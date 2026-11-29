@@ -328,7 +328,7 @@ The other animals get one icon for each kind, placed just above each of them:
 | javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina.png` | 69 x 42  |
 | tapir and walrus (`tapir-walrus`)     | tapir, walrus                 | the boar's                 | 84 x 84  |
 | small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer.png` | 52 x 69 |
-| foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox.png`        | 51 x 48  |
+| foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png` | 51 x 48  |
 | herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara, the four cows, water buffalo | `herdables-sheep.png` | 69 x 45 |
 | predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | 70 x 61 |
 
@@ -338,8 +338,13 @@ them is not see-through. Such an icon (`Above(...)` in the script) is placed
 16 pixels (`GAP`) above the animal: above the height it stands to in its idle,
 walk and run animations, in nine frames of ten. A deer's icon is therefore
 higher than a fox's, and an animal's icon is in the same place in all its
-animations. Rearing up to attack, a bear, tiger, lynx or wolf reaches into its
-icon on some frames (a bear on 67 of 721); the icon is drawn over it.
+animations. The foxes' icon is `gold-hunt-fox.png` made golden, since a fox
+gives gold: its orange fur turned to a metallic gold, light at the top and
+deep below, its white cheeks cream and its red outline dark gold; the orange
+original is still in `icons/`.
+
+Rearing up to attack, a bear, tiger, lynx or wolf reaches into its icon on
+some frames (a bear on 67 of 721); the icon is drawn over it.
 
 Not yet: the chickens (hunted and herded), the hares, the pheasant, the
 peacock, the elk, the pasture ibex. Dying and dead animals and units get no

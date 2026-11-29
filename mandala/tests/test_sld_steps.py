@@ -149,6 +149,18 @@ class SldStepsTests(unittest.TestCase):
         again = sld.slx_to_sld(result.slx, self.temp / "named", original=self.source)
         self.check_result(again, exact=True)
 
+    def test_frames_are_read_cut_down_to_what_is_drawn(self):
+        was = smxconv.read_sprite(self.source).frames
+        cut = sld.read_frames(self.source)
+        self.assertEqual(len(cut), len(was))
+        for full, frame in zip(was, cut):
+            self.assertLessEqual((frame.width, frame.height), (full.width, full.height))
+            self.assertEqual(int(frame.alpha.sum()), int(full.alpha.sum()))
+            # the same pixel lies on the anchor
+            left, top = full.anchor_x - frame.anchor_x, full.anchor_y - frame.anchor_y
+            np.testing.assert_array_equal(
+                frame.alpha, full.alpha[top:top + frame.height, left:left + frame.width])
+
     def test_several_processes_write_the_same_files(self):
         def everything(out: Path) -> dict:
             return {str(path.relative_to(out)): path.read_bytes()
