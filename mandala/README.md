@@ -3,8 +3,8 @@
 Sprite tools for Age of Empires II DE mods. A clean rewrite of the old mandala
 project, one feature at a time. So far: the **range ring** (mangonel), the
 **farm outlines** (town center), **icons** above units (monks and most
-animals) and **another number of frames** for an animation (heroes shown for
-the Mameluke).
+animals), the **player ring** at a unit's feet (herded chickens) and **another
+number of frames** for an animation (heroes shown for the Mameluke).
 
 Every tool is a step in the same pipeline:
 
@@ -395,6 +395,67 @@ minutes on super with 32 processes; the other animals, 157 animations (117,252
 frames), 2.7 minutes. All animals' SLD files are 710 MB together, the SLX
 projects beside them 513,000 small files, 5.7 GB.
 
+## Player ring
+
+Draws a small ring on the ground around the unit, in the colour of the player
+who owns it, and grows the frame so the ring fits. A herded chicken looks the
+same for everybody; with the ring it shows whose it is, and changes colour when
+it changes hands. There is no command for it on the command line; from Python:
+
+```python
+run("a_herd_chicken_white_idleA_x2.sld", "out", [PlayerRing()], to_sld=True, log=print)
+```
+
+`PlayerRing(tiles=0.15, width=3)`: the ring is a circle on the ground around
+the anchor, `tiles` tiles to the middle of its stroke, `width` pixels thick -
+the pixels of `RangeRing(tiles, width=width, footprint=0)`. What differs is how
+it is drawn:
+
+* **In the player's colour**, at full strength: green in the data mask, pure
+  blue in the picture.
+* **Behind the unit**: only where the frame shows nothing or a shadow. The
+  unit's pixels are left alone, its player colour among them; the shadow at
+  its feet gives way to the ring, which lies on the ground.
+
+At 0.15 tiles the ring is 44 x 24 pixels around the anchor and runs behind the
+chicken's body at the back.
+
+**From an SLD the unit comes back exactly**, but for the SLD blocks of 4 x 4
+pixels that it shares with the ring: those are packed anew, which moves a
+colour of the unit there by a few levels of 255 at most, and drops the shadow
+under the unit there, where it cannot be seen. A white chicken standing:
+
+```
+116673 of 188267 blocks were taken unchanged from a_herd_chicken_white_idleA_x2.sld.original;
+the other 71594 hold pixels that are new or changed and were packed anew (picture 31557, shadow 8480, player colour 31557)
+```
+
+### As a Python script
+
+`scripts/chicken_rings.py` gives the ring to the herded chickens as the old
+tool did (`mandala2_chicken_herd.py`, the "[sempire] chickens" mod): black,
+brown and white, standing (`idleA`, `idleB`) and walking (`walkA`), from
+`input_data/animals` to `output/chickens`, named as the game's files:
+
+```powershell
+.venv\Scripts\python.exe scripts\chicken_rings.py
+```
+
+Colours, animations, radius and width are settings at the top of the file.
+The nine animations (7,206 frames) take 1.7 minutes on the PC; the SLD files
+are 14 MB together, as the old mod's, the whole output folder with its SLX
+projects 139 MB. Dying and dead chickens get no ring, as in the old mod, nor
+do the hunted chickens: they belong to nobody.
+
+How it differs from the old tool, which drew four quarter arcs of an ellipse
+with Pillow, two of them moved a pixel by hand: the old ring's right half lay a
+pixel further to the right, its lower half a pixel lower, and its top 2 pixels
+lower than here. Here the ring mirrors itself left to right and top to bottom;
+its left half is the old one to the pixel, and of the old ring's pixels 87 %
+are the same. In the SLD the old ring's player colour has a slightly darker
+base (grey 123 against 132 of 255), so the new one shows the player's colour a
+shade lighter.
+
 ## Another number of frames
 
 The game is told elsewhere how many frames a unit's animation has. A sprite
@@ -577,9 +638,13 @@ SLD to an SLD, and checks that the unit comes back pixel for pixel and the ring
 as drawn - and a building with its damage mask. `tests/test_icon.py` checks an
 icon's pixels at its own size and scaled, its place on the frame, and its way
 through an SLD: the unit exact, the icon's blue the player's colour at full
-strength. `tests/test_retime.py` checks the lists of frames, that frames
-picked from an SLD are the source's in every layer with no block packed anew,
-and that a ring drawn afterwards leaves them so.
+strength. `tests/test_player_ring.py` checks the player ring: its size, that
+it is drawn on the ground and over the shadow but not over the unit, and its
+way through an SLD - the unit exact but for the blocks it shares with the
+ring, the ring the player's colour at full strength. `tests/test_retime.py`
+checks the lists of frames, that frames picked from an SLD are the source's in
+every layer with no block packed anew, and that a ring drawn afterwards leaves
+them so.
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests
@@ -588,11 +653,12 @@ and that a ring drawn afterwards leaves them so.
 ## Using it from Python
 
 ```python
-from mandala import FarmOutlines, Icon, RangeRing, evenly, retime, run
+from mandala import FarmOutlines, Icon, PlayerRing, RangeRing, evenly, retime, run
 
 run("unit.sld", "out", [RangeRing(tiles=7)], to_sld=True, log=print)
 run("town_center.sld", "out", [FarmOutlines()], to_sld=True, log=print)
 run("monk.sld", "out", [Icon("icons/folded-hands.256x247_blue.png", width=62)], to_sld=True)
+run("chicken.sld", "out", [PlayerRing()], to_sld=True)
 retime("hero_walk.sld", "out/unit_walk.sld", evenly(30, 60))   # 30 frames a direction as 60
 ```
 
@@ -616,6 +682,7 @@ mandala/
   range_ring.py   the range ring: which pixels it covers, the operation
   farms.py        the farm outlines: which pixels they cover, the operation
   icon.py         an icon above a unit: reading and scaling it, the operation
+  player_ring.py  a ring in the player's colour behind a unit, the operation
   retime.py       another number of frames: the lists of frames, the step
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
   workers.py      sharing the frames out between several processes
@@ -630,6 +697,7 @@ scripts/
   town_center_ranges.py   the same with three range rings around it
   unit_icons.py           monks and animals with an icon above them
   animal_previews.py      a picture of every animal from eight directions, with its icon
+  chicken_rings.py        the herded chickens with a ring in their owner's colour
 icons/            the icons' PNG files
 tests/
 ```

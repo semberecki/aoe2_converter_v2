@@ -3,8 +3,9 @@ from .farms import FarmOutlines
 from .frame import Frame
 from .icon import Icon
 from .pipeline import process_slx, run
+from .player_ring import PlayerRing
 from .range_ring import RangeRing
 from .retime import each, evenly, retime
 
-__all__ = ["FarmOutlines", "Frame", "Icon", "RangeRing", "each", "evenly", "process_slx",
-           "retime", "run"]
+__all__ = ["FarmOutlines", "Frame", "Icon", "PlayerRing", "RangeRing", "each", "evenly",
+           "process_slx", "retime", "run"]
