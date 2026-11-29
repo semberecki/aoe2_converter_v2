@@ -37,6 +37,8 @@ DARKNESS = 255          # how dark the lines are, 0-255 (255 = black)
 WIDTH = 6               # thickness of the lines in pixels
 PNG = True              # pictures of the SLX projects: PNG, or BMP with False
 OVERWRITE = True        # replace what an earlier run left in OUTPUT; False stops instead
+WORKERS = None          # processes to share the frames out between: None = one a core
+                        # (up to 32), 1 = no other processes. The result is the same.
 # -------------------------------------------------------------------------
 
 
@@ -46,7 +48,7 @@ def main(town_centers=TOWN_CENTERS, output=OUTPUT):
         started = time.perf_counter()
         # SLD -> SLX, the farms on every frame, SLX -> SLD
         result = run(SOURCE / name, output, [farms], to_sld=True,
-                     overwrite=OVERWRITE, png=PNG, log=print)
+                     overwrite=OVERWRITE, png=PNG, log=print, workers=WORKERS)
         print(f"  -> {result.sld}")
         print(f"  {result.frames} frames in {time.perf_counter() - started:.1f} s")
 

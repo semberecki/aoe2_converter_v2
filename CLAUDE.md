@@ -1,0 +1,58 @@
+# new_mandala
+
+## super: the compute server for conversions
+
+**super** is the user's name for their LAN server: "run it on super" means
+this machine. Long conversions can run there instead of on this PC (set up
+2026-11-29). It is about 3x faster per core and has 128 threads; with the
+frames shared out between processes (the default, see "Several processes" in
+`mandala/README.md`) the mangonel's 960-frame walk takes 9 s there and 67 s
+here.
+
+- **Login:** `ssh piotr@192.168.2.212` (its own host name is
+  `piotr-super-server`, Ubuntu 24.04). Key login only: the key is
+  `~/.ssh/id_windows` on this PC and `~/.ssh/config` points at it for that
+  address, so plain `ssh`/`scp` work; add `-o BatchMode=yes` in scripts.
+  `ssh super` works only if the user has added a `Host super` entry to that
+  file - try it, and fall back to the address. Never type a password; if the
+  key stops working, ask the user to reinstall it.
+- **Where things are:** `~/intel/aoe2-mods-ai/` mirrors this PC's
+  `aoe2-mods-ai` folder: `new_mandala/{mandala,input_data,output}` and
+  `smx-converter` next to it (found as a sibling, as here). It is a plain copy
+  of the working tree, not a git clone, and does not follow local changes.
+- **Python:** `new_mandala/mandala/.venv` (Python 3.12, numpy 2.5, pillow 13;
+  this PC has 3.9, numpy 2.0, pillow 11). Results are bit-identical between the
+  two. The environment was made with `~/.local/bin/uv`, which is not on PATH
+  over ssh. There is no sudo without a password.
+- **The machine:** EPYC 9575F (64 cores, 128 threads), 62 GB RAM of which the
+  user's LLM containers hold about 20 GB, two RTX PRO 6000 (in use by those
+  containers), 950 GB free under `~/intel`. Check `free -h` before a
+  memory-hungry run.
+- **The login shell is zsh:** an unquoted glob that matches nothing aborts the
+  whole command.
+
+Push the code before a run (Git Bash; there is no rsync on this PC):
+
+```bash
+cd /c/Users/Piotr/workspace/aoe2-mods-ai && tar -cf - --exclude=.venv --exclude=.idea --exclude=__pycache__ --exclude='*.egg-info' --exclude=.git --exclude=source-data new_mandala/mandala smx-converter | ssh piotr@192.168.2.212 'tar -xf - -C ~/intel/aoe2-mods-ai'
+```
+
+From PowerShell use `scp -r` instead: its pipeline is not binary-safe. New
+input goes the same way (`new_mandala/input_data/<unit>`).
+
+Run a script and fetch the result:
+
+```bash
+ssh piotr@192.168.2.212 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python scripts/mangonel_range.py'
+scp 'piotr@192.168.2.212:intel/aoe2-mods-ai/new_mandala/output/mango/*.sld' output/mango/
+```
+
+Measured 2026-11-29 on the mangonel's walk, 960 frames, on super: one process
+132 s (PC about 7 minutes); 32 processes 9 s and 3.9 GB of memory in all (PC,
+12 processes: 67 s). More than 32 processes did not help there - the work is
+limited by memory speed - so that is the most used unless `workers` asks for
+more. The result is byte-identical on both machines and for any number of
+processes.
+
+When checking for a running job over ssh, do not wait on `pgrep -f <name>`:
+it also matches the remote shell that runs the check, and never ends.

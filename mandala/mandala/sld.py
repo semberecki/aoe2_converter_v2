@@ -59,30 +59,39 @@ def _convert(function: str, source: PathLike, out_dir: PathLike, overwrite: bool
     except TypeError as problem:
         if "unexpected keyword argument" not in str(problem):
             raise
-        # an smx-converter from before PNG pictures and exact write-back
+        # an smx-converter from before PNG pictures, exact write-back or several processes
         raise SldError(f"the smx-converter that was found is too old for this ({problem}); "
                        f"update it") from problem
 
 
+def _several(workers: int) -> Optional[int]:
+    """``workers`` as the converter is to be told: nothing at all for 1, its own way of working."""
+    return None if workers == 1 else workers
+
+
 def sld_to_slx(source: PathLike, out_dir: PathLike, overwrite: bool = False,
-               png: bool = True) -> Path:
+               png: bool = True, workers: int = 1) -> Path:
     """SLD -> SLX project ``out_dir/<name>/<name>.slx``. Returns the ``.slx`` path.
 
     The pictures are PNG files, or BMP with ``png=False``. The converter also
     puts a copy of the SLD into the project (``<name>.sld.original``).
+    ``workers`` is the number of processes it may share the frames out between.
     """
-    return _convert("sld_to_slx", source, out_dir, overwrite, png=True if png else None)
+    return _convert("sld_to_slx", source, out_dir, overwrite, png=True if png else None,
+                    workers=_several(workers))
 
 
 def slx_to_sld(source: PathLike, out_dir: PathLike, overwrite: bool = False,
                original: Optional[PathLike] = None,
-               log: Optional[Callable[[str], None]] = None) -> Path:
+               log: Optional[Callable[[str], None]] = None, workers: int = 1) -> Path:
     """SLX project -> ``out_dir/<name>.sld``. Returns the SLD path.
 
     With the SLD the project was made from, everything that was not changed
     comes back exactly. The converter finds the copy in the project folder on
     its own; ``original`` names another file. ``log`` gets the converter's
-    messages, which say how much was taken over unchanged.
+    messages, which say how much was taken over unchanged. ``workers`` is the
+    number of processes it may share the frames out between.
     """
     return _convert("slx_to_sld", source, out_dir, overwrite,
-                    original=None if original is None else os.fspath(original), log=log)
+                    original=None if original is None else os.fspath(original), log=log,
+                    workers=_several(workers))

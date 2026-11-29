@@ -26,8 +26,8 @@ OUTPUT = PROJECT.parent / "output" / "mango"
 
 ANIMATIONS = [
     "u_sie_mangonel_idleA_x2",          # 16 frames, a few seconds
-    "u_sie_mangonel_walkA_x2",          # 960 frames, about 7 minutes
-    "u_sie_mangonel_attackA_x2",        # 960 frames, about 7 minutes
+    "u_sie_mangonel_walkA_x2",          # 960 frames; with one process about 7 minutes
+    "u_sie_mangonel_attackA_x2",        # 960 frames; with one process about 7 minutes
 ]
 
 TILES = 7               # the mangonel's range
@@ -35,6 +35,8 @@ DARKNESS = 255          # how dark the ring is, 0-255 (255 = black)
 WIDTH = 3               # thickness of the ring in pixels
 PNG = True              # pictures of the SLX projects: PNG, or BMP with False
 OVERWRITE = True        # replace what an earlier run left in OUTPUT; False stops instead
+WORKERS = None          # processes to share the frames out between: None = one a core
+                        # (up to 32), 1 = no other processes. The result is the same.
 # -------------------------------------------------------------------------
 
 
@@ -44,7 +46,7 @@ def main(animations=ANIMATIONS, output=OUTPUT):
         started = time.perf_counter()
         # SLD -> SLX, the ring on every frame, SLX -> SLD
         result = run(SOURCE / f"{name}.sld", output, [ring], to_sld=True,
-                     overwrite=OVERWRITE, png=PNG, log=print)
+                     overwrite=OVERWRITE, png=PNG, log=print, workers=WORKERS)
         print(f"  -> {result.sld}")
         print(f"  {result.frames} frames in {time.perf_counter() - started:.1f} s")
 

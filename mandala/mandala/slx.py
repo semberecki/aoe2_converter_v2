@@ -164,31 +164,16 @@ class SlxWriter:
         self.folder.mkdir(parents=True, exist_ok=True)
 
     def add(self, frame: Frame, image_name: str, mask_name: str) -> None:
-        """Write a frame's pictures; the ending of each name picks BMP or PNG.
+        """Write a frame's pictures (see :func:`write_frame`) and list the frame."""
+        self.list_frame(write_frame(self.folder, frame, image_name, mask_name, self.overwrite))
 
-        The damage masks, if the frame has any, are named after the data mask.
+    def list_frame(self, entry: FrameEntry) -> None:
+        """List a frame whose pictures :func:`write_frame` has put into the folder already.
+
+        Frames are listed in the order they are added, whoever wrote the pictures
+        and when: several processes can write them at the same time.
         """
-        for name, picture in ((image_name, frame.image), (mask_name, frame.mask),
-                              (damage_name(mask_name), frame.damage),
-                              (sld_damage_name(mask_name), frame.sld_damage)):
-            target = self.folder / name
-            if target.suffix.lower() not in PICTURE_ENDINGS:
-                raise SlxError(f"{name}: pictures are stored as .bmp or .png")
-            self._check_free(target)
-            if picture is not None:
-                Image.fromarray(picture).save(target)
-            elif target.is_file():
-                # a damage mask of the project being replaced: left there, it
-                # would be taken for this frame's
-                target.unlink()
-            if self.overwrite:
-                # the same picture in the other format, from the project being
-                # replaced, would only take up room next to the new one
-                for ending in PICTURE_ENDINGS:
-                    twin = target.with_suffix(ending)
-                    if ending != target.suffix.lower() and twin.is_file():
-                        twin.unlink()
-        self.entries.append(FrameEntry(frame.anchor, mask_name, image_name))
+        self.entries.append(entry)
 
     def keep_original(self, source: PathLike) -> Path:
         """Put a copy of the SLD the frames come from into the project (see the module's notes)."""
@@ -202,10 +187,7 @@ class SlxWriter:
         return self.path
 
     def _check_free(self, target: Path) -> None:
-        if not self.overwrite and target.exists():
-            raise FileExistsError(f"{target} already exists - it was not replaced. "
-                                  f"Allow overwriting (--overwrite) or choose another "
-                                  f"output folder.")
+        _check_free(target, self.overwrite)
 
     def __enter__(self) -> "SlxWriter":
         return self
@@ -213,6 +195,45 @@ class SlxWriter:
     def __exit__(self, exc_type, exc, traceback) -> None:
         if exc_type is None:
             self.close()
+
+
+def write_frame(folder: PathLike, frame: Frame, image_name: str, mask_name: str,
+                overwrite: bool = False) -> FrameEntry:
+    """Write a frame's pictures into ``folder``; the ending of each name picks BMP or PNG.
+
+    The damage masks, if the frame has any, are named after the data mask.
+    Nothing existing is replaced unless ``overwrite`` is set. Returns the frame
+    as the ``.slx`` file is to list it.
+    """
+    folder = Path(folder)
+    for name, picture in ((image_name, frame.image), (mask_name, frame.mask),
+                          (damage_name(mask_name), frame.damage),
+                          (sld_damage_name(mask_name), frame.sld_damage)):
+        target = folder / name
+        if target.suffix.lower() not in PICTURE_ENDINGS:
+            raise SlxError(f"{name}: pictures are stored as .bmp or .png")
+        _check_free(target, overwrite)
+        if picture is not None:
+            Image.fromarray(picture).save(target)
+        elif target.is_file():
+            # a damage mask of the project being replaced: left there, it
+            # would be taken for this frame's
+            target.unlink()
+        if overwrite:
+            # the same picture in the other format, from the project being
+            # replaced, would only take up room next to the new one
+            for ending in PICTURE_ENDINGS:
+                twin = target.with_suffix(ending)
+                if ending != target.suffix.lower() and twin.is_file():
+                    twin.unlink()
+    return FrameEntry(frame.anchor, mask_name, image_name)
+
+
+def _check_free(target: Path, overwrite: bool) -> None:
+    if not overwrite and target.exists():
+        raise FileExistsError(f"{target} already exists - it was not replaced. "
+                              f"Allow overwriting (--overwrite) or choose another "
+                              f"output folder.")
 
 
 def write_index(path: PathLike, header: str, entries: List[FrameEntry]) -> None:

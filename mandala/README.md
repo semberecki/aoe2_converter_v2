@@ -47,6 +47,7 @@ game's SLD to an SLD with the ring:
 | `--sld`       | also write the result as an SLD                                      |
 | `--bmp`       | store the pictures as BMP instead of PNG                             |
 | `--overwrite` | replace existing files (without it nothing existing is touched)      |
+| `--workers N` | use at most N processes; default one a core, up to 32 (see [Several processes](#several-processes)) |
 
 What is written to the output folder:
 
@@ -79,9 +80,11 @@ the other 33152 hold pixels that are new or changed and were packed anew (shadow
 ```
 
 (The 33152 new blocks are the ring.) The mangonel's walk, 960 frames, takes
-7 minutes from the game's SLD to the SLD with the ring – a quarter of a minute
-for the pictures, 3.7 minutes for the ring, 3.1 minutes back to the SLD – and
-0.36 GB of memory at most.
+one process 7 minutes from the game's SLD to the SLD with the ring – a quarter
+of a minute for the pictures, 3.7 minutes for the ring, 3.1 minutes back to the
+SLD – and 0.36 GB of memory at most. The frames are shared out between
+processes, though, which makes it about a minute on the same PC: see
+[Several processes](#several-processes).
 
 A source project without that copy – one
 made before the converter kept it, or by another tool – still works, but its
@@ -112,7 +115,7 @@ then nothing of it could be taken over unchanged from the original SLD.
 `scripts/mangonel_range.py` runs the range ring from Python for the mangonel's
 idle, walk and attack animations, one after another, from the game's SLD files
 to SLD files with the ring. The settings – folders, animations, range,
-darkness, width – are at the top of the file:
+darkness, width, how many processes (`WORKERS`) – are at the top of the file:
 
 ```powershell
 .venv\Scripts\python.exe scripts\mangonel_range.py
@@ -204,6 +207,40 @@ mask: `..._01d_dmg.bmp` (or `.png`). It is read with the frame, grows with it
 and is written with the result - also the `..._01d_dmg_sld` picture the
 smx-converter adds for an SLD. The `.slx` file does not list them.
 
+## Several processes
+
+What is done to a frame does not depend on the other frames, so the frames of
+an animation are shared out between processes: one for every core of the
+computer, up to 32. Each process reads its frames, draws on them and writes
+them, and the SLD steps at either end are shared out the same way. The files
+that come out are the same, byte for byte, as with one process.
+
+| Mangonel's walk, 960 frames           | one process | shared out                                 |
+|---------------------------------------|-------------|--------------------------------------------|
+| PC, 6 cores (Xeon E5-1650 v4)         | 7 min       | 67 s with 12 processes                     |
+| super, the server: 64 cores (EPYC 9575F) | 132 s    | 9 s with 32 processes, 3.9 GB of memory in all |
+
+More processes than 32 are not used unless asked for, because they did not
+help: on super the walk took 10.9 s with 16 processes, 9.2 s with 32,
+9.6 s with 64 and 11.2 s with 128. The work moves whole pictures through
+memory, and past some number of processes the memory sets the pace, not the
+cores.
+
+`--workers N` on the command line, `WORKERS = N` in the scripts and
+`run(..., workers=N)` in Python set the most processes to use; 1 means no
+other processes at all.
+
+Good to know:
+
+* An animation of fewer than 4 frames is done by one process: a process is
+  only started for every 2 frames there are.
+* A script of your own must call `run` under `if __name__ == "__main__":`, as
+  the two in `scripts/` do. The processes load the script that started them,
+  and without that line each would start the work again.
+* An operation that cannot be handed to another process – a `lambda`, a
+  function defined inside another – is applied by one process. The SLD steps
+  are shared out all the same.
+
 ## Comparing two SLX projects
 
 ```powershell
@@ -289,6 +326,9 @@ of them to every frame. `FarmOutlines(farms=...)` takes the middle of every
 farm in tiles from the anchor, so other buildings need only another list.
 `run(..., png=False)` writes BMP pictures. `process_slx` names the result's
 pictures as the source's unless told otherwise (`pictures=".png"`).
+`run(..., workers=4)` uses at most 4 processes, `workers=1` none but its own;
+in a script, call it under `if __name__ == "__main__":` (see
+[Several processes](#several-processes)).
 
 ## Layout
 
@@ -300,6 +340,7 @@ mandala/
   range_ring.py   the range ring: which pixels it covers, the operation
   farms.py        the farm outlines: which pixels they cover, the operation
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
+  workers.py      sharing the frames out between several processes
   sld.py          the SLD steps, handed to the smx-converter
   compare.py      comparing two SLX projects
   cli.py          the command line

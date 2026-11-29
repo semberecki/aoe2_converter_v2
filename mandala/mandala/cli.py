@@ -23,13 +23,17 @@ def _add_pipeline_options(parser: argparse.ArgumentParser) -> None:
                              "far larger files)")
     parser.add_argument("--overwrite", action="store_true",
                         help="replace existing files (without it nothing existing is touched)")
+    parser.add_argument("--workers", type=int, metavar="N",
+                        help="share the frames out between at most N processes (default: one "
+                             "a core, up to 32; 1: no other processes). The result is the same.")
 
 
 def _run_pipeline(args: argparse.Namespace, operations) -> int:
     for source in args.sources:
         started = time.perf_counter()
         result = pipeline.run(source, args.out, operations, to_sld=args.sld,
-                              overwrite=args.overwrite, log=print, png=not args.bmp)
+                              overwrite=args.overwrite, log=print, png=not args.bmp,
+                              workers=args.workers)
         print(f"  -> {result.slx}")
         if result.sld:
             print(f"  -> {result.sld}")

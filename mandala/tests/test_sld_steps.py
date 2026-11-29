@@ -25,13 +25,13 @@ except sld.ConverterNotFound:
 TILES = 0.5             # a small ring keeps the pictures small
 
 
-def write_unit(path: Path) -> None:
-    """A small SLD of two frames: a blob with player colour of every strength
-    and a shadow that runs on under it."""
+def write_unit(path: Path, shifts=(0, 5)) -> None:
+    """A small SLD of two frames (one for every shift): a blob with player
+    colour of every strength and a shadow that runs on under it."""
     height, width = 48, 64
     yy, xx = np.mgrid[0:height, 0:width]
     frames = []
-    for shift in (0, 5):
+    for shift in shifts:
         alpha = ((xx - 30 - shift) ** 2 / 20 ** 2 + (yy - 20) ** 2 / 14 ** 2) < 1.0
         rgb = np.zeros((height, width, 3), np.uint8)
         rgb[..., 0] = 40 + xx * 3
@@ -132,6 +132,23 @@ class SldStepsTests(unittest.TestCase):
         # the converter can still be told where the SLD is
         again = sld.slx_to_sld(result.slx, self.temp / "named", original=self.source)
         self.check_result(again, exact=True)
+
+    def test_several_processes_write_the_same_files(self):
+        def everything(out: Path) -> dict:
+            return {str(path.relative_to(out)): path.read_bytes()
+                    for path in sorted(out.rglob("*")) if path.is_file()}
+
+        self.source.unlink()
+        write_unit(self.source, shifts=(0, 5, 2, 7, 1, 6, 3))       # enough frames to share out
+        lines = []
+        alone = run(self.source, self.temp / "alone", [RangeRing(TILES)], to_sld=True, workers=1)
+        shared = run(self.source, self.temp / "shared", [RangeRing(TILES)], to_sld=True,
+                     workers=3, log=lines.append)
+        self.assertEqual(shared.frames, 7)
+        self.assertTrue(any("3 processes" in line for line in lines), lines)
+        self.assertTrue(any("taken unchanged" in line for line in lines), lines)
+        self.assertEqual(everything(self.temp / "shared"), everything(self.temp / "alone"))
+        self.check_result(shared.sld, exact=True)
 
 
 @unittest.skipUnless(smxconv is not None, "the smx-converter was not found")
