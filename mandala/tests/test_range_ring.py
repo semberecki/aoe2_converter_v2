@@ -38,6 +38,11 @@ def centre_line(tiles, step=0.05, footprint=1):
                            for u, v in ground])
 
 
+def empty(width, height, anchor):
+    return Frame(np.full((height, width, 3), MAGENTA, np.uint8),
+                 np.full((height, width, 3), MASK_EMPTY, np.uint8), anchor)
+
+
 class RingPixelsTests(unittest.TestCase):
     def test_every_pixel_near_the_line_and_no_other_is_in_the_ring(self):
         # One thickness all the way round and no gaps: measured against the true
@@ -214,8 +219,35 @@ class RangeRingTests(unittest.TestCase):
         both = np.hstack([halves["left"], halves["right"]])
         np.testing.assert_array_equal(both, ring_pixels(3))
         np.testing.assert_array_equal(both, ring_around_anchor(whole, 3))
-        with self.assertRaises(ValueError):
-            RangeRing(3, side="top")
+        for bad in ("top", "left-right", "upper-lower", "left-left", ""):
+            with self.subTest(side=bad), self.assertRaises(ValueError):
+                RangeRing(3, side=bad)
+
+    def test_a_half_and_two_quarters_make_the_whole(self):
+        reach_x, reach_y = ring_reach(3)
+        whole = np.zeros((2 * reach_y, 2 * reach_x), bool)
+        for side in ("left", "lower-right", "upper-right", "upper", "lower"):
+            result = RangeRing(3, side=side)(empty(8, 8, (4, 4)))
+            x, y = result.anchor
+            ring = is_colour(result.mask, MASK_SHADOW)
+            rows, columns = np.nonzero(ring)
+            part = np.zeros_like(whole)
+            part[rows - y + reach_y, columns - x + reach_x] = True
+            # the part lies on its side of the anchor, and the frame has no room on the other
+            if "left" in side:
+                self.assertTrue((columns < x).all() and result.width - x == 4)
+            if "right" in side:
+                self.assertTrue((columns >= x).all() and x == 4)
+            if "upper" in side:
+                self.assertTrue((rows < y).all() and result.height - y == 4)
+            if "lower" in side:
+                self.assertTrue((rows >= y).all() and y == 4)
+            if side in ("left", "lower-right", "upper-right"):
+                self.assertFalse((whole & part).any())
+                whole |= part
+            else:
+                self.assertFalse((part & ~ring_pixels(3)).any())
+        np.testing.assert_array_equal(whole, ring_pixels(3))
 
     def test_ring_is_a_black_shadow_and_the_rest_is_empty(self):
         frame = sprite()

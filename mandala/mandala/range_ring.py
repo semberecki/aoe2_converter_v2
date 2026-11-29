@@ -127,8 +127,9 @@ class RangeRing:
     width      thickness of the ring in pixels
     footprint  tiles along each side of what stands in the middle: 1 for a
                unit, 4 for a town center; 0 counts the range from the anchor
-    side       "left" or "right": only the half of the ring on that side of
-               the anchor, and no room for the other. The game draws no shadow
+    side       "left", "right", "upper" or "lower": only the half of the ring
+               on that side of the anchor, and no room for the other; or a
+               quarter, as "lower-right". The game draws no shadow
                of a frame wider than 4096 pixels, so a ring too wide for one
                sprite can be shared out between two that are drawn in the
                same place.
@@ -151,19 +152,26 @@ class RangeRing:
             raise ValueError(f"the footprint cannot be less than 0 tiles, not {self.footprint}")
         if self.dash < 0:
             raise ValueError(f"a dash cannot be less than 0 tiles long, not {self.dash}")
-        if self.side not in (None, "left", "right"):
-            raise ValueError(f"the side of a ring is 'left' or 'right', not '{self.side}'")
+        words = self.side.split("-") if self.side else []
+        if (not all(word in ("left", "right", "upper", "lower") for word in words)
+                or len(words) != len(set(words)) or {"left", "right"} <= set(words)
+                or {"upper", "lower"} <= set(words) or (self.side is not None and not words)):
+            raise ValueError(f"the side of a ring is left, right, upper or lower, or a quarter "
+                             f"such as 'lower-right', not '{self.side}'")
         shadow_colour(self.darkness)            # rejects a darkness out of range
 
     def __call__(self, frame: Frame) -> Frame:
         reach_x, reach_y = ring_reach(self.tiles, self.width, self.footprint)
-        left = 0 if self.side == "right" else reach_x
-        right = 0 if self.side == "left" else reach_x
-        frame = frame.with_room(left=left, top=reach_y, right=right, bottom=reach_y)
+        words = self.side.split("-") if self.side else []
+        left = 0 if "right" in words else reach_x
+        right = 0 if "left" in words else reach_x
+        top = 0 if "lower" in words else reach_y
+        bottom = 0 if "upper" in words else reach_y
+        frame = frame.with_room(left=left, top=top, right=right, bottom=bottom)
         ring = ring_pixels(self.tiles, self.width, self.footprint, self.dash)
-        ring = ring[:, reach_x - left:reach_x + right]
+        ring = ring[reach_y - top:reach_y + bottom, reach_x - left:reach_x + right]
         x, y = frame.anchor
-        around_anchor = (slice(y - reach_y, y + reach_y), slice(x - left, x + right))
+        around_anchor = (slice(y - top, y + bottom), slice(x - left, x + right))
         image, mask = frame.image.copy(), frame.mask.copy()
         image[around_anchor][ring] = shadow_colour(self.darkness)
         mask[around_anchor][ring] = MASK_SHADOW
