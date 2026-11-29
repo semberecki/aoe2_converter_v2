@@ -54,5 +54,12 @@ limited by memory speed - so that is the most used unless `workers` asks for
 more. The result is byte-identical on both machines and for any number of
 processes.
 
+The same day, the town center with its farms and three range rings
+(`scripts/town_center_ranges.py`, one frame of 7612 x 3810 pixels): 4.0 s and
+1.2 GB on super, 10.6 s on the PC. The SLD is byte-identical; the PNG pictures
+hold the same pixels but are packed differently by the two Pillow versions, so
+compare those with `python -m mandala compare`, not by checksum. A whole output
+folder comes back with `scp -r super:intel/aoe2-mods-ai/new_mandala/output/<folder> output/`.
+
 When checking for a running job over ssh, do not wait on `pgrep -f <name>`:
 it also matches the remote shell that runs the check, and never ends.

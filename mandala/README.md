@@ -44,6 +44,7 @@ game's SLD to an SLD with the ring:
 | `--tiles N`   | the unit's range in tiles                                            |
 | `--darkness N`| how dark the ring is, 0-255; default 255 (black)                     |
 | `--width N`   | thickness of the ring in pixels; default 3                           |
+| `--footprint N` | tiles along each side of what stands in the middle; default 1, a unit (see [Around a building](#around-a-building)) |
 | `--sld`       | also write the result as an SLD                                      |
 | `--bmp`       | store the pictures as BMP instead of PNG                             |
 | `--overwrite` | replace existing files (without it nothing existing is touched)      |
@@ -109,6 +110,15 @@ On the left and on top the canvas grows 4 pixels at a time, so it can be up to
 the anchor at 1052,528). An SLD stores its pictures in blocks of 4 x 4 pixels;
 moving the unit by anything but whole blocks would regroup its pixels, and
 then nothing of it could be taken over unchanged from the original SLD.
+
+### Around a building
+
+A building stands on more than one tile, and its ring counts from the edge of
+all of them, as the unit's ring counts from the edge of its one tile.
+`--footprint 4` (`RangeRing(tiles, footprint=4)`) is a ring around the 4 x 4
+tiles of a town center: its four straight edges are 4 tiles long instead of
+one. The anchor is taken as the middle of those tiles. `--footprint 0` counts
+from the anchor itself, which makes the ring a circle on the ground.
 
 ### As a Python script
 
@@ -199,6 +209,32 @@ centers, darkness, width – are at the top of the file:
 It replaces what an earlier run left in its output folder (`OVERWRITE`). For
 another town center, add its SLD file (or the folder of its SLX project) to the
 list.
+
+### With range rings
+
+`scripts/town_center_ranges.py` draws the farms and, around them, three range
+rings: 18, 22 and 28 tiles from the middle of the building, 3 pixels wide like
+the mangonel's. Counted from the middle (`FOOTPRINT = 0`) each ring is a circle
+on the ground; `FOOTPRINT = 4` counts from the edge of the building's tiles
+instead. Distances, darkness and widths are settings at the top of the file
+too:
+
+```powershell
+.venv\Scripts\python.exe scripts\town_center_ranges.py
+```
+
+The operations are applied one after the other to the same frame - the farms,
+then each ring - and the result goes to `output/tc-dark-ranges`. The frame
+becomes as large as the widest ring, 7612 x 3810 pixels with the anchor at
+3807,1905; the SLD made from it is 315 KB. The building still comes back
+exactly:
+
+```
+11774 of 35595 blocks were taken unchanged from b_dark_town_center_age1_x2.sld.original;
+the other 23821 hold pixels that are new or changed and were packed anew (shadow 23821)
+```
+
+One frame of that size takes 1.2 GB of memory while it is worked on.
 
 ## Damage masks
 
@@ -347,6 +383,7 @@ mandala/
 scripts/
   mangonel_range.py       the mangonel's three animations with their range ring
   town_center_farms.py    the dark age town center with the outlines of its farms
+  town_center_ranges.py   the same with three range rings around it
 tests/
 ```
 

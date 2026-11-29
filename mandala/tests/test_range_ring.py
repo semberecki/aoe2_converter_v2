@@ -20,16 +20,18 @@ def sprite(width=208, height=144, anchor=(128, 108)):
     return Frame(image, mask, anchor)
 
 
-def centre_line(tiles, step=0.05):
+def centre_line(tiles, step=0.05, footprint=1):
     """Points along the middle of the ring, at most ``step`` pixels apart, seen from the unit.
 
-    Worked out on the ground - a quarter circle around each corner of the unit's
-    tile and a straight edge along each side - and only then put on screen.
+    Worked out on the ground - a quarter circle around each corner of the tiles
+    the unit stands on and a straight edge along each side - and only then put
+    on screen.
     """
+    half = footprint / 2
     turn = np.linspace(0, math.pi / 2, int(math.pi / 2 * tiles * TILE_WIDTH / step) + 2)
-    side = np.linspace(-0.5, 0.5, int(TILE_WIDTH / step) + 2)
-    far = np.full_like(side, 0.5 + tiles)
-    ground = [(east * (0.5 + tiles * np.cos(turn)), south * (0.5 + tiles * np.sin(turn)))
+    side = np.linspace(-half, half, int(footprint * TILE_WIDTH / step) + 2)
+    far = np.full_like(side, half + tiles)
+    ground = [(east * (half + tiles * np.cos(turn)), south * (half + tiles * np.sin(turn)))
               for east in (1, -1) for south in (1, -1)]
     ground += [(far, side), (-far, side), (side, far), (side, -far)]
     return np.concatenate([np.stack([(u - v) * TILE_WIDTH / 2, (u + v) * TILE_HEIGHT / 2], axis=1)
@@ -39,13 +41,14 @@ def centre_line(tiles, step=0.05):
 class RingPixelsTests(unittest.TestCase):
     def test_every_pixel_near_the_line_and_no_other_is_in_the_ring(self):
         # One thickness all the way round and no gaps: measured against the true
-        # distance of each pixel from the line, arcs and edges alike.
+        # distance of each pixel from the line, arcs and edges alike. Around a
+        # unit's tile, around the 4 x 4 tiles of a building, and around a point.
         width, slack = 3.0, 0.02
-        for tiles in (1, 3):
-            with self.subTest(tiles=tiles):
-                ring = ring_pixels(tiles, width)
-                reach_x, reach_y = ring_reach(tiles, width)
-                line = centre_line(tiles)
+        for tiles, footprint in ((1, 1), (3, 1), (2, 4), (3, 0)):
+            with self.subTest(tiles=tiles, footprint=footprint):
+                ring = ring_pixels(tiles, width, footprint)
+                reach_x, reach_y = ring_reach(tiles, width, footprint)
+                line = centre_line(tiles, footprint=footprint)
                 line = line[np.argsort(line[:, 0])]
                 furthest_inside, nearest_outside = 0.0, math.inf
                 for row, column in zip(*np.nonzero(grown(ring, 3))):
@@ -72,6 +75,29 @@ class RingPixelsTests(unittest.TestCase):
         rows, columns = np.nonzero(ring_pixels(7))
         self.assertEqual((columns.min(), columns.max()), (1050 - 1048, 1050 + 1047))
         self.assertEqual((rows.min(), rows.max()), (527 - 525, 527 + 524))
+
+    def test_a_town_center_ring_lies_beyond_its_four_by_four_tiles(self):
+        # Sideways the building ends 2 tiles, 384 px, from its middle and 18 tiles
+        # on the ground are 2443.76 px; the 3 px stroke covers the pixels up to
+        # 2829.26 px out. Up and down it is half of that: 1414.63 px.
+        self.assertEqual(ring_reach(18, 3.0, 4), (2832, 1418))
+        ring = ring_pixels(18, 3.0, 4)
+        rows, columns = np.nonzero(ring)
+        self.assertEqual((columns.min(), columns.max()), (2832 - 2829, 2832 + 2828))
+        self.assertEqual((rows.min(), rows.max()), (1418 - 1415, 1418 + 1414))
+        np.testing.assert_array_equal(ring, ring[:, ::-1])
+        np.testing.assert_array_equal(ring, ring[::-1])
+        # its straight edges are as long as the building: 4 tiles, 384 px sideways
+        columns = slice(2832 + 1728 + 4, 2832 + 1728 + 384 - 4)
+        np.testing.assert_array_equal(ring[:1418, columns].sum(axis=0), 3)
+
+    def test_without_a_footprint_the_ring_is_a_circle_on_the_ground(self):
+        # 3 tiles on the ground are 407.29 px sideways and 203.65 px up and down
+        ring = ring_pixels(3, 3.0, 0)
+        reach_x, reach_y = ring_reach(3, 3.0, 0)
+        rows, columns = np.nonzero(ring)
+        self.assertEqual((columns.min(), columns.max()), (reach_x - 409, reach_x + 408))
+        self.assertEqual((rows.min(), rows.max()), (reach_y - 205, reach_y + 204))
 
     def test_straight_edges_are_three_pixels_in_every_column(self):
         ring = ring_pixels(7)
@@ -133,6 +159,17 @@ class RangeRingTests(unittest.TestCase):
         self.assertTrue((result.damage[own] == (0, 255, 255)).all())
         self.assertTrue((result.damage[~own] == MAGENTA).all())
 
+    def test_a_building_ring_is_drawn_around_the_anchor(self):
+        result = RangeRing(3, footprint=4)(sprite())
+        reach_x, reach_y = ring_reach(3, 3.0, 4)
+        self.assertEqual((reach_x, reach_y), (407 + 384 + 4, 204 + 192 + 4))
+        x, y = result.anchor
+        self.assertEqual((result.width - x, result.height - y), (reach_x, reach_y))
+        ring = is_colour(result.mask, MASK_SHADOW)[y - reach_y:y + reach_y, x - reach_x:x + reach_x]
+        np.testing.assert_array_equal(ring, ring_pixels(3, 3.0, 4))
+        self.assertFalse(np.array_equal(ring_pixels(3, 3.0, 4)[4:-4, 4:-4][192:-192, 384:-384],
+                                        ring_pixels(3)[4:-4, 4:-4][48:-48, 96:-96]))
+
     def test_ring_is_a_black_shadow_and_the_rest_is_empty(self):
         frame = sprite()
         result = RangeRing(7)(frame)
@@ -191,6 +228,8 @@ class RangeRingTests(unittest.TestCase):
             RangeRing(7, darkness=300)
         with self.assertRaises(ValueError):
             RangeRing(7, width=0)
+        with self.assertRaises(ValueError):
+            RangeRing(7, footprint=-1)
 
 
 if __name__ == "__main__":

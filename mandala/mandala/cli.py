@@ -42,7 +42,8 @@ def _run_pipeline(args: argparse.Namespace, operations) -> int:
 
 
 def _range(args: argparse.Namespace) -> int:
-    return _run_pipeline(args, [RangeRing(args.tiles, args.darkness, args.width)])
+    return _run_pipeline(args, [RangeRing(args.tiles, args.darkness, args.width,
+                                          args.footprint)])
 
 
 def _farms(args: argparse.Namespace) -> int:
@@ -88,6 +89,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                       help="how dark the ring is, 0-255 (default: 255, black)")
     ring.add_argument("--width", type=float, default=STROKE_WIDTH,
                       help="thickness of the ring in pixels (default: %(default)g)")
+    ring.add_argument("--footprint", type=float, default=1,
+                      help="tiles along each side of what stands in the middle; the range "
+                           "counts from their edge (default: 1, a unit; town center: 4)")
     ring.set_defaults(run=_range)
 
     farms = commands.add_parser(

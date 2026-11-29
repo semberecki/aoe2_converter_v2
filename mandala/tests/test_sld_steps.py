@@ -181,6 +181,30 @@ class BuildingSldStepsTests(unittest.TestCase):
         self.assertFalse((outline & new.alpha).any())
         np.testing.assert_array_equal(new.shadow, np.where(outline, 255, 0))
 
+    def test_farms_and_a_range_ring_together(self):
+        # one after the other on the same frame, as for the town center with its rings
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "house.sld"
+            write_building(source)
+            operations = [FarmOutlines(farms=((0, 0),), size=1), RangeRing(1), RangeRing(1.5)]
+            result = run(source, Path(temp) / "out", operations, to_sld=True)
+            old = smxconv.read_sprite(source).frames[0]
+            new = smxconv.read_sprite(result.sld).frames[0]
+        alpha = laid(new.alpha, new, old)
+        np.testing.assert_array_equal(alpha, old.alpha)
+        np.testing.assert_array_equal(laid(new.rgb, new, old)[alpha], old.rgb[alpha])
+        np.testing.assert_array_equal(laid(new.damage, new, old)[alpha], old.damage[alpha])
+        drawn = np.zeros(new.alpha.shape, bool)
+        drawn[new.anchor_y - 51:new.anchor_y + 51,
+              new.anchor_x - 99:new.anchor_x + 99] = outline_pixels(1)
+        for tiles in (1, 1.5):
+            reach_x, reach_y = ring_reach(tiles)
+            around = (slice(new.anchor_y - reach_y, new.anchor_y + reach_y),
+                      slice(new.anchor_x - reach_x, new.anchor_x + reach_x))
+            self.assertFalse((drawn[around] & ring_pixels(tiles)).any())      # each on its own ground
+            drawn[around] |= ring_pixels(tiles)
+        np.testing.assert_array_equal(new.shadow, np.where(drawn, 255, 0))
+
 
 if __name__ == "__main__":
     unittest.main()
