@@ -114,6 +114,22 @@ class SldStepsTests(unittest.TestCase):
         self.assertFalse(any("no copy of the original" in line for line in lines), lines)
         self.check_result(result.sld, exact=True)
 
+    def test_everything_written_can_be_given_another_name(self):
+        lines = []
+        result = run(self.source, self.temp / "out", [RangeRing(TILES)], to_sld=True,
+                     log=lines.append, name="hero")
+        out = self.temp / "out"
+        self.assertEqual(result.sld, out / "hero.sld")
+        self.assertEqual(result.slx, out / "hero" / "hero.slx")
+        self.assertEqual({path.name for path in out.iterdir()}, {"hero", "hero.sld", "org"})
+        self.assertEqual([path.name for path in (out / "org").iterdir()], ["hero"])
+        for project in (out / "org" / "hero", out / "hero"):
+            names = {path.name for path in project.iterdir()}
+            self.assertTrue(all(name.startswith("hero") for name in names), names)
+            self.assertEqual((project / "hero.sld.original").read_bytes(), self.source.read_bytes())
+        self.assertTrue(any("taken unchanged" in line for line in lines), lines)
+        self.check_result(result.sld, exact=True)
+
     def test_bmp_on_request(self):
         result = run(self.source, self.temp / "out", [RangeRing(TILES)], to_sld=True, png=False)
         for project in (self.temp / "out" / "org" / "unit", self.temp / "out" / "unit"):

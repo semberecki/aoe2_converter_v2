@@ -7,7 +7,7 @@ import time
 from typing import List, Optional
 
 from . import compare, pipeline, sld, slx
-from .farms import LINE_WIDTH, FarmOutlines
+from .farms import LAYOUTS, LINE_WIDTH, FarmOutlines
 from .range_ring import STROKE_WIDTH, RangeRing
 
 
@@ -21,6 +21,9 @@ def _add_pipeline_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--bmp", action="store_true",
                         help="store the pictures as BMP instead of PNG (the same pixels in "
                              "far larger files)")
+    parser.add_argument("--name", metavar="NAME",
+                        help="name the result NAME instead of after its source, e.g. after "
+                             "the game's file it is to replace (with one SOURCE only)")
     parser.add_argument("--overwrite", action="store_true",
                         help="replace existing files (without it nothing existing is touched)")
     parser.add_argument("--workers", type=int, metavar="N",
@@ -29,11 +32,13 @@ def _add_pipeline_options(parser: argparse.ArgumentParser) -> None:
 
 
 def _run_pipeline(args: argparse.Namespace, operations) -> int:
+    if args.name and len(args.sources) > 1:
+        raise ValueError("--name names one result: give one SOURCE with it")
     for source in args.sources:
         started = time.perf_counter()
         result = pipeline.run(source, args.out, operations, to_sld=args.sld,
                               overwrite=args.overwrite, log=print, png=not args.bmp,
-                              workers=args.workers)
+                              workers=args.workers, name=args.name)
         print(f"  -> {result.slx}")
         if result.sld:
             print(f"  -> {result.sld}")
@@ -47,7 +52,8 @@ def _range(args: argparse.Namespace) -> int:
 
 
 def _farms(args: argparse.Namespace) -> int:
-    return _run_pipeline(args, [FarmOutlines(darkness=args.darkness, width=args.width)])
+    return _run_pipeline(args, [FarmOutlines(farms=LAYOUTS[args.around], darkness=args.darkness,
+                                             width=args.width)])
 
 
 def _compare(args: argparse.Namespace) -> int:
@@ -95,10 +101,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     ring.set_defaults(run=_range)
 
     farms = commands.add_parser(
-        "farms", help="draw the farms that fit around a town center",
-        description="Draw the outlines of the eight farms around a town center on every "
+        "farms", help="draw the farms that fit around a town center, mill or folwark",
+        description="Draw the outlines of the eight farms around a building on every "
                     "frame of its sprite.")
     _add_pipeline_options(farms)
+    farms.add_argument("--around", choices=sorted(LAYOUTS), default="town-center",
+                       help="the building, which decides where the farms lie "
+                            "(default: %(default)s)")
     farms.add_argument("--darkness", type=int, default=255,
                        help="how dark the lines are, 0-255 (default: 255, black)")
     farms.add_argument("--width", type=float, default=LINE_WIDTH,

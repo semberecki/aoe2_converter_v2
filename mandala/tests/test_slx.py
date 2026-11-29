@@ -86,6 +86,22 @@ class SlxTests(unittest.TestCase):
         self.assertEqual([entry.anchor for entry in result.entries], [(5, 7), (6, 7), (7, 7)])
         self.assertEqual(result.load(result.entries[0]).image.shape, (11, 10, 3))
 
+    def test_the_result_can_be_given_another_name(self):
+        source = write_project(self.temp / "in" / "unit", frames=2)
+        slx.read_project(source).original.write_bytes(b"the sld")
+        result = process_slx(source, self.temp / "out", [], name="hero")
+        self.assertEqual(result, self.temp / "out" / "hero" / "hero.slx")
+        self.assertEqual({path.name for path in result.parent.iterdir()},
+                         {"hero.slx", "hero_01.bmp", "hero_01d.bmp", "hero_02.bmp",
+                          "hero_02d.bmp", "hero.sld.original"})
+        self.assertEqual([(entry.image_name, entry.mask_name)
+                          for entry in slx.read_project(result).entries],
+                         [("hero_01.bmp", "hero_01d.bmp"), ("hero_02.bmp", "hero_02d.bmp")])
+        self.assertTrue(all(diff.identical for diff in compare_projects(source, result)))
+        for bad in ("", "folder/hero", "hero.slx"):
+            with self.subTest(name=bad), self.assertRaises(ValueError):
+                process_slx(source, self.temp / "bad", [], name=bad)
+
     def test_pipeline_refuses_to_write_over_its_source(self):
         source = write_project(self.temp / "unit")
         with self.assertRaises(slx.SlxError):

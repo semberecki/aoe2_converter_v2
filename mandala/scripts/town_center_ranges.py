@@ -18,6 +18,9 @@ The frame becomes as large as the widest ring: 7612 x 3810 pixels for 28
 tiles, 87 MB a picture while it is worked on (the PNG files are small). The
 run takes 1.2 GB of memory.
 
+<name> is the second entry of a town center in the list, not the name of its
+source file.
+
 A town center without an SLD file can be given as the folder of its SLX
 project (.slx, pictures, damage masks). The SLD is then made from the pictures
 alone, which changes the building's colours a little, and there is no org/.
@@ -34,8 +37,10 @@ SOURCE = PROJECT.parent / "input_data" / "tc-dark"      # where the town centers
 OUTPUT = PROJECT.parent / "output" / "tc-dark-ranges"
 
 TOWN_CENTERS = [
-    # an .sld file in SOURCE, or a folder there that holds an SLX project
-    "b_dark_town_center_age1_main_x2-astra2/b_dark_town_center_age1_x2.sld",
+    # (an .sld file in SOURCE, or a folder there that holds an SLX project,
+    #  the name of the result: that of the game's file it is to replace)
+    ("b_dark_town_center_age1_main_x2-astra2/b_dark_town_center_age1_main_x2.sld",
+     "b_dark_town_center_age1_main_x2"),
 ]
 
 RINGS = [18, 22, 28]    # how far from the town center each ring lies, in tiles
@@ -59,11 +64,11 @@ WORKERS = None          # processes to share the frames out between: None = one 
 def main(town_centers=TOWN_CENTERS, output=OUTPUT):
     operations = [FarmOutlines(darkness=FARM_DARKNESS, width=FARM_WIDTH)]
     operations += [RangeRing(tiles, RING_DARKNESS, RING_WIDTH, FOOTPRINT) for tiles in RINGS]
-    for name in town_centers:
+    for source, name in town_centers:
         started = time.perf_counter()
         # SLD -> SLX, farms and rings on every frame, SLX -> SLD
-        result = run(SOURCE / name, output, operations, to_sld=True,
-                     overwrite=OVERWRITE, png=PNG, log=print, workers=WORKERS)
+        result = run(SOURCE / source, output, operations, to_sld=True, overwrite=OVERWRITE,
+                     png=PNG, log=print, workers=WORKERS, name=name)
         print(f"  -> {result.sld}")
         print(f"  {result.frames} frames in {time.perf_counter() - started:.1f} s")
 

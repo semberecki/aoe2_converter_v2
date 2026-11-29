@@ -59,6 +59,35 @@ TOWN_CENTER: Tuple[Tuple[float, float], ...] = (
     (-0.5, -3.5), (2.5, -3.5),      # NE
 )
 
+# Around a mill (2 x 2 tiles): one farm against each side, turning like a
+# pinwheel, and one more beyond each of them. From the old tool, as are the
+# farms around a folwark. Seen from above, M the mill::
+#
+#       . D D D . . . . . .
+#       . D D D C C C B B B
+#       . D D D C C C B B B
+#       . E E E C C C B B B
+#       . E E E M M A A A .
+#       . E E E M M A A A .
+#       F F F G G G A A A .
+#       F F F G G G H H H .
+#       F F F G G G H H H .
+#       . . . . . . H H H .
+MILL: Tuple[Tuple[float, float], ...] = (
+    (2.5, 0.5), (3.5, -2.5),
+    (0.5, -2.5), (-2.5, -3.5),
+    (-2.5, -0.5), (-3.5, 2.5),
+    (-0.5, 2.5), (2.5, 3.5),
+)
+
+# Around a folwark (3 x 3 tiles): eight farms of its own size in a square
+# round it, one against each side and one at each corner.
+FOLWARK: Tuple[Tuple[float, float], ...] = (
+    (3, 0), (3, -3), (0, -3), (-3, -3), (-3, 0), (-3, 3), (0, 3), (3, 3),
+)
+
+LAYOUTS = {"town-center": TOWN_CENTER, "mill": MILL, "folwark": FOLWARK}
+
 
 def _whole(pixels: float, what: str) -> int:
     if not float(pixels).is_integer():

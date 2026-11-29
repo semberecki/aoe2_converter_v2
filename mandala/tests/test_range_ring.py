@@ -99,6 +99,34 @@ class RingPixelsTests(unittest.TestCase):
         self.assertEqual((columns.min(), columns.max()), (reach_x - 409, reach_x + 408))
         self.assertEqual((rows.min(), rows.max()), (reach_y - 205, reach_y + 204))
 
+    def test_a_dashed_ring_is_the_ring_with_even_gaps(self):
+        solid, dashed = ring_pixels(6, 3.0, 0), ring_pixels(6, 3.0, 0, 0.5)
+        self.assertEqual(dashed.shape, solid.shape)
+        self.assertFalse((dashed & ~solid).any())               # nothing beside the ring
+        self.assertAlmostEqual(dashed.sum() / solid.sum(), 0.5, delta=0.02)
+        np.testing.assert_array_equal(dashed, dashed[:, ::-1])
+        np.testing.assert_array_equal(dashed, dashed[::-1])
+        # round the ring on the ground: 2 pi 6 tiles hold 36 dashes of about half
+        # a tile and as many gaps
+        reach_x, reach_y = ring_reach(6, 3.0, 0)
+        rows, columns = np.nonzero(solid)
+        x, y = (columns + 0.5 - reach_x) / 192, (rows + 0.5 - reach_y) / 96
+        turn = np.arctan2(y - x, x + y)
+        order = np.argsort(turn)
+        drawn = dashed[rows[order], columns[order]]
+        runs = int((drawn[1:] != drawn[:-1]).sum())
+        # the pixels across the stroke do not change in one step, so count dashes
+        # by the angle they cover instead: every 10 degrees holds one dash, one gap
+        parts = np.floor((turn[order] + math.pi) / (2 * math.pi) * 36).astype(int) % 36
+        for part in range(36):
+            share = drawn[parts == part].mean()
+            self.assertAlmostEqual(share, 0.5, delta=0.08, msg=f"part {part}")
+        self.assertGreater(runs, 2 * 36 - 1)
+        # a dash, not a gap, where the ring is cut in two: straight above and below
+        self.assertTrue(dashed[:reach_y, reach_x].any() and dashed[reach_y:, reach_x].any())
+        with self.assertRaises(ValueError):
+            RangeRing(6, dash=-1)
+
     def test_straight_edges_are_three_pixels_in_every_column(self):
         ring = ring_pixels(7)
         # the north-east edge runs from 7 tiles past the tile's top corner
@@ -169,6 +197,25 @@ class RangeRingTests(unittest.TestCase):
         np.testing.assert_array_equal(ring, ring_pixels(3, 3.0, 4))
         self.assertFalse(np.array_equal(ring_pixels(3, 3.0, 4)[4:-4, 4:-4][192:-192, 384:-384],
                                         ring_pixels(3)[4:-4, 4:-4][48:-48, 96:-96]))
+
+    def test_the_two_halves_of_a_ring_make_the_whole(self):
+        whole = RangeRing(3)(sprite())
+        reach_x, reach_y = ring_reach(3)
+        halves = {}
+        for side in ("left", "right"):
+            result = RangeRing(3, side=side)(sprite())
+            x, y = result.anchor
+            ring = is_colour(result.mask, MASK_SHADOW)
+            # no room is made on the other side: the sprite's own 80 columns stay
+            self.assertEqual(result.width - x if side == "left" else x, 80 if side == "left" else 128 + 0)
+            halves[side] = ring[y - reach_y:y + reach_y,
+                                x - reach_x:x] if side == "left" else ring[y - reach_y:y + reach_y,
+                                                                           x:x + reach_x]
+        both = np.hstack([halves["left"], halves["right"]])
+        np.testing.assert_array_equal(both, ring_pixels(3))
+        np.testing.assert_array_equal(both, ring_around_anchor(whole, 3))
+        with self.assertRaises(ValueError):
+            RangeRing(3, side="top")
 
     def test_ring_is_a_black_shadow_and_the_rest_is_empty(self):
         frame = sprite()

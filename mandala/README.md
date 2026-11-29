@@ -47,6 +47,7 @@ game's SLD to an SLD with the ring:
 | `--footprint N` | tiles along each side of what stands in the middle; default 1, a unit (see [Around a building](#around-a-building)) |
 | `--sld`       | also write the result as an SLD                                      |
 | `--bmp`       | store the pictures as BMP instead of PNG                             |
+| `--name NAME` | name the result `NAME` instead of after its source (one `SOURCE` only) |
 | `--overwrite` | replace existing files (without it nothing existing is touched)      |
 | `--workers N` | use at most N processes; default one a core, up to 32 (see [Several processes](#several-processes)) |
 
@@ -57,6 +58,10 @@ What is written to the output folder:
 <name>.sld                      with --sld
 org/<name>/<name>.slx           the unchanged frames, when the source was an .sld
 ```
+
+`<name>` is the name of the source file. The game finds a sprite by the name
+of its file, so a source that is named otherwise needs `--name` (`run(...,
+name=...)`): everything written is then named after that.
 
 **The pictures are PNG files.** They hold the same pixels as BMP files would –
 magenta background, nothing see-through – and are far smaller, because a frame
@@ -141,7 +146,7 @@ and grows the frame so they fit. From the town center's SLD to an SLD with the
 farms:
 
 ```powershell
-.venv\Scripts\python.exe -m mandala farms ..\input_data\tc-dark\b_dark_town_center_age1_main_x2-astra2\b_dark_town_center_age1_x2.sld -o ..\output\tc-dark --sld
+.venv\Scripts\python.exe -m mandala farms ..\input_data\tc-dark\b_dark_town_center_age1_main_x2-astra2\b_dark_town_center_age1_main_x2.sld -o ..\output\tc-dark --sld
 ```
 
 `SOURCE`, `-o`, `--sld`, `--bmp` and `--overwrite` are those of the range ring.
@@ -188,7 +193,7 @@ its player colour and its damage mask are those of the source file, and only
 the shadow next to the lines is packed anew. The run says so:
 
 ```
-11774 of 16834 blocks were taken unchanged from b_dark_town_center_age1_x2.sld.original;
+11774 of 16834 blocks were taken unchanged from b_dark_town_center_age1_main_x2.sld.original;
 the other 5060 hold pixels that are new or changed and were packed anew (shadow 5060)
 ```
 
@@ -208,7 +213,26 @@ centers, darkness, width – are at the top of the file:
 
 It replaces what an earlier run left in its output folder (`OVERWRITE`). For
 another town center, add its SLD file (or the folder of its SLX project) to the
-list.
+list, together with the name its result is to have: that of the game's file it
+replaces, whatever the source file is called.
+
+### Mills, folwarks and the other town centers
+
+The farms lie differently around a mill (2 x 2 tiles) and a folwark (3 x 3):
+`--around mill` and `--around folwark` on the command line, `FarmOutlines(farms=MILL)`
+and `FOLWARK` in Python. The positions are the old tool's. Around a mill one
+farm lies against each side, turning like a pinwheel, with one more beyond
+each; a folwark is the middle of a square of nine.
+
+`scripts/buildings_farms.py` runs whole folders of the game's SLD files: the
+`main` part of every town center of ages 2 to 4 (`input_data/town_center`),
+every mill (`input_data/mill`), and the folwarks, settlements and the granary
+(`input_data/mill_other`). Settlements are taken as folwarks, the granary as a
+mill. The results go to `output/<folder>`, named as the game's files:
+
+```powershell
+.venv\Scripts\python.exe scripts\buildings_farms.py
+```
 
 ### With range rings
 
@@ -230,7 +254,7 @@ becomes as large as the widest ring, 7612 x 3810 pixels with the anchor at
 exactly:
 
 ```
-11774 of 35595 blocks were taken unchanged from b_dark_town_center_age1_x2.sld.original;
+11774 of 35595 blocks were taken unchanged from b_dark_town_center_age1_main_x2.sld.original;
 the other 23821 hold pixels that are new or changed and were packed anew (shadow 23821)
 ```
 
@@ -383,6 +407,7 @@ mandala/
 scripts/
   mangonel_range.py       the mangonel's three animations with their range ring
   town_center_farms.py    the dark age town center with the outlines of its farms
+  buildings_farms.py      the game's other town centers, mills and folwarks with farms
   town_center_ranges.py   the same with three range rings around it
 tests/
 ```

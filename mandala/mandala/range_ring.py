@@ -31,7 +31,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Tuple
+from typing import Optional, Tuple
 
 import numpy as np
 
@@ -65,12 +65,18 @@ def ring_reach(tiles: float, width: float = STROKE_WIDTH, footprint: float = 1) 
 
 
 @lru_cache(maxsize=16)
-def ring_pixels(tiles: float, width: float = STROKE_WIDTH, footprint: float = 1) -> np.ndarray:
+def ring_pixels(tiles: float, width: float = STROKE_WIDTH, footprint: float = 1,
+                dash: float = 0) -> np.ndarray:
     """The pixels of the ring: booleans, ``2 * reach_y`` rows of ``2 * reach_x``.
 
     The unit stands in the middle, on the corner where the four middle pixels
     meet, so the left half is the mirror image of the right half and the top
     half that of the bottom half.
+
+    With ``dash`` the ring is a dashed line: dashes about that many tiles long
+    on the ground, with gaps as long between them. Their number is made whole,
+    so that the ring closes, and a dash lies across each of the four points
+    where the ring is cut when it is shared out between sprites.
     """
     reach_x, reach_y = ring_reach(tiles, width, footprint)
     # The lower right quarter. Pixel centres, measured from the unit's position ...
@@ -93,6 +99,14 @@ def ring_pixels(tiles: float, width: float = STROKE_WIDTH, footprint: float = 1)
     away_v = np.divide(beyond_v, distance, out=np.zeros_like(distance), where=outside)
     steepness = np.hypot((away_u - away_v) / TILE_WIDTH, (away_u + away_v) / TILE_HEIGHT)
     quarter = np.abs(distance - tiles) <= width / 2 * steepness
+    if dash > 0:
+        # How far round the quarter a point lies, seen from the anchor on the
+        # ground: 0 at the right of the screen, 1 at the bottom.
+        turn = (np.arctan2(v, u) + math.pi / 4) / (math.pi / 2)
+        # dashes and gaps in a quarter of the ring; half a dash at either end,
+        # where the next quarter's half dash joins it
+        dashes = max(1, _round(math.pi / 2 * (tiles + half) / (2 * dash)))
+        quarter &= (turn * dashes + 0.25) % 1.0 < 0.5
 
     lower_half = np.hstack([quarter[:, ::-1], quarter])
     pixels = np.vstack([lower_half[::-1], lower_half])
@@ -113,11 +127,20 @@ class RangeRing:
     width      thickness of the ring in pixels
     footprint  tiles along each side of what stands in the middle: 1 for a
                unit, 4 for a town center; 0 counts the range from the anchor
+    side       "left" or "right": only the half of the ring on that side of
+               the anchor, and no room for the other. The game draws no shadow
+               of a frame wider than 4096 pixels, so a ring too wide for one
+               sprite can be shared out between two that are drawn in the
+               same place.
+    dash       a dashed line: the length of a dash, and of a gap, in tiles
+               on the ground; 0 for a solid line
     """
     tiles: float
     darkness: int = 255
     width: float = STROKE_WIDTH
     footprint: float = 1
+    side: Optional[str] = None
+    dash: float = 0
 
     def __post_init__(self) -> None:
         if self.tiles <= 0:
@@ -126,14 +149,21 @@ class RangeRing:
             raise ValueError(f"the ring must be more than 0 pixels wide, not {self.width}")
         if self.footprint < 0:
             raise ValueError(f"the footprint cannot be less than 0 tiles, not {self.footprint}")
+        if self.dash < 0:
+            raise ValueError(f"a dash cannot be less than 0 tiles long, not {self.dash}")
+        if self.side not in (None, "left", "right"):
+            raise ValueError(f"the side of a ring is 'left' or 'right', not '{self.side}'")
         shadow_colour(self.darkness)            # rejects a darkness out of range
 
     def __call__(self, frame: Frame) -> Frame:
         reach_x, reach_y = ring_reach(self.tiles, self.width, self.footprint)
-        frame = frame.with_room(left=reach_x, top=reach_y, right=reach_x, bottom=reach_y)
-        ring = ring_pixels(self.tiles, self.width, self.footprint)
+        left = 0 if self.side == "right" else reach_x
+        right = 0 if self.side == "left" else reach_x
+        frame = frame.with_room(left=left, top=reach_y, right=right, bottom=reach_y)
+        ring = ring_pixels(self.tiles, self.width, self.footprint, self.dash)
+        ring = ring[:, reach_x - left:reach_x + right]
         x, y = frame.anchor
-        around_anchor = (slice(y - reach_y, y + reach_y), slice(x - reach_x, x + reach_x))
+        around_anchor = (slice(y - reach_y, y + reach_y), slice(x - left, x + right))
         image, mask = frame.image.copy(), frame.mask.copy()
         image[around_anchor][ring] = shadow_colour(self.darkness)
         mask[around_anchor][ring] = MASK_SHADOW

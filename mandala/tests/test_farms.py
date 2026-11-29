@@ -4,8 +4,8 @@ import unittest
 import numpy as np
 
 from helpers import grown, is_colour
-from mandala.farms import (TOWN_CENTER, FarmOutlines, farm_reach, line_margin,
-                           outline_pixels)
+from mandala.farms import (FOLWARK, LAYOUTS, MILL, TOWN_CENTER, FarmOutlines, farm_reach,
+                           line_margin, outline_pixels)
 from mandala.frame import (MAGENTA, MASK_EMPTY, MASK_NORMAL, MASK_OUTLINE, MASK_PLAYER,
                            MASK_SHADOW, Frame)
 
@@ -119,6 +119,53 @@ class TownCenterTests(unittest.TestCase):
     def test_the_lines_reach_four_and_a_half_tiles_and_half_a_line_from_the_anchor(self):
         self.assertEqual(FarmOutlines().reach(), (864 + 3, 432 + 3, 864 + 3, 432 + 3))
         self.assertEqual(FarmOutlines(width=12).reach(), (870, 438, 870, 438))
+
+
+class OtherBuildingsTests(unittest.TestCase):
+    """The farms around a mill (2 x 2 tiles) and a folwark (3 x 3), as the old tool placed them."""
+
+    def tiles(self, farm):
+        se, sw = farm
+        return {(se - 1.5 + i, sw - 1.5 + j) for i in range(3) for j in range(3)}
+
+    def building(self, size):
+        return {(-size / 2 + i, -size / 2 + j) for i in range(size) for j in range(size)}
+
+    def test_eight_farms_without_overlap_and_alike_from_all_four_sides(self):
+        for name, layout, size in (("mill", MILL, 2), ("folwark", FOLWARK, 3)):
+            with self.subTest(building=name):
+                self.assertEqual(len(layout), 8)
+                covered = self.building(size)
+                for farm in layout:
+                    tiles = self.tiles(farm)
+                    self.assertFalse(tiles & covered, farm)
+                    covered |= tiles
+                self.assertEqual(len(covered), size * size + 8 * 9)
+                self.assertEqual({(-sw, se) for se, sw in layout}, set(layout))     # a quarter turn
+
+    def test_four_farms_lie_against_the_mill_and_four_beyond_them(self):
+        against = [farm for farm in MILL if max(abs(farm[0]), abs(farm[1])) == 2.5]
+        self.assertEqual(len(against), 4)
+        self.assertEqual(sorted(MILL)[0], (-3.5, 2.5))
+
+    def test_the_folwark_is_the_middle_of_a_square_of_nine(self):
+        self.assertEqual(set(FOLWARK), {(se, sw) for se in (-3, 0, 3) for sw in (-3, 0, 3)}
+                         - {(0, 0)})
+
+    def test_all_layouts_need_the_same_room(self):
+        for name, layout in LAYOUTS.items():
+            self.assertEqual(FarmOutlines(farms=layout).reach(), (867, 435, 867, 435), name)
+        self.assertEqual(set(LAYOUTS), {"town-center", "mill", "folwark"})
+        self.assertIs(LAYOUTS["town-center"], TOWN_CENTER)
+
+    def test_the_old_tool_s_offsets(self):
+        # in pixels from the anchor, as mandala2_farms_mill.py and _folwark.py have them
+        self.assertEqual(sorted(FarmOutlines(farms=MILL).middles()),
+                         sorted([(192, 144), (576, 48), (288, -96), (96, -288), (-192, -144),
+                                 (-576, -48), (-288, 96), (-96, 288)]))
+        self.assertEqual(sorted(FarmOutlines(farms=FOLWARK).middles()),
+                         sorted([(288, 144), (576, 0), (288, -144), (0, -288), (-288, -144),
+                                 (-576, 0), (-288, 144), (0, 288)]))
 
 
 class FarmOutlinesTests(unittest.TestCase):

@@ -36,7 +36,7 @@ NAME = "b_dark_town_center_age1_main_x2"
 ORG = DATA / f"{NAME}-astra" / f"{NAME}.slx"
 OLD = DATA / f"{NAME}-farms" / f"{NAME}.slx"
 FINAL = DATA / f"{NAME}-astra2"
-FINAL_SLD = FINAL / "b_dark_town_center_age1_x2.sld"
+FINAL_SLD = FINAL / "b_dark_town_center_age1_main_x2.sld"
 
 try:
     smxconv = sld._smxconv()
