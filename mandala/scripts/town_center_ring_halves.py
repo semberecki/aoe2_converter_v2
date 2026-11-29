@@ -7,8 +7,15 @@ can be cut in two, each half in a sprite of its own:
 
     main    the building and its farms, as scripts\town_center_farms.py makes them
     front   the left halves of the rings, and nothing else
-    back    the right halves of the rings, and nothing else
-    center  nothing at all: the game's own center part (its pillars) is not wanted
+    center  the right halves of the rings, and nothing else
+    back    nothing at all
+
+The game decides part by part whether to draw it, by where the part stands and
+not by how large its picture is: "front" stays on screen longest when the town
+center scrolls out at the top, "center" nearly as long, "back" leaves first.
+(Tried in the game: whichever half was in "front" stayed longer than the one
+in "back"; with "front" and "center" the two go together. A larger frame or
+shadow of "main" changes nothing.)
 
 (Tried in the game with the 18 tile ring: its halves meet. The left halves
 cannot go into "main": with the farms, which reach 867 pixels to the right,
@@ -39,13 +46,13 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
 SOURCE = PROJECT.parent / "input_data" / "tc-dark"
-OUTPUT = PROJECT.parent / "output" / "tc-dark-ranges-split"
+OUTPUT = PROJECT.parent / "output" / "tc-dark-versions" / "7_tc-dark-ranges-split-front-center"
 
 MAIN = "b_dark_town_center_age1_main_x2-astra2/b_dark_town_center_age1_main_x2.sld"
 MAIN_NAME = "b_dark_town_center_age1_main_x2"
 LEFT_NAME = "b_dark_town_center_age1_front_x2"      # gets the left halves of the rings
-RIGHT_NAME = "b_dark_town_center_age1_back_x2"      # gets the right halves
-EMPTY_NAMES = ["b_dark_town_center_age1_center_x2"]  # parts of the game's that are to show nothing
+RIGHT_NAME = "b_dark_town_center_age1_center_x2"    # gets the right halves
+EMPTY_NAMES = ["b_dark_town_center_age1_back_x2"]   # parts of the game's that are to show nothing
 
 RINGS = [18, 22, 28]    # how far from the middle of the town center each ring lies, in tiles
 DASHED = {28: 0.06}     # rings drawn as a broken line: the length of a piece, and of a

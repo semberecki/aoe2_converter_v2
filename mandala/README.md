@@ -2,8 +2,8 @@
 
 Sprite tools for Age of Empires II DE mods. A clean rewrite of the old mandala
 project, one feature at a time. So far: the **range ring** (mangonel), the
-**farm outlines** (town center), **icons** above units (monks, boar, rhino,
-elephant) and **another number of frames** for an animation (heroes shown for
+**farm outlines** (town center), **icons** above units (monks and most
+animals) and **another number of frames** for an animation (heroes shown for
 the Mameluke).
 
 Every tool is a step in the same pipeline:
@@ -148,7 +148,7 @@ and grows the frame so they fit. From the town center's SLD to an SLD with the
 farms:
 
 ```powershell
-.venv\Scripts\python.exe -m mandala farms ..\input_data\tc-dark\b_dark_town_center_age1_main_x2-astra2\b_dark_town_center_age1_main_x2.sld -o ..\output\tc-dark --sld
+.venv\Scripts\python.exe -m mandala farms ..\input_data\tc-dark\b_dark_town_center_age1_main_x2-astra2\b_dark_town_center_age1_main_x2.sld -o ..\output\tc-dark-versions\1_tc-dark --sld
 ```
 
 `SOURCE`, `-o`, `--sld`, `--bmp` and `--overwrite` are those of the range ring.
@@ -250,7 +250,7 @@ too:
 ```
 
 The operations are applied one after the other to the same frame - the farms,
-then each ring - and the result goes to `output/tc-dark-ranges`. The frame
+then each ring - and the result goes to `output/tc-dark-versions/2_tc-dark-ranges`. The frame
 becomes as large as the widest ring, 7612 x 3810 pixels with the anchor at
 3807,1905; the SLD made from it is 315 KB. The building still comes back
 exactly:
@@ -310,26 +310,55 @@ the other 164331 hold pixels that are new or changed and were packed anew (pictu
 ### As a Python script
 
 `scripts/unit_icons.py` runs whole groups of the game's SLD files, each with
-its icon. The icons are in `icons/`; sizes and places are the old tool's:
+its icon. The icons are in `icons/`. The first five groups have the old tool's
+sizes and places:
 
-| Who                                   | Animations                    | Icon (`icons/`)                              | Drawn at  | Top edge above the anchor |
+| Group (name in the script)            | Animations                    | Icon (`icons/`)                              | Drawn at  | Top edge above the anchor |
 |---------------------------------------|-------------------------------|----------------------------------------------|-----------|-----|
-| monks, priests, priestess, warrior priest (`input_data/priests`) | idle, attack, walk, task | `folded-hands.256x247_blue.png`   | 62 x 60   | 182 |
-| the same, carrying a relic            | carryidle, carrywalk          | `0001_no_alpha3_cropped_borderize_alpha255.png` | 120 x 120 | 250 |
-| boar (`input_data/animals`)           | idle, attack, run, walk       | `5896_floink_contour2_0.png`                 | 84 x 84   | 182 |
-| rhino                                 | idle, attack, run, walk       | `rhinoceros.256x168_contour1.png`            | 76 x 50   | 182 |
-| elephant                              | idle, attack, run, walk       | `elephant.256x178_contour1.png`              | 80 x 56   | 182 |
+| monks, priests, priestess, warrior priest (`monks`, `input_data/priests`) | idle, attack, walk, task | `folded-hands.256x247_blue.png`   | 62 x 60   | 182 |
+| the same, carrying a relic (`relics`) | carryidle, carrywalk          | `0001_no_alpha3_cropped_borderize_alpha255.png` | 120 x 120 | 250 |
+| boar (`boar`, `input_data/animals`)   | idle, attack, run, walk       | `5896_floink_contour2_0.png`                 | 84 x 84   | 182 |
+| rhino (`rhino`)                       | idle, attack, run, walk       | `rhinoceros.256x168_contour1.png`            | 76 x 50   | 182 |
+| elephant (`elephant`)                 | idle, attack, run, walk       | `elephant.256x178_contour1.png`              | 80 x 56   | 182 |
 
-Dying and dead units get no icon. The results go to `output/priests` and
-`output/animals`, named as the game's files:
+The other animals get one icon for each kind, placed just above each of them:
+
+| Group (name in the script)            | Animals                       | Icon (`icons/`)            | Drawn at |
+|---------------------------------------|-------------------------------|----------------------------|----------|
+| javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina.png` | 69 x 42  |
+| tapir and walrus (`tapir-walrus`)     | tapir, walrus                 | the boar's                 | 84 x 84  |
+| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer.png` | 52 x 69 |
+| foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox.png`        | 51 x 48  |
+| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara, the four cows, water buffalo | `herdables-sheep.png` | 69 x 45 |
+| predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | 70 x 61 |
+
+Their icons are 256 x 256 pictures, drawn at 72 x 72, all at the same scale,
+so they keep the sizes they have against each other; "drawn at" is what of
+them is not see-through. Such an icon (`Above(...)` in the script) is placed
+16 pixels (`GAP`) above the animal: above the height it stands to in its idle,
+walk and run animations, in nine frames of ten. A deer's icon is therefore
+higher than a fox's, and an animal's icon is in the same place in all its
+animations. Rearing up to attack, a bear, tiger, lynx or wolf reaches into its
+icon on some frames (a bear on 67 of 721); the icon is drawn over it.
+
+Not yet: the chickens (hunted and herded), the hares, the pheasant, the
+peacock, the elk, the pasture ibex. Dying and dead animals and units get no
+icon, nor does the water snake under water. The results go to
+`output/priests` and `output/animals`, named as the game's files:
 
 ```powershell
 .venv\Scripts\python.exe scripts\unit_icons.py
 ```
 
-Groups, icons, widths and places are settings at the top of the file. For
-another unit, add a line to `GROUPS`; for another icon, put its PNG into
-`icons/`.
+Names of groups after it run only those (`scripts\unit_icons.py foxes
+herdables`). Groups, icons, widths, places and `GAP` are settings at the top of
+the file. For another unit, add a line to `GROUPS`; for another icon, put its
+PNG into `icons/`.
+
+`scripts/animal_previews.py` then draws a picture of every animal from eight
+directions into `output/animal_previews`: those with an icon from the SLD files
+that were written, together with the icon (`with_icons/<group>/`), the others
+from the game's files (`hunt/`, `herd/`).
 
 How this differs from the old tool (`boar.py`), on purpose:
 
@@ -356,9 +385,10 @@ tenth of the icon covers it on an average frame. That is the old tool's place
 for it; a larger `top` for `ELEPHANT` in the script lifts it clear. The monks'
 hands touch the raised staff on a few frames of their attack, by a few pixels.
 
-All 108 animations (82,901 frames) take 2.3 minutes on super with 32
-processes. Their SLD files are 662 MB together; the SLX projects beside them
-are 332,000 small files, 3.7 GB.
+The monks, boar, rhino and elephant, 108 animations (82,901 frames), take 2.3
+minutes on super with 32 processes; the other animals, 157 animations (117,252
+frames), 2.7 minutes. All animals' SLD files are 710 MB together, the SLX
+projects beside them 513,000 small files, 5.7 GB.
 
 ## Another number of frames
 
@@ -593,7 +623,8 @@ scripts/
   town_center_farms.py    the dark age town center with the outlines of its farms
   buildings_farms.py      the game's other town centers, mills and folwarks with farms
   town_center_ranges.py   the same with three range rings around it
-  unit_icons.py           monks, boar, rhino and elephant with an icon above them
+  unit_icons.py           monks and animals with an icon above them
+  animal_previews.py      a picture of every animal from eight directions, with its icon
 icons/            the icons' PNG files
 tests/
 ```

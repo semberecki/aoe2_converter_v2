@@ -29,7 +29,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
 SOURCE = PROJECT.parent / "input_data" / "tc-dark"      # where the town centers lie
-OUTPUT = PROJECT.parent / "output" / "tc-dark"
+OUTPUT = PROJECT.parent / "output" / "tc-dark-versions" / "1_tc-dark"
 
 TOWN_CENTERS = [
     # (an .sld file in SOURCE, or a folder there that holds an SLX project,
