@@ -237,6 +237,21 @@ mill. The results go to `output/<folder>`, named as the game's files:
 .venv\Scripts\python.exe scripts\buildings_farms.py
 ```
 
+The mill's foundation gets the farms too, with Anne HK's sign as on the other
+foundations (see "Labels from an old mod" below): `scripts/mill_foundation.py`
+lays her sign (from her SMX in `input_data/foundations/old/anne_orgs`) onto
+the game's `b_misc_foundation_mill_x2.sld`, then draws the mill's farms. The
+result goes beside the mills, `output/mill/b_misc_foundation_mill_x2.sld`, with
+`output/mill/foundation_differences.png`: the old mod's foundation | the new |
+where they differ (`collect` copies the old one into `input_data/mill/old`).
+Its farm lines are pixel for pixel those around the mills; the old tool's lie
+a few pixels off and are doubled in places, as around the old mills.
+
+```powershell
+.venv\Scripts\python.exe scripts\mill_foundation.py collect
+.venv\Scripts\python.exe scripts\mill_foundation.py
+```
+
 ### With range rings
 
 `scripts/town_center_ranges.py` draws the farms and, around them, three range
@@ -1097,6 +1112,7 @@ scripts/
   check_unit_conversions.py  the results against the game's files and the earlier mods
   town_center_farms.py    the dark age town center with the outlines of its farms
   buildings_farms.py      the game's other town centers, mills and folwarks with farms
+  mill_foundation.py      the mill's foundation with Anne HK's sign and the farms
   town_center_ranges.py   the same with three range rings around it
   unit_icons.py           monks and animals with an icon above them
   stand_in_animals.py     the reindeer for the deer, Alfred the alpaca for the llama, with icons
