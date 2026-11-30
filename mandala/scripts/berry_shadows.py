@@ -44,12 +44,9 @@ STAGES = [
     "_66",              # two thirds left
     "_33",              # one third left
 ]
-# Kinds drawn with another kind's pictures. The old mod gave the papaya and the
-# pineapple the berry bush's; leave this empty for the game's own pictures.
-PICTURES_OF = {
-    "papaya": "bush",
-    "pineapple": "bush",
-}
+# Kinds drawn with another kind's pictures, e.g. {"papaya": "bush"}. The old mod
+# gave the papaya and the pineapple the berry bush's; now each has its own.
+PICTURES_OF = {}
 
 FACTOR = 0.5            # how large the bushes are drawn: 0.5 = half their size, as
                         # the old mod; 1 leaves them as large as the game's

@@ -528,8 +528,9 @@ again: every bush at half its size (`Scale(0.5)`) on a tile in shadow (210, 0,
 210), darkness 45 - the 50 and the 210 of the mod's name. All three stages
 (full, `_66`, `_33`) of the berry bush, the fruit bush, the papaya and the
 pineapple, from the game's own SLD files to `output/berries`, named as the
-game's files. As in the old mod, the papaya and the pineapple get the berry
-bush's pictures (`PICTURES_OF`; empty it for the game's own):
+game's files. The old mod gave the papaya and the pineapple copies of its berry
+bush; here each is made from its own pictures, the same way. `PICTURES_OF`
+draws a kind with another's pictures again (`{"papaya": "bush"}`):
 
 ```powershell
 .venv\Scripts\python.exe scripts\berry_shadows.py
@@ -538,7 +539,8 @@ bush's pictures (`PICTURES_OF`; empty it for the game's own):
 The twelve files take 3 seconds. Against the old mod, frame by frame: the
 bush's outline around the anchor is the same within a pixel, 95 to 99 % of its
 pixels are the same ones, and every pixel of the tile around it is in shadow.
-How it differs from the old tool:
+The papaya and the pineapple come out at 0.48 to 0.51 of the game's size on
+every side, on the same tile. How it differs from the old tool:
 
 * The old bushes were scaled together with the magenta background, which left
   a pink rim on their leaves; `Scale` leaves none.
