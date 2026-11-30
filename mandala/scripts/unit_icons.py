@@ -136,6 +136,8 @@ GROUPS = [
     Group("monks", "priests", r"u_\w+_(idle|attack|walk|task)[AB]?_x2", HANDS),
     # ... and with one
     Group("relics", "priests", r"u_\w+_carry(idle|walk)[AB]?_x2", SUN),
+    # the older (2022) carry animations of the western monk, who rides a relic cart
+    Group("priests-carry", "priests_carry", r"u_\w+_carry(idle|walk)[AB]?_x2", SUN),
     # big hunt
     Group("boar", "animals", r"a_hunt_boar_(idle|attack|run|walk)[AB]_x2", BOAR),
     Group("rhino", "animals", r"a_hunt_rhino_(idle|attack|run|walk)[AB]_x2", RHINO),
