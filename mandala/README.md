@@ -504,6 +504,53 @@ Width and height come out 0.750 of the original, the area 0.563, and the
 cart's middle within a pixel of 0.75 of its old place. The 2,785 frames take
 a minute on the PC; the SLD files are 28 MB together (47 MB before).
 
+## Berry bushes on a dark tile
+
+`TileShadow(size=1, darkness=45)` (`mandala/tile_shadow.py`) lays a shadow
+over the tiles around the anchor, and grows the frame so they fit. With a
+berry bush made smaller first, the bush stands out against the grass and the
+tile it blocks can be seen at a glance:
+
+```python
+run("n_forage_bush_x2.sld", "out", [Scale(0.5), TileShadow()], to_sld=True, log=print)
+```
+
+* **The tiles** are a diamond around the anchor, `size` tiles along each side
+  - the anchor on the corner where the four middle pixels meet, as a farm's
+  middle. A pixel belongs to it when its centre lies inside or on the edge:
+  one tile is 96 rows, 2 pixels wide at the top and bottom, 190 in the middle.
+* **On the ground only**: where the data mask says there is nothing, and
+  through shadows, where the darker of the two stays. The bush itself is never
+  drawn over.
+
+`scripts/berry_shadows.py` makes the old mod "[sempire] berries dark 50 210"
+again: every bush at half its size (`Scale(0.5)`) on a tile in shadow (210, 0,
+210), darkness 45 - the 50 and the 210 of the mod's name. All three stages
+(full, `_66`, `_33`) of the berry bush, the fruit bush, the papaya and the
+pineapple, from the game's own SLD files to `output/berries`, named as the
+game's files. As in the old mod, the papaya and the pineapple get the berry
+bush's pictures (`PICTURES_OF`; empty it for the game's own):
+
+```powershell
+.venv\Scripts\python.exe scripts\berry_shadows.py
+```
+
+The twelve files take 3 seconds. Against the old mod, frame by frame: the
+bush's outline around the anchor is the same within a pixel, 95 to 99 % of its
+pixels are the same ones, and every pixel of the tile around it is in shadow.
+How it differs from the old tool:
+
+* The old bushes were scaled together with the magenta background, which left
+  a pink rim on their leaves; `Scale` leaves none.
+* The old tool told shadow from the picture's colour (red and blue above 166)
+  and set it all to darkness 45 - also the bush's own shadow where it was a
+  little darker than that, up to 88. Here the darker of the two stays.
+* The old diamond missed about 55 pixels along its edges.
+* In the SLD, the shadow comes out a few levels off (at most 11 of 255) in
+  some 4 x 4 blocks where the tile meets the bush's soft shadow: an SLD block
+  holds two shadow levels and steps between them. 99.7 % of the visible
+  pixels are exact. The bush is packed anew, as every scaled frame is.
+
 ## Player ring
 
 Draws a small ring on the ground around the unit, in the colour of the player
@@ -793,6 +840,7 @@ mandala/
   icon.py         an icon above a unit: reading and scaling it, the operation
   scale.py        a unit drawn larger or smaller around its anchor
   player_ring.py  a ring in the player's colour behind a unit, the operation
+  tile_shadow.py  a shadow over the tiles an object stands on, the operation
   retime.py       another number of frames: the lists of frames, the step
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
   workers.py      sharing the frames out between several processes
@@ -810,6 +858,7 @@ scripts/
   animal_previews.py      a picture of every animal from eight directions, with its icon
   chicken_rings.py        the herded chickens with a ring in their owner's colour
   mule_cart_smaller.py    the mule cart at 0.75 of its size
+  berry_shadows.py        the berry bushes at half their size on a dark tile
   panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
 icons/            the icons' PNG files
 tests/
