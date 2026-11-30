@@ -41,7 +41,7 @@ Where an icon goes:
 * ``Above(picture, width, like="a_hunt_zebra")`` - the same, but every animal
   of the group gets the height of that one, so all their icons are at one
   height;
-* ``Above(picture, width, middle=middle(BOAR))`` - the middle of what it draws
+* ``Above(picture, width, middle=middle(RHINO))`` - the middle of what it draws
   as high as the middle of another icon: level with it, although one is
   flatter than the other.
 """
@@ -113,8 +113,8 @@ SUN = Icon(ICONS / "0001_no_alpha3_cropped_borderize_alpha255.png", width=None, 
 BOAR = Icon(ICONS / "5896_floink_contour2_0.png", width=84, top=182)                    # 84 x 84
 RHINO = Icon(ICONS / "rhinoceros.256x168_contour1.png", width=76, top=182)              # 76 x 50
 ELEPHANT = Icon(ICONS / "elephant.256x178_contour1.png", width=80, top=182)             # 80 x 56
-# level with the boar's icon, and as wide as it draws (80 x 48 drawn)
-JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=middle(BOAR))
+# level with the rhino's icon, and as wide as the boar's draws (80 x 48 drawn)
+JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=middle(RHINO))
 # all small hunt at the zebra's height; the hunted chickens, hares, peacock and pheasant too
 DEER = Above(ICONS / "small-hunt-deer-outline.png", width=72, like="a_hunt_zebra")
 CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=72, like="a_hunt_zebra")

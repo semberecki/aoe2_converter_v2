@@ -325,7 +325,7 @@ The other animals get one icon for each kind:
 
 | Group (name in the script)            | Animals                       | Icon (`icons/`)            | Where |
 |---------------------------------------|-------------------------------|----------------------------|-------|
-| javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-outline.png`, drawn at 84 x 84 | level with the boar's icon |
+| javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-outline.png`, drawn at 84 x 84 | level with the rhino's icon |
 | tapir, walrus, elk (`tapir-walrus-elk`) | tapir, walrus, elk          | the boar's, 84 x 84        | as above the boar: top edge 182 |
 | small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png` | all at the zebra's height |
 | hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png` | at the zebra's height too |
@@ -347,10 +347,11 @@ crocodile's, and an animal's icon is in the same place in all its
 animations. A group can instead take one animal's height for all
 (`like="a_hunt_zebra"`: small hunt and the unlurable hunt at the zebra's, 106
 pixels; `like="a_herd_llama_white"`: the herdables at the llama's, 95), or
-put its icon level with another icon (`middle=middle(BOAR)`: the middle of
-what the javelina's icon draws as high as the middle of the boar's icon, 141
-pixels above the anchor; the javelina's is much flatter, so lining up their
-lowest pixels left it looking too low).
+put its icon level with another icon (`middle=middle(RHINO)`: the middle of
+what the javelina's icon draws as high as the middle of the rhino's icon, 157
+pixels above the anchor, its drawing from 181 down to 133; lining up icons of
+different shapes by their middles, not their lowest pixels, keeps a flat one
+from looking too low).
 
 The javelina and the deer have the same red outline as the sheep now, about 5
 pixels of the 256 wide; the deer was drawn 1 % smaller to make room for it,
