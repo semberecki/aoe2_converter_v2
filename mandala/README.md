@@ -795,7 +795,7 @@ scripts/
   stand_in_animals.py     the reindeer for the deer, Alfred the alpaca for the llama, with icons
   animal_previews.py      a picture of every animal from eight directions, with its icon
   chicken_rings.py        the herded chickens with a ring in their owner's colour
-  panel_transparency.py   the interface panels see-through like input_data/panels/afri, to output/panels (PNG -> PNG)
+  panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
 icons/            the icons' PNG files
 tests/
 ```
