@@ -27,7 +27,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 # ---------------------------------------------------------------- settings
 SOURCE = (PROJECT.parent / "input_data" / "animals_special"
           / "96732_[DressToImpress] Golden Sheep" / "resources" / "_common" / "drs" / "graphics")
-OUTPUT = PROJECT.parent / "output" / "animals2"
+OUTPUT = PROJECT.parent / "output" / "animals2" / "golden_sheep"
 ANIMATIONS = ["a_herd_sheep_idleA_x2", "a_herd_sheep_idleB_x2", "a_herd_sheep_walkA_x2"]
 ICON = unit_icons.SHEEP         # placed like every herdable: at the white llama's height
 OVERWRITE = True
