@@ -39,8 +39,9 @@ Where an icon goes:
 * ``Above(picture, width, like="a_hunt_zebra")`` - the same, but every animal
   of the group gets the height of that one, so all their icons are at one
   height;
-* ``Above(picture, width, bottom=lowest(BOAR))`` - its lowest pixel as high
-  as the lowest pixel of another icon: level with it.
+* ``Above(picture, width, middle=middle(BOAR))`` - the middle of what it draws
+  as high as the middle of another icon: level with it, although one is
+  flatter than the other.
 """
 import math
 import re
@@ -70,7 +71,7 @@ class Above:
     picture: Path
     width: Optional[int] = None
     like: Optional[str] = None      # every animal gets this animal's height
-    bottom: Optional[int] = None    # or: its lowest pixel this many pixels above the anchor
+    middle: Optional[float] = None  # or: its drawn middle this many pixels above the anchor
 
 
 @dataclass(frozen=True)
@@ -82,15 +83,16 @@ class Group:
     before: Tuple = ()              # operations done to every frame before the icon is drawn
 
 
-def rows_down(picture, width):
-    """How many rows an icon reaches down from its top edge to its lowest drawn pixel."""
-    drawn = Icon(picture, width).pixels()
-    return int(np.nonzero(drawn.solid.any(axis=1))[0][-1]) + 1
+def drawn_rows(picture, width):
+    """From an icon's top edge: how many rows down its drawing starts, and how many down it ends."""
+    rows = np.nonzero(Icon(picture, width).pixels().solid.any(axis=1))[0]
+    return int(rows[0]), int(rows[-1]) + 1
 
 
-def lowest(icon):
-    """Where an Icon's lowest drawn pixel is: so many pixels above the anchor (see Above.bottom)."""
-    return icon.top - rows_down(icon.picture, icon.width)
+def middle(icon):
+    """How high above the anchor the middle of what an Icon draws is (see Above.middle)."""
+    start, end = drawn_rows(icon.picture, icon.width)
+    return icon.top - (start + end) / 2
 
 
 GAP = 16                # pixels between an Above icon and the animal below it
@@ -106,7 +108,7 @@ BOAR = Icon(ICONS / "5896_floink_contour2_0.png", width=84, top=182)            
 RHINO = Icon(ICONS / "rhinoceros.256x168_contour1.png", width=76, top=182)              # 76 x 50
 ELEPHANT = Icon(ICONS / "elephant.256x178_contour1.png", width=80, top=182)             # 80 x 56
 # level with the boar's icon
-JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=72, bottom=lowest(BOAR))
+JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=72, middle=middle(BOAR))
 # all small hunt at the zebra's height; the hunted chickens, hares, peacock and pheasant too
 DEER = Above(ICONS / "small-hunt-deer-outline.png", width=72, like="a_hunt_zebra")
 CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=72, like="a_hunt_zebra")
@@ -195,9 +197,11 @@ def standing_heights(paths, processes):
 
 
 def placed(icon, tall=None):
-    """An Above icon as an Icon: above an animal ``tall`` high, or at its fixed ``bottom``."""
-    bottom = icon.bottom if icon.bottom is not None else tall + GAP
-    return Icon(icon.picture, icon.width, top=bottom + rows_down(icon.picture, icon.width))
+    """An Above icon as an Icon: above an animal ``tall`` high, or with its middle at ``middle``."""
+    start, end = drawn_rows(icon.picture, icon.width)
+    if icon.middle is not None:
+        return Icon(icon.picture, icon.width, top=round(icon.middle + (start + end) / 2))
+    return Icon(icon.picture, icon.width, top=tall + GAP + end)
 
 
 @dataclass(frozen=True)
@@ -213,7 +217,7 @@ def plan(groups):
     # the animals whose height is needed: their own, or the one they are placed like
     measure = set()
     for group, source in chosen:
-        if isinstance(group.icon, Above) and group.icon.bottom is None:
+        if isinstance(group.icon, Above) and group.icon.middle is None:
             who = group.icon.like or animal(source)
             measure.update(sources(group.folder, re.escape(who) + r"_(idle|walk|run)[A-Z]?_x2"))
     heights = standing_heights(measure, WORKERS or workers.usual())
@@ -221,7 +225,7 @@ def plan(groups):
     for group, source in chosen:
         icon = group.icon
         if isinstance(icon, Above):
-            if icon.bottom is None:
+            if icon.middle is None:
                 who = icon.like or animal(source)
                 if who not in heights:
                     raise ValueError(f"{source.name}: no idle, walk or run animation of {who} "

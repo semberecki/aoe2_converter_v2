@@ -343,9 +343,10 @@ crocodile's, and an animal's icon is in the same place in all its
 animations. A group can instead take one animal's height for all
 (`like="a_hunt_zebra"`: small hunt and the unlurable hunt at the zebra's, 106
 pixels; `like="a_herd_llama_white"`: the herdables at the llama's, 95), or
-put its icon level with another icon (`bottom=lowest(BOAR)`: the javelina's
-lowest pixel as high as that of the boar's icon, 105 pixels above the
-anchor).
+put its icon level with another icon (`middle=middle(BOAR)`: the middle of
+what the javelina's icon draws as high as the middle of the boar's icon, 141
+pixels above the anchor; the javelina's is much flatter, so lining up their
+lowest pixels left it looking too low).
 
 The javelina and the deer have the same red outline as the sheep now, about 5
 pixels of the 256 wide; the deer was drawn 1 % smaller to make room for it,
