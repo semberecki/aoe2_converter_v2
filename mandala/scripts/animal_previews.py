@@ -113,18 +113,19 @@ def standing(paths):
 
 def main():
     jobs, with_icon = [], set()
-    for name, folder, pattern, icon in unit_icons.GROUPS:
-        if folder != "animals":
+    for group in unit_icons.GROUPS:
+        if group.folder != "animals" or group.icon is None:
             continue
-        shown = standing(unit_icons.sources(folder, pattern))
+        shown = standing(unit_icons.sources(group.folder, group.pattern))
         for animal, source in shown.items():
             result = WITH_ICONS / source.name
             if result.is_file():
-                jobs.append((result, OUTPUT / "with_icons" / name / f"{animal}.png"))
+                jobs.append((result, OUTPUT / "with_icons" / group.name / f"{animal}.png"))
                 with_icon.add(animal)
         if shown:
-            (OUTPUT / "with_icons" / name).mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(icon.picture, OUTPUT / "with_icons" / name / Path(icon.picture).name)
+            picture = Path(group.icon.picture)
+            (OUTPUT / "with_icons" / group.name).mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(picture, OUTPUT / "with_icons" / group.name / picture.name)
     for folder, start in GROUPS:
         shown = standing(SOURCE.glob(f"{start}*.sld"))
         jobs += [(path, OUTPUT / folder / f"{animal}.png") for animal, path in sorted(shown.items())

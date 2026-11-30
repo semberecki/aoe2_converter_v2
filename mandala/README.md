@@ -321,24 +321,45 @@ sizes and places:
 | rhino (`rhino`)                       | idle, attack, run, walk       | `rhinoceros.256x168_contour1.png`            | 76 x 50   | 182 |
 | elephant (`elephant`)                 | idle, attack, run, walk       | `elephant.256x178_contour1.png`              | 80 x 56   | 182 |
 
-The other animals get one icon for each kind, placed just above each of them:
+The other animals get one icon for each kind:
 
-| Group (name in the script)            | Animals                       | Icon (`icons/`)            | Drawn at |
-|---------------------------------------|-------------------------------|----------------------------|----------|
-| javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina.png` | 69 x 42  |
-| tapir and walrus (`tapir-walrus`)     | tapir, walrus                 | the boar's                 | 84 x 84  |
-| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer.png` | 52 x 69 |
-| foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png` | 51 x 48  |
-| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara, the four cows, water buffalo | `herdables-sheep.png` | 69 x 45 |
-| predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | 70 x 61 |
+| Group (name in the script)            | Animals                       | Icon (`icons/`)            | Where |
+|---------------------------------------|-------------------------------|----------------------------|-------|
+| javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-outline.png` | level with the boar's icon |
+| tapir, walrus, elk (`tapir-walrus-elk`) | tapir, walrus, elk          | the boar's, 84 x 84        | as above the boar: top edge 182 |
+| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png` | all at the zebra's height |
+| hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png` | at the zebra's height too |
+| foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png` | above each fox |
+| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara, the four cows, water buffalo | `herdables-sheep-white.png` | all at the llama's height |
+| predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | above each animal |
 
 Their icons are 256 x 256 pictures, drawn at 72 x 72, all at the same scale,
-so they keep the sizes they have against each other; "drawn at" is what of
-them is not see-through. Such an icon (`Above(...)` in the script) is placed
-16 pixels (`GAP`) above the animal: above the height it stands to in its idle,
-walk and run animations, in nine frames of ten. A deer's icon is therefore
-higher than a fox's, and an animal's icon is in the same place in all its
-animations. The foxes' icon is `gold-hunt-fox.png` made golden, since a fox
+so they keep the sizes they have against each other. Such an icon
+(`Above(...)` in the script) is placed with its lowest pixel 16 pixels
+(`GAP`) above an animal's height: the height it stands to in its idle, walk
+and run animations, in nine frames of ten. For the foxes and the predators
+that is each animal's own height, so a lion's icon is higher than a
+crocodile's, and an animal's icon is in the same place in all its
+animations. A group can instead take one animal's height for all
+(`like="a_hunt_zebra"`: small hunt and the unlurable hunt at the zebra's, 106
+pixels; `like="a_herd_llama_white"`: the herdables at the llama's, 95), or
+put its icon level with another icon (`bottom=lowest(BOAR)`: the javelina's
+lowest pixel as high as that of the boar's icon, 105 pixels above the
+anchor).
+
+The javelina and the deer have the same red outline as the sheep now, about 5
+pixels of the 256 wide; the deer was drawn 1 % smaller to make room for it,
+and some narrow gaps (between its antlers and ears) are filled red. The sheep's wool is white instead of cream,
+with a faint grey shade along its lower outline so that it still reads as
+wool. The originals (`medium-hunt-javelina.png`, `small-hunt-deer.png`,
+`herdables-sheep.png`) are still in `icons/`.
+
+The wild chickens, hares, peacock and pheasant are drawn half again as large
+(`Scale(1.5)`, in `before` of their groups) - all their animations, dying and
+dead too (`unlurable-dying`, without an icon), so that they do not shrink when
+they are killed. See [Larger units](#larger-units).
+
+The foxes' icon is `gold-hunt-fox.png` made golden, since a fox
 gives gold: its orange fur turned to a metallic gold, light at the top and
 deep below, its white cheeks cream and its red outline dark gold; the orange
 original is still in `icons/`.
@@ -346,9 +367,19 @@ original is still in `icons/`.
 Rearing up to attack, a bear, tiger, lynx or wolf reaches into its icon on
 some frames (a bear on 67 of 721); the icon is drawn over it.
 
-Not yet: the chickens (hunted and herded), the hares, the pheasant, the
-peacock, the elk, the pasture ibex. Dying and dead animals and units get no
-icon, nor does the water snake under water. The results go to
+Where the icons come close:
+
+* The elk is taller than the boar, and the boar's icon at the boar's place
+  lies on its antlers in more than half its frames (541 of 961 standing). The
+  tapir and the walrus touch it only rearing up to attack, on a few frames.
+* The herdables all have the llama's height, but the water buffalo's horns
+  reach 100 pixels: 8 pixels below the icon at the most, never touching it.
+  The small herdables (pig, turkey, sheep, capybara) have their icon about an
+  icon's height above them.
+
+Not yet: the herded chickens (they have a [player ring](#player-ring)) and
+the pasture ibex. Dying and dead animals and units get no icon, nor does the
+water snake under water. The results go to
 `output/priests` and `output/animals`, named as the game's files:
 
 ```powershell
@@ -392,8 +423,28 @@ hands touch the raised staff on a few frames of their attack, by a few pixels.
 
 The monks, boar, rhino and elephant, 108 animations (82,901 frames), take 2.3
 minutes on super with 32 processes; the other animals, 157 animations (117,252
-frames), 2.7 minutes. All animals' SLD files are 710 MB together, the SLX
-projects beside them 513,000 small files, 5.7 GB.
+frames), 2.7 minutes. Redoing big hunt (17 animations), small and unlurable
+hunt (82) and the herdables (31) at the same time took 21, 79 and 44 seconds.
+
+### Larger units
+
+`Scale(factor)` (`mandala/scale.py`) is an operation of its own: it draws a
+unit `factor` times as large around its anchor, so the unit stands where it
+stood. Picture, player colour and shadow are scaled together:
+
+* a pixel belongs to the unit when it is at least half covered, and takes the
+  unit's colours, never the background's - no magenta or dark fringe;
+* player colour pixels stay player colour pixels;
+* the shadow keeps its darkness; where it ran under the unit, the picture does
+  not show it, so it is carried in under the unit's edge first, which leaves
+  no light rim next to the unit.
+
+Checked on the hunted chickens, hares, peacock and pheasant at 1.5: the area
+grows 2.28 times (2.25 expected), the height above and below the anchor 1.50
+times, and the unit's middle lands within 0.65 pixels of where 1.5 times its
+old place is. Enlarged, their texture is a little softer. The frames are
+packed anew into the SLD, since none of their 4 x 4 blocks stays as it was.
+Buildings are not scaled.
 
 ## Player ring
 
@@ -682,6 +733,7 @@ mandala/
   range_ring.py   the range ring: which pixels it covers, the operation
   farms.py        the farm outlines: which pixels they cover, the operation
   icon.py         an icon above a unit: reading and scaling it, the operation
+  scale.py        a unit drawn larger or smaller around its anchor
   player_ring.py  a ring in the player's colour behind a unit, the operation
   retime.py       another number of frames: the lists of frames, the step
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
