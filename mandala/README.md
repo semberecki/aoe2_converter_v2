@@ -330,7 +330,9 @@ The other animals get one icon for each kind:
 | small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png` | all at the zebra's height |
 | hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png` | at the zebra's height too |
 | foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png` | above each fox |
-| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara, the four cows, water buffalo | `herdables-sheep-white.png` | all at the llama's height |
+| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara, water buffalo | `herdables-sheep-white.png` | all at the llama's height |
+| cows (`cows`)                         | the four cows                 | `herdables-cow.png`        | at the llama's height |
+| herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-white.png` | at the llama's height |
 | predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | above each animal |
 
 Their icons are 256 x 256 pictures, drawn at 72 x 72, all at the same scale,
@@ -378,11 +380,14 @@ Where the icons come close:
 * The herdables all have the llama's height, but the water buffalo's horns
   reach 100 pixels: 8 pixels below the icon at the most, never touching it.
   The small herdables (pig, turkey, sheep, capybara) have their icon about an
-  icon's height above them.
+  icon's height above them, the herded chickens even more.
 
-Not yet: the herded chickens (they have a [player ring](#player-ring)) and
-the pasture ibex. Dying and dead animals and units get no icon, nor does the
-water snake under water. The results go to
+The herded chickens get the ring first (`before=(RING,)`, the same
+`PlayerRing` as `chicken_rings.py` draws), then the icon: away from the icon
+they are pixel for pixel what `chicken_rings.py` writes to `output/chickens`.
+
+Not yet: the pasture ibex. Dying and dead animals and units get no icon, nor
+does the water snake under water. The results go to
 `output/priests` and `output/animals`, named as the game's files:
 
 ```powershell
@@ -428,6 +433,40 @@ The monks, boar, rhino and elephant, 108 animations (82,901 frames), take 2.3
 minutes on super with 32 processes; the other animals, 157 animations (117,252
 frames), 2.7 minutes. Redoing big hunt (17 animations), small and unlurable
 hunt (82) and the herdables (31) at the same time took 21, 79 and 44 seconds.
+The cows and the herded chickens, 21 animations (18,009 frames): 27 seconds.
+
+### Other animals in place of the game's
+
+`scripts/stand_in_animals.py` puts other animals in the place of the game's,
+with the icons of `unit_icons.py`, into `output/animals2`, named as the game's
+files they replace:
+
+| In place of                | The animal                                   | Icon |
+|----------------------------|----------------------------------------------|------|
+| the deer (`a_hunt_deer_`)  | the reindeer of the "[FrostyFriends] Reindeers" mod (`input_data/animals_special`) | the deer's, at the zebra's height, as on all small hunt |
+| the llama (`a_herd_llama_`, not the white one) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input_data/animals`) | the sheep's, at the llama's height |
+
+```powershell
+.venv\Scripts\python.exe scripts\stand_in_animals.py
+```
+
+The game counts on as many frames a direction as its own animal has. The
+reindeer have them - the files differ at most by the one frame after the last
+direction, as in the mod itself. Alfred has 60 a direction in every animation,
+where the llama walks with 45 and dies and decays with 30, so his walk shows 45
+of his 60 frames (every fourth left out) and his dying and decay 30 (every
+second); the frames are taken over as they are (`sld.pick_frames`, see
+[Another number of frames](#another-number-of-frames)) and written to
+`retimed/` as well. He stands with 60, as the llama does; his attack is not
+needed. The script reads the numbers from the game's files and stops if a list
+does not give as many.
+
+Dying and dead get no icon, but are in `output/animals2` all the same (the
+reindeer's as they are, Alfred's retimed), so that the animal does not turn
+back into the game's when it is killed. Only x2 files: the mod's x1 files are
+not made. Neither animal reaches its icon; Alfred is smaller than the llama,
+so his floats a little higher above him. The 10 animations take 8 seconds on
+super.
 
 ### Larger units
 
@@ -751,6 +790,7 @@ scripts/
   buildings_farms.py      the game's other town centers, mills and folwarks with farms
   town_center_ranges.py   the same with three range rings around it
   unit_icons.py           monks and animals with an icon above them
+  stand_in_animals.py     the reindeer for the deer, Alfred the alpaca for the llama, with icons
   animal_previews.py      a picture of every animal from eight directions, with its icon
   chicken_rings.py        the herded chickens with a ring in their owner's colour
 icons/            the icons' PNG files

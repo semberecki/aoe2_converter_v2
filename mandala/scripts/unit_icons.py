@@ -4,8 +4,10 @@ Monks get folded hands, monks who carry a relic a sun; the boar, the rhino, the
 elephant, the tapir, the walrus and the elk the boar's or their own picture;
 the other animals one icon for each kind: a deer above small hunt, a chicken
 above the hunted chickens, hares, peacock and pheasant (which are also drawn
-half again as large), a sheep above the herdables, a golden fox head above the
-foxes (they give gold), a warning sign above the predators.
+half again as large), a sheep above the herdables - the herded chickens too,
+after a ring in their owner's colour at their feet - a cow above the cows, a
+golden fox head above the foxes (they give gold), a warning sign above the
+predators.
 
 Run it with the project's Python, from any folder:
 
@@ -54,8 +56,11 @@ from typing import Optional, Tuple, Union
 
 import numpy as np
 
-from mandala import Icon, run, sld, workers
+from mandala import Icon, PlayerRing, run, sld, workers
 from mandala.scale import Scale
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chicken_rings  # noqa: E402 - the herded chickens' ring, as that script draws it
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -113,12 +118,14 @@ JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=mi
 # all small hunt at the zebra's height; the hunted chickens, hares, peacock and pheasant too
 DEER = Above(ICONS / "small-hunt-deer-outline.png", width=72, like="a_hunt_zebra")
 CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=72, like="a_hunt_zebra")
-# all herdables at the (white) llama's height
+# all herdables at the (white) llama's height; the cows with their own icon
 SHEEP = Above(ICONS / "herdables-sheep-white.png", width=72, like="a_herd_llama_white")
+COW = Above(ICONS / "herdables-cow.png", width=72, like="a_herd_llama_white")
 FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=72)       # 51 x 48; gold-hunt-fox.png: orange
 WARNING = Above(ICONS / "predators-warning.png", width=72)                              # 70 x 61
 
 LARGER = Scale(1.5)     # the hunted chickens, hares, peacock and pheasant: half again as large
+RING = PlayerRing(chicken_rings.TILES, chicken_rings.WIDTH)     # at the herded chickens' feet
 
 MOVING = r"_(idle|attack|run|walk)[A-Z]?_x2"     # the animations that get an icon: not dying, dead
 DYING = r"_(death|decay)[A-Z]?_x2"
@@ -145,10 +152,13 @@ GROUPS = [
     Group("unlurable-dying", "animals", UNLURABLE + DYING, None, before=(LARGER,)),
     # the foxes, which give gold
     Group("foxes", "animals", r"a_hunt_fox_(red|arctic)" + MOVING, FOX),
-    # herdables, all but the chickens
+    # herdables, all but the cows and the chickens
     Group("herdables", "animals",
-          r"a_herd_(sheep|goat|llama|llama_white|turkey|pig|goose|capybara|cow_\w+|buffalo)"
-          + MOVING, SHEEP),
+          r"a_herd_(sheep|goat|llama|llama_white|turkey|pig|goose|capybara|buffalo)" + MOVING, SHEEP),
+    Group("cows", "animals", r"a_herd_cow_\w+" + MOVING, COW),
+    # the herded chickens: first the ring of chicken_rings.py, then the herdables' icon
+    Group("herd-chickens", "animals", r"a_herd_chicken_(black|brown|white)" + MOVING, SHEEP,
+          before=(RING,)),
     # predators, and the campaign's monkey boy, who attacks as they do (the
     # snake's animations under water get none)
     Group("predators", "animals", r"a_(pred_\w+|monkeyboy)" + MOVING, WARNING),
