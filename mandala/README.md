@@ -834,8 +834,18 @@ which the game does not load, as in the old mod):
 `collect` copies the inputs into `input_data/foundations` (`org`: the game's
 files, `old`: the old mod's, `old/anne_orgs`: Anne's SMX). The run writes
 `output/foundations/<name>.sld`, the mod folder `output/foundations/mod/[sempire]
-Building Foundation Label (with Player Color) - farms` and
-`output/foundations/preview.png` (every foundation's last stage, the old mod's left, the new right).
+Building Foundation Label (with Player Color) - farms` and two pictures of
+every foundation's last stage (`foundation_labels.py pictures` draws only
+them again):
+
+* `preview.png`: the old mod's left, the new right;
+* `differences.png`: the two and a third that marks every pixel either shows -
+  grey the same, yellow a colour more than 30 off in a channel (the old
+  palette: 4-8% of a foundation's pixels), red a pixel in one only or player
+  colour against plain (17-116 a foundation), cyan shadow in one only (90-560,
+  the shadow's edge), blue the sign. The siege workshop stands out: the game
+  redrew it after 2021, 1,552 red pixels and 3,852 cyan. The damage masks are
+  not compared.
 
 ## Damage masks
 
