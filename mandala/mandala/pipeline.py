@@ -21,6 +21,10 @@ A project made from an SLD carries a copy of that SLD (``<name>.sld.original``),
 and so does the result. The converter uses it to write the result back to an
 SLD without loss: whatever the operations did not change comes back exactly.
 
+An operation takes a frame and returns the new frame. One that does something
+else to every frame (:class:`mandala.label.Labels`) says so with an attribute
+``numbered = True`` and is then also given the frame's number, from 0.
+
 The frames of an animation are shared out between several processes, one for
 every core of the computer (up to 32) unless ``workers`` says otherwise (see
 :mod:`mandala.workers`). The files written are the same either way.
@@ -69,7 +73,10 @@ class _Job:
         entry = self.project.entries[index]
         frame = self.project.load(entry)
         for operation in self.operations:
-            frame = operation(frame)
+            if getattr(operation, "numbered", False):
+                frame = operation(frame, index)     # it does something else to every frame
+            else:
+                frame = operation(frame)
         return slx.write_frame(self.folder, frame, self.named(entry.image_name),
                                self.named(entry.mask_name), self.overwrite)
 

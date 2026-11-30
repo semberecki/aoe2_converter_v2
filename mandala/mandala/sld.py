@@ -94,6 +94,30 @@ def read_frames(source: PathLike) -> list:
     return sld_format.read_sld(os.fspath(source), crop=True).frames
 
 
+def slx_frames(source: PathLike) -> list:
+    """The frames of an SLD or SMX file as an SLX project made from it would hold
+    them, without writing one: a list of :class:`mandala.frame.Frame`.
+
+    A building's damage mask is there in both forms, also when it comes from an
+    SMX file (which stores no SLD damage colours of its own: they are worked
+    out as the converter does when it writes that SMX as an SLD).
+    """
+    from .frame import Frame                        # here: frame does not need the converter
+    smxconv = _smxconv()
+    try:
+        sprite = smxconv.read_sprite(source)
+    except smxconv.ConvertError as problem:
+        raise SldError(str(problem)) from problem
+    frames = []
+    for frame in sprite.frames:
+        if frame.damage is None:
+            frame.damage, frame.damage_alpha = frame.damage_rgb()
+        pictures = smxconv.frame_images(frame)
+        frames.append(Frame(pictures.image, pictures.mask, (frame.anchor_x, frame.anchor_y),
+                            pictures.damage, pictures.sld_damage))
+    return frames
+
+
 def slx_to_sld(source: PathLike, out_dir: PathLike, overwrite: bool = False,
                original: Optional[PathLike] = None,
                log: Optional[Callable[[str], None]] = None, workers: int = 1) -> Path:

@@ -788,6 +788,55 @@ stops sinking a moment early; the earlier mod had it so). The ninja's
 game's files, and laid over the earlier mods' frame by frame. All 22 take
 7 seconds on super; the 126 SLD files are 613 MB.
 
+## Labels from an old mod (building foundations)
+
+Anne HK's mod "Building Foundation Label (with Player Color)" puts a sign at
+the front corner of every building foundation: the building's icon in white
+on the player's colour. She drew it in 2021 onto the foundations of that time,
+as SMX files; the old mod `[sempire] Building Foundation Label (with Player
+Color) - farms` in the game's `mods\local` holds them made into SLD files, and
+her SMX files in `anne_orgs`. An SMX has a palette of 1024 colours, so all of
+the foundation came out a little off the game's true colours, and the damage
+mask is the one of 2021.
+
+`mandala.label` starts from the game's own SLD instead and takes only the
+sign from the old file. `find_label(game_frame, old_frame)` lays the two
+frames over each other at their anchors and finds what the old one shows that
+the game's does not:
+
+* pixels that stand out: solid where the game's frame has nothing or only
+  shadow, player colour where the game has a plain pixel or the other way
+  round, or more than 60 off the game's colour in a channel (the palette alone
+  puts most pixels about 10 off, a few more than 60, here and there);
+* of those, the largest group lying together - the sign; the scattered rest is
+  the palette's noise (no other group has more than 200 pixels, the sign about
+  8,500, the castle's 34,000);
+* the label: every solid pixel of the old frame inside the outline drawn
+  tightly around that group (its convex hull), so the sign is taken whole,
+  even where one of its pixels happens to have the game's colour.
+
+`Label` lays it onto a frame, damage mask included; `Labels((label1, label2,
+label3))` gives each frame of a sprite its own (a foundation has three, one a
+stage of building). Everything outside the label is the game's, and with the
+game's SLD as the source it comes back exactly: only the SLD blocks the sign
+touches are packed anew.
+
+`scripts/foundation_labels.py` does it for the 20 foundations of the old mod
+and its castle with the banner (taken from the old mod's own SLD, as there is
+no SMX of it; Anne's castle sign goes along as `..._castle_x2_non_daut.sld`,
+which the game does not load, as in the old mod):
+
+```powershell
+.venv\Scripts\python.exe scripts\foundation_labels.py collect
+.venv\Scripts\python.exe scripts\foundation_labels.py
+```
+
+`collect` copies the inputs into `input_data/foundations` (`org`: the game's
+files, `old`: the old mod's, `old/anne_orgs`: Anne's SMX). The run writes
+`output/foundations/<name>.sld`, the mod folder `output/foundations/mod/[sempire]
+Building Foundation Label (with Player Color) - farms` and
+`output/foundations/preview.png` (every foundation's last stage, the old mod's left, the new right).
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
@@ -943,6 +992,7 @@ mandala/
   scale.py        a unit drawn larger or smaller around its anchor
   player_ring.py  a ring in the player's colour behind a unit, the operation
   tile_shadow.py  a shadow over the tiles an object stands on, the operation
+  label.py        what an old mod drew onto a sprite, found and laid onto the game's
   retime.py       another number of frames: the lists of frames, the step
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
   workers.py      sharing the frames out between several processes
@@ -964,6 +1014,7 @@ scripts/
   chicken_rings.py        the herded chickens with a ring in their owner's colour
   mule_cart_smaller.py    the mule cart at 0.75 of its size
   berry_shadows.py        the berry bushes at half their size on a dark tile
+  foundation_labels.py    the game's building foundations with Anne HK's signs; the mod folder
   panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
 icons/            the icons' PNG files
 tests/
