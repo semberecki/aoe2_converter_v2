@@ -441,13 +441,13 @@ The cows and the herded chickens, 21 animations (18,009 frames): 27 seconds.
 ### Other animals in place of the game's
 
 `scripts/stand_in_animals.py` puts other animals in the place of the game's,
-with the icons of `unit_icons.py`, into `output/animals2`, named as the game's
-files they replace:
+with the icons of `unit_icons.py`, each into a folder of its own in
+`output/animals2`, named as the game's files they replace:
 
-| In place of                | The animal                                   | Icon |
-|----------------------------|----------------------------------------------|------|
-| the deer (`a_hunt_deer_`)  | the reindeer of the "[FrostyFriends] Reindeers" mod (`input_data/animals_special`) | the deer's, at the zebra's height, as on all small hunt |
-| the llama (`a_herd_llama_`, not the white one) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input_data/animals`) | the sheep's, at the llama's height |
+| In place of                | The animal                                   | Icon | Folder |
+|----------------------------|----------------------------------------------|------|--------|
+| the deer (`a_hunt_deer_`)  | the reindeer of the "[FrostyFriends] Reindeers" mod (`input_data/animals_special`) | the deer's, at the zebra's height, as on all small hunt | `output/animals2/reindeer` |
+| the llama (`a_herd_llama_`, not the white one) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input_data/animals`) | the sheep's, at the llama's height | `output/animals2/alfred` |
 
 ```powershell
 .venv\Scripts\python.exe scripts\stand_in_animals.py
@@ -460,16 +460,22 @@ where the llama walks with 45 and dies and decays with 30, so his walk shows 45
 of his 60 frames (every fourth left out) and his dying and decay 30 (every
 second); the frames are taken over as they are (`sld.pick_frames`, see
 [Another number of frames](#another-number-of-frames)) and written to
-`retimed/` as well. He stands with 60, as the llama does; his attack is not
+`alfred/retimed/` as well. He stands with 60, as the llama does; his attack is not
 needed. The script reads the numbers from the game's files and stops if a list
 does not give as many.
 
-Dying and dead get no icon, but are in `output/animals2` all the same (the
+Dying and dead get no icon, but are in the animal's folder all the same (the
 reindeer's as they are, Alfred's retimed), so that the animal does not turn
 back into the game's when it is killed. Only x2 files: the mod's x1 files are
 not made. Neither animal reaches its icon; Alfred is smaller than the llama,
 so his floats a little higher above him. The 10 animations take 8 seconds on
 super.
+
+`scripts/golden_sheep_icons.py` does the same for the "[DressToImpress] Golden
+Sheep" mod (`input_data/animals_special`): the herdables' sheep icon, at the
+herdables' height, on its x2 idle and walk animations, into
+`output/animals2/golden_sheep`. Its dying and dead sheep and its x1 files are
+not made: the mod's own files serve for those.
 
 ### Larger units
 

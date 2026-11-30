@@ -20,7 +20,8 @@ animation, where the llama walks with 45 and dies and decays with 30, so some
 of his frames are left out (see the settings). The script reads the numbers
 from the game's own files and stops if a list does not give as many.
 
-For every animation this is written to OUTPUT:
+Every animal has a folder of its own in OUTPUT (reindeer/, alfred/). For every
+animation this is written to it:
 
     <name>.sld              the file for the game; <name> is the game's file it replaces
     retimed/<name>.sld      the animal with the game's number of frames, no icon (if retimed)
@@ -62,10 +63,11 @@ ONE_OF_TWO = evenly(60, 30)     # 30 of 60: every second left out
 DEER, SHEEP, NONE = unit_icons.DEER, unit_icons.SHEEP, None
 
 ANIMALS = [
-    # (the game's files that are replaced, in GAME, and the animal's files shown
-    #  instead, both with {} for the animation; and for every animation of the
-    #  game's animal: the animation shown for it, its frames, its icon)
-    ("a_hunt_deer_{}_x2.sld", REINDEER / "a_hunt_deer_{}_x2.sld", [
+    # (its folder in OUTPUT, the game's files that are replaced, in GAME, and
+    #  the animal's files shown instead, both with {} for the animation; and for
+    #  every animation of the game's animal: the animation shown for it, its
+    #  frames, its icon)
+    ("reindeer", "a_hunt_deer_{}_x2.sld", REINDEER / "a_hunt_deer_{}_x2.sld", [
         ("idleA", "idleA", AS_IT_IS, DEER),
         ("idleB", "idleB", AS_IT_IS, DEER),
         ("walkA", "walkA", AS_IT_IS, DEER),
@@ -73,7 +75,7 @@ ANIMALS = [
         ("deathA", "deathA", AS_IT_IS, NONE),
         ("decayA", "decayA", AS_IT_IS, NONE),
     ]),
-    ("a_herd_llama_{}_x2.sld", GAME / "a_alfred_{}_x2.sld", [     # his attack is not needed
+    ("alfred", "a_herd_llama_{}_x2.sld", GAME / "a_alfred_{}_x2.sld", [    # his attack is not needed
         ("idleA", "idleA", AS_IT_IS, SHEEP),
         ("walkA", "walkA", THREE_OF_FOUR, SHEEP),
         ("deathA", "deathA", ONE_OF_TWO, NONE),
@@ -107,7 +109,8 @@ def placed(icon, heights):
 def main(animals=ANIMALS, output=OUTPUT):
     began = time.perf_counter()
     heights, done = {}, 0
-    for replaced, instead, animations in animals:
+    for folder, replaced, instead, animations in animals:
+        out = output / folder
         for animation, shown, pattern, icon in animations:
             started = time.perf_counter()
             game_file, source = GAME / replaced.format(animation), Path(str(instead).format(shown))
@@ -124,21 +127,21 @@ def main(animals=ANIMALS, output=OUTPUT):
                                  f"Nothing was written for it.")
             print(f"{source.name} -> {name}: {there} frames, the game's {wanted}")
             if pattern is not AS_IT_IS:
-                picked = sld.pick_frames(source, output / "retimed" / f"{name}.sld",
+                picked = sld.pick_frames(source, out / "retimed" / f"{name}.sld",
                                          frame_order(pattern, there), OVERWRITE)
                 print(f"  {len(pattern)} of the {there // DIRECTIONS} frames of every direction")
                 source = picked.path
             if icon is not None:
                 icon = placed(icon, heights)
                 # SLD -> SLX, the icon on every frame, SLX -> SLD
-                result = run(source, output, [icon], to_sld=True, overwrite=OVERWRITE, png=PNG,
+                result = run(source, out, [icon], to_sld=True, overwrite=OVERWRITE, png=PNG,
                              log=print, workers=WORKERS, name=name).sld
                 where = f"icon's top edge {icon.top} pixels above the anchor"
             else:
-                result = output / f"{name}.sld"
+                result = out / f"{name}.sld"
                 if result.exists() and not OVERWRITE:
                     raise FileExistsError(f"{result} already exists - it was not replaced")
-                output.mkdir(parents=True, exist_ok=True)
+                out.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, result)
                 where = "no icon"
             print(f"  -> {result}  ({where}, {time.perf_counter() - started:.1f} s)")
