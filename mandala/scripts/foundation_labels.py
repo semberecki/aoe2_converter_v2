@@ -216,13 +216,59 @@ def text_strip(width, height, parts, size):
     return np.asarray(strip)
 
 
-def differences(output=OUTPUT, scale=2, stage=-1):
+def where_they_differ(old, new, label):
+    """The old frame | the new | a picture of where they differ, within the old one's picture.
+
+    The third colours every pixel that the old or the new frame shows: SAME,
+    OFF, OTHER, SHADOW, or SIGN for the label's pixels (see the settings).
+    Returns the three side by side and a line saying how many there are of each.
+    """
+    around = (old.anchor[0], old.anchor[1], old.width - old.anchor[0], old.height - old.anchor[1])
+    old_kind, new_kind = kinds(old, around), kinds(new, around)
+    off = np.abs(window(old, *around).astype(int) - window(new, *around).astype(int)).max(axis=2)
+    shown = (old_kind != NOTHING) | (new_kind != NOTHING)
+    other = old_kind != new_kind
+    marked = np.zeros(off.shape + (3,), np.uint8)
+    marked[shown] = SAME
+    marked[shown & ~other & (off > COLOUR_OFF)] = OFF
+    marked[other] = OTHER
+    marked[other & ((old_kind == SHADE) | (new_kind == SHADE))] = SHADOW
+    # the label's pixels, from the anchor, which is at around[0], around[1]
+    ys, xs = np.nonzero(label.take)
+    ys, xs = ys + around[1] + label.offset[1], xs + around[0] + label.offset[0]
+    inside = (ys >= 0) & (ys < off.shape[0]) & (xs >= 0) & (xs < off.shape[1])
+    marked[ys[inside], xs[inside]] = SIGN
+    counts = {colour: int((marked == colour).all(axis=2).sum())
+              for colour in (OFF, OTHER, SHADOW, SIGN)}
+    line = (f"{int(shown.sum())} pixels, {counts[OFF]} colour off, {counts[OTHER]} other, "
+            f"{counts[SHADOW]} shadow, {counts[SIGN]} label")
+    gap = np.full((old.height, 8, 3), 255, np.uint8)
+    return np.concatenate([window(old, *around), gap, window(new, *around), gap, marked],
+                          axis=1), line
+
+
+def sheet_of(rows, path, scale, what="the sign"):
+    """Rows of where_they_differ (each with its title) under a key, saved as one picture."""
+    key = ["old mod | new mod | where they differ:",
+           SAME, f"the same (within {COLOUR_OFF})", OFF, "colour off (old palette)",
+           OTHER, "in one only, or player colour vs plain", SHADOW, "shadow in one only",
+           SIGN, what]
+    width = max(max(row.shape[1] for row in rows), 2400)
+    rows = [text_strip(width, 80, key, 30)] + rows
+    sheet = np.concatenate([np.pad(row, ((0, 16), (0, width - row.shape[1]), (0, 0)),
+                                   constant_values=255) for row in rows], axis=0)
+    picture = Image.fromarray(sheet)
+    if scale != 1:
+        size = (int(picture.width * scale), int(picture.height * scale))
+        picture = picture.resize(size, Image.LANCZOS if scale < 1 else Image.NEAREST)
+    picture.save(path)
+
+
+def differences(output=OUTPUT, scale=0.5, stage=-1):
     """OUTPUT/differences.png: every foundation's last stage, old | new | where they differ.
 
-    The third picture colours every pixel that the old or the new frame shows:
-    SAME, OFF, OTHER, SHADOW or SIGN (see the settings). The sign is found
-    anew, as for the run. All of it within the old mod's picture, as in
-    preview(); the damage masks are not compared.
+    See where_they_differ; the sign is found anew, as for the run. The damage
+    masks are not compared.
     """
     rows = []
     for name, game, sign in FOUNDATIONS:
@@ -230,42 +276,11 @@ def differences(output=OUTPUT, scale=2, stage=-1):
         new = sld.slx_frames(output / f"{name}.sld")[stage]
         label = find_label(sld.slx_frames(INPUT / "org" / f"{game}.sld")[stage],
                            sld.slx_frames(INPUT / "old" / sign)[stage])
-        around = (old.anchor[0], old.anchor[1], old.width - old.anchor[0],
-                  old.height - old.anchor[1])
-        old_kind, new_kind = kinds(old, around), kinds(new, around)
-        off = np.abs(window(old, *around).astype(int) - window(new, *around).astype(int)).max(axis=2)
-        shown = (old_kind != NOTHING) | (new_kind != NOTHING)
-        other = old_kind != new_kind
-        marked = np.zeros(off.shape + (3,), np.uint8)
-        marked[shown] = SAME
-        marked[shown & ~other & (off > COLOUR_OFF)] = OFF
-        marked[other] = OTHER
-        marked[other & ((old_kind == SHADE) | (new_kind == SHADE))] = SHADOW
-        # the sign: the label's pixels, from the anchor, which is at around[0], around[1]
-        ys, xs = np.nonzero(label.take)
-        ys, xs = ys + around[1] + label.offset[1], xs + around[0] + label.offset[0]
-        inside = (ys >= 0) & (ys < off.shape[0]) & (xs >= 0) & (xs < off.shape[1])
-        marked[ys[inside], xs[inside]] = SIGN
-        counts = {colour: int((marked == colour).all(axis=2).sum())
-                  for colour in (OFF, OTHER, SHADOW, SIGN)}
-        print(f"{name}: {int(shown.sum())} pixels, {counts[OFF]} colour off, "
-              f"{counts[OTHER]} other, {counts[SHADOW]} shadow, {counts[SIGN]} sign")
-        gap = np.full((old.height, 8, 3), 255, np.uint8)
-        cell = np.concatenate([window(old, *around), gap, window(new, *around), gap, marked],
-                              axis=1)
+        cell, line = where_they_differ(old, new, label)
+        print(f"{name}: {line}")
         title = text_strip(cell.shape[1], 48, [name.replace("b_misc_foundation_", "")], 32)
         rows.append(np.concatenate([title, cell], axis=0))
-    key = ["old mod | new mod | where they differ:",
-           SAME, f"the same (within {COLOUR_OFF})", OFF, "colour off (old palette)",
-           OTHER, "in one only, or player colour vs plain", SHADOW, "shadow in one only",
-           SIGN, "the sign"]
-    width = max(max(row.shape[1] for row in rows), 2400)
-    rows = [text_strip(width, 80, key, 30)] + rows
-    sheet = np.concatenate([np.pad(row, ((0, 16), (0, width - row.shape[1]), (0, 0)),
-                                   constant_values=255) for row in rows], axis=0)
-    picture = Image.fromarray(sheet)
-    picture = picture.resize((picture.width // scale, picture.height // scale), Image.LANCZOS)
-    picture.save(output / "differences.png")
+    sheet_of(rows, output / "differences.png", scale)
     print(f"differences: {output / 'differences.png'}")
 
 

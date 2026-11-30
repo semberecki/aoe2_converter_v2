@@ -24,11 +24,18 @@ area inside the outline drawn tightly around that group (its convex hull),
 and every solid pixel of the old frame there is taken - also the few that
 happen to match the game's colour, so the sign keeps all its pixels.
 
+Not every addition is one patch that a tight outline can hold. Anne's
+palisade wall has a player colour panel along the two front sides of a square
+fence, in two pieces either side of the corner post; the outline around them
+would take the inside of the fence too. With ``hull=False`` the label is the
+pixels that stand out themselves, in every group of at least ``group`` pixels
+(the panel: two of about 1,550 pixels; the palette's noise there: at most 31).
+
 A shadow the old frame adds goes along too: shadow pixels where the game's
-frame has nothing at all, wherever they are, in groups of at least
-``shadow_group`` pixels. The old mod's castle banner throws one into the
-courtyard, in pieces of 50 to 1,300 pixels; the palette leaves specks of at
-most 33 pixels of shadow here and there, which are not taken.
+frame has nothing at all, wherever they are, in groups of at least ``group``
+pixels. The old mod's castle banner throws one into the courtyard, in pieces
+of 50 to 1,300 pixels; the palette leaves specks of at most 33 pixels of
+shadow here and there, which are not taken.
 
 A Label draws over whatever is there, including the shadow, and nothing of
 the game's frame outside it changes. On a building it also brings along its
@@ -48,7 +55,7 @@ from .frame import (DAMAGE_EMPTY, MASK_NORMAL, MASK_PLAYER, MASK_SHADOW, SLD_DAM
 
 THRESHOLD = 60          # a channel this much off the game's colour: the pixel was drawn anew
 REACH = 2               # pixels standing out this close to each other belong together
-SHADOW_GROUP = 50       # new shadow in groups of at least this many pixels goes along
+GROUP = 50              # groups of fewer pixels are the palette's noise (new shadow; hull=False)
 
 NO_DAMAGE = (255, 255, 255)     # in SLX Studio's damage picture, on a solid pixel
 
@@ -229,11 +236,13 @@ class Label:
 
 
 def find_label(game: Frame, old: Frame, threshold: int = THRESHOLD, reach: int = REACH,
-               shadow_group: int = SHADOW_GROUP) -> Label:
+               group: int = GROUP, hull: bool = True) -> Label:
     """What the old frame shows that the game's frame does not, as a :class:`Label`.
 
-    Both are frames of the same sprite, matched at their anchors. Raises
-    ValueError if nothing stands out.
+    Both are frames of the same sprite, matched at their anchors. ``hull``:
+    the largest group of pixels that stand out and all inside its outline (a
+    sign), or else every group of at least ``group`` of them, as they are.
+    Raises ValueError if nothing stands out.
     """
     game, old = _on_one_canvas(game, old)
     game_kinds, old_kinds = _kinds(game.mask), _kinds(old.mask)
@@ -243,11 +252,17 @@ def find_label(game: Frame, old: Frame, threshold: int = THRESHOLD, reach: int =
                                 | (off > threshold))
     if not standing_out.any():
         raise ValueError("the old frame shows nothing that the game's frame does not")
-    group = _largest_group(_grown(standing_out, reach) & old_solid) & standing_out
-    take = _inside_hull(group) & old_solid
+    together = _grown(standing_out, reach) & old_solid
+    if hull:
+        take = _inside_hull(_largest_group(together) & standing_out) & old_solid
+    else:
+        take = _large_groups(together, group) & standing_out
+        if not take.any():
+            raise ValueError(f"the old frame shows nothing new in a group of {group} pixels "
+                             f"or more")
     old_shadow = old_kinds == _SHADOW
     new_shadow = old_shadow & (game_kinds == _NOTHING)
-    take |= _large_groups(_grown(new_shadow, reach) & old_shadow, shadow_group) & new_shadow
+    take |= _large_groups(_grown(new_shadow, reach) & old_shadow, group) & new_shadow
     rows, columns = np.nonzero(take)
     top, bottom, left, right = rows.min(), rows.max() + 1, columns.min(), columns.max() + 1
     box = (slice(top, bottom), slice(left, right))

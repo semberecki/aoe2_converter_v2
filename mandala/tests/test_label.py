@@ -130,6 +130,31 @@ class FindLabelTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             find_label(game, game)
 
+    def test_without_the_outline_only_what_stands_out(self):
+        """A panel in two pieces (the palisade wall's): taken as it is, nothing between them."""
+        game = foundation()
+        image, mask = game.image.copy(), game.mask.copy()
+        pieces = np.zeros(mask.shape[:2], bool)
+        pieces[30:34, 14:30] = True                     # 64 pixels
+        pieces[30:34, 40:66] = True                     # 104 pixels, 10 away
+        image[pieces], mask[pieces] = SIGN_BLUE, MASK_PLAYER
+        image[20, 35] = 255 - image[20, 35]             # the palette's noise, between them
+        old = Frame(image, mask, game.anchor, game.damage, game.sld_damage)
+        label = find_label(game, old, hull=False)
+        self.assertEqual(label.pixels, int(pieces.sum()))
+        new = label(game)
+        np.testing.assert_array_equal((new.image != game.image).any(axis=2), pieces)
+        # with the outline: only the larger piece, and what lies within its outline
+        self.assertEqual(find_label(game, old).pixels, 4 * 26)
+
+    def test_without_the_outline_noise_alone_is_nothing(self):
+        game = foundation()
+        image = game.image.copy()
+        image[20, 35] = 255 - image[20, 35]
+        old = Frame(image, game.mask, game.anchor, game.damage, game.sld_damage)
+        with self.assertRaises(ValueError):
+            find_label(game, old, hull=False)
+
 
 class LabelTest(unittest.TestCase):
     def test_grows_the_canvas_when_needed(self):

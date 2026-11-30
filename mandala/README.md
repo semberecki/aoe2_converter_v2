@@ -853,6 +853,45 @@ them again):
   redrew it after 2021, 1,552 red pixels and 3,852 cyan. The damage masks are
   not compared.
 
+### The palisade wall
+
+Anne HK's "New Palisade Wall (with Player Color) No Flags version" (`[sempire]
+sld 55841_Anne_HK - ...` in `mods\local`, SMX of 2022 in its `smx` folder)
+shows the palisade wall as a low square fence, the same in all five frames of
+`b_dark_wall_palisade`, and empties `b_dark_wall_palisade_flag`. The fence is
+the game's own: frame 3 of `b_scen_fence`, the scenario fence, at the same
+place to the pixel. All Anne added is a panel in the player's colour between
+its two front rails; the rest is the fence in palette colours (a median of 16
+of 255 off).
+
+`scripts/palisade_wall.py` builds both sizes, x1 and x2, from the game's files:
+
+```powershell
+.venv\Scripts\python.exe scripts\palisade_wall.py collect
+.venv\Scripts\python.exe scripts\palisade_wall.py
+```
+
+* `sld.pick_frames` writes the fence's frame 3 five times over, every block
+  taken over byte for byte (`output/palisade/fence/`);
+* `find_label(fence, anne, hull=False)` finds the panel: as it lies in two
+  pieces around the inside of the fence, the outline the signs are cut with
+  would take that too, so the label is the pixels that stand out themselves,
+  in groups of at least 50 (the two pieces: about 1,550 pixels each at x2,
+  2,117 in all, of which 5 plain pixels at their edges; the palette's noise:
+  groups of at most 31). Laid onto every frame, it changes only the SLD
+  blocks it lies in;
+* the flags: the game's flag file with every frame emptied, 450 frames as the
+  game has now.
+
+The run takes 16 seconds and writes the mod folder into `output/palisade/mod`
+and `output/palisade/differences.png` (as for the foundations, the walls drawn
+3 and 6 times as large). Against the old mod: 8% of the pixels are more than
+30 off (the old palette), 84 (x2) and 39 (x1) are shadow in one only, 2 other.
+The old x2 wall had no damage mask at all; now the fence has the game's and
+the panel none (Anne's x2 SMX has none to take; her x1 panel's goes along).
+The files are larger than the old mod's (x2: 101 KB against 19 KB, the game's
+palisade 126 KB): the old ones store frames 2 to 5 as repeats of the first.
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
@@ -1031,6 +1070,7 @@ scripts/
   mule_cart_smaller.py    the mule cart at 0.75 of its size
   berry_shadows.py        the berry bushes at half their size on a dark tile
   foundation_labels.py    the game's building foundations with Anne HK's signs; the mod folder
+  palisade_wall.py        Anne HK's palisade wall: the game's fence with her panel, no flags
   panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
 icons/            the icons' PNG files
 tests/
