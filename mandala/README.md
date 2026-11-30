@@ -892,6 +892,40 @@ the panel none (Anne's x2 SMX has none to take; her x1 panel's goes along).
 The files are larger than the old mod's (x2: 101 KB against 19 KB, the game's
 palisade 126 KB): the old ones store frames 2 to 5 as repeats of the first.
 
+## Particle mods
+
+Not sprites: a particle (the relic's glow, the smoke behind a shot, the flash
+when a unit is converted) is a JSON file of settings in
+`resources/_common/particles`, named as the game's own, and its pictures a DDS
+atlas in `textures/atlases` beside a TexturePacker JSON of where each frame
+lies. A mod's file replaces the game's as a whole, settings the game has added
+since included; anything under another name, in another folder or in a mod
+inside the mod is not loaded.
+
+`scripts/particle_mods.py` brings three old mods (copies in
+`input_data/mods_for_inverstigation`, the same as in the game's `mods\local`
+on 2026-11-30) up to date and writes them into `output/particle_mods`, each a
+folder that goes as it is into `mods\local`:
+
+```powershell
+.venv\Scripts\python.exe scripts\particle_mods.py
+```
+
+| Mod | What changes | Size |
+|-----|--------------|------|
+| `[sempire] relic glow sun light` | `relic_glow`: StartMode Fade, SortBias 100, Timer Real, DimInFog false, as the game's; the atlas 4096 x 2048 instead of 4096 x 4096 (its frames reach row 1420, the rest is empty; the pixels kept are the same) | 16.8 -> 8.4 MB |
+| `[sempire]Lightning Conversion plus fx` | `unit_conversion_*`: Timer Real; left out: three uncompressed atlases no particle uses (100 MB) and the two official mods kept inside it | 117.9 -> 8.5 MB |
+| `[sempire] photon-laser` | `smoke_trail_gunpowder`: the game's fade-out, AlphaStart 0.6 -> AlphaEnd 0; left out: the renamed muzzle flash, the backup file, the folder `particles — kopia - laser` (none loaded) | 2 files |
+| `[sempire] photon-laser aligned` | to try: the trail with `ImageAngles` 16 and no spin, so each piece shows the laser frame of its direction (the photon-laser plays all 16 directions in turn, spinning); replaces the same file, so only one of the two can be on | 2 files |
+
+Not taken from the game's files: `DisplayLevel` High (it may hide the effect
+at lower effect settings) and the conversion's `StartDelay2` 0.5 (the
+lightning up to half a second late). Not yet tried in the game (2026-11-30).
+
+`mandala.dds.cut_height(data, height)` keeps the top rows of a DXT1/3/5
+texture without packing anything anew: such a texture is stored as rows of
+4 x 4 blocks from the top down.
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
@@ -1048,6 +1082,7 @@ mandala/
   player_ring.py  a ring in the player's colour behind a unit, the operation
   tile_shadow.py  a shadow over the tiles an object stands on, the operation
   label.py        what an old mod drew onto a sprite, found and laid onto the game's
+  dds.py          DDS textures (the particles' atlases): the size, cutting off empty rows
   retime.py       another number of frames: the lists of frames, the step
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
   workers.py      sharing the frames out between several processes
@@ -1072,6 +1107,7 @@ scripts/
   foundation_labels.py    the game's building foundations with Anne HK's signs; the mod folder
   palisade_wall.py        Anne HK's palisade wall: the game's fence with her panel, no flags
   panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
+  particle_mods.py        three old particle mods (relic glow, conversion lightning, photon laser) brought up to date
 icons/            the icons' PNG files
 tests/
 ```
