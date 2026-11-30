@@ -933,7 +933,11 @@ inside the mod is not loaded.
 `scripts/particle_mods.py` brings three old mods (copies in
 `input_data/mods_for_inverstigation`, the same as in the game's `mods\local`
 on 2026-11-30) up to date and writes them into `output/particle_mods`, each a
-folder that goes as it is into `mods\local`:
+folder that goes as it is into `mods\local`. The old mods count as v1; each
+new folder and its title in the game carry its version, and its `info.json` a
+description of what changed. `output/particle_mods/PARTICLE_MODS.md` describes
+every version, setting by setting (written by hand, like the town center's
+`TC_DARK_VERSIONS.md`).
 
 ```powershell
 .venv\Scripts\python.exe scripts\particle_mods.py
@@ -941,14 +945,16 @@ folder that goes as it is into `mods\local`:
 
 | Mod | What changes | Size |
 |-----|--------------|------|
-| `[sempire] relic glow sun light` | `relic_glow`: StartMode Fade, SortBias 100, Timer Real, DimInFog false, as the game's; the atlas 4096 x 2048 instead of 4096 x 4096 (its frames reach row 1420, the rest is empty; the pixels kept are the same) | 16.8 -> 8.4 MB |
-| `[sempire]Lightning Conversion plus fx` | `unit_conversion_*`: Timer Real; left out: three uncompressed atlases no particle uses (100 MB) and the two official mods kept inside it | 117.9 -> 8.5 MB |
-| `[sempire] photon-laser` | `smoke_trail_gunpowder`: the game's fade-out, AlphaStart 0.6 -> AlphaEnd 0; left out: the renamed muzzle flash, the backup file, the folder `particles — kopia - laser` (none loaded) | 2 files |
-| `[sempire] photon-laser aligned` | to try: the trail with `ImageAngles` 16 and no spin, so each piece shows the laser frame of its direction (the photon-laser plays all 16 directions in turn, spinning); replaces the same file, so only one of the two can be on | 2 files |
+| `[sempire] relic glow sun light v2` | `relic_glow`: StartMode Fade, SortBias 100, Timer Real, DimInFog false, as the game's; the atlas 4096 x 2048 instead of 4096 x 4096 (its frames reach row 1420, the rest is empty; the pixels kept are the same) | 16.8 -> 8.4 MB |
+| `[sempire]Lightning Conversion plus fx v2` | `unit_conversion_*`: Timer Real; left out: three uncompressed atlases no particle uses (100 MB) and the two official mods kept inside it | 117.9 -> 8.5 MB |
+| `[sempire] photon-laser v2` | `smoke_trail_gunpowder`: the game's fade-out, AlphaStart 0.6 -> AlphaEnd 0; left out: the renamed muzzle flash, the backup file, the folder `particles — kopia - laser` (none loaded) | 2 files |
+| `[sempire] photon-laser v3 aligned` | v2 with `ImageAngles` 16 and no spin, so each piece shows the laser frame of its direction (v2 plays all 16 directions in turn, spinning); replaces the same file, so only one of the two can be on | 2 files |
 
 Not taken from the game's files: `DisplayLevel` High (it may hide the effect
 at lower effect settings) and the conversion's `StartDelay2` 0.5 (the
-lightning up to half a second late). Not yet tried in the game (2026-11-30).
+lightning up to half a second late). Tried in the game on 2026-11-30 and
+liked: the relic glow v2, the Lightning Conversion v2 and the photon-laser v3
+(installed under the old folder names, before the versions were added).
 
 `mandala.dds.cut_height(data, height)` keeps the top rows of a DXT1/3/5
 texture without packing anything anew: such a texture is stored as rows of

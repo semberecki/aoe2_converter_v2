@@ -24,13 +24,16 @@ What the script does to them (settings below):
   (both; it may hide the effect at lower effect settings) and the conversion's
   StartDelay2 0.5 (would start the lightning up to half a second late).
 
-And one mod more, to try in the game: "[sempire] photon-laser aligned". The
-laser atlas has one frame per direction (laser.dds, 16 frames, as the game's
-laser.json uses it with ImageAngles 16); the photon-laser plays all 16 in
-turn on every piece of the trail and spins it. The aligned one gives each
-piece the frame of its direction and no spin - if the game hands the trail
-the projectile's direction, the pieces lie along the shot; if not, they all
-point one way. It replaces the same file, so only one of the two can be on.
+And one mod more: "[sempire] photon-laser v3 aligned". The laser atlas has
+one frame per direction (laser.dds, 16 frames, as the game's laser.json uses
+it with ImageAngles 16); the photon-laser plays all 16 in turn on every piece
+of the trail and spins it. The aligned one gives each piece the frame of its
+direction and no spin. It replaces the same file as v2, so only one of the
+two can be on; v3 is the one the user put into mods\local (2026-11-30).
+
+The old mods count as v1: every mod's folder and title carry its version, and
+its info.json a description of what changed. OUTPUT/PARTICLE_MODS.md
+describes them all (written by hand).
 
 Run it with the project's Python, from any folder:
 
@@ -106,29 +109,44 @@ LASER_TRAIL_ALIGNED = {k: v for k, v in LASER_TRAIL.items() if not k.startswith(
 LASER_TRAIL_ALIGNED["ImageAngles"] = 16
 
 MODS = [
-    # name: the folder written; source: the folder in INPUT it is made from;
+    # name: the folder written and the mod's title, with its version (the old
+    # mods in INPUT are v1); source: the folder in INPUT it is made from;
+    # description: for info.json, shown in the game's list of mods;
     # copy: files taken as they are; particles: written anew;
     # atlases: atlas name -> its height in the result (None: as it is)
-    dict(name="[sempire] relic glow sun light",
+    dict(name="[sempire] relic glow sun light v2",
          source="[sempire] relic glow sun light",
-         copy=["info.json"],
+         description="Sunlight glowing over relics. v2 (2026-11-30): fades in, drawn above what "
+                     "stands next to the relic, runs in real time and is not dimmed in the fog, "
+                     "as the game's own relic glow now does; the atlas 8 MB instead of 16, same "
+                     "pixels.",
+         copy=[],
          particles={"relic_glow": RELIC_GLOW},
          atlases={"relic_sunlight": 2048}),
-    dict(name="[sempire]Lightning Conversion plus fx",
+    dict(name="[sempire]Lightning Conversion plus fx v2",
          source="[sempire]Lightning Conversion plus fx",
-         copy=["info.json", "thumbnail.png"],
+         description="Lightning effect that strikes any converted unit, with a coloured smoke "
+                     "cloud. v2 (2026-11-30): runs in real time, as the game's own conversion "
+                     "effect; 8.5 MB instead of 118 (unused atlases and the two official mods "
+                     "it was made from left out).",
+         copy=["thumbnail.png"],
          particles={"unit_conversion_large": conversion(0),
                     "unit_conversion_medium": conversion(70),
                     "unit_conversion_small": conversion(140)},
          atlases={"conversion_2_3_shrink": None}),
-    dict(name="[sempire] photon-laser",
+    dict(name="[sempire] photon-laser v2",
          source="[sempire] photon-laser",
-         copy=["info.json"],
+         description="Gunpowder shots leave a trail of small spinning laser pieces instead of "
+                     "smoke. v2 (2026-11-30): the pieces fade out, as the game's smoke does; "
+                     "files the game never loaded left out.",
+         copy=[],
          particles={"smoke_trail_gunpowder": LASER_TRAIL},
          atlases={}),
-    dict(name="[sempire] photon-laser aligned",
+    dict(name="[sempire] photon-laser v3 aligned",
          source="[sempire] photon-laser",
-         title="[sempire] photon-laser aligned",
+         description="Gunpowder shots leave a trail of small laser pieces instead of smoke. "
+                     "v3 (2026-11-30): v2 with every piece showing the laser in its own direction "
+                     "and not spinning.",
          copy=[],
          particles={"smoke_trail_gunpowder": LASER_TRAIL_ALIGNED},
          atlases={}),
@@ -178,11 +196,11 @@ def build(mod):
     (target / PARTICLES).mkdir(parents=True)
     for name in mod["copy"]:
         shutil.copyfile(source / name, target / name)
-    if "title" in mod:
-        info = json.loads((source / "info.json").read_text(encoding="utf-8"))
-        info["Title"] = mod["title"]
-        (target / "info.json").write_text(json.dumps(info, separators=(",", ":"), ensure_ascii=False),
-                                          encoding="utf-8")
+    info = json.loads((source / "info.json").read_text(encoding="utf-8"))
+    info["Title"] = mod["name"]
+    info["Description"] = mod["description"]
+    (target / "info.json").write_text(json.dumps(info, separators=(",", ":"), ensure_ascii=False),
+                                      encoding="utf-8")
     for name, settings in mod["particles"].items():
         (target / PARTICLES / f"{name}.json").write_bytes(particle_text(settings).encode("utf-8"))
     if mod["atlases"]:
