@@ -106,6 +106,7 @@ class RebuildTests(unittest.TestCase):
     top up), was packed anew and has the ground under it filled with shadow."""
     HEIGHT, WIDTH, ANCHOR = 128, 96, (48, 100)
     BAND = (50, 64)
+    HOLE = (slice(40, 46), slice(32, 38))       # in the lowered wall, above the band
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -135,6 +136,7 @@ class RebuildTests(unittest.TestCase):
             moved[height - len(keep):] = layer[keep]
             lowered[name] = moved
         lowered["alpha"][(xx >= 60)] &= yy[(xx >= 60)] >= 80      # the right end broken down
+        lowered["alpha"][self.HOLE] = False         # a piece cut away where the game's wall is whole
         lowered["rgb"][~lowered["alpha"]] = 0
         lowered["player"][~lowered["alpha"]] = 0
         shadow = np.zeros((height, width), np.uint8)
@@ -170,6 +172,7 @@ class RebuildTests(unittest.TestCase):
         top, bottom = self.BAND
         standing = np.ones(new.alpha.shape, bool)
         standing[:80, 60:] = False                  # the right end, broken down
+        standing[42:48, 32:38] = False              # the hole: 14 rows down in the lowered wall, 16 here
         # the foot: the game's own pixels where they were
         foot = slice(bottom + 4, self.HEIGHT)
         np.testing.assert_array_equal(new.alpha[foot], (self.game.alpha & standing)[foot])
@@ -181,11 +184,39 @@ class RebuildTests(unittest.TestCase):
         # lowered wall may line up with a neighbouring row)
         above, was = slice(16, bottom - 8), slice(0, bottom - 8 - 16)
         np.testing.assert_array_equal(new.alpha[above], (self.game.alpha[was] & standing[above]))
-        np.testing.assert_array_equal(new.rgb[above][new.alpha[above]],
-                                      self.game.rgb[was][new.alpha[above]])
-        np.testing.assert_array_equal(new.player[above][new.alpha[above]],
-                                      self.game.player[was][new.alpha[above]])
+        # the blocks round the hole hold see-through pixels now: packed anew
+        exact = new.alpha.copy()
+        exact[40:52, 32:40] = False
+        np.testing.assert_array_equal(new.rgb[above][exact[above]], self.game.rgb[was][exact[above]])
+        np.testing.assert_array_equal(new.player[above][exact[above]],
+                                      self.game.player[was][exact[above]])
         self.assertFalse(new.alpha[:16].any())
+
+    def test_without_rounding_every_part_stays_at_the_lowered_height(self):
+        done = rowmap.rebuild(self.game_path, self.lowered_path, self.temp / "out" / "wall_x2.sld",
+                              whole_blocks=False)
+        new = self.on_canvas(smxconv.read_sprite(done.path).frames[0])
+        self.assertEqual(done.frames[0].plateaus, {14: 14})
+        lowered = self.on_canvas(smxconv.read_sprite(self.lowered_path).frames[0])
+        np.testing.assert_array_equal(new.alpha, lowered.alpha)
+        # the part above the band, 14 rows down: the game's pixels, packed once -
+        # as close to them as the lowered wall, which is the same pixels packed once
+        above, was = slice(14, self.BAND[1] - 8), slice(0, self.BAND[1] - 8 - 14)
+        shown = new.alpha[above]
+
+        def off(frame):
+            return np.abs(frame.rgb[above].astype(int) - self.game.rgb[was].astype(int))[shown].mean()
+        self.assertLessEqual(off(new), off(lowered) + 0.5)
+        player = np.abs(new.player[above].astype(int) - self.game.player[was].astype(int))[shown]
+        self.assertLessEqual(player.max(), 2)
+
+    def test_a_hole_in_the_lowered_wall_stays_a_hole(self):
+        _done, new = self.rebuilt()
+        self.assertFalse(new.alpha[42:48, 32:38].any())                 # rounded: 2 rows lower
+        self.assertTrue(new.alpha[40:42, 32:38].all())
+        done = rowmap.rebuild(self.game_path, self.lowered_path, self.temp / "height" / "wall_x2.sld",
+                              whole_blocks=False)
+        self.assertFalse(self.on_canvas(smxconv.read_sprite(done.path).frames[0]).alpha[self.HOLE].any())
 
     def test_moved_blocks_are_the_games_own(self):
         done, _new = self.rebuilt()

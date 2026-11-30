@@ -988,25 +988,36 @@ Its SLD files (looked at 2026-11-30):
   x1): the game draws that frame 16 pixels higher than the other styles do
   theirs, and the mod sets it right. Kept.
 
-`scripts/short_walls.py` makes the same walls from the game's files and
-writes them as a mod of its own name, which keeps the original's folder name
-in it: `output/short_walls/mod/[sempire] Short Walls (proper SLD) - from
-604137_[RoomOnFire] - Short Walls`, a folder that goes as it is into
-`mods\local`. Its info.json has that title, "RoomOnFire; rebuilt by
-[sempire]" as the author and a description of what was done and what is still
-RoomOnFire's (`MOD_NAME`, `AUTHOR`, `DESCRIPTION` in the script); the
+`scripts/short_walls.py` makes the same walls from the game's files, in two
+versions. Each is a mod of its own name that keeps the original's folder name
+in it, in `output/short_walls/mod`, a folder that goes as it is into
+`mods\local`; both replace the same files, so one of them is turned on:
+
+| version | mod folder and title | files |
+|---------|----------------------|-------|
+| `blocks` | `[sempire] Short Walls (proper SLD) - from 604137_[RoomOnFire] - Short Walls` | `sld/` |
+| `height` | `[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls` | `sld_height/` |
+
+`blocks` rounds the lowered parts to whole blocks (step 2 below): the
+sharpest, walls up to 2 pixels off RoomOnFire's height. `height` leaves
+every part at RoomOnFire's height: what moved by anything but whole blocks
+is packed anew, from the game's pixels. The info.json of each has its title,
+"RoomOnFire; rebuilt by [sempire]" as the author and a description of what
+was done and what is still RoomOnFire's (`VARIANTS` in the script); the
 thumbnail is the original's.
 
 ```powershell
 .venv\Scripts\python.exe scripts\short_walls.py collect    the game's 260 files into input_data\short_walls\org
-.venv\Scripts\python.exe scripts\short_walls.py
-.venv\Scripts\python.exe scripts\short_walls.py mod        only the mod folder again, from output\short_walls\sld
+.venv\Scripts\python.exe scripts\short_walls.py            both versions
+.venv\Scripts\python.exe scripts\short_walls.py height     one of them (or blocks)
+.venv\Scripts\python.exe scripts\short_walls.py mod        only the mod folders again, from what was written
 ```
 
-2.5 minutes on this PC (12 files at a time; the server is not needed). It
-also writes `report.txt` (per frame: how each part was moved, how far the
-mod's and the new pixels are off the game's, where the filling showed) and
-`preview.png` (the game | the mod | the new, for six files).
+2.5 minutes a version on this PC (12 files at a time; the server is not
+needed). Each also writes `report.txt` / `report_height.txt` (per frame: how
+each part was moved, how far the mod's and the new pixels are off the
+game's, where the filling showed) and `preview.png` / `preview_height.png`
+(the game | the mod | the new, for six files).
 
 How (`mandala.rowmap`):
 
@@ -1021,11 +1032,15 @@ How (`mandala.rowmap`):
    pixels) is rounded to a multiple of 4, and the shifts between two such
    parts stretched along. Halfway, x1 takes the smaller shift (26 -> 24) and
    x2 twice what its x1 counterpart takes (54 = 2 x 27 -> 2 x 28 = 56). So the
-   wall comes out up to 2 pixels lower or higher than the mod drew it.
+   wall comes out up to 2 pixels lower or higher than the mod drew it. The
+   `height` version leaves this step out (`rebuild(..., whole_blocks=False)`).
 3. **The game's pixels.** Every pixel and its player colour are the game's,
    from the row the rounded map says; where a whole block moved by whole
    blocks, the block is the game's, byte for byte (the writer takes a block
-   over only where it decodes to exactly the pixels wanted).
+   over only where it decodes to exactly the pixels wanted). A pixel is drawn
+   only where the mod draws that row of the game (rounded, a little apart):
+   where the mod cut a piece away - the inner walls of a tower under
+   construction - there is a hole here too.
 4. **The shadow is the mod's**, but none under the wall (as in the game's
    files), and where its filling shows, the filling and its blur next to it
    are replaced by the shadow of the ground around, carried over smoothly; a
@@ -1033,17 +1048,22 @@ How (`mandala.rowmap`):
    none. Its blur in front of an unbroken wall stays: there it is the darker
    line where the wall meets the ground.
 
-| 260 files, 2080 frames | the mod | new |
-|------------------------|---------|-----|
-| off the game's pixels, per colour channel | 2.54 | 0.97 |
-| off the game's player colour strength | 0.39 | 0.01 |
-| blocks of the picture that are the game's own | 14% | 78% |
-| blocks of the player colour that are the game's own | (not counted) | 86% |
-| filling seen | 169,221 px | none |
+| 260 files, 2080 frames | the mod | `blocks` | `height` |
+|------------------------|---------|----------|----------|
+| off the game's pixels, per colour channel | 2.54 | 0.96 | 2.19 |
+| off the game's player colour strength | 0.39 | 0.01 | 0.04 |
+| blocks of the picture that are the game's own | 14% | 78% | 47% |
+| blocks of the player colour that are the game's own | (not counted) | 86% | 62% |
+| outline against the mod's (pixels drawn in one only) | - | 2% | 0.01% |
+| filling seen (now the ground's shadow) | 173,177 / 185,231 px | none | none |
 
-What is still packed anew: the block row at the seam of every column, and
-the squeezed parts of broken walls and construction stages (rows picked one
-by one: up to 4.6 off in a frame). Not yet tried in the game (2026-11-30).
+The filling seen differs a little between the two because the walls do.
+What is still packed anew in `blocks`: the block row at the seam of every
+column, and the squeezed parts of broken walls and construction stages (rows
+picked one by one: up to 4.6 off in a frame); in `height` also every part
+that moved by anything but whole blocks - the gain over the mod is the
+player colour, the foot and the tower, and the shadow. Not yet tried in the
+game (2026-11-30).
 
 ## Damage masks
 

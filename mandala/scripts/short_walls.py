@@ -30,21 +30,27 @@ carried over smoothly (none where no ground reaches). The Norse straight wall
 (frame 4) keeps the mod's anchor: the game draws it 16 pixels higher than the
 other styles do theirs (8 at x1), and the mod set that right.
 
-The result is a mod of its own name (MOD_NAME, which keeps the original's
-folder name in it), with a description of what was done (DESCRIPTION) and
-RoomOnFire's thumbnail.
+There are two versions (VARIANTS), each a mod of its own name that keeps the
+original's folder name in it, with a description of what was done and
+RoomOnFire's thumbnail. Both replace the same files; one is turned on.
+
+    blocks   MOD_NAME: rounded to whole blocks, as above
+    height   MOD_NAME_HEIGHT: every part at RoomOnFire's height; what moved by
+             anything but whole blocks is packed anew, from the game's pixels
 
 Run it with the project's Python, from any folder:
 
-    .venv\Scripts\python.exe scripts\short_walls.py            all files, the mod folder, report, preview
+    .venv\Scripts\python.exe scripts\short_walls.py            both versions: files, mod folders, reports, previews
+    .venv\Scripts\python.exe scripts\short_walls.py height     one version only (or blocks)
     .venv\Scripts\python.exe scripts\short_walls.py collect    copy the game's files first
-    .venv\Scripts\python.exe scripts\short_walls.py mod        only the mod folder, from OUTPUT/sld
+    .venv\Scripts\python.exe scripts\short_walls.py mod        only the mod folders, from what was written
     .venv\Scripts\python.exe scripts\short_walls.py b_west_wall_stone_x2.sld ...   only these
 
 `collect` copies the game's 260 files the mod replaces into INPUT/org. A run
-writes OUTPUT/sld/<name>.sld, then OUTPUT/mod/<MOD_NAME> (a folder that goes
-as it is into the game's mods\local), OUTPUT/report.txt and OUTPUT/preview.png
-(the game | the mod | the new, for the files in PREVIEW).
+of a version writes OUTPUT/<its folder>/<name>.sld (sld, sld_height), then
+OUTPUT/mod/<its name> (a folder that goes as it is into the game's
+mods\local), OUTPUT/report<suffix>.txt and OUTPUT/preview<suffix>.png (the
+game | the mod | the new, for the files in PREVIEW).
 
 ROUNDING: a part that moved by a number of rows that is not a multiple of 4
 is moved to the nearest one; halfway, an x1 sprite takes the smaller shift
@@ -93,10 +99,48 @@ DESCRIPTION = (
     "- Unchanged: the shadows cast anew for the lower walls, the Norse straight wall set as low "
     "as the others, and the thumbnail are RoomOnFire's.\n"
     "\n"
+    "Another version, \"[sempire] Short Walls (proper SLD, RoomOnFire height)\", keeps every wall "
+    "at the original's height. Both replace the same files: turn on one of them.\n"
+    "\n"
+    "Original by RoomOnFire - all their mods: search [RoomOnFire]. Graphics only."
+)
+# the second version: every part at RoomOnFire's height, not rounded to whole blocks
+MOD_NAME_HEIGHT = f"[sempire] Short Walls (proper SLD, RoomOnFire height) - from {ORIGINAL}"
+DESCRIPTION_HEIGHT = (
+    "Lower stone and fortified walls for all 13 regular architecture styles, standard and UHD, "
+    "with the walls under construction and the damaged ones: the original mod "
+    "\"[RoomOnFire] - Short Walls\" (604137, by RoomOnFire), rebuilt from the game's own "
+    "graphics (2026-11-30), every wall at the original's height.\n"
+    "\n"
+    "What is different from the original:\n"
+    "- Truer colours: every pixel and its player colour are the game's own, packed once from "
+    "the game's pixels; where nothing moved, or a part moved by whole 4 x 4 blocks of the SLD "
+    "files, the blocks are the game's byte for byte (47% of them). Colours 2.2 off the game's "
+    "on average (the original 2.5), the player colour almost exact (the original in coarser "
+    "steps).\n"
+    "- No dark rectangles: the original fills the ground under every wall with full shadow, "
+    "seen beside walls under construction, through the gaps of damaged walls and inside towers "
+    "being built. Now the ground there has the shadow of the ground around it.\n"
+    "- Unchanged: the heights, the shadows cast anew for the lower walls, the Norse straight "
+    "wall set as low as the others, and the thumbnail are RoomOnFire's.\n"
+    "\n"
+    "Another version, \"[sempire] Short Walls (proper SLD)\", moves the lowered parts by whole "
+    "blocks instead (sharper still, walls within 2 pixels of this height). Both replace the "
+    "same files: turn on one of them.\n"
+    "\n"
     "Original by RoomOnFire - all their mods: search [RoomOnFire]. Graphics only."
 )
 
-WORKERS = 12            # files done at the same time, one process each
+# blocks: rounded to whole blocks (the first version); height: at RoomOnFire's height.
+# folder: where in OUTPUT the SLD files go; suffix: of report.txt and preview.png
+VARIANTS = {
+    "blocks": dict(name=MOD_NAME, description=DESCRIPTION, whole_blocks=True,
+                   folder="sld", suffix=""),
+    "height": dict(name=MOD_NAME_HEIGHT, description=DESCRIPTION_HEIGHT, whole_blocks=False,
+                   folder="sld_height", suffix="_height"),
+}
+
+WORKERS = 12           # files done at the same time, one process each
 OVERWRITE = True        # replace what an earlier run left in OUTPUT; False stops instead
 PREVIEW = [             # preview.png: these files, every frame
     "b_west_wall_stone_x2.sld",
@@ -128,13 +172,15 @@ def collect():
     print(f"{copied} files copied into {INPUT / 'org'}")
 
 
-def one(name, output=OUTPUT):
+def one(name, variant="blocks", output=OUTPUT):
     """Rebuild one file; returns its name and what rowmap.rebuild says about it."""
     game = INPUT / "org" / name
     if not game.is_file():
         raise SystemExit(f"{game} is missing - run the script with 'collect' first")
-    return name, rowmap.rebuild(game, INPUT_MOD / GRAPHICS / name, output / "sld" / name,
-                                overwrite=OVERWRITE)
+    settings = VARIANTS[variant]
+    return name, rowmap.rebuild(game, INPUT_MOD / GRAPHICS / name,
+                                output / settings["folder"] / name, overwrite=OVERWRITE,
+                                whole_blocks=settings["whole_blocks"])
 
 
 def report(results, path):
@@ -198,14 +244,15 @@ def picture(frame):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-def preview(names=PREVIEW, output=OUTPUT):
-    """preview.png: for each file the game's frames, the mod's and the new ones, one row each."""
+def preview(variant="blocks", names=PREVIEW, output=OUTPUT):
+    """preview<suffix>.png: for each file the game's frames, the mod's and the new ones, one row each."""
     sld._smxconv()
     from smxconv import sld as files
+    settings = VARIANTS[variant]
     rows = []
     for name in names:
         sources = [("game", INPUT / "org" / name), ("RoomOnFire", INPUT_MOD / GRAPHICS / name),
-                   ("new", output / "sld" / name)]
+                   (f"new ({variant})", output / settings["folder"] / name)]
         sprites = [(label, files.read_sld(str(path)).frames) for label, path in sources]
         boxes = []
         for index in range(len(sprites[0][1])):
@@ -240,57 +287,71 @@ def preview(names=PREVIEW, output=OUTPUT):
     width = max(row.shape[1] for row in rows)
     sheet = np.concatenate([np.pad(row, ((0, 6), (0, width - row.shape[1]), (0, 0)), constant_values=30)
                             for row in rows], axis=0)
-    path = output / "preview.png"
+    path = output / f"preview{settings['suffix']}.png"
     Image.fromarray(sheet).save(path)
     print(f"preview: {path}")
 
 
-def make_mod(output=OUTPUT):
-    """OUTPUT/mod/<MOD_NAME>: the new files, an info.json of the new mod (MOD_NAME,
-    AUTHOR, DESCRIPTION) and the original's thumbnail."""
-    missing = [name for name in mod_files() if not (output / "sld" / name).is_file()]
+def make_mod(variant="blocks", output=OUTPUT):
+    """OUTPUT/mod/<its name>: the variant's files, an info.json of the new mod (its
+    name, AUTHOR, its description) and the original's thumbnail."""
+    settings = VARIANTS[variant]
+    files = output / settings["folder"]
+    missing = [name for name in mod_files() if not (files / name).is_file()]
     if missing:
-        raise SystemExit(f"{len(missing)} files are not in {output / 'sld'} yet "
-                         f"(first: {missing[0]}) - run the script without arguments")
-    mod = output / "mod" / MOD_NAME
+        raise SystemExit(f"{len(missing)} files are not in {files} yet (first: {missing[0]}) - "
+                         f"run the script with '{variant}' first")
+    mod = output / "mod" / settings["name"]
     if mod.exists():
         shutil.rmtree(mod)
     (mod / GRAPHICS).mkdir(parents=True)
     for name in mod_files():
-        shutil.copy2(output / "sld" / name, mod / GRAPHICS / name)
-    info = {"Author": AUTHOR, "CacheStatus": 0, "Description": DESCRIPTION, "Title": MOD_NAME}
+        shutil.copy2(files / name, mod / GRAPHICS / name)
+    info = {"Author": AUTHOR, "CacheStatus": 0, "Description": settings["description"],
+            "Title": settings["name"]}
     (mod / "info.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     if (INPUT_MOD / "thumbnail.jpg").is_file():
         shutil.copy2(INPUT_MOD / "thumbnail.jpg", mod / "thumbnail.jpg")
     print(f"mod: {mod}")
 
 
-def main(names=None, output=OUTPUT):
+def main(variant="blocks", names=None, output=OUTPUT):
+    """One variant: the files (all, or ``names``), the report; for all of them the mod folder
+    and the preview."""
     started = time.perf_counter()
     every = names is None
     names = mod_files() if every else names
+    suffix = VARIANTS[variant]["suffix"]
+    print(f"{variant}: {VARIANTS[variant]['name']}")
     results = []
     with ProcessPoolExecutor(min(WORKERS, len(names))) as pool:
-        for count, (name, done) in enumerate(pool.map(one, names, [output] * len(names)), 1):
+        for count, (name, done) in enumerate(pool.map(one, names, [variant] * len(names),
+                                                      [output] * len(names)), 1):
             results.append((name, done))
             if count % 20 == 0 or count == len(names):
                 print(f"{count} of {len(names)} files ({time.perf_counter() - started:.0f} s)")
-    report(results, output / ("report.txt" if every else "report_some.txt"))
+    report(results, output / (f"report{suffix}.txt" if every else f"report{suffix}_some.txt"))
     if every:
-        make_mod(output)
-        preview(output=output)
+        make_mod(variant, output)
+        preview(variant, output=output)
     print(f"done in {time.perf_counter() - started:.1f} s")
 
 
 if __name__ == "__main__":
     arguments = sys.argv[1:]
-    if arguments == ["collect"]:
+    chosen = [argument for argument in arguments if argument in VARIANTS] or list(VARIANTS)
+    rest = [argument for argument in arguments if argument not in VARIANTS]
+    if rest == ["collect"]:
         collect()
-    elif arguments == ["mod"]:
-        make_mod()
-    elif not arguments:
-        main()
-    elif all(argument.endswith(".sld") for argument in arguments):
-        main(arguments)
+    elif rest == ["mod"]:
+        for variant in chosen:
+            make_mod(variant)
+    elif not rest:
+        for variant in chosen:
+            main(variant)
+    elif all(argument.endswith(".sld") for argument in rest):
+        for variant in chosen:
+            main(variant, rest)
     else:
-        raise SystemExit(f"unknown: {' '.join(arguments)} (collect, mod, file names, or nothing)")
+        raise SystemExit(f"unknown: {' '.join(rest)} (collect, mod, file names, or nothing; "
+                         f"before them blocks or height for one version only)")

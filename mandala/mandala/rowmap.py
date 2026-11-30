@@ -21,7 +21,8 @@ This module rebuilds such a frame from the game's own:
 * :func:`on_block_grid` rounds how far each part moved to whole blocks
   (54 -> 56): a part moved by whole blocks is written with the game's own
   blocks, byte for byte. The wall comes out up to 2 pixels lower or higher
-  than the mod drew it;
+  than the mod drew it (or, without the rounding, at the mod's height with
+  those parts packed anew - from the game's pixels);
 * :func:`rebuild_frame` takes every pixel and its player colour from the
   game's frame through that map, the shadow from the lowered frame - which
   the mod cast anew for the lower wall - without what is under the wall
@@ -326,16 +327,24 @@ def off(frame, game, source: np.ndarray) -> Tuple[float, float]:
     return float(colour), float(np.abs(mine - theirs).mean())
 
 
-def rebuild_frame(game, lowered, large: bool):
+def rebuild_frame(game, lowered, large: bool, whole_blocks: bool = True):
     """The lowered frame made of the game's pixels. Returns (frame, raw, source,
     report): ``raw`` the blocks the SLD writer may take over, per layer (the
     game's blocks where a part moved by whole blocks, the lowered frame's
-    shadow); ``source`` the game's row of every pixel (-1: none)."""
+    shadow); ``source`` the game's row of every pixel (-1: none).
+
+    With ``whole_blocks=False`` nothing is rounded: every part lies where the
+    lowered frame has it, and what did not move by whole blocks is packed anew.
+    """
     sld_steps._smxconv()
     from smxconv.model import Frame as SpriteFrame
     height, width = lowered.alpha.shape
     found = shift_map(game, lowered)
-    shift, knots = rounded(found.shift, large)
+    if whole_blocks:
+        shift, knots = rounded(found.shift, large)
+    else:
+        shift = found.shift
+        knots = {value: value for value in plateaus(found.shift[found.shift != NONE])}
 
     alpha = np.zeros((height, width), bool)
     rgb = np.zeros((height, width, 3), np.uint8)
@@ -361,6 +370,12 @@ def rebuild_frame(game, lowered, large: bool):
         source = every_row - column
         ok = (source >= max(first, 0)) & (source <= min(last, height - 1))
         ok[ok] = game.alpha[source[ok], x]
+        # and only where the lowered frame draws that row of the game: where it
+        # has a hole (a wall it cut away), there is one here too. Rounded, the
+        # row lies a little apart from where the lowered frame has it.
+        there = every_row - (column - found.shift[rows, x][nearest])
+        ok &= (there >= 0) & (there < height)
+        ok[ok] = lowered.alpha[there[ok], x]
         alpha[ok, x] = True
         rgb[ok, x] = game.rgb[source[ok], x]
         player[ok, x] = game_player[source[ok], x]
@@ -422,13 +437,15 @@ class Rebuilt:
 
 
 def rebuild(game_sld, lowered_sld, target, large: Optional[bool] = None,
-            overwrite: bool = False) -> Rebuilt:
+            overwrite: bool = False, whole_blocks: bool = True) -> Rebuilt:
     """Write ``target`` (an SLD): ``lowered_sld`` - the same sprite as
     ``game_sld``, lowered by another tool, frame for frame - made of
     ``game_sld``'s pixels and blocks (see the module's description).
 
     ``large`` says whether the sprite is the large (x2) one; by default the
-    name of ``game_sld`` says it (``..._x2.sld``).
+    name of ``game_sld`` says it (``..._x2.sld``). ``whole_blocks=False``
+    keeps every part at the height the lowered sprite has (see
+    :func:`rebuild_frame`).
     """
     sld_steps._smxconv()
     from smxconv import sld as files
@@ -445,7 +462,7 @@ def rebuild(game_sld, lowered_sld, target, large: Optional[bool] = None,
                          f"{lowered_sld.name} {len(lowered.frames)}")
     frames, raws, sources, reports = [], [], [], []
     for old, new in zip(game.frames, lowered.frames):
-        frame, raw, source, report = rebuild_frame(old, new, large)
+        frame, raw, source, report = rebuild_frame(old, new, large, whole_blocks)
         frames.append(frame)
         raws.append(raw)
         sources.append(source)
