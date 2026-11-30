@@ -189,6 +189,17 @@ CONVERSIONS: List[Conversion] = [
                    "idleA": ("idleA", SAME_60),
                    "walkA": ("walk", SAME_30),
                }),
+    # no earlier mod: the guardsman's frames as they are, as for the pikeman;
+    # he has one idling, so it stands for all three of the spearman's
+    Conversion("spearman-elite_guardsman", "u_inf_spearman", "u_inf_elite_guardsman", None, {
+                   "attackA": ("attackA", SAME_30),
+                   "deathA": ("death", SAME_30),
+                   "decayA": ("decay", SAME_30),
+                   "idleA": ("idleA", SAME_60),
+                   "idleB": ("idleA", SAME_60),
+                   "idleC": ("idleA", SAME_60),
+                   "walkA": ("walk", SAME_30),
+               }, portraits=["031_50730.dds"]),    # the game's 606 (elite guardsman) as 031 (spearman)
     Conversion("pikeman-heavy_pikeman", "u_inf_pikeman", "u_inf_heavypikeman",
                "[sempire] heavy-pikeman", {
                    "attackA": ("attackA", SAME_30),

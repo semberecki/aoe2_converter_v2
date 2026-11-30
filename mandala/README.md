@@ -715,10 +715,10 @@ together, the whole output folder with its SLX projects 800 MB.
 
 ### Units shown as heroes
 
-`scripts/unit_conversions.py` shows 22 ordinary units as heroes, without
+`scripts/unit_conversions.py` shows 23 ordinary units as heroes, without
 rings: every animation of the unit gets the hero's frames, as many a
 direction as the unit's own file has, under the unit's file name. Then all
-the files, with five portraits, go into one mod folder,
+the files, with six portraits, go into one mod folder,
 `output/units/mod/[sempire] units as heroes`, which goes as it is into the
 game's `mods\local`.
 
@@ -737,6 +737,7 @@ game's `mods\local`.
 | archer (`u_arc_archer`) | the bowman (`u_arc_bowman`) | chronicles |
 | crossbowman (`u_arc_crossbowman`) | the gastraphetoros (`u_arc_gastraphetes`) | chronicles |
 | arbalester (`u_arc_arbalest`) | the recurve bowman (`u_arc_recurve_bowman`): the chronicles' arbalester of the earlier mod | chronicles |
+| spearman (`u_inf_spearman`) | the elite guardsman (`u_inf_elite_guardsman`), with its portrait | none |
 | pikeman (`u_inf_pikeman`) | the heavy pikeman (`u_inf_heavypikeman`), with its portrait | heavy-pikeman |
 | steppe lancer (`u_cav_steppe_lancer`) | the hero savar (`u_cav_hero_savar`) | steppe as savar |
 | knight (`u_cav_knight`) | Aristagoras (`u_cav_hero_aristagoras`) | chronicles |
@@ -784,6 +785,10 @@ Where the script does not follow the earlier mods:
 
 * The militia's idleB (60 frames) was not in the earlier mod; it is the
   hippeus' idling as it is.
+* The spearman had no earlier mod. The elite guardsman's animations have as
+  many frames as the spearman's, so they are shown as they are; his one
+  idling stands for all three of the spearman's (idleA, idleB, idleC), as the
+  heavy pikeman's idleB does for the pikeman's idleC.
 * The cavalier's idleA and idleC were the paladin's idleB, spread from 45 to
   60 frames, in every second direction; in the other directions the earlier
   mod shows an idling (the horse turning its head) that the hero's files of
@@ -807,7 +812,15 @@ stops sinking a moment early; the earlier mod had it so). The ninja's
 
 `scripts/check_unit_conversions.py` checks the results: as many frames as the
 game's files, and laid over the earlier mods' frame by frame. All 22 take
-7 seconds on super; the 126 SLD files are 613 MB.
+7 seconds on super; the 126 SLD files are 613 MB. The spearman (23rd) takes
+19 s on the PC on its own.
+
+**Portraits.** A portrait is the hero's icon from the game's
+`widgetui/textures/ingame/units` under the number of the unit's icon (the
+"Picture Index" of the unit in `resources/_common/dat/CivTechTrees/*.json`):
+011 (pikeman) is the game's 136 (heavy pikeman), 031 (spearman) the game's
+606 (elite guardsman), both byte for byte; 039 and 044 came from the earlier
+mods, 008 and 010 from the user.
 
 ## Labels from an old mod (building foundations)
 
@@ -1107,7 +1120,7 @@ mandala/
 scripts/
   mangonel_range.py       the mangonel's three animations with their range ring
   mameluke_heroes.py      the Mameluke as the old Jarl, the elite one as Shah Ismail, with a ring
-  unit_conversions.py     22 units shown as heroes, as the earlier mods; the mod folder
+  unit_conversions.py     23 units shown as heroes, as the earlier mods; the mod folder
   read_frame_lists.py     which frame of the hero each frame of an earlier mod shows
   check_unit_conversions.py  the results against the game's files and the earlier mods
   town_center_farms.py    the dark age town center with the outlines of its farms
