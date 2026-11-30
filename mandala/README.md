@@ -330,8 +330,8 @@ The other animals get one icon for each kind:
 | small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png` | all at the zebra's height |
 | hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png` | at the zebra's height too |
 | foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png` | above each fox |
-| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara, water buffalo | `herdables-sheep-white.png` | all at the llama's height |
-| cows (`cows`)                         | the four cows                 | `herdables-cow.png`        | at the llama's height |
+| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png` | all at the llama's height |
+| cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow.png`        | at the llama's height |
 | herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-white.png` | at the llama's height |
 | predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | above each animal |
 
@@ -377,8 +377,9 @@ Where the icons come close:
 * The elk is taller than the boar, and the boar's icon at the boar's place
   lies on its antlers in more than half its frames (541 of 961 standing). The
   tapir and the walrus touch it only rearing up to attack, on a few frames.
-* The herdables all have the llama's height, but the water buffalo's horns
-  reach 100 pixels: 8 pixels below the icon at the most, never touching it.
+* The herdables, cows and buffalo all have the llama's height, but the water
+  buffalo's horns reach 100 pixels: 8 pixels below its (cow) icon at the most,
+  never touching it.
   The small herdables (pig, turkey, sheep, capybara) have their icon about an
   icon's height above them, the herded chickens even more.
 

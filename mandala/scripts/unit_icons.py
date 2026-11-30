@@ -5,7 +5,7 @@ elephant, the tapir, the walrus and the elk the boar's or their own picture;
 the other animals one icon for each kind: a deer above small hunt, a chicken
 above the hunted chickens, hares, peacock and pheasant (which are also drawn
 half again as large), a sheep above the herdables - the herded chickens too,
-after a ring in their owner's colour at their feet - a cow above the cows, a
+after a ring in their owner's colour at their feet - a cow above the cows and the buffalo, a
 golden fox head above the foxes (they give gold), a warning sign above the
 predators.
 
@@ -118,7 +118,7 @@ JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=mi
 # all small hunt at the zebra's height; the hunted chickens, hares, peacock and pheasant too
 DEER = Above(ICONS / "small-hunt-deer-outline.png", width=72, like="a_hunt_zebra")
 CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=72, like="a_hunt_zebra")
-# all herdables at the (white) llama's height; the cows with their own icon
+# all herdables at the (white) llama's height; the cows and the buffalo with their own icon
 SHEEP = Above(ICONS / "herdables-sheep-white.png", width=72, like="a_herd_llama_white")
 COW = Above(ICONS / "herdables-cow.png", width=72, like="a_herd_llama_white")
 FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=72)       # 51 x 48; gold-hunt-fox.png: orange
@@ -152,10 +152,11 @@ GROUPS = [
     Group("unlurable-dying", "animals", UNLURABLE + DYING, None, before=(LARGER,)),
     # the foxes, which give gold
     Group("foxes", "animals", r"a_hunt_fox_(red|arctic)" + MOVING, FOX),
-    # herdables, all but the cows and the chickens
+    # herdables, all but the cattle and the chickens
     Group("herdables", "animals",
-          r"a_herd_(sheep|goat|llama|llama_white|turkey|pig|goose|capybara|buffalo)" + MOVING, SHEEP),
-    Group("cows", "animals", r"a_herd_cow_\w+" + MOVING, COW),
+          r"a_herd_(sheep|goat|llama|llama_white|turkey|pig|goose|capybara)" + MOVING, SHEEP),
+    # the cows and the water buffalo
+    Group("cows", "animals", r"a_herd_(cow_\w+|buffalo)" + MOVING, COW),
     # the herded chickens: first the ring of chicken_rings.py, then the herdables' icon
     Group("herd-chickens", "animals", r"a_herd_chicken_(black|brown|white)" + MOVING, SHEEP,
           before=(RING,)),
