@@ -490,6 +490,20 @@ old place is. Enlarged, their texture is a little softer. The frames are
 packed anew into the SLD, since none of their 4 x 4 blocks stays as it was.
 Buildings are not scaled.
 
+`scripts/mule_cart_smaller.py` draws the mule cart at three quarters of its
+size (`FACTOR = 0.75`): all seven files of `input_data/mule_cart` - standing,
+walking, dying, decay, and its foundation, destruction and rubble, none of
+them with a damage mask - to `output/mule_cart`, named as the game's files.
+Names of files after it run only those:
+
+```powershell
+.venv\Scripts\python.exe scripts\mule_cart_smaller.py
+```
+
+Width and height come out 0.750 of the original, the area 0.563, and the
+cart's middle within a pixel of 0.75 of its old place. The 2,785 frames take
+a minute on the PC; the SLD files are 28 MB together (47 MB before).
+
 ## Player ring
 
 Draws a small ring on the ground around the unit, in the colour of the player
@@ -795,6 +809,7 @@ scripts/
   stand_in_animals.py     the reindeer for the deer, Alfred the alpaca for the llama, with icons
   animal_previews.py      a picture of every animal from eight directions, with its icon
   chicken_rings.py        the herded chickens with a ring in their owner's colour
+  mule_cart_smaller.py    the mule cart at 0.75 of its size
   panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
 icons/            the icons' PNG files
 tests/
