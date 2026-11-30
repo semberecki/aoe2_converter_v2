@@ -960,6 +960,91 @@ liked: the relic glow v2, the Lightning Conversion v2 and the photon-laser v3
 texture without packing anything anew: such a texture is stored as rows of
 4 x 4 blocks from the top down.
 
+## Lowered walls (RoomOnFire's Short Walls)
+
+"604137_[RoomOnFire] - Short Walls" (a copy in
+`input_data/mods_for_inverstigation2`) lowers the stone and fortified walls of
+the 13 regular architecture styles: 260 SLD files, x1 and x2 - the wall, its
+construction (20 frames) and its three damage stages (5 frames each). In every
+column of a frame the wall above a band of plain wall moves down and the foot
+stays; broken and sloped parts are squeezed (rows taken out here and there).
+Its shadows are cast anew for the lower wall.
+
+Its SLD files (looked at 2026-11-30):
+
+* **the picture is packed anew.** What moved, moved by 54 rows, 62, 27 ... -
+  not whole blocks - so it went into other blocks: its colours are off the
+  game's by 2.5 on average (of 255; up to 7 in a frame), the player colour
+  strength by 0.4 and with a third of its steps left. Of what did not move,
+  some blocks come out as the game's (14% of all blocks). The tower (164 rows
+  at x2, whole blocks) is nearly exact - the moving, not the tool, costs most.
+* **the ground under every wall is filled with shadow 255**, blurred by up to
+  four pixels (the game's own shadows never pass about 211). An unbroken wall
+  hides it. Beside a wall under construction, through the gaps of a damaged
+  one and inside a tower under construction it shows as a dark rectangle:
+  169,221 pixels in all, most in the first construction stages and in
+  `destr_75`.
+* the Norse straight wall (frame 4) has its anchor 16 pixels higher (8 at
+  x1): the game draws that frame 16 pixels higher than the other styles do
+  theirs, and the mod sets it right. Kept.
+
+`scripts/short_walls.py` makes the same walls from the game's files and
+writes them as a mod of its own name, which keeps the original's folder name
+in it: `output/short_walls/mod/[sempire] Short Walls (proper SLD) - from
+604137_[RoomOnFire] - Short Walls`, a folder that goes as it is into
+`mods\local`. Its info.json has that title, "RoomOnFire; rebuilt by
+[sempire]" as the author and a description of what was done and what is still
+RoomOnFire's (`MOD_NAME`, `AUTHOR`, `DESCRIPTION` in the script); the
+thumbnail is the original's.
+
+```powershell
+.venv\Scripts\python.exe scripts\short_walls.py collect    the game's 260 files into input_data\short_walls\org
+.venv\Scripts\python.exe scripts\short_walls.py
+.venv\Scripts\python.exe scripts\short_walls.py mod        only the mod folder again, from output\short_walls\sld
+```
+
+2.5 minutes on this PC (12 files at a time; the server is not needed). It
+also writes `report.txt` (per frame: how each part was moved, how far the
+mod's and the new pixels are off the game's, where the filling showed) and
+`preview.png` (the game | the mod | the new, for six files).
+
+How (`mandala.rowmap`):
+
+1. **Which of the game's rows each column shows.** The mod's column is lined
+   up with the game's column - the order of the rows is kept, rows may be
+   left out, the colour and player colour as close as can be (dynamic
+   programming). In every column the shift (how far down a pixel lies from
+   its place in the game's frame) then never grows downwards. The mod's
+   pixels are 2.5 off the game rows found for them (at most 6.9 in a frame):
+   no column was lined up wrong.
+2. **Whole blocks.** A shift that a large part of a frame has (4% of its moved
+   pixels) is rounded to a multiple of 4, and the shifts between two such
+   parts stretched along. Halfway, x1 takes the smaller shift (26 -> 24) and
+   x2 twice what its x1 counterpart takes (54 = 2 x 27 -> 2 x 28 = 56). So the
+   wall comes out up to 2 pixels lower or higher than the mod drew it.
+3. **The game's pixels.** Every pixel and its player colour are the game's,
+   from the row the rounded map says; where a whole block moved by whole
+   blocks, the block is the game's, byte for byte (the writer takes a block
+   over only where it decodes to exactly the pixels wanted).
+4. **The shadow is the mod's**, but none under the wall (as in the game's
+   files), and where its filling shows, the filling and its blur next to it
+   are replaced by the shadow of the ground around, carried over smoothly; a
+   part that no ground reaches (inside a tower under construction) gets
+   none. Its blur in front of an unbroken wall stays: there it is the darker
+   line where the wall meets the ground.
+
+| 260 files, 2080 frames | the mod | new |
+|------------------------|---------|-----|
+| off the game's pixels, per colour channel | 2.54 | 0.97 |
+| off the game's player colour strength | 0.39 | 0.01 |
+| blocks of the picture that are the game's own | 14% | 78% |
+| blocks of the player colour that are the game's own | (not counted) | 86% |
+| filling seen | 169,221 px | none |
+
+What is still packed anew: the block row at the seam of every column, and
+the squeezed parts of broken walls and construction stages (rows picked one
+by one: up to 4.6 off in a frame). Not yet tried in the game (2026-11-30).
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
@@ -1117,6 +1202,7 @@ mandala/
   tile_shadow.py  a shadow over the tiles an object stands on, the operation
   label.py        what an old mod drew onto a sprite, found and laid onto the game's
   dds.py          DDS textures (the particles' atlases): the size, cutting off empty rows
+  rowmap.py       a sprite another tool lowered (rows taken out), rebuilt from the game's SLD
   retime.py       another number of frames: the lists of frames, the step
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
   workers.py      sharing the frames out between several processes
@@ -1143,6 +1229,7 @@ scripts/
   palisade_wall.py        Anne HK's palisade wall: the game's fence with her panel, no flags
   panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
   particle_mods.py        three old particle mods (relic glow, conversion lightning, photon laser) brought up to date
+  short_walls.py          RoomOnFire's Short Walls (260 files) made from the game's SLD files; the mod folder
 icons/            the icons' PNG files
 tests/
 ```
