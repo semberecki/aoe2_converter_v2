@@ -20,6 +20,8 @@ class ListTests(unittest.TestCase):
         self.assertEqual(each(4), [4])
         self.assertEqual(each(1, times=3), [1, 1, 1])
         self.assertEqual(each(1, 2) + each(3, 4, times=2), [1, 2, 3, 3, 4, 4])
+        self.assertEqual(each(9, 15, step=2), [9, 11, 13, 15])
+        self.assertEqual(each(1, 6, step=2, times=2), [1, 1, 3, 3, 5, 5])
 
     def test_each_takes_no_nonsense(self):
         for arguments in ((0,), (3, 2), (0, 2)):
@@ -32,6 +34,13 @@ class ListTests(unittest.TestCase):
         self.assertEqual(evenly(30, 60), each(1, 30, times=2))
         self.assertEqual(evenly(45, 60)[:8], [1, 2, 3, 3, 4, 5, 6, 6])
         self.assertEqual(evenly(60, 60), each(1, 60))
+        self.assertEqual(evenly(45, 30, keep="first")[:6], [1, 2, 4, 5, 7, 8])
+        self.assertEqual(evenly(45, 30, keep="first")[-1], 44)
+        self.assertEqual(evenly(60, 45, keep="first")[:5], [1, 2, 3, 5, 6])
+        self.assertEqual(evenly(60, 30, keep="first"), each(1, 59, step=2))
+        self.assertEqual(evenly(30, 60, keep="first"), evenly(30, 60))
+        with self.assertRaises(ValueError):
+            evenly(30, 60, keep="middle")
         self.assertEqual(evenly(60, 30), list(range(2, 61, 2)))
         self.assertEqual(evenly(1, 4), [1, 1, 1, 1])
         with self.assertRaises(ValueError):

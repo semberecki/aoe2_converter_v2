@@ -33,11 +33,12 @@ from .slx import PathLike
 DIRECTIONS = 16
 
 
-def each(first: int, last: Optional[int] = None, times: int = 1) -> List[int]:
+def each(first: int, last: Optional[int] = None, times: int = 1, step: int = 1) -> List[int]:
     """The frames ``first`` to ``last`` of a direction, each ``times`` times in a row.
 
     ``each(3)`` is frame 3 alone, ``each(1, times=60)`` frame 1 sixty times: a
-    unit that stands still.
+    unit that stands still. ``step=2`` takes every second frame from ``first``
+    on: ``each(9, 15, step=2)`` is 9 11 13 15.
     """
     last = first if last is None else last
     if first < 1 or last < first:
@@ -45,20 +46,30 @@ def each(first: int, last: Optional[int] = None, times: int = 1) -> List[int]:
                          f"not {first} to {last}")
     if times < 1:
         raise ValueError(f"a frame is shown at least once, not {times} times")
-    return [number for number in range(first, last + 1) for _ in range(times)]
+    if step < 1:
+        raise ValueError(f"the step from one frame to the next is at least 1, not {step}")
+    return [number for number in range(first, last + 1, step) for _ in range(times)]
 
 
-def evenly(frames: int, count: int) -> List[int]:
+def evenly(frames: int, count: int, keep: str = "last") -> List[int]:
     """``count`` frames spread evenly over the ``frames`` frames of a direction.
 
     More than there are shows some of them again: ``evenly(30, 60)`` is every
     frame twice, ``evenly(45, 60)`` every third one twice. Fewer leaves some
     out: ``evenly(60, 30)`` is every second frame. The last frame is always
     the direction's last.
+
+    ``keep="first"`` counts from the other end: the first frame is always the
+    direction's first. ``evenly(45, 30, keep="first")`` is 1 2 4 5 7 8 ... 43
+    44, where ``evenly(45, 30)`` is 2 3 5 6 ... 44 45.
     """
     if frames < 1 or count < 1:
         raise ValueError(f"an animation has at least one frame, not {frames} or {count}")
-    return [-(-(index + 1) * frames // count) for index in range(count)]
+    if keep == "last":
+        return [-(-(index + 1) * frames // count) for index in range(count)]
+    if keep == "first":
+        return [index * frames // count + 1 for index in range(count)]
+    raise ValueError(f'keep is "first" or "last", not {keep!r}')
 
 
 def frame_order(pattern: Sequence[int], frames: int, directions: int = DIRECTIONS) -> List[int]:

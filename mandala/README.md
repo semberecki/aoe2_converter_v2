@@ -4,7 +4,8 @@ Sprite tools for Age of Empires II DE mods. A clean rewrite of the old mandala
 project, one feature at a time. So far: the **range ring** (mangonel), the
 **farm outlines** (town center), **icons** above units (monks and most
 animals), the **player ring** at a unit's feet (herded chickens) and **another
-number of frames** for an animation (heroes shown for the Mameluke).
+number of frames** for an animation (heroes shown for the Mameluke, and for 22
+other units).
 
 Every tool is a step in the same pipeline:
 
@@ -635,6 +636,9 @@ each(1, 20) + each(21, 30, times=4)     # 1 2 ... 20, then 21 21 21 21 22 ... 30
 each(1, times=60)                       # the first frame 60 times: standing still
 evenly(45, 60)                          # 60 spread over 45: 1 2 3 3 4 5 6 6 ... 45 45
 evenly(60, 30)                          # fewer: every second frame
+evenly(45, 30)                          # 2 3 5 6 ... 44 45: always ends with the last frame
+evenly(45, 30, keep="first")            # 1 2 4 5 ... 43 44: always starts with the first
+each(9, 15, step=2)                     # 9 11 13 15
 
 retime("u_cav_hero_jarl_walkA_x2.sld", "out/u_cam_mameluke_walkA_x2.sld", evenly(30, 60))
 ```
@@ -687,6 +691,102 @@ mangonel's.
 All twelve animations take 3.8 minutes on the PC with 12 processes: 27 s for
 one with a ring, 3 to 5 s for one without. The twelve SLD files are 152 MB
 together, the whole output folder with its SLX projects 800 MB.
+
+### Units shown as heroes
+
+`scripts/unit_conversions.py` shows 22 ordinary units as heroes, without
+rings: every animation of the unit gets the hero's frames, as many a
+direction as the unit's own file has, under the unit's file name. Then all
+the files, with five portraits, go into one mod folder,
+`output/units/mod/[sempire] units as heroes`, which goes as it is into the
+game's `mods\local`.
+
+| Unit (the game's files) | Shown as (the hero's files) | Earlier mod |
+|-------------------------|-----------------------------|-------------|
+| scout (`u_cav_scout`) | Robert Guiscard (`u_cav_hero_robert_guiscard`) | 1 scout guiscard |
+| light cavalry (`u_cav_light`) | the envoy (`u_cav_hero_envoy`) | 2 light cav to envoy |
+| hussar (`u_cav_hussar`) | the Asian hero (`u_cav_hero_asian`) | 3 hussar to asian hero |
+| cavalry archer (`u_cav_archer`) | Girgen Khan (`u_cav_hero_girgen`) | cav arch to khan |
+| heavy cavalry archer (`u_cav_archer_heavy`) | Kotyan Khan (`u_cav_hero_kotyan`) | cav arch to khan |
+| militia (`u_inf_militia`) | the hippeus (`u_inf_hippeus`), with its portrait | chronicles |
+| man-at-arms (`u_inf_manatarms`) | Themistocles (`u_inf_hero_themistocles`), with his portrait | chronicles |
+| long swordsman (`u_inf_longswordsman`) | Ivaylo (`u_inf_hero_ivaylo`) | militia 3 ivaylo |
+| two-handed swordsman (`u_inf_twohandedswordsman`) | Ataulf (`u_inf_hero_ataulf`) | militia 4-ataulf |
+| champion (`u_inf_champion`) | the strategos (`u_inf_strategos`) | chronicles |
+| archer (`u_arc_archer`) | the bowman (`u_arc_bowman`) | chronicles |
+| crossbowman (`u_arc_crossbowman`) | the gastraphetoros (`u_arc_gastraphetes`) | chronicles |
+| arbalester (`u_arc_arbalest`) | the recurve bowman (`u_arc_recurve_bowman`): the chronicles' arbalester of the earlier mod | chronicles |
+| pikeman (`u_inf_pikeman`) | the heavy pikeman (`u_inf_heavypikeman`), with its portrait | heavy-pikeman |
+| steppe lancer (`u_cav_steppe_lancer`) | the hero savar (`u_cav_hero_savar`) | steppe as savar |
+| knight (`u_cav_knight`) | Aristagoras (`u_cav_hero_aristagoras`) | chronicles |
+| cavalier (`u_cav_cavalier`) | the Frankish paladin (`u_cav_hero_frankish_paladin`) | frankish_as_cavalier |
+| paladin (`u_cav_paladin`) | Vytautas (`u_cav_hero_vytautas`) | vytutas_as_paladin |
+| janissary (`u_arc_janissary`) | the royal janissary (`u_arc_royaljanissary`), with its portrait | royal janissary as janniarsy |
+| samurai (`u_inf_samurai`) | the ninja (`u_inf_ninja`), with its portrait | ninja-samurai |
+| elite elephant archer (`u_ele_elephant_archer_elite`) | Dagnajan (`u_ele_hero_dagnajan`) | elite-elephant-archer upgrade |
+| elite genitour (`u_cav_genitour_elite`); the genitour stays the game's | Tariq ibn Ziyad (`u_cav_hero_tariq`) | genitour-tariq |
+
+```powershell
+.venv\Scripts\python.exe scripts\unit_conversions.py collect
+.venv\Scripts\python.exe scripts\unit_conversions.py
+```
+
+`collect` copies the files it works from into `input_data/units/<name>/`:
+`hero/` the hero's x2 files from the game, `game/` the unit's x2 files from
+the game (they say how many frames the game counts on), `old/` the same files
+of the earlier mod (`[sempire] ...` in `mods\local`, only read). Names of
+conversions after the script run only those, without making the mod;
+`mod` only makes the mod from what is in `output/units/<name>/`. Only x2
+files, as the earlier mods ("only uhd").
+
+**How many frames.** The game's data file says how many frames a direction
+each animation has, and 16 directions; the unit's SLD file holds them, and
+some files one frame more at the end that is never shown. Each result has
+as many as the unit's file: that extra frame is the hero's where both have
+one, left out where the unit's file has none, and a copy of the first frame
+where only the unit's file has one.
+
+**The lists are the earlier mods'.** Their frame orders were made by hand in
+SLX Studio. `scripts/read_frame_lists.py` read them off their files: every
+frame of an earlier mod's file laid over the hero's frames of the same
+direction, the closest is the one it shows (`output/units/frame_lists.json`,
+`frame_lists.txt`). The earlier mods were made from older SMX files, so the
+pixels are close (a difference of 0.0000 to 0.0008), not equal; another
+picture differs by 0.01 or more. Most lists are regular: the hero's frames as
+they are (`SAME_30` ...), `evenly(45, 60)`, every second or third frame left
+out (`evenly(60, 30, keep="first")`, `evenly(45, 30, keep="first")`). Made
+by hand: the attacks of the scout, the heavy cavalry archer and the cavalier.
+Where an animation has more than one file (idleA, idleB, ...) and the hero
+fewer, the earlier mod showed the same one for them.
+
+Where the script does not follow the earlier mods:
+
+* The militia's idleB (60 frames) was not in the earlier mod; it is the
+  hippeus' idling as it is.
+* The cavalier's idleA and idleC were the paladin's idleB, spread from 45 to
+  60 frames, in every second direction; in the other directions the earlier
+  mod shows an idling (the horse turning its head) that the hero's files of
+  today do not have. Here it is idleB, spread as before, in every direction.
+
+**Tariq's death is broken in the game's file**: 898 frames where its data
+says 16 directions of 60 (961). Directions 0 to 13 are there with their 60
+frames (0-839), direction 14 without its last two (840-897), direction 15 not
+at all. As in the earlier mod, direction 14 ends on the frames it has and
+direction 15 shows direction 14's, so it faces 22.5 degrees off while the
+unit dies. A hero's file like that is described in the script by where each
+direction's frames are (`directions=`), and a list can be given for every
+direction on its own (16 lists in place of one).
+
+The other hero files were checked frame by frame (missing, empty and repeated
+frames, direction boundaries, the motion against the other directions): the
+bowman's are whole, as are all others in use, but for the last five frames of
+the recurve bowman's decay in direction 15, which are the same (the corpse
+stops sinking a moment early; the earlier mod had it so). The ninja's
+`attack01` file is a stray piece of its attack and is not used.
+
+`scripts/check_unit_conversions.py` checks the results: as many frames as the
+game's files, and laid over the earlier mods' frame by frame. All 22 take
+7 seconds on super; the 126 SLD files are 613 MB.
 
 ## Damage masks
 
@@ -852,6 +952,9 @@ mandala/
 scripts/
   mangonel_range.py       the mangonel's three animations with their range ring
   mameluke_heroes.py      the Mameluke as the old Jarl, the elite one as Shah Ismail, with a ring
+  unit_conversions.py     22 units shown as heroes, as the earlier mods; the mod folder
+  read_frame_lists.py     which frame of the hero each frame of an earlier mod shows
+  check_unit_conversions.py  the results against the game's files and the earlier mods
   town_center_farms.py    the dark age town center with the outlines of its farms
   buildings_farms.py      the game's other town centers, mills and folwarks with farms
   town_center_ranges.py   the same with three range rings around it
