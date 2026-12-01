@@ -19,7 +19,9 @@ input_data/stew hold them in `graphics/smx` beside SLD files made from them in
   as the last frame of every direction (the platter turns with the boar), and
   the decay is that platter going.
 * Boxer Villagers: the villager's attack is a boxing animation of its own,
-  which the game has nothing of.
+  which the game has nothing of. It also exists as an official SLD mod
+  ("[Villager] Boxer Villagers", 60285, by AoE Official): the same frames, but
+  made from the renders, not from the palette.
 
 So the first two are rebuilt from the game's SLD files - every frame up to the
 last of a direction is the game's, taken over block for block - with the pot
@@ -28,13 +30,12 @@ and the platter from the mod's SMX files, recoloured to the game's look
 game's). Animals the game has today and the mod had not get the same: the
 herdables argali, capybara, the three chickens and the white llama; the tapir
 (which the 2024 folder gave the boar's dying) and the javelina get the
-platter. The boxing villagers are converted afresh from the mod's SMX files;
-their colours are left as they are (another palette, as light as the game's
-villagers).
+platter. The boxing villagers are the official mod's SLD files, copied as they
+are once their frame counts are checked against the game's attacks.
 
 Written to OUTPUT, one folder per mod, named as the folders in input_data/stew,
-each with the mod's info.json and thumbnail and its SLD files in
-resources/_common/drs/graphics.
+each with the mod's info.json and thumbnail (the boxers': the official mod's)
+and its SLD files in resources/_common/drs/graphics.
 """
 import shutil
 import sys
@@ -62,6 +63,8 @@ OUTPUT = PROJECT.parent / "output" / "villager_event"
 STEW = "[sempire] sld 94072_Villager Event - Herdable Stew"
 BANQUET = "[sempire] sld 94070_Villager Event - Boar Banquet"
 BOXERS = "[sempire] sld 94071_Villager Event - Boxer Villagers"
+# the official SLD version of the boxers, in SOURCE: its files are what BOXERS gets
+OFFICIAL_BOXERS = "60285_[Villager] Boxer Villagers"
 # the game's herdables (a_herd_<name>_death...) that get the stew
 HERDABLES = ["argali", "buffalo", "capybara", "chicken_black", "chicken_brown", "chicken_white",
              "cow_black", "cow_blackandwhite", "cow_brown", "cow_brownandwhite", "goat", "goose",
@@ -88,6 +91,10 @@ LEARN_FROM = [("a_herd_" + name + "_deathA", STEW) for name in
 
 def mod_smx(mod: str, name: str, resolution: str) -> Path:
     return SOURCE / mod / "resources" / "_common" / "drs" / "graphics" / "smx" / f"{name}_{resolution}.smx"
+
+
+def mod_sld(mod: str, name: str, resolution: str) -> Path:
+    return SOURCE / mod / "resources" / "_common" / "drs" / "graphics" / f"{name}_{resolution}.sld"
 
 
 def game_file(prefix: str, animal: str, kind: str, resolution: str, folder: Path = GAME) -> Path:
@@ -127,7 +134,7 @@ class Job:
     target: Path
     game: Optional[Path]        # the game's file it stands in for
     per: int                    # frames a direction, as the game shows them
-    mod: Optional[Path]         # the mod's SMX that gives the pot, the platter or the boxer
+    mod: Optional[Path]         # the mod's SMX that gives the pot or the platter; the official boxer SLD
     by_direction: bool          # the mod's picture differs between directions (platter)
 
 
@@ -173,7 +180,8 @@ def jobs(data: Optional[bytes]) -> List[Job]:
         for name in BOXING:
             game = GAME / f"{name}_{resolution}.sld"
             out.append(Job("boxer", OUTPUT / BOXERS / graphics / game.name, game,
-                           frames_a_direction(data, game), mod_smx(BOXERS, name, resolution), True))
+                           frames_a_direction(data, game), mod_sld(OFFICIAL_BOXERS, name, resolution),
+                           True))
     return out
 
 
@@ -207,33 +215,37 @@ def learn(pool) -> ColourMatch:
 
 def build(job: Job, match: Optional[ColourMatch]) -> str:
     started = time.perf_counter()
+    if job.kind == "boxer":
+        count, game_count = sld.frame_count(job.mod), sld.frame_count(job.game)
+        if count != game_count:
+            raise ValueError(f"{job.mod.name}: {count} frames, the game's file {game_count}")
+        if job.target.exists() and not OVERWRITE:
+            raise FileExistsError(f"{job.target} exists - nothing was written")
+        job.target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(job.mod, job.target)
+        return (f"  {job.target.name:42s} {count:4d} frames, copied from {OFFICIAL_BOXERS}, "
+                f"{time.perf_counter() - started:5.1f} s")
     mod = sld.read_sprite_frames(job.mod)
     mod_per = len(mod) // DIRECTIONS
-    if job.kind == "boxer":
-        count = sld.frame_count(job.game)
-        if len(mod) != count:
-            raise ValueError(f"{job.mod.name}: {len(mod)} frames, the game's file {count}")
-        frames = mod
+    if match is not None:
+        mod = [match.frame(f) for f in mod]
+    game = sld.read_stored(job.game)
+    if job.kind == "death":
+        if job.by_direction and mod_per != job.per:
+            raise ValueError(f"{job.mod.name}: {mod_per} frames a direction, the game's "
+                             f"{job.game.name} {job.per}")
+        frames = []
+        for d in range(DIRECTIONS):
+            frames += game[d * job.per:(d + 1) * job.per - 1]
+            frames.append(mod[(d if job.by_direction else 0) * mod_per + mod_per - 1])
+        frames += game[DIRECTIONS * job.per:]           # what follows the last direction
     else:
-        if match is not None:
-            mod = [match.frame(f) for f in mod]
-        game = sld.read_stored(job.game)
-        if job.kind == "death":
-            if job.by_direction and mod_per != job.per:
-                raise ValueError(f"{job.mod.name}: {mod_per} frames a direction, the game's "
-                                 f"{job.game.name} {job.per}")
-            frames = []
-            for d in range(DIRECTIONS):
-                frames += game[d * job.per:(d + 1) * job.per - 1]
-                frames.append(mod[(d if job.by_direction else 0) * mod_per + mod_per - 1])
-            frames += game[DIRECTIONS * job.per:]           # what follows the last direction
-        else:
-            if mod_per != job.per:
-                raise ValueError(f"{job.mod.name}: {mod_per} frames a direction, the game's "
-                                 f"{job.game.name} {job.per}")
-            frames = mod[:DIRECTIONS * job.per]
-            extra = len(game) - DIRECTIONS * job.per
-            frames += (mod[DIRECTIONS * job.per:] + [mod[-1]] * extra)[:extra]
+        if mod_per != job.per:
+            raise ValueError(f"{job.mod.name}: {mod_per} frames a direction, the game's "
+                             f"{job.game.name} {job.per}")
+        frames = mod[:DIRECTIONS * job.per]
+        extra = len(game) - DIRECTIONS * job.per
+        frames += (mod[DIRECTIONS * job.per:] + [mod[-1]] * extra)[:extra]
     written = sld.write_frames(job.target, frames, overwrite=OVERWRITE)
     return (f"  {job.target.name:42s} {written.frames:4d} frames, "
             f"{written.packed_anew:6,} of {written.blocks:7,} blocks packed, "
@@ -253,11 +265,11 @@ def main():
     if data is None:
         print(f"{DATA} not found: the frames a direction are taken from the files")
     todo = jobs(data)
-    for mod in (STEW, BANQUET, BOXERS):
+    for mod, source in ((STEW, STEW), (BANQUET, BANQUET), (BOXERS, OFFICIAL_BOXERS)):
         folder = OUTPUT / mod
         folder.mkdir(parents=True, exist_ok=True)
         for name in ("info.json", "thumbnail.jpg"):
-            shutil.copy2(SOURCE / mod / name, folder / name)
+            shutil.copy2(SOURCE / source / name, folder / name)
     count = WORKERS or workers.usual()
     with ProcessPoolExecutor(max_workers=count) as pool:
         match = learn(pool) if RECOLOUR else None

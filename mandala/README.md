@@ -1197,7 +1197,8 @@ Zetnus' three mods of the 2022 villager event exist only as SMX files: the
 folders in `input_data/stew` hold them in `graphics/smx`, beside SLD files made
 from them in 2024. `scripts/villager_event_mods.py` makes them anew on the
 game's current files, into `output/villager_event` (one folder per mod, named
-as in `input_data/stew`, with the mod's `info.json` and thumbnail):
+as in `input_data/stew`, with the mod's `info.json` and thumbnail; the boxers'
+are the official mod's):
 
 ```powershell
 .venv\Scripts\python.exe scripts\villager_event_mods.py collect
@@ -1205,7 +1206,7 @@ as in `input_data/stew`, with the mod's `info.json` and thumbnail):
 
 copies the game's files it needs (and its data file) to `input_data/stew/game`
 on the PC with the game; then the script without `collect` builds the mods
-anywhere - 7 s on super, 50 s on the PC, 84 files, 97 MB.
+anywhere - 6 s on super, 50 s on the PC, 84 files, 99 MB.
 
 What the mods are, found by laying their frames on the game's:
 
@@ -1218,16 +1219,18 @@ What the mods are, found by laying their frames on the game's:
   is the platter going.
 * **Boxer Villagers**: the villager's attack (`u_vil_male/female_villager_attackA`)
   is a boxing animation of its own, with player-coloured gloves. The game has
-  nothing like it, so it cannot be rebuilt from the game's files - it is
-  converted afresh from the SMX.
+  nothing like it, so it cannot be rebuilt from the game's files. But it also
+  exists as an official SLD mod, "[Villager] Boxer Villagers" (60285, by AoE
+  Official, in `input_data/stew/60285_[Villager] Boxer Villagers`), and its
+  files are taken as they are.
 
 The rebuilt files:
 
 | | Herdable Stew | Boar Banquet | Boxer Villagers |
 |---|---|---|---|
 | animals / files | all 17 herdables of today's game: the mod's 11 and the argali, capybara, three chickens, white llama | boar; tapir (the 2024 folder gave it the boar's dying); javelina | male and female |
-| frames before the last of a direction | the game's own, block for block | the game's own, block for block | the mod's |
-| the pot / platter / boxer | the mod's, recoloured | the mod's, recoloured | the mod's colours |
+| frames before the last of a direction | the game's own, block for block | the game's own, block for block | the official mod's |
+| the pot / platter / boxer | the mod's, recoloured | the mod's, recoloured | the official SLD files, byte for byte |
 | x1 and x2 | both | both | both |
 
 The frame counts are the game's, checked against its data file: every
@@ -1243,9 +1246,7 @@ mod's twelve animals against the game's same frames and applied to the pot and
 the platter, so that they are coloured like the animals around them. Left out
 of the learning in turn, each animal comes 11.5 -> 7.8 colour levels off the
 game's (on average); what the palette lost does not come back. Player colour
-and shadow are not changed - the shadows were as dark as the game's. The
-boxers use another palette (21) and are as light as the game's villager
-animations, so they keep their colours.
+and shadow are not changed - the shadows were as dark as the game's.
 
 **The SMX shadows.** The mods' SMX files give an empty shadow row no end byte
 and can leave a row that its edges call non-empty with nothing but its end
@@ -1255,11 +1256,23 @@ SLD files were right). It now reads a layer the other way when the first does
 not use its data up exactly; then the cow's shadow, as the SMX holds it, lies
 1.4 levels off the game's own on average.
 
-Compared with the SMX, the rebuilt boxers are 6.9 colour levels off (the 2024
-SLD files 8.7) and 0.4 off in player colour strength (2024: 3.8, up to 99 -
-odd spots such as a red one on the man's head). Outline exact in both.
-`output/villager_event/previews` shows game, 2024 SLD and rebuilt side by side.
-Not yet tried in the game (2026-12-01).
+**The official boxers** are the same animation as the mod's SMX files - the
+outlines agree on 99.7 % of the pixels at x2 (99 % at x1), and they have the
+game's 961 and 721 frames - but they were made from the renders, not from the
+SMX palette (number 21). The man's skin has the game's villagers' pinkish
+tone: red minus green, on light warm pixels, is 51 against the game's 49,
+where a conversion of the SMX gives 41 (the 2024 SLD files 37, which also
+have odd spots such as a red one on the man's head). The gloves carry no
+white palette specks and the player colour runs smooth (253 levels). Before
+the official files turned up the boxers were converted afresh from the SMX;
+measured against the official files, that conversion is 9.2 colour levels off
+at x2 (the 2024 SLD files 10.8). One oddity: every official frame has a
+damage layer as large as the villager (only blue values), which the game's
+own villager files do not have.
+
+`output/villager_event/previews` shows game, 2024 SLD and rebuilt side by side
+for the stew and the banquet, and the official boxers against the conversions
+(`boxer_official_*.png`). Not yet tried in the game (2026-12-01).
 
 ## Damage masks
 
