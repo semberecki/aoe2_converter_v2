@@ -1193,12 +1193,14 @@ other unread files. Not yet tried in the game.
 
 ## The Villager Event mods (Herdable Stew, Boar Banquet, Boxer Villagers)
 
-Zetnus' three mods of the 2022 villager event exist only as SMX files: the
-folders in `input_data/stew` hold them in `graphics/smx`, beside SLD files made
-from them in 2024. `scripts/villager_event_mods.py` makes them anew on the
-game's current files, into `output/villager_event` (one folder per mod, named
-as in `input_data/stew`, with the mod's `info.json` and thumbnail; the boxers'
-are the official mod's):
+The three mods of the 2022 villager event exist as official SLD mods by AoE
+Official - "[Villager] Herdable Stew" (60286), "[Villager] Boar Banquet"
+(60287) and "[Villager] Boxer Villagers" (60285) - and as Zetnus' SMX
+versions, whose folders in `input_data/stew` also hold SLD files made from
+them in 2024. `scripts/villager_event_mods.py` makes them anew on the game's
+current files and the official ones, into `output/villager_event` (one folder
+per mod, named as Zetnus' folders, with the official mod's `info.json` and
+thumbnail):
 
 ```powershell
 .venv\Scripts\python.exe scripts\villager_event_mods.py collect
@@ -1206,47 +1208,65 @@ are the official mod's):
 
 copies the game's files it needs (and its data file) to `input_data/stew/game`
 on the PC with the game; then the script without `collect` builds the mods
-anywhere - 6 s on super, 50 s on the PC, 84 files, 99 MB.
+anywhere - 4 s on super, 84 files, 116 MB.
 
-What the mods are, found by laying their frames on the game's:
+What the official mods are, found by laying their frames on the game's:
 
-* **Herdable Stew**: a herdable's death is the game's own, except that the
-  last frame of every direction is a pot of stew; its decay is the pot
-  emptying and sinking away. The pot is one picture for every direction and
-  every animal; its decay exists with 30, 45 and 60 frames a direction.
-* **Boar Banquet**: the boar's death with a roast boar on a platter as the
-  last frame of every direction (the platter turns with the boar); the decay
-  is the platter going.
+* **Herdable Stew** (11 herdables): a death is the game's own, frame for
+  frame, except that the last frame of every direction is a pot of stew - one
+  picture for every direction and animal, the sheep's coloured a little
+  differently. The decay is the pot emptying and sinking away: one decay for
+  all animals with as many frames a direction (30, 45 or 60; the 60 is the 30
+  with every frame shown twice). The goat's and the goose's decays have a
+  frame too many before their first direction, so that in the game every
+  direction but the first would begin with an empty frame: the pot would
+  blink out as it starts to decay. That frame is left out (`LEADING` in the
+  script), and the script checks that every direction of a decay begins with
+  a full frame.
+* **Boar Banquet**: a roast boar on a platter that turns with the boar, and
+  the platter's decay. The official boar death shows the platter in all its
+  frames - the boar does not fall, it turns into the platter - so the game's
+  dying boar is kept, with the platter as the last frame of every direction,
+  as the stew does it (and as Zetnus' version did). The official `deathB` and
+  `decayB` files are left out: the game's data names no such graphics.
 * **Boxer Villagers**: the villager's attack (`u_vil_male/female_villager_attackA`)
   is a boxing animation of its own, with player-coloured gloves. The game has
-  nothing like it, so it cannot be rebuilt from the game's files. But it also
-  exists as an official SLD mod, "[Villager] Boxer Villagers" (60285, by AoE
-  Official, in `input_data/stew/60285_[Villager] Boxer Villagers`), and its
-  files are taken as they are.
+  nothing like it; the official files are copied as they are.
 
 The rebuilt files:
 
 | | Herdable Stew | Boar Banquet | Boxer Villagers |
 |---|---|---|---|
-| animals / files | all 17 herdables of today's game: the mod's 11 and the argali, capybara, three chickens, white llama | boar; tapir (the 2024 folder gave it the boar's dying); javelina | male and female |
-| frames before the last of a direction | the game's own, block for block | the game's own, block for block | the official mod's |
-| the pot / platter / boxer | the mod's, recoloured | the mod's, recoloured | the official SLD files, byte for byte |
+| animals / files | all 17 herdables of today's game: the official 11 and the argali, capybara, three chickens, white llama | boar, tapir, javelina | male and female |
+| frames before the last of a direction | the game's own | the game's own | the official mod's |
+| the pot / platter | official: an animal's own file's, else the brown cow's | the official boar's | - |
+| decay | the official one with as many frames a direction | the official boar's | - |
 | x1 and x2 | both | both | both |
 
-The frame counts are the game's, checked against its data file: every
-animation still has as many frames a direction as in 2022, and the
-villager's attack still strikes on the same frames (16 and 23 for the man, 12
-for the woman); only its frame duration is longer now.
+Every frame is taken over block for block from the game's or the official
+files: nothing is packed anew. The frame counts are the game's, checked
+against its data file (where an official file has another number of frames
+after its last direction, they are cut, or its last one repeated). Every
+animation still has as many frames a direction as in 2022, and the villager's
+attack still strikes on the same frames (16 and 23 for the man, 12 for the
+woman); only its frame duration is longer now. The official stew decays and
+boxers carry a damage layer as large as the picture (blue values only), which
+the game's own animal and villager files do not have; it is kept.
 
-**Recolouring** (`mandala/recolour.py`, `RECOLOUR` in the script): the SMX
-palette (number 28) shows the animals 11 to 19 colour levels darker than the
-game's SLD files do today, with about 560 colours instead of tens of
-thousands. A second degree polynomial in red, green and blue is learned on the
-mod's twelve animals against the game's same frames and applied to the pot and
-the platter, so that they are coloured like the animals around them. Left out
-of the learning in turn, each animal comes 11.5 -> 7.8 colour levels off the
-game's (on average); what the palette lost does not come back. Player colour
-and shadow are not changed - the shadows were as dark as the game's.
+**Before the official files turned up** the pot, the platter and the boxers
+were taken from Zetnus' SMX files. Their palettes lose colour: palette 28
+shows the animals 11 to 19 colour levels darker than the game's SLD files,
+with about 560 colours. `mandala/recolour.py` learned a colour change on the
+mod's animals against the game's same frames (left out in turn, each animal
+came 11.5 -> 7.8 levels off the game's), but measured against the official
+pictures it hardly helped the pot (11.1 -> 10.5 levels at x2) and took the
+decays further away (8.7 -> 12.8). Against the official files the SMX platter
+is 16 to 18 levels off and the boxers 8.6 (palette 21: the man's skin comes
+out yellowish - red minus green on light warm pixels 41, where the official
+files have 51 and the game's villagers 49; the 2024 SLD files 37, with odd
+spots such as a red one on the man's head). The pictures themselves are the
+same: the outlines of the official boxers and SMX boxers agree on 99.7 % of
+the pixels at x2.
 
 **The SMX shadows.** The mods' SMX files give an empty shadow row no end byte
 and can leave a row that its edges call non-empty with nothing but its end
@@ -1256,23 +1276,10 @@ SLD files were right). It now reads a layer the other way when the first does
 not use its data up exactly; then the cow's shadow, as the SMX holds it, lies
 1.4 levels off the game's own on average.
 
-**The official boxers** are the same animation as the mod's SMX files - the
-outlines agree on 99.7 % of the pixels at x2 (99 % at x1), and they have the
-game's 961 and 721 frames - but they were made from the renders, not from the
-SMX palette (number 21). The man's skin has the game's villagers' pinkish
-tone: red minus green, on light warm pixels, is 51 against the game's 49,
-where a conversion of the SMX gives 41 (the 2024 SLD files 37, which also
-have odd spots such as a red one on the man's head). The gloves carry no
-white palette specks and the player colour runs smooth (253 levels). Before
-the official files turned up the boxers were converted afresh from the SMX;
-measured against the official files, that conversion is 9.2 colour levels off
-at x2 (the 2024 SLD files 10.8). One oddity: every official frame has a
-damage layer as large as the villager (only blue values), which the game's
-own villager files do not have.
-
-`output/villager_event/previews` shows game, 2024 SLD and rebuilt side by side
-for the stew and the banquet, and the official boxers against the conversions
-(`boxer_official_*.png`). Not yet tried in the game (2026-12-01).
+`output/villager_event/previews` shows the game's, the 2024 SLD and the
+rebuilt files side by side (`stew_*`, `banquet`, `boxer_male/female`), and the
+official boxers against the SMX conversions (`boxer_official_*.png`). Not yet
+tried in the game (2026-12-01).
 
 ## Damage masks
 
