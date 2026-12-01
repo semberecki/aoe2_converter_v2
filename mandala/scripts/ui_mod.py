@@ -1,4 +1,4 @@
-r"""The [sempire] interface mod, v2: cleaned up, two panels cut, four emblems added (2026-12-01).
+r"""The [sempire] interface mod, v2: cleaned up, two panels cut, four emblems added, the minimap marked (2026-12-01).
 
 INPUT is the mod as installed ("[sempire] ui 100-40 bottom - cropped -mix -
 4k": transparent panels, the menu at the bottom, a smaller civ button for
@@ -51,15 +51,24 @@ Then:
     and the two files above are all the game added or changed in the
     layouts the mod replaces; everything else the mod has differently is
     its own layout.
+* the map panels of all 16 cultures are the ones in MAP_PANELS: the minimap
+  marked with a grey ring and two lines crossing at its centre (first drawn
+  on the ORIE panel, map-panel-phos.png, carried over to every culture by
+  the orbit project). In that drawing the ring sat 5 px left of the
+  crossing and 1 px below it; map_panel_ring.py moves it by RING_SHIFT,
+  copying its own pixels, so it is centred on the crossing (480.0, 223.5,
+  the minimap's centre being 480.7, 223.3 in panel pixels). The map panels
+  the mod had before are kept in OLD_MAP_PANELS, which the game does not
+  read. map-panel_full.png (used by no layout) stays as it was.
 
 Run it with the project's Python, from any folder:
 
     .venv\Scripts\python.exe scripts\ui_mod.py
 
 It writes OUTPUT/<NAME> (the mod folder, which goes as it is into the
-game's mods\local), OUTPUT/<NAME>.png (the cut panels and the emblems,
-before and after) and OUTPUT/<NAME> - left out.txt (every file not taken,
-by folder). A folder already there is replaced.
+game's mods\local), OUTPUT/<NAME>.png (the cut panels, the emblems and the
+ORIE map panel, before and after) and OUTPUT/<NAME> - left out.txt (every
+file not taken, by folder). A folder already there is replaced.
 """
 import json
 import re
@@ -75,6 +84,7 @@ sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from mandala import widgetui                 # noqa: E402
+from map_panel_ring import move_ring         # noqa: E402
 from panel_transparency import see_through  # noqa: E402
 
 # ---------------------------------------------------------------- settings
@@ -87,10 +97,15 @@ DESCRIPTION = ("Transparent panels, menu at the bottom, small civ button for the
                "v2 (2026-12-01): only the files the game reads (237 of 2,202); the Andean and "
                "Nordic selection panels cut like the others; emblems for the Danes, Saxons, "
                "Varangians and the new Vikings sign; the game's new stat icons (bleed, bypass, "
-               "HP loss) and its current civ overview (9 rows, the newer civs' units).")
+               "HP loss) and its current civ overview (9 rows, the newer civs' units); the "
+               "minimap marked with a ring and a cross at its centre (the earlier map panels "
+               "are kept in widgetui/old).")
 
 PANELS = Path("widgetui/textures/ingame/panels")
 EMBLEM_DIR = Path("widgetui/textures/ingame/emblems")
+MAP_PANELS = PROJECT.parent / "input_data" / "ui" / "map_panels_orbit"   # map-panel_<CULTURE>.png
+RING_SHIFT = (5, -1)    # px right and down: the ring onto the crossing of the lines
+OLD_MAP_PANELS = Path("widgetui/old/map-panels-before-orbit")             # <CULTURE>/map-panel.png
 CUT = {                 # culture -> the first row of single-selection-panel.png kept
     "ANDE": 82,
     "NORD": 82,
@@ -265,6 +280,22 @@ def main():
         after.save(path)
         print(f"emblems/{civ}.png at {opacity}/255: {note}")
         pairs.append((f"{civ} emblem", before, after))
+
+    for source in sorted(MAP_PANELS.glob("map-panel_*.png")):
+        culture = source.stem.split("_", 1)[1]
+        path = out / PANELS / culture / "map-panel.png"
+        if not path.exists():
+            raise FileNotFoundError(f"{culture}: the mod has no map panel to replace")
+        old = out / OLD_MAP_PANELS / culture / "map-panel.png"
+        old.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, old)
+        after, report = move_ring(Image.open(source), RING_SHIFT)
+        after.save(path)
+        print(f"{culture}/map-panel.png: from {MAP_PANELS.name}, ring moved by {RING_SHIFT} "
+              f"({report['changed']} pixels; lines under the ring {report['hidden_line_pixels']}, "
+              f"step misses {report['step_misses']}); the earlier one in {OLD_MAP_PANELS.as_posix()}")
+        if culture == "ORIE":
+            pairs.append(("ORIE map panel", Image.open(old).convert("RGBA"), after))
 
     preview(pairs, OUTPUT / f"{NAME}.png")
 

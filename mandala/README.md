@@ -1310,6 +1310,31 @@ stays byte for byte (spacing, tabs, CRLF line ends). The files under
 `panels/<CULTURE>/record_panel_table_full.png`; v2 leaves them out like the
 other unread files. Not yet tried in the game.
 
+**The minimap marks.** The map panels of all 16 cultures come from
+`input_data/ui/map_panels_orbit` (`MAP_PANELS`): a grey ring and two lines
+crossing at the minimap's centre, drawn first on the ORIE panel
+(`map-panel-phos.png`, in the same folder) and carried over to every culture
+by the orbit project (`aoe2-mods-ai/orbit`) - only onto the black diamond,
+blended with it where it is see-through (ANDE, NORD, PURU). The mod draws the
+860 x 413 panel at 1.5 times, and its minimap (`MapView`'s image, 196..1246 x
+50..620) has its centre at panel pixel (480.67, 223.33); the game's own layout
+puts it at (480, 223.5). The black diamond of each culture's picture is 1 to
+2 px off that, differently for each. The lines cross at (480.16, 223.80), on
+the centre; the ring was at (475.0, 224.5), 5 px left and 1 px down, already
+in the first drawing. `scripts/map_panel_ring.py` moves it by `RING_SHIFT`
+(5, -1) to (480.0, 223.5), copying its own pixels: where a line covers it, the
+ring is read from its mirror images (its solid core is symmetric, its soft
+edge pixels not quite), and the line pixels that were under the ring's core
+come from further along the same half-line, by the whole-pixel step that
+repeats its pattern best (13 across, 7 down; it matches 96% of the line's
+pixels next to the ring - the upper-left half-line is not quite straight).
+4,424 pixels change in each panel, all within the ring's 5 px band; the
+script stops if the panel rebuilt without a shift is not the same as before.
+The map panels the mod had before (ORIE's with the ring and cross 2 px left
+and 1 px up of the orbit project's place, the others plain) are kept in
+`widgetui/old/map-panels-before-orbit`, which the game does not read.
+`map-panel_full.png` is used by no layout and stays as it was.
+
 ## The Villager Event mods (Herdable Stew, Boar Banquet, Boxer Villagers)
 
 The three mods of the 2022 villager event exist as official SLD mods by AoE
@@ -1595,7 +1620,9 @@ scripts/
   particle_mods.py        three old particle mods (relic glow, conversion lightning, photon laser) brought up to date
   short_walls.py          RoomOnFire's Short Walls (260 files) made from the game's SLD files; the mod folder
   icon_highlighter_mods.py  three Unit Icon Highlighter mods (villagers and trade, herd animals, monks), missing icons added
-  ui_mod.py               the [sempire] interface mod cleaned up, ANDE/NORD selection panels cut, new emblems; to output/ui
+  map_panel_ring.py       moves the ring of the minimap marks on the map panels by whole pixels (for ui_mod.py)
+  ui_mod.py               the [sempire] interface mod cleaned up, ANDE/NORD selection panels cut, new emblems,
+                          the minimap marks; to output/ui
   villager_event_mods.py  the Villager Event mods (stew, banquet, boxers) on the game's current files; to output/villager_event
 icons/            the icons' PNG files
 tests/
