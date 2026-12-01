@@ -1091,16 +1091,41 @@ Tech Tree UI"), where the mod's panels of the newer cultures came from.
 The civ button that opens the tech tree is the `Techtree` button of
 `menupanel.json` (72 x 71 here, 104 x 104 in the game); its pictures,
 `civ_techtree_buttons/menu_techtree_<civ>.png`, are the game's for every civ,
-the new ones too.
+the new ones too. The overview it shows is `techtreepreviewpanel.json`.
 
-The mod's layout files are older than the game's. As of 2026-12-01 its
-`commandpanel.json` lacks five stat icons the game has added
-(`StatIconDamageBleed`, `StatIconDamageBypass`, `StatIconHpLoss`,
-`StatIconPierceAttackBleed`, `StatIconPierceAttackBypass`), and its
-`techtreepreviewpanel.json` the rows `Items8`/`Items9` with `Label8`/`Label9`
-(game 2026-10-02). The files under `recordedgames/<CULTURE>/` are not read any
-more: the game now takes `panels/<CULTURE>/record_panel_table_full.png`. None
-of this is changed in v2. Not yet tried in the game.
+**Layout files brought up to date.** The mod's `commandpanel.json` is of
+December 2023, its `techtreepreviewpanel.json` the game's of August 2025.
+What the mod changed in them was told apart from what the game changed
+since with the mod's own backups: `widgetui/old/27_backup_org` holds the
+game's files of May 2023, `28`-`30` the steps of December 2023 (the `-2` depth
+of two stat icons is the user's: the only difference between
+`29_backup_pre_new_stats_no_offset` and `30_backup_modded`).
+
+* `commandpanel.json` gets the five stat icons the game added
+  (`StatIconHpLoss`, `StatIconDamageBleed`, `StatIconDamageBypass`,
+  `StatIconPierceAttackBleed`, `StatIconPierceAttackBypass`), copied from the
+  game's file next to the icons they follow there (`NEW_WIDGETS`); the game
+  lays the icons of `ObjectStats` out itself, so their place in the file is
+  all they need. Six values of the range, conversion and HP-regeneration
+  icons that the game changed since and the mod never did are the game's now
+  (`GAME_VALUES`). Against the game's file the result differs only in the
+  mod's own changes; against the mod's in nothing else.
+* `techtreepreviewpanel.json` is not only layout: each button lists the civs
+  that have a unit line or tech (`IconValues`, `CivIds`). The game's of
+  2026-10-02 has 9 rows (defensive buildings and monastery added) and the
+  newer civs' units (Champi line, Ibirapema Warrior, Varangian Guard, Bolas
+  Rider, Hulk...), so v2 takes it as it is and keeps from the mod's only the
+  size of the panel's frame (`FROM_GAME`: 3890 x 2090 instead of 1790 x 1800),
+  which puts the panel further left. Inside, the mod's had the table 50 px
+  further right and the rows 90 px lower than the game's has now; the rows
+  90 px lower are also where the game had them in 2023, so these look like the
+  game's own earlier layout and are not kept.
+
+`mandala/widgetui.py` makes these edits on the text, so the rest of a file
+stays byte for byte (spacing, tabs, CRLF line ends). The files under
+`recordedgames/<CULTURE>/` are not read any more: the game now takes
+`panels/<CULTURE>/record_panel_table_full.png`; v2 leaves them out like the
+other unread files. Not yet tried in the game.
 
 ## Damage masks
 
@@ -1265,6 +1290,7 @@ mandala/
   workers.py      sharing the frames out between several processes
   sld.py          the SLD steps, handed to the smx-converter; picking frames from an SLD
   compare.py      comparing two SLX projects
+  widgetui.py     small edits to the interface layout files (widgetui/*.json), on the text
   cli.py          the command line
 scripts/
   mangonel_range.py       the mangonel's three animations with their range ring

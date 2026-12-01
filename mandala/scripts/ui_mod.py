@@ -24,7 +24,26 @@ Then:
   emblems of the newer civs (alpha a -> round(a * 128 / 255), as
   panel_transparency.py). Danes, Saxons and Varangians had none, so the
   game showed its own at full strength; the Vikings had the old sign
-  (a compass), the game now has a dragon's head.
+  (a compass), the game now has a dragon's head;
+* two layout files are brought up to date with the game's (2026-10-02),
+  keeping what the mod changed in them (``mandala.widgetui`` edits the
+  text, so the rest of a file stays as it was):
+
+  - commandpanel.json (the bottom panel; the mod's is of December 2023)
+    gets the stat icons the game added since: HP loss beside HP
+    regeneration, bleed and bypass beside melee and pierce attack
+    (NEW_WIDGETS), as the game writes them; the game lays the stat icons
+    out itself, in this order. Three values the mod never changed but the
+    game did since are taken from the game's file (GAME_VALUES). The mod's
+    own changes stay: its panel layout, and the -2 depth of the reload
+    time and speed icons;
+  - techtreepreviewpanel.json (the civ's overview that the tech tree
+    button shows; the mod's is the game's of August 2025) is the game's
+    file as it is now: 9 rows instead of 7 (defensive buildings and
+    monastery added), and the units and techs of the newer civs (the
+    Champi line, the Ibirapema warrior, the Varangian guard, the Hulk...).
+    Kept from the mod's: the size of the panel's frame (FROM_GAME), which
+    puts it further left on the screen (3890 wide instead of 1790).
 
 Run it with the project's Python, from any folder:
 
@@ -45,8 +64,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from mandala import widgetui                 # noqa: E402
 from panel_transparency import see_through  # noqa: E402
 
 # ---------------------------------------------------------------- settings
@@ -58,7 +79,8 @@ TITLE = "[sempire] ui 100-40 bottom - cropped -mix 4k v2"      # the name in the
 DESCRIPTION = ("Transparent panels, menu at the bottom, small civ button for the tech tree. "
                "v2 (2026-12-01): only the files the game reads (237 of 2,202); the Andean and "
                "Nordic selection panels cut like the others; emblems for the Danes, Saxons, "
-               "Varangians and the new Vikings sign.")
+               "Varangians and the new Vikings sign; the game's new stat icons (bleed, bypass, "
+               "HP loss) and its current civ overview (9 rows, the newer civs' units).")
 
 PANELS = Path("widgetui/textures/ingame/panels")
 EMBLEM_DIR = Path("widgetui/textures/ingame/emblems")
@@ -71,6 +93,31 @@ EMBLEMS = {             # civ -> opacity out of 255, made from the game's emblem
     "saxons": 128,
     "varangians": 128,
     "vikings": 128,
+}
+NEW_WIDGETS = {         # layout -> (a widget the game has and the mod lacks, the widget it follows)
+    "commandpanel.json": [
+        ("StatIconHpLoss", "StatIconHpRegeneration"),
+        ("StatIconDamageBleed", "StatIconDamage"),
+        ("StatIconDamageBypass", "StatIconDamageBleed"),
+        ("StatIconPierceAttackBleed", "StatIconPierceAttack"),
+        ("StatIconPierceAttackBypass", "StatIconPierceAttackBleed"),
+    ],
+}
+GAME_VALUES = {         # layout -> (widget, path): values the game changed and the mod never did
+    "commandpanel.json": [
+        ("StatIconHpRegeneration", ("ViewPort", "width")),                       # 200 -> 100
+        ("StatIconRange", ("ViewPort", "width")),                                # 160 -> 200
+        ("StatIconRange", ("ChildWidgets", 0, "Widget", "ViewPort", "width")),   # 110 -> 120
+        ("StatIconConvert", ("Image", "xorigin")),                               # 15 -> 30
+        ("StatIconConvert", ("Image", "yorigin")),                               # 15 -> 20
+        ("StatIconConvert", ("ChildWidgets", 0, "Widget", "ViewPort", "yorigin")),  # 15 -> 20
+    ],
+}
+FROM_GAME = {           # layout taken from the game -> the paths whose values are kept from the mod's
+    "techtreepreviewpanel.json": [
+        ("Collection", "ViewPort", "width"),
+        ("Collection", "ViewPort", "height"),
+    ],
 }
 
 
@@ -85,6 +132,37 @@ def is_read_by_game(rel: Path, textures: set, game: Path) -> bool:
     if rel.suffix.lower() == ".json" and len(rel.parts) == 1:
         return (game / rel).exists()
     return rel.as_posix().lower() in textures
+
+
+def read_layout(path: Path) -> str:
+    with open(path, encoding="utf-8", newline="") as f:      # line ends as they are (CRLF)
+        return f.read()
+
+
+def update_layout(name: str, mod: str, game: str) -> tuple:
+    """The mod's layout file brought up to date with the game's, and a line for each change."""
+    notes = []
+    text = mod
+    if name in FROM_GAME:
+        text = game
+        notes.append("the game's file as it is now")
+        for path in FROM_GAME[name]:
+            value = widgetui.get_value(mod, path)
+            notes.append(f"  kept from the mod: {'/'.join(map(str, path))} = {value} "
+                         f"(game {widgetui.get_value(game, path)})")
+            text = widgetui.set_value(text, path, value)
+    for new, after in NEW_WIDGETS.get(name, []):
+        if widgetui.has_widget(text, new):
+            notes.append(f"  {new}: there already")
+            continue
+        text = widgetui.insert_after(text, after, widgetui.widget_block(game, new))
+        notes.append(f"  {new} added after {after}")
+    for widget, path in GAME_VALUES.get(name, []):
+        old, new = widgetui.get_value(text, path, widget), widgetui.get_value(game, path, widget)
+        text = widgetui.set_value(text, path, new, widget)
+        notes.append(f"  {widget}/{'/'.join(map(str, path))}: {old} -> {new} (the game's)")
+    json.loads(text)                                         # still a valid layout
+    return text, notes
 
 
 def cut_top(img: Image.Image, first_kept: int) -> Image.Image:
@@ -168,6 +246,13 @@ def main():
         pairs.append((f"{civ} emblem", before, after))
 
     preview(pairs, OUTPUT / f"{NAME}.png")
+
+    for name in sorted(set(NEW_WIDGETS) | set(GAME_VALUES) | set(FROM_GAME)):
+        path = out / "widgetui" / name
+        text, notes = update_layout(name, read_layout(path), read_layout(GAME / name))
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+        print(f"{name}:", *notes, sep="\n")
 
     by_folder = {}
     for rel in left_out:
