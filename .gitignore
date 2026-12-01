@@ -1,6 +1,8 @@
 # Game assets and generated results (about 2.5 GB, kept local only)
 /input_data/
 /output/
+# the user's old SLX projects with their BMP pictures (about 64,000 files)
+/old_mandala_models/
 
 # Python
 .venv/
