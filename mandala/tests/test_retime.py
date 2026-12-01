@@ -9,8 +9,39 @@ from pathlib import Path
 import numpy as np
 
 from mandala import RangeRing, each, evenly, retime, run, sld
-from mandala.retime import frame_order
+from mandala.retime import frame_order, synced
 from test_sld_steps import laid, smxconv, write_unit
+
+
+class SyncedTests(unittest.TestCase):
+    def test_the_frame_lands_on_its_place(self):
+        for frames, count, at, to in ((45, 60, 26, 26), (60, 30, 30, 10), (30, 30, 21, 13),
+                                      (30, 45, 19, 20), (45, 60, 23, 46), (30, 30, 5, 12)):
+            numbers = synced(frames, count, at, to)
+            self.assertEqual(len(numbers), count)
+            self.assertEqual(numbers[to - 1], at)
+            self.assertEqual(numbers[0], 1)
+            self.assertEqual(numbers[-1], frames)
+            self.assertEqual(numbers, sorted(numbers))       # never back in time
+
+    def test_both_parts_are_spread_evenly(self):
+        cavalier = synced(45, 60, 26, 26)
+        self.assertEqual(cavalier[:26], each(1, 26))
+        self.assertEqual(sorted(set(cavalier[26:])), each(27, 45))   # every frame after shown
+        self.assertEqual(synced(60, 30, 30, 10)[:10], [1, 4, 7, 11, 14, 17, 20, 24, 27, 30])
+        self.assertEqual(synced(30, 30, 12, 12), each(1, 30))
+        held = [cavalier[26:].count(n) for n in range(27, 46)]
+        self.assertLessEqual(max(held) - min(held), 1)                # none held much longer
+
+    def test_the_ends(self):
+        self.assertEqual(synced(30, 30, 30, 20)[19:], [30] * 11)
+        self.assertEqual(synced(30, 20, 10, 20)[-1], 10)
+        self.assertEqual(synced(30, 20, 10, 20)[0], 1)
+
+    def test_no_frame_or_place_outside(self):
+        for arguments in ((30, 30, 0, 5), (30, 30, 31, 5), (30, 30, 5, 0), (30, 30, 5, 31)):
+            with self.assertRaises(ValueError):
+                synced(*arguments)
 
 
 class ListTests(unittest.TestCase):

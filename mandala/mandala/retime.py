@@ -72,6 +72,37 @@ def evenly(frames: int, count: int, keep: str = "last") -> List[int]:
     raise ValueError(f'keep is "first" or "last", not {keep!r}')
 
 
+def synced(frames: int, count: int, at: int, to: int) -> List[int]:
+    """``count`` frames of an animation of ``frames``, its frame ``at`` shown at place ``to``.
+
+    For a unit shown with another unit's animation whose blow (or shot) falls on
+    another frame: the frames up to ``at`` are spread evenly over the places up
+    to ``to``, the rest over the places after it. Place ``to`` shows frame
+    ``at``, the first place frame 1 and the last place the last frame (or frame
+    ``at``, when ``to`` is the last place; frame ``at`` held on, when ``at`` is
+    the last frame). ``synced(45, 60, 26, 26)`` shows frames 1 to 26 one by one
+    and spreads 27 to 45 over the 34 places after.
+    """
+    if not 1 <= at <= frames:
+        raise ValueError(f"the animation has the frames 1 to {frames}, not {at}")
+    if not 1 <= to <= count:
+        raise ValueError(f"there are the places 1 to {count}, not {to}")
+    before = _spread(1, at, to)
+    after = count - to
+    if not after:
+        return before
+    if at == frames:
+        return before + [frames] * after
+    return before + _spread(at + 1, frames, after)
+
+
+def _spread(first: int, last: int, count: int) -> List[int]:
+    """``count`` frame numbers from ``first`` to ``last``, both ends shown, evenly between."""
+    if count == 1:
+        return [last]
+    return [first + int((last - first) * index / (count - 1) + 0.5) for index in range(count)]
+
+
 def frame_order(pattern: Sequence[int], frames: int, directions: int = DIRECTIONS) -> List[int]:
     """The frames of a whole file in their new order, counted from 0.
 

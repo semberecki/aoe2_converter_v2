@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old vs new animations</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --surface-2: #f3f2ee;
+  --border: #e2e1dc;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #77766f;
+  --series-old: #2a78d6;
+  --series-new: #eb6834;
+  --heat-same: #e8e7e2;
+  --heat-near: #b3b1a8;
+  --heat-other: #3d3c39;
+  --focus: #0b0b0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --surface-2: #232321;
+    --border: #3a3a37;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #94938b;
+    --series-old: #3987e5;
+    --series-new: #d95926;
+    --heat-same: #2c2c2a;
+    --heat-near: #6d6c66;
+    --heat-other: #e4e2da;
+    --focus: #f0efec;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #1a1a19; --surface-2: #232321; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #94938b;
+  --series-old: #3987e5; --series-new: #d95926;
+  --heat-same: #2c2c2a; --heat-near: #6d6c66; --heat-other: #e4e2da; --focus: #f0efec;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.viz-root { background: var(--surface-1); color: var(--text-primary); min-height: 100vh;
+            padding: 20px 24px 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 15px; margin: 0 0 8px; font-weight: 600; }
+.sub { color: var(--text-secondary); margin: 0 0 16px; }
+.sub code, td code { font-size: 12px; }
+section { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+          padding: 14px 16px; margin: 0 0 16px; }
+.muted { color: var(--text-muted); }
+.note { color: var(--text-secondary); font-size: 13px; margin: 6px 0 0; }
+
+/* summary */
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--border);
+         vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); font-size: 12px; }
+td.num { font-variant-numeric: tabular-nums; }
+tr.pick { cursor: pointer; }
+tr.pick:hover td { background: color-mix(in srgb, var(--surface-1) 60%, transparent); }
+tr.current td:first-child { box-shadow: inset 3px 0 0 var(--focus); padding-left: 8px; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 12px; }
+.group { display: inline-flex; gap: 4px; align-items: center; }
+.group > span { color: var(--text-secondary); font-size: 12px; margin-right: 2px; }
+button, select { font: inherit; font-size: 13px; color: var(--text-primary); background: var(--surface-1);
+                 border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+input[type=range] { width: 220px; }
+.frameno { font-variant-numeric: tabular-nums; min-width: 92px; display: inline-block; }
+
+/* players */
+.pair { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+figure { margin: 0; }
+figcaption { font-size: 13px; margin-top: 6px; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px;
+       vertical-align: baseline; }
+.key.old { background: var(--series-old); }
+.key.new { background: var(--series-new); }
+canvas { display: block; image-rendering: pixelated; border-radius: 4px; }
+.verdict { font-size: 13px; margin-top: 8px; color: var(--text-secondary); min-height: 1.4em; }
+
+.dirs { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px; margin: 12px 0 0; }
+.dirs button { padding: 4px 0; font-variant-numeric: tabular-nums; position: relative; }
+.dirs button .bar { position: absolute; left: 4px; right: 4px; bottom: 2px; height: 3px; border-radius: 2px; }
+
+.grid16 { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr)); gap: 10px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 6px;
+        cursor: pointer; }
+.tile:hover { border-color: var(--text-muted); }
+.tile .head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.tile .head .tag { color: var(--text-secondary); }
+.tile .head .tag.diff { color: var(--text-primary); font-weight: 600; }
+.tile .sides { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);
+               margin-top: 2px; }
+
+/* heat map & chart */
+svg { display: block; max-width: 100%; height: auto; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--text-secondary);
+          margin: 0 0 8px; align-items: center; }
+.legend svg { display: inline-block; vertical-align: -1px; margin-right: 4px; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px;
+              vertical-align: -2px; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+       border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 12px;
+       box-shadow: 0 2px 10px rgba(0,0,0,.18); display: none; max-width: 340px; }
+#tip b { font-weight: 600; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+details table { margin-top: 8px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <h1 id="title">Old vs new animations</h1>
+  <p class="sub" id="subtitle"></p>
+
+  <section>
+    <h2>Overview</h2>
+    <table id="summary"></table>
+    <p class="note">"Another picture": the old and the new frame at the same place of the animation show
+      different poses (difference over 0.01). Up to about 0.002 is the same pose, drawn from older or newer
+      game files. Click a row to play that file.</p>
+  </section>
+
+  <section>
+    <h2 id="playerTitle">Playback</h2>
+    <div class="controls">
+      <div class="group">
+        <button id="play" aria-pressed="true" title="Space">Pause</button>
+        <button id="prev" title="Left arrow">&#9664;</button>
+        <button id="next" title="Right arrow">&#9654;</button>
+        <input id="slider" type="range" min="0" value="0" aria-label="Frame">
+        <span class="frameno" id="frameno"></span>
+      </div>
+      <div class="group"><span>Speed</span>
+        <select id="fps" aria-label="Frames a second">
+          <option value="5">5 fps</option><option value="10">10 fps</option><option value="15">15 fps</option>
+          <option value="20" selected>20 fps</option><option value="30">30 fps</option><option value="60">60 fps</option>
+        </select>
+      </div>
+      <div class="group"><span>View</span>
+        <button data-view="one" aria-pressed="true">One direction</button>
+        <button data-view="all" aria-pressed="false">All 16</button>
+      </div>
+      <div class="group"><span>Size</span>
+        <button data-zoom="0.5">½×</button><button data-zoom="1">1×</button><button data-zoom="2">2×</button>
+      </div>
+      <div class="group"><span>Ground</span>
+        <button data-bg="grass" aria-pressed="true">Grass</button>
+        <button data-bg="dark">Dark</button>
+        <button data-bg="light">Light</button>
+      </div>
+      <div class="group"><button id="anchor" aria-pressed="false">Anchor</button></div>
+    </div>
+
+    <div id="oneView">
+      <div class="pair">
+        <figure><canvas id="cOld"></canvas><figcaption id="capOld"></figcaption></figure>
+        <figure><canvas id="cNew"></canvas><figcaption id="capNew"></figcaption></figure>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <div class="dirs" id="dirs" role="group" aria-label="Direction"></div>
+      <p class="note">Directions 0&ndash;15 as they follow each other in the file. A dark bar under a direction:
+        old and new show another picture there.</p>
+    </div>
+    <div id="allView" hidden>
+      <div class="grid16" id="grid16"></div>
+      <p class="note">In every tile the old file is on the left, the new one on the right. Click a tile to look at
+        that direction alone.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="heatTitle">Where old and new differ</h2>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--heat-same)"></span>same picture (&le; 0.002)</span>
+      <span><span class="sw" style="background:var(--heat-near)"></span>close (0.002&ndash;0.01)</span>
+      <span><span class="sw" style="background:var(--heat-other)"></span>another picture (&gt; 0.01)</span>
+    </div>
+    <div id="heat"></div>
+    <p class="note">One row a direction, one column a frame. Hover for details, click to go to that frame.</p>
+  </section>
+
+  <section>
+    <h2 id="chartTitle">Which of the hero's frames each version shows</h2>
+    <div class="legend" id="chartLegend"></div>
+    <div id="chart"></div>
+    <details>
+      <summary>The frames of this direction as a table</summary>
+      <table id="frameTable"></table>
+    </details>
+  </section>
+</div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const SAME = 0.002, OTHER = 0.01;     // old vs new: same picture / another picture
+const MATCH = 0.003;                  // an old frame this close to a hero frame is that frame
+const GROUND = { grass: "#5c7a3c", dark: "#262624", light: "#e9e8e3" };
+const files = DATA.files;
+const state = { file: 0, dir: 0, frame: 0, playing: true, fps: 20, view: "one",
+                zoom: { one: 1, all: 0.5 }, bg: "grass", anchor: false };
+const images = new Map();
+let dirty = true;
+
+const $ = (id) => document.getElementById(id);
+const css = (name) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(name).trim();
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const kind = (d) => (d <= SAME ? 0 : d <= OTHER ? 1 : 2);
+const pad = (n) => String(n).padStart(2, "0");
+const file = () => files[state.file];
+const short = (name) => name.replace(/^u_/, "").replace(/_x2$/, "");
+
+// ---------------------------------------------------------------- data helpers
+function oldSource(f, dir, i) {
+  const o = f.old_frames && f.old_frames.directions[dir];
+  if (!o) return null;
+  return { anim: o.animation[i], frame: o.frame[i], distance: o.distance[i], match: o.distance[i] <= MATCH };
+}
+function newSource(f, dir, i) {
+  const n = f.new_frames && f.new_frames.lists[dir];
+  if (!n) return null;
+  return { anim: n[0], frame: n[1][i], match: true };
+}
+function describe(src) {
+  if (!src) return "unknown";
+  return src.match ? `hero ${src.anim} ${src.frame}`
+                   : `not among the hero's frames today (closest: ${src.anim} ${src.frame})`;
+}
+function differing(f, dir) { return f.directions[dir].distance.filter((d) => d > OTHER).length; }
+
+function newPattern(f) {
+  if (!f.new_frames) return "unknown";
+  const [anim, list] = f.new_frames.lists[0];
+  const same = f.new_frames.lists.every((l) => l[0] === anim && l[1].join() === list.join());
+  const top = Math.max(...list);
+  let how;
+  if (list.every((v, i) => v === i + 1)) how = `frames 1&ndash;${top} as they are`;
+  else if (new Set(list).size === top && list.every((v, i) => i === 0 || v >= list[i - 1]))
+    how = `${top} frames spread over ${list.length}`;
+  else how = "frames in its own order";
+  return `hero ${esc(anim)}, ${how}${same ? " in every direction" : " (directions differ)"}`;
+}
+function oldPattern(f) {
+  if (!f.old_frames) return "unknown";
+  const own = [], anims = new Map();
+  f.old_frames.directions.forEach((d, dir) => {
+    const matched = d.distance.filter((x) => x <= MATCH).length;
+    if (matched < d.distance.length * 0.9) { own.push(dir); return; }
+    const top = mostCommon(d.animation);
+    anims.set(top, (anims.get(top) || 0) + 1);
+  });
+  const parts = [...anims].map(([a, n]) => `hero ${esc(a)} in ${n} direction${n > 1 ? "s" : ""}`);
+  if (own.length) parts.push(`frames not among the hero's today in ${own.length} (${own.join(", ")})`);
+  return parts.join("; ");
+}
+function mostCommon(list) {
+  const c = new Map(); list.forEach((x) => c.set(x, (c.get(x) || 0) + 1));
+  return [...c].sort((a, b) => b[1] - a[1])[0][0];
+}
+
+// ---------------------------------------------------------------- pictures
+function strip(f, side, dir) {
+  const src = `strips/${f.name}/${side}_${pad(dir)}.webp`;
+  let img = images.get(src);
+  if (!img) {
+    img = new Image();
+    img.onload = () => { dirty = true; };
+    img.src = src;
+    images.set(src, img);
+  }
+  return img;
+}
+function preload(f) { for (let d = 0; d < 16; d++) { strip(f, "old", d); strip(f, "new", d); } }
+
+function drawCell(ctx, f, side, dir, i, dx, dy, z) {
+  const [left, top, w, h] = f.directions[dir].box;
+  const img = strip(f, side, dir);
+  if (img.complete && img.naturalWidth) {
+    ctx.imageSmoothingEnabled = z < 1;
+    ctx.drawImage(img, i * w, 0, w, h, dx, dy, w * z, h * z);
+  }
+  if (state.anchor) {
+    const ax = Math.round(dx - left * z) + 0.5, ay = Math.round(dy - top * z) + 0.5;
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(ax - 5, ay); ctx.lineTo(ax + 6, ay); ctx.moveTo(ax, ay - 5); ctx.lineTo(ax, ay + 6);
+    ctx.stroke();
+  }
+}
+function sizeCanvas(c, w, h) {
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  c.style.width = w + "px"; c.style.height = h + "px";
+}
+// one box for all directions of a file, the anchors on one point
+function commonBox(f) {
+  let l = 0, t = 0, r = 0, b = 0;
+  for (const d of f.directions) {
+    const [left, top, w, h] = d.box;
+    l = Math.max(l, -left); t = Math.max(t, -top); r = Math.max(r, w + left); b = Math.max(b, h + top);
+  }
+  return { l, t, w: l + r, h: t + b };
+}
+
+function drawOne() {
+  const f = file(), d = state.dir, i = state.frame, z = state.zoom.one;
+  const [, , w, h] = f.directions[d].box;
+  for (const [side, id] of [["old", "cOld"], ["new", "cNew"]]) {
+    const c = $(id), ctx = c.getContext("2d");
+    sizeCanvas(c, Math.round(w * z), Math.round(h * z));
+    ctx.fillStyle = GROUND[state.bg]; ctx.fillRect(0, 0, c.width, c.height);
+    drawCell(ctx, f, side, d, i, 0, 0, z);
+  }
+  const so = oldSource(f, d, i), sn = newSource(f, d, i);
+  $("capOld").innerHTML = `<span class="key old"></span><b>Old</b> &middot; ${esc(describe(so))}`;
+  $("capNew").innerHTML = `<span class="key new"></span><b>New</b> &middot; ${esc(describe(sn))}`;
+  const dist = f.directions[d].distance[i];
+  const words = ["the same picture", "close, not quite the same", "another picture"][kind(dist)];
+  $("verdict").textContent = `Direction ${d}, frame ${i + 1}: ${words} (difference ${dist.toFixed(4)}).`;
+}
+
+function buildGrid() {
+  const f = file(), box = commonBox(f), z = state.zoom.all;
+  const g = $("grid16");
+  g.style.setProperty("--tile", `${Math.round(box.w * z * 2 + 26)}px`);
+  g.innerHTML = "";
+  for (let d = 0; d < 16; d++) {
+    const n = differing(f, d);
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.innerHTML = `<div class="head"><span>Direction ${d}</span>` +
+      `<span class="tag${n ? " diff" : ""}">${n ? `${n} frames differ` : "same"}</span></div>` +
+      `<canvas></canvas><div class="sides"><span>old</span><span>new</span></div>`;
+    tile.addEventListener("click", () => { state.dir = d; setView("one"); });
+    g.appendChild(tile);
+  }
+}
+function drawAll() {
+  const f = file(), box = commonBox(f), z = state.zoom.all, i = state.frame;
+  const gap = 6, cw = Math.round(box.w * z), ch = Math.round(box.h * z);
+  [...$("grid16").querySelectorAll("canvas")].forEach((c, d) => {
+    sizeCanvas(c, cw * 2 + gap, ch);
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = GROUND[state.bg];
+    ctx.fillRect(0, 0, cw, ch); ctx.fillRect(cw + gap, 0, cw, ch);
+    const [left, top] = f.directions[d].box;
+    const ox = (box.l + left) * z, oy = (box.t + top) * z;
+    drawCell(ctx, f, "old", d, i, ox, oy, z);
+    drawCell(ctx, f, "new", d, i, cw + gap + ox, oy, z);
+  });
+}
+
+// ---------------------------------------------------------------- heat map
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent) {
+  const e = document.createElementNS(SVGNS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+let heatCursor = null, heatRow = null, heatGeom = null;
+function buildHeat() {
+  const f = file(), per = f.per;
+  const cell = Math.max(8, Math.min(18, Math.floor(1060 / per))), ch = 16, gap = 2, lx = 34, ty = 18;
+  const W = lx + per * cell, H = ty + 16 * ch;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
+    "aria-label": `Old vs new difference, 16 directions by ${per} frames` });
+  const fills = ["var(--heat-same)", "var(--heat-near)", "var(--heat-other)"];
+  for (let x = 0; x < per; x++) {
+    if (x === 0 || (x + 1) % 5 === 0)
+      el("text", { x: lx + x * cell + cell / 2, y: 11, "text-anchor": "middle" }, svg).textContent = x + 1;
+  }
+  for (let d = 0; d < 16; d++) {
+    el("text", { x: lx - 8, y: ty + d * ch + ch / 2 + 4, "text-anchor": "end" }, svg).textContent = d;
+    f.directions[d].distance.forEach((dist, x) => {
+      const r = el("rect", { x: lx + x * cell + gap / 2, y: ty + d * ch + gap / 2, width: cell - gap,
+        height: ch - gap, rx: 2, fill: fills[kind(dist)] }, svg);
+      r.dataset.d = d; r.dataset.x = x;
+    });
+  }
+  heatRow = el("rect", { x: lx - 2, y: 0, width: per * cell + 3, height: ch, rx: 3, fill: "none",
+    stroke: "var(--focus)", "stroke-width": 1.5 }, svg);
+  heatCursor = el("rect", { x: 0, y: ty - 2, width: cell, height: 16 * ch + 3, rx: 3, fill: "none",
+    stroke: "var(--focus)", "stroke-width": 1.5, "stroke-dasharray": "3 2" }, svg);
+  heatGeom = { cell, ch, lx, ty };
+  svg.addEventListener("mousemove", (e) => {
+    const t = e.target; if (!t.dataset || t.dataset.d === undefined) { hideTip(); return; }
+    const d = +t.dataset.d, x = +t.dataset.x, dist = f.directions[d].distance[x];
+    showTip(e, `<b>Direction ${d}, frame ${x + 1}</b><br>` +
+      `Old: ${esc(describe(oldSource(f, d, x)))}<br>New: ${esc(describe(newSource(f, d, x)))}<br>` +
+      `Difference ${dist.toFixed(4)} &middot; ${["same picture", "close", "another picture"][kind(dist)]}`);
+  });
+  svg.addEventListener("mouseleave", hideTip);
+  svg.addEventListener("click", (e) => {
+    const t = e.target; if (!t.dataset || t.dataset.d === undefined) return;
+    state.dir = +t.dataset.d; state.frame = +t.dataset.x; setPlaying(false);
+    if (state.view !== "one") setView("one"); else { buildChart(); refreshDirs(); }
+    dirty = true;
+  });
+  $("heat").innerHTML = ""; $("heat").appendChild(svg);
+}
+function moveHeat() {
+  if (!heatGeom) return;
+  const { cell, ch, lx, ty } = heatGeom;
+  heatCursor.setAttribute("x", lx + state.frame * cell - 0.5);
+  heatRow.setAttribute("y", ty + state.dir * ch - 1);
+  heatRow.style.display = state.view === "one" ? "" : "none";
+}
+
+// ---------------------------------------------------------------- frame-source chart
+let chartCursor = null, chartGeom = null;
+function buildChart() {
+  const f = file(), d = state.dir, per = f.per;
+  const olds = [...Array(per).keys()].map((i) => oldSource(f, d, i));
+  const news = [...Array(per).keys()].map((i) => newSource(f, d, i));
+  const tops = {};
+  const hp = (f.old_frames && DATA_HERO_PER(f)) || {};
+  for (const s of [...olds, ...news]) if (s) tops[s.anim] = Math.max(tops[s.anim] || 0, hp[s.anim] || 0, s.frame);
+  const anims = Object.keys(tops).sort();
+  const W = 1100, ml = 64, mr = 16, mt = 10, band = 120, bgap = 26;
+  const H = mt + anims.length * band + (anims.length - 1) * bgap + 30;
+  const x = (i) => ml + (i + 0.5) * (W - ml - mr) / per;
+  const y = (s) => {
+    const k = anims.indexOf(s.anim), top = tops[s.anim];
+    const y0 = mt + k * (band + bgap);
+    return y0 + band - 4 - (s.frame - 1) / Math.max(1, top - 1) * (band - 8);
+  };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
+    "aria-label": `Hero frame shown at every frame of direction ${d}, old and new` });
+  anims.forEach((a, k) => {
+    const y0 = mt + k * (band + bgap), top = tops[a];
+    el("rect", { x: ml, y: y0, width: W - ml - mr, height: band, fill: "var(--surface-1)", rx: 4 }, svg);
+    const label = el("text", { x: 8, y: y0 + band / 2 + 4 }, svg); label.textContent = a;
+    label.setAttribute("font-weight", "600");
+    for (const v of [1, Math.round(top / 2), top]) {
+      const yy = y({ anim: a, frame: v });
+      el("line", { x1: ml, x2: W - mr, y1: yy, y2: yy, stroke: "var(--border)", "stroke-width": 1 }, svg);
+      el("text", { x: ml - 6, y: yy + 4, "text-anchor": "end" }, svg).textContent = v;
+    }
+  });
+  const yAxis = H - 8;
+  for (let i = 0; i < per; i++) if (i === 0 || (i + 1) % 5 === 0)
+    el("text", { x: x(i), y: yAxis, "text-anchor": "middle" }, svg).textContent = i + 1;
+  const line = (list, colour, dash) => {
+    let dpath = "";
+    list.forEach((s, i) => { if (s) dpath += `${dpath ? "L" : "M"}${x(i).toFixed(1)},${y(s).toFixed(1)}`; });
+    el("path", { d: dpath, fill: "none", stroke: colour, "stroke-width": 2, "stroke-dasharray": dash || "",
+      "stroke-linejoin": "round" }, svg);
+  };
+  line(news, "var(--series-new)");
+  line(olds, "var(--series-old)", "5 4");
+  news.forEach((s, i) => { if (s) el("rect", { x: x(i) - 3.5, y: y(s) - 3.5, width: 7, height: 7, rx: 1,
+    fill: "var(--series-new)", stroke: "var(--surface-1)", "stroke-width": 1.5 }, svg); });
+  olds.forEach((s, i) => { if (s) el("circle", { cx: x(i), cy: y(s), r: s.match ? 3.5 : 3.2,
+    fill: s.match ? "var(--series-old)" : "var(--surface-1)", stroke: s.match ? "var(--surface-1)" : "var(--series-old)",
+    "stroke-width": s.match ? 1.5 : 1.8 }, svg); });
+  chartCursor = el("line", { x1: 0, x2: 0, y1: mt, y2: H - 22, stroke: "var(--text-muted)", "stroke-width": 1 }, svg);
+  const hit = el("rect", { x: ml, y: 0, width: W - ml - mr, height: H, fill: "transparent" }, svg);
+  chartGeom = { x };
+  const at = (e) => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    return Math.max(0, Math.min(per - 1, Math.floor((px - ml) / ((W - ml - mr) / per))));
+  };
+  hit.addEventListener("mousemove", (e) => {
+    const i = at(e), dist = f.directions[d].distance[i];
+    showTip(e, `<b>Frame ${i + 1}</b><br><span class="key old"></span>Old: ${esc(describe(olds[i]))}` +
+      `<br><span class="key new"></span>New: ${esc(describe(news[i]))}<br>Old vs new: ${dist.toFixed(4)}`);
+  });
+  hit.addEventListener("mouseleave", hideTip);
+  hit.addEventListener("click", (e) => { state.frame = at(e); setPlaying(false); dirty = true; });
+  $("chart").innerHTML = ""; $("chart").appendChild(svg);
+  $("chartTitle").textContent = `Which of the hero's frames each version shows · direction ${d}`;
+  $("chartLegend").innerHTML =
+    `<span><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" stroke="var(--series-old)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="15" cy="6" r="3.5" fill="var(--series-old)"/></svg> Old</span>` +
+    `<span><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" stroke="var(--series-new)" stroke-width="2"/><rect x="11.5" y="2.5" width="7" height="7" rx="1" fill="var(--series-new)"/></svg> New</span>` +
+    `<span><svg width="12" height="12"><circle cx="6" cy="6" r="3.5" fill="none" stroke="var(--series-old)" stroke-width="1.8"/></svg> old frame that is not among the hero's frames today (placed at the closest one)</span>`;
+  // the table view
+  let rows = "<tr><th>Frame</th><th>Old</th><th>Closeness to that hero frame</th><th>New</th><th>Old vs new</th></tr>";
+  for (let i = 0; i < per; i++) {
+    const o = olds[i], n = news[i], dist = f.directions[d].distance[i];
+    rows += `<tr><td class="num">${i + 1}</td><td>${o ? esc(o.anim + " " + o.frame) + (o.match ? "" : " (closest)") : "&ndash;"}</td>` +
+      `<td class="num">${o ? o.distance.toFixed(4) : "&ndash;"}</td><td>${n ? esc(n.anim + " " + n.frame) : "&ndash;"}</td>` +
+      `<td class="num">${dist.toFixed(4)}</td></tr>`;
+  }
+  $("frameTable").innerHTML = rows;
+}
+function DATA_HERO_PER(f) {
+  // frames a direction of each hero animation has, as read_frame_lists.py found them
+  return f.old_frames && f.old_frames.hero_per_direction ? f.old_frames.hero_per_direction : null;
+}
+function moveChart() {
+  if (!chartGeom) return;
+  const xx = chartGeom.x(state.frame);
+  chartCursor.setAttribute("x1", xx); chartCursor.setAttribute("x2", xx);
+}
+
+// ---------------------------------------------------------------- tooltip
+function showTip(e, html) {
+  const t = $("tip"); t.innerHTML = html; t.style.display = "block";
+  const w = t.offsetWidth, h = t.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  t.style.left = x + "px"; t.style.top = y + "px";
+}
+function hideTip() { $("tip").style.display = "none"; }
+
+// ---------------------------------------------------------------- page
+function buildSummary() {
+  let html = "<tr><th>File</th><th>Frames a direction</th><th>Directions that differ</th>" +
+    "<th>Frames that show another picture</th><th>Old shows</th><th>New shows</th></tr>";
+  files.forEach((f, k) => {
+    const dirs = f.directions.map((_, d) => d).filter((d) => differing(f, d) > 0);
+    const frames = f.directions.reduce((n, _, d) => n + differing(f, d), 0);
+    html += `<tr class="pick${k === state.file ? " current" : ""}" data-k="${k}">` +
+      `<td><code>${esc(short(f.name))}</code></td><td class="num">${f.per}</td>` +
+      `<td class="num">${dirs.length} of 16${dirs.length ? ` <span class="muted">(${dirs.join(", ")})</span>` : ""}</td>` +
+      `<td class="num">${frames} of ${16 * f.per}</td><td>${oldPattern(f)}</td><td>${newPattern(f)}</td></tr>`;
+  });
+  $("summary").innerHTML = html;
+  $("summary").querySelectorAll("tr.pick").forEach((tr) =>
+    tr.addEventListener("click", () => selectFile(+tr.dataset.k)));
+}
+function refreshDirs() {
+  const f = file(), box = $("dirs");
+  if (!box.children.length) {
+    for (let d = 0; d < 16; d++) {
+      const b = document.createElement("button");
+      b.innerHTML = `${d}<span class="bar"></span>`;
+      b.addEventListener("click", () => { state.dir = d; refreshDirs(); buildChart(); dirty = true; });
+      box.appendChild(b);
+    }
+  }
+  [...box.children].forEach((b, d) => {
+    const n = differing(f, d);
+    b.setAttribute("aria-pressed", d === state.dir);
+    b.title = n ? `${n} of ${f.per} frames show another picture` : "the same in old and new";
+    b.querySelector(".bar").style.background = n ? "var(--heat-other)" : "transparent";
+  });
+}
+function selectFile(k) {
+  state.file = k; state.frame = Math.min(state.frame, files[k].per - 1);
+  const f = file();
+  preload(f);
+  $("slider").max = f.per - 1;
+  $("playerTitle").textContent = `Playback · ${short(f.name)}`;
+  $("heatTitle").textContent = `Where old and new differ · ${short(f.name)}`;
+  buildSummary(); refreshDirs(); buildHeat(); buildChart(); buildGrid();
+  dirty = true;
+}
+function setView(v) {
+  state.view = v;
+  document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === v));
+  $("oneView").hidden = v !== "one"; $("allView").hidden = v !== "all";
+  markZoom(); refreshDirs(); buildChart(); dirty = true;
+}
+function markZoom() {
+  document.querySelectorAll("[data-zoom]").forEach((b) =>
+    b.setAttribute("aria-pressed", +b.dataset.zoom === state.zoom[state.view]));
+}
+function setPlaying(p) {
+  state.playing = p; $("play").textContent = p ? "Pause" : "Play"; $("play").setAttribute("aria-pressed", p);
+}
+function step(n) { const per = file().per; state.frame = (state.frame + n + per) % per; setPlaying(false); dirty = true; }
+
+$("play").addEventListener("click", () => setPlaying(!state.playing));
+$("prev").addEventListener("click", () => step(-1));
+$("next").addEventListener("click", () => step(1));
+$("slider").addEventListener("input", (e) => { state.frame = +e.target.value; setPlaying(false); dirty = true; });
+$("fps").addEventListener("change", (e) => { state.fps = +e.target.value; });
+document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
+  state.zoom[state.view] = +b.dataset.zoom; markZoom(); if (state.view === "all") buildGrid(); dirty = true;
+}));
+document.querySelectorAll("[data-bg]").forEach((b) => b.addEventListener("click", () => {
+  state.bg = b.dataset.bg;
+  document.querySelectorAll("[data-bg]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  dirty = true;
+}));
+$("anchor").addEventListener("click", () => {
+  state.anchor = !state.anchor; $("anchor").setAttribute("aria-pressed", state.anchor); dirty = true;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+  if (e.key === " ") { e.preventDefault(); setPlaying(!state.playing); }
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === "ArrowRight") step(1);
+});
+
+let last = performance.now(), acc = 0, shown = -1;
+function tick(now) {
+  if (state.playing) {
+    acc += now - last;
+    const each = 1000 / state.fps;
+    if (acc > 1000) acc = each;
+    while (acc >= each) { acc -= each; state.frame = (state.frame + 1) % file().per; }
+  } else acc = 0;
+  last = now;
+  if (dirty || shown !== state.frame) {
+    if (state.view === "one") drawOne(); else drawAll();
+    $("slider").value = state.frame;
+    $("frameno").textContent = `Frame ${state.frame + 1} / ${file().per}`;
+    moveHeat(); moveChart();
+    shown = state.frame; dirty = false;
+  }
+  requestAnimationFrame(tick);
+}
+
+$("title").textContent = files.length > 1 ? "Old vs new: " + [...new Set(files.map((f) => short(f.name).replace(/_[^_]+$/, "")))].join(", ")
+                                          : "Old vs new: " + short(files[0].name);
+$("subtitle").innerHTML = `Old: <code>${esc(DATA.old)}</code> &nbsp;&middot;&nbsp; New: <code>${esc(DATA.new)}</code>`;
+markZoom();
+selectFile(0);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -661,6 +661,8 @@ evenly(60, 30)                          # fewer: every second frame
 evenly(45, 30)                          # 2 3 5 6 ... 44 45: always ends with the last frame
 evenly(45, 30, keep="first")            # 1 2 4 5 ... 43 44: always starts with the first
 each(9, 15, step=2)                     # 9 11 13 15
+synced(45, 60, 26, 26)                  # frame 26 at place 26 (a blow on the unit's own frame):
+                                        # 1 ... 26, then 27 ... 45 spread over the 34 places after
 
 retime("u_cav_hero_jarl_walkA_x2.sld", "out/u_cam_mameluke_walkA_x2.sld", evenly(30, 60))
 ```
@@ -815,6 +817,109 @@ stops sinking a moment early; the earlier mod had it so). The ninja's
 game's files, and laid over the earlier mods' frame by frame. All 22 take
 7 seconds on super; the 126 SLD files are 613 MB. The spearman (23rd) takes
 19 s on the PC on its own.
+
+`scripts/animation_compare.py` makes a page that plays two versions of the
+same SLD files side by side (by default the earlier mods' cavalier and paladin
+idles in `output/cav_compare/cav-old` against the new ones in `cav-new`; other
+folders and animations with `--old`, `--new`, `--out`, `--only`). It shows one
+direction or all 16, frame by frame at any speed, where the two show another
+picture, and which of the hero's frames each version shows (the old ones as
+`read_frame_lists.py` found them). The four idle files take 7 s on super;
+open `index.html` of the result in a browser. The comparison of 2026-11-30:
+the paladin's idles are the same picture in every frame; the cavalier's idleA
+differs in the even directions and idleC in the odd ones, and the new files
+play the hero's idleB in all 16.
+
+What the earlier cavalier idles are (checked 2026-12-01): the Frankish
+paladin's idles of January 2022, each 45 frames stretched evenly to 60 - old
+idleA is his idleA of then, old idleC his idleB of then, in all 16 directions.
+None of the generator's patterns in `old_mandala_parts` was used. The user's
+2022 projects in `old_mandala_models/frankish-cavalier/frank-org-and-transf`
+show it directly: `u_cav_cavalier_idleA_x2 721-961/u_cav_cavalier_idleA_x2.slx`
+(2022-04-04) lists the hero's idleA frames 0001-0721 with every third one
+doubled (`..._0003.dup001.bmp`), the idleC project the same of his idleB, and
+their SMX files are the old cavalier SLDs (pictures laid over each other
+overlap 1.000 in all 961 frames). The hero's frames of 2022-01-27 there
+(`u_cav_hero_frankish_paladin_idle{A,B}_x2`, BMPs) are the old SLDs' frames
+too (overlap 1.000; another picture overlaps about 0.6). The generator's pattern
+versions v2-v8 (`idle_from_vytuas`, 2022-04-05; `aoe2_processors.py` and the
+comment in `units/frankish_paladin_to_paladin_or_cavalier.py` chose v6) came
+after and did not go into the mod; `vyutas-as-cavalier` (February-March 2022) is
+an earlier try with Vytautas as the cavalier.
+
+The game has changed the paladin since: his idleA is now another movement (the
+same as Bernard's idleA), and his idleB holds the idleB of 2022 in the 8 even
+directions but the idleA of 2022 in the 8 odd ones. So of the 2022 idles,
+today's files still hold idleB's even directions (the paladin's idleB) and odd
+ones (only as Bernard's idleB: Bernard is the paladin's model with gold armour)
+and idleA's odd directions (the paladin's idleB); idleA's even directions are
+in no game file any more, only in the old SLD.
+
+Which idle plays when (game data, `empires2_x2_p1.dat`, 2026-12-01): a unit has
+two standing graphics; the cavalier's are idleC first, idleA second (the pair
+1049, 1050 in its records), the Frankish paladin's idleA first, idleB second
+(3449, 3448). How much the horse moves in one loop (mean squared change between
+neighbouring frames, summed): the game cavalier's idleC 12 (nearly still) and
+idleA 173; the paladin's idleA of today 18 (nearly still) and idleB 257; his
+idleA and idleB of 2022 264 and 263 - so in 2022 both of the cavalier's idles
+were the lively kind, which is the "skittish horse" the user saw. Timing: the
+cavalier's idles are 60 frames x 0.05 s = 3.0 s, the paladin's 45 x 0.0778 s =
+3.5 s, so `evenly(45, 60)` plays the hero 17% faster than his own; holding frames
+(the generator's patterns) would make the movement itself faster still. All
+these idles loop cleanly (last frame to first no bigger than a usual step). The
+SLD update left the attack alone: the paladin's attackA and the cavalier's own
+attackA are the pictures of 2022 (overlap 1.000 and 0.999), and the attack list
+here, read off the earlier mod, is the generator's pattern 5, which puts the
+paladin's hit (frame 33) at frame 31 of 60. The user kept it (2026-12-01) and
+will check the timing in the game. The data plays the cavalier attack's hit
+sound at its frame 26 of 60 and the paladin's own at his frame 26 of 45 (frame
+24 after pattern 5, 34 after a plain `evenly(45, 60)`).
+
+The game data of 2022 (`old_mandala_models/empires2_x2_p1.dat`, VER 7.5, from
+the user) against today's (VER 8.9): the pictures stayed, the attack timing did
+not. The cavalier's attack was 60 frames x 0.0225 s with its hit sound at frame
+30; now 60 x 0.0258 s with it at frame 26 - the sound comes at about the same
+time (0.65 s), the animation runs 15% slower. Pattern 5 put the paladin's hit
+(frame 33) at frame 31, one after the sound of then; today that is 5 frames
+(0.13 s) after the sound. The paladin unit's attack (Vytautas, frames as they
+are) was in step in 2022 (sound at 21, Vytautas's own at 21) and is not now
+(sound at 13, 8 frames = 0.41 s before Vytautas's 21). Changed the same way: the
+scout (sound 9 -> 11, slower), light cavalry (21 -> 10), hussar (15 -> 10),
+knight (15 -> 13), steppe lancer (15 -> 14), spearman (12 -> 9), and the
+ninja's own sound (42 -> 25); the heavy cavalry archer (Kotyan's pattern) and
+all idles, walks and deaths checked are unchanged. Vytautas is another model
+(plumed helmet, no lance); he walks like Bernard, but his idles are other
+movements.
+
+**Versions to try in the game.** `scripts/units_mods.py` (67 s on the PC)
+writes `output/units-mods`: `1_current/[sempire] units as heroes` (the mod as
+above) and `2_attack_resynced/[sempire] units as heroes resynced`, where every
+attack whose blow or shot falls more than one frame from the unit's own is
+retimed with `synced` so that they meet; `UNITS_MODS.md` there lists every
+attack's timing. The moments come from the game data (`mandala/genie.py`): a
+shooter's projectile leaves on its record's frame delay (the cavalry archer's
+graphic is named by two kinds of record, `CVRCH` at 35 and `RCARCA` at 17;
+the one at the graphic's sound, 35, is the cavalry archer's), a blow has
+nothing but the attack graphic's sound. Of the 25 attacks 17 were retimed
+(2026-12-01); the man-at-arms, long swordsman (both), crossbowman, pikeman,
+samurai, elephant archer and genitour were within a frame and stayed.
+
+**Idles** (`scripts/idle_survey.py`, 6 s on super, `output/units-mods/IDLES.md`):
+every idle file the game has for the 23 units is replaced (none left out).
+New since 2022 on the units' side: the spearman's idleB and idleC, the
+pikeman's idleC, the samurai's idleB and the elite genitour's own idleA - the
+earlier mods have them too, but for the militia: its earlier mod (Hippeus)
+lacks its idleB, which is the militia's first standing graphic (nearly still),
+so there the militia most likely showed its own sprite while it stood (how
+often the game plays each standing graphic is not in the data). A unit's first
+standing graphic is mostly the still one, the second the lively one; the
+conversions put still on still and lively on lively wherever the hero has
+both (scout, light cavalry, cavalry archer, heavy cavalry archer, paladin,
+and the cavalier since the swap above); where the hero has one idle (Savar,
+Aristagoras, Hippeus, the elite guardsman, the ninja) both slots show it, so
+the steppe lancer and the knight lose the lively idles the game gives them.
+Unused: the lively idleB of the Asian hero and of Dagnajan, whose units have
+one idle.
 
 **Portraits.** A portrait is the hero's icon from the game's
 `widgetui/textures/ingame/units` under the number of the unit's icon (the
@@ -1458,6 +1563,8 @@ scripts/
   unit_conversions.py     23 units shown as heroes, as the earlier mods; the mod folder
   read_frame_lists.py     which frame of the hero each frame of an earlier mod shows
   check_unit_conversions.py  the results against the game's files and the earlier mods
+  units_mods.py           the mod as it is and with its attacks resynced, side by side
+  idle_survey.py          the units' and heroes' idles: which, how lively, which the unit shows first
   town_center_farms.py    the dark age town center with the outlines of its farms
   buildings_farms.py      the game's other town centers, mills and folwarks with farms
   mill_foundation.py      the mill's foundation with Anne HK's sign and the farms

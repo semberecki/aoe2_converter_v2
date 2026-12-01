@@ -228,8 +228,19 @@ CONVERSIONS: List[Conversion] = [
                    "idleC": ("idle", SAME_45),
                    "walkA": ("walk", SAME_30),
                }),
-    # The earlier mod's idles are the paladin's idleB in every second direction; in
-    # the others they show frames that are not in the hero's files of today.
+    # The earlier mod's idles are the hero's idles of January 2022 stretched to 60
+    # (evenly(45, 60)): idleA his idleA of then, idleC his idleB of then (see the
+    # README). The game has changed them since: today's idleB is the old idleB in
+    # the even directions and the old idleA in the odd ones; today's idleA is new
+    # and nearly still. The cavalier's first standing graphic is its idleC (nearly
+    # still), the second its idleA (lively), so the hero's still idleA goes to idleC
+    # and his lively idleB to idleA (the user's choice, 2026-12-01: in 2022 both
+    # were lively and the horse looked skittish). The attack is the earlier mod's
+    # order, which is the user's pattern 5 of 2022 (old_mandala_parts): the hero's
+    # hit, frame 33, at frame 31 of 60 (kept so by the user, 2026-12-01, to be
+    # checked in the game). In the game data the cavalier's attack plays its hit
+    # sound at frame 26 of 60 and the hero's own at frame 26 of 45, which this list
+    # shows at frame 24 (a plain evenly(45, 60) would show it at 34).
     Conversion("cavalier-frankish_paladin", "u_cav_cavalier", "u_cav_hero_frankish_paladin",
                "[sempire] frankish_as_cavalier", {
                    "attackA": ("attackA", each(1, 5, step=2) + each(6, 32) + each(33, 40, times=2)
@@ -237,7 +248,7 @@ CONVERSIONS: List[Conversion] = [
                    "deathA": ("deathA", evenly(45, 60)),
                    "decayA": ("decayA", evenly(30, 60)),
                    "idleA": ("idleB", evenly(45, 60)),
-                   "idleC": ("idleB", evenly(45, 60)),
+                   "idleC": ("idleA", evenly(45, 60)),
                    "walkA": ("walkA", evenly(30, 60)),
                }),
     Conversion("paladin-vytautas", "u_cav_paladin", "u_cav_hero_vytautas",
@@ -368,8 +379,12 @@ def frame_order(pattern: Sequence, source_frames: int, wanted_frames: int,
     return order
 
 
-def jobs(conversion: Conversion) -> list:
-    """What is to be written for the conversion: (source, target, frames of the source), checked."""
+def jobs(conversion: Conversion, output: Optional[Path] = None) -> list:
+    """What is to be written for the conversion: (source, target, frames of the source), checked.
+
+    The targets are in ``output`` (OUTPUT unless given) / <name>.
+    """
+    output = OUTPUT if output is None else output
     folder = INPUT / conversion.name
     game = animations(folder / "game", conversion.unit)
     hero = animations(folder / "hero", conversion.hero)
@@ -391,7 +406,7 @@ def jobs(conversion: Conversion) -> list:
             order = frame_order(pattern, there, wanted, conversion.directions.get(shown))
         except ValueError as problem:
             raise SystemExit(f"{source.name} for {game_file.name}: {problem}. Nothing was written.")
-        found.append((source, OUTPUT / conversion.name / game_file.name, order))
+        found.append((source, output / conversion.name / game_file.name, order))
     return found
 
 
@@ -404,12 +419,15 @@ def write(job) -> str:
     return f"  {source.name} ({sld.frame_count(source)}) -> {target.name} ({picked.frames}){note}"
 
 
-def convert(conversions: Sequence[Conversion], log=print, workers=WORKERS) -> List[Path]:
+def convert(conversions: Sequence[Conversion], log=print, workers=WORKERS,
+            output: Optional[Path] = None, only: Optional[Sequence[str]] = None) -> List[Path]:
     """Every animation of the units from the heroes': OUTPUT/<name>/<the unit's file>.
 
-    Everything is checked before anything is written.
+    ``output`` instead of OUTPUT; ``only`` the animations whose names begin so
+    (``["attack"]``). Everything is checked before anything is written.
     """
-    work = [job for conversion in conversions for job in jobs(conversion)]
+    work = [job for conversion in conversions for job in jobs(conversion, output)
+            if not only or any(job[1].name[len(conversion.unit) + 1:].startswith(o) for o in only)]
     workers = workers or min(32, os.cpu_count() or 1)
     if workers == 1:
         lines = map(write, work)
@@ -423,9 +441,15 @@ def convert(conversions: Sequence[Conversion], log=print, workers=WORKERS) -> Li
     return [target for _source, target, _order in work]
 
 
-def make_mod(conversions=CONVERSIONS, log=print) -> Path:
-    """Copy every result and the portraits into OUTPUT/mod/<MOD_NAME>."""
-    mod = OUTPUT / "mod" / MOD_NAME
+def make_mod(conversions=CONVERSIONS, log=print, results: Optional[Path] = None,
+             mod: Optional[Path] = None, title: str = MOD_NAME) -> Path:
+    """Copy every result and the portraits into OUTPUT/mod/<MOD_NAME>.
+
+    ``results`` is where the results are (OUTPUT unless given), ``mod`` the mod
+    folder to make (it is replaced), ``title`` its name in the game.
+    """
+    results = OUTPUT if results is None else results
+    mod = OUTPUT / "mod" / MOD_NAME if mod is None else mod
     graphics = mod / "resources" / "_common" / "drs" / "graphics"
     portraits = mod / "widgetui" / "textures" / "ingame" / "units"
     if mod.exists():
@@ -434,7 +458,7 @@ def make_mod(conversions=CONVERSIONS, log=print) -> Path:
     count = 0
     for conversion in conversions:
         for animation in sorted(conversion.frames):
-            result = OUTPUT / conversion.name / f"{conversion.unit}_{animation}_x2.sld"
+            result = results / conversion.name / f"{conversion.unit}_{animation}_x2.sld"
             if not result.exists():
                 raise SystemExit(f"{result} is missing - run the conversion first")
             shutil.copy2(result, graphics / result.name)
@@ -444,7 +468,7 @@ def make_mod(conversions=CONVERSIONS, log=print) -> Path:
             shutil.copy2(PORTRAITS / name, portraits / name)
     info = {"Author": "Unpublished", "CacheStatus": 0,
             "Description": "Units shown as heroes: " + ", ".join(c.name for c in conversions),
-            "Title": MOD_NAME}
+            "Title": title}
     (mod / "info.json").write_text(json.dumps(info))
     log(f"{count} SLD files and {sum(len(c.portraits) for c in conversions)} portraits -> {mod}")
     return mod
