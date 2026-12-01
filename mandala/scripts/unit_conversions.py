@@ -14,7 +14,10 @@ animation has 30, 45 or 60, so each gets a list that says which of its frames
 is shown when, written for one direction as in mandala.retime. The lists are
 those of the earlier mods ("[sempire] ..." in the game's mods\local), whose
 frame orders were made by hand in SLX Studio; scripts/read_frame_lists.py read
-them off their files (output/units/frame_lists.json).
+them off their files (output/units/frame_lists.json). The attacks are the
+exception where the game data now times them otherwise: there the list puts the
+hero's blow or shot on the unit's frame (synced, numbers from
+scripts/units_mods.py), and EARLIER_ATTACKS keeps the earlier mods' lists.
 
 `collect` copies, for every conversion, into INPUT/<name>/:
 
@@ -35,14 +38,14 @@ import shutil
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
-from mandala import each, evenly, sld                   # noqa: E402
+from mandala import each, evenly, sld, synced           # noqa: E402
 
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
@@ -75,11 +78,16 @@ class Conversion:
 
 SAME_30, SAME_45, SAME_60 = each(1, 30), each(1, 45), each(1, 60)     # the hero's frames as they are
 
+# A resynced attack: synced(the hero's frames, the unit's, the hero's moment, the
+# unit's) - his blow or shot shown on the unit's frame of it, the frames before
+# and after spread evenly. The moments are those of the game data of 2026-12-01
+# (VER 8.9): the frame a shooter lets go its projectile, for the others the frame
+# the attack plays its sound on (output/units-mods/UNITS_MODS.md).
+
 CONVERSIONS: List[Conversion] = [
     Conversion("scout-guiscard", "u_cav_scout", "u_cav_hero_robert_guiscard",
                "[sempire] 1 scout guiscard - new -only uhd", {
-                   "attackA": ("attackA", each(1, 9, step=4) + each(11, 35, step=2) + each(36, 40)
-                               + each(41, times=2) + each(42, 44) + each(45, times=4)),
+                   "attackA": ("attackA", synced(45, 30, 21, 11)),
                    "deathA": ("deathA", SAME_45),
                    "decayA": ("decayA", SAME_30),
                    "idleA": ("idleA", evenly(45, 60)),
@@ -88,7 +96,7 @@ CONVERSIONS: List[Conversion] = [
                }),
     Conversion("light_cavalry-envoy", "u_cav_light", "u_cav_hero_envoy",
                "[sempire] 2 light cav to envoy - only uhd", {
-                   "attackA": ("attackA", SAME_30),
+                   "attackA": ("attackA", synced(30, 30, 12, 10)),
                    "deathA": ("deathA", evenly(60, 45, keep="first")),
                    "decayA": ("decayA", SAME_30),
                    "idleA": ("idleA", evenly(60, 45, keep="first")),
@@ -97,7 +105,7 @@ CONVERSIONS: List[Conversion] = [
                }),
     Conversion("hussar-asian_hero", "u_cav_hussar", "u_cav_hero_asian",
                "[sempire] 3 hussar to asian hero - only uhd", {
-                   "attackA": ("attackA", evenly(60, 30, keep="first")),
+                   "attackA": ("attackA", synced(60, 30, 30, 10)),
                    "deathA": ("deathA", evenly(60, 45, keep="first")),
                    "decayA": ("decayA", evenly(60, 30, keep="first")),
                    "idleA": ("idleA", evenly(60, 45, keep="first")),
@@ -106,7 +114,7 @@ CONVERSIONS: List[Conversion] = [
     # the earlier mod's cavalry archer is Girgen Khan (GirgenKhan in the game's data)
     Conversion("cavalry_archer-girgen_khan", "u_cav_archer", "u_cav_hero_girgen",
                "[sempire] cav arch to khan", {
-                   "attackA": ("attackA", SAME_45),
+                   "attackA": ("attackA", synced(45, 45, 27, 35)),
                    "deathA": ("deathA", SAME_45),
                    "decayA": ("decayA", SAME_30),
                    "idleA": ("idleA", SAME_45),
@@ -115,8 +123,7 @@ CONVERSIONS: List[Conversion] = [
                }),
     Conversion("heavy_cavalry_archer-kotyan_khan", "u_cav_archer_heavy", "u_cav_hero_kotyan",
                "[sempire] cav arch to khan", {
-                   "attackA": ("attackA", each(1, 8, times=2) + each(9, 40) + each(41, 44, times=2)
-                               + each(45, times=4)),
+                   "attackA": ("attackA", synced(45, 60, 23, 46)),
                    "deathA": ("deathA", evenly(45, 60)),
                    "decayA": ("decayA", evenly(30, 60)),
                    "idleA": ("idleA", evenly(45, 60)),
@@ -124,7 +131,7 @@ CONVERSIONS: List[Conversion] = [
                    "walkA": ("walkA", evenly(30, 60)),
                }),
     Conversion("militia-hippeus", "u_inf_militia", "u_inf_hippeus", "[sempire] chronicles", {
-                   "attackA": ("attackA", evenly(45, 30, keep="first")),
+                   "attackA": ("attackA", synced(45, 30, 12, 12)),
                    "deathA": ("death", SAME_30),
                    "decayA": ("decay", SAME_30),
                    "idleA": ("idleA", evenly(60, 30, keep="first")),
@@ -150,8 +157,8 @@ CONVERSIONS: List[Conversion] = [
                }),
     Conversion("two_handed_swordsman-ataulf", "u_inf_twohandedswordsman", "u_inf_hero_ataulf",
                "[sempire] militia 4-ataulf", {
-                   "attackA": ("attackA", evenly(60, 45, keep="first")),
-                   "attackB": ("attackA", evenly(60, 45, keep="first")),
+                   "attackA": ("attackA", synced(60, 45, 24, 24)),
+                   "attackB": ("attackA", synced(60, 45, 24, 24)),
                    "deathA": ("deathA", SAME_30),
                    "decayA": ("decayA", SAME_30),
                    "idleA": ("idleA", SAME_60),
@@ -159,14 +166,14 @@ CONVERSIONS: List[Conversion] = [
                    "walkA": ("walkA", SAME_30),
                }),
     Conversion("champion-strategos", "u_inf_champion", "u_inf_strategos", "[sempire] chronicles", {
-                   "attackA": ("attackA", evenly(30, 45)),
+                   "attackA": ("attackA", synced(30, 45, 12, 20)),
                    "deathA": ("death", evenly(45, 30, keep="first")),
                    "decayA": ("decay", SAME_30),
                    "idleA": ("idleA", SAME_60),
                    "walkA": ("walk", SAME_30),
                }),
     Conversion("archer-bowman", "u_arc_archer", "u_arc_bowman", "[sempire] chronicles", {
-                   "attackA": ("attackA", SAME_30),
+                   "attackA": ("attackA", synced(30, 30, 19, 15)),
                    "deathA": ("death", SAME_30),
                    "decayA": ("decay", SAME_30),
                    "idleA": ("idleA", SAME_60),
@@ -183,7 +190,7 @@ CONVERSIONS: List[Conversion] = [
     # the chronicles' arbalester of the earlier mod is the game's recurve bowman
     Conversion("arbalester-recurve_bowman", "u_arc_arbalest", "u_arc_recurve_bowman",
                "[sempire] chronicles", {
-                   "attackA": ("attackA", evenly(30, 45)),
+                   "attackA": ("attackA", synced(30, 45, 19, 20)),
                    "deathA": ("death", SAME_30),
                    "decayA": ("decay", SAME_30),
                    "idleA": ("idleA", SAME_60),
@@ -192,7 +199,7 @@ CONVERSIONS: List[Conversion] = [
     # no earlier mod: the guardsman's frames as they are, as for the pikeman;
     # he has one idling, so it stands for all three of the spearman's
     Conversion("spearman-elite_guardsman", "u_inf_spearman", "u_inf_elite_guardsman", None, {
-                   "attackA": ("attackA", SAME_30),
+                   "attackA": ("attackA", synced(30, 30, 12, 9)),
                    "deathA": ("death", SAME_30),
                    "decayA": ("decay", SAME_30),
                    "idleA": ("idleA", SAME_60),
@@ -212,7 +219,7 @@ CONVERSIONS: List[Conversion] = [
                }, portraits=["011_50730.dds"]),
     Conversion("steppe_lancer-savar", "u_cav_steppe_lancer", "u_cav_hero_savar",
                "[sempire] steppe as savar", {
-                   "attackA": ("attackA", SAME_30),
+                   "attackA": ("attackA", synced(30, 30, 12, 14)),
                    "deathA": ("deathA", evenly(60, 45, keep="first")),
                    "decayA": ("decayA", SAME_30),
                    "idleA": ("idleA", SAME_60),
@@ -220,7 +227,7 @@ CONVERSIONS: List[Conversion] = [
                    "walkA": ("walkA", SAME_30),
                }),
     Conversion("knight-aristagoras", "u_cav_knight", "u_cav_hero_aristagoras", "[sempire] chronicles", {
-                   "attackA": ("attackA", SAME_30),
+                   "attackA": ("attackA", synced(30, 30, 15, 13)),
                    "deathA": ("death", SAME_45),
                    "decayA": ("decay", SAME_30),
                    "idleA": ("idle", SAME_45),
@@ -235,16 +242,14 @@ CONVERSIONS: List[Conversion] = [
     # and nearly still. The cavalier's first standing graphic is its idleC (nearly
     # still), the second its idleA (lively), so the hero's still idleA goes to idleC
     # and his lively idleB to idleA (the user's choice, 2026-12-01: in 2022 both
-    # were lively and the horse looked skittish). The attack is the earlier mod's
-    # order, which is the user's pattern 5 of 2022 (old_mandala_parts): the hero's
-    # hit, frame 33, at frame 31 of 60 (kept so by the user, 2026-12-01, to be
-    # checked in the game). In the game data the cavalier's attack plays its hit
-    # sound at frame 26 of 60 and the hero's own at frame 26 of 45, which this list
-    # shows at frame 24 (a plain evenly(45, 60) would show it at 34).
+    # were lively and the horse looked skittish). The earlier mod's attack is the
+    # user's pattern 5 of 2022 (old_mandala_parts, kept in EARLIER_ATTACKS): the
+    # hero's hit, frame 33, at frame 31 of 60. The game data of today plays the
+    # cavalier attack's hit sound at its frame 26 and the hero's own at his frame
+    # 26 of 45, which pattern 5 shows at frame 24; the list here puts it on 26.
     Conversion("cavalier-frankish_paladin", "u_cav_cavalier", "u_cav_hero_frankish_paladin",
                "[sempire] frankish_as_cavalier", {
-                   "attackA": ("attackA", each(1, 5, step=2) + each(6, 32) + each(33, 40, times=2)
-                               + each(41) + each(42, 44, times=2) + each(45, times=7)),
+                   "attackA": ("attackA", synced(45, 60, 26, 26)),
                    "deathA": ("deathA", evenly(45, 60)),
                    "decayA": ("decayA", evenly(30, 60)),
                    "idleA": ("idleB", evenly(45, 60)),
@@ -253,7 +258,7 @@ CONVERSIONS: List[Conversion] = [
                }),
     Conversion("paladin-vytautas", "u_cav_paladin", "u_cav_hero_vytautas",
                "[sempire] vytutas_as_paladin", {
-                   "attackA": ("attackA", SAME_30),
+                   "attackA": ("attackA", synced(30, 30, 21, 13)),
                    "deathA": ("deathA", SAME_45),
                    "decayA": ("decayA", SAME_30),
                    "idleA": ("idleA", SAME_45),
@@ -262,7 +267,7 @@ CONVERSIONS: List[Conversion] = [
                }),
     Conversion("janissary-royal_janissary", "u_arc_janissary", "u_arc_royaljanissary",
                "[sempire] royal janissary as janniarsy - my", {
-                   "attackA": ("attackA", SAME_30),
+                   "attackA": ("attackA", synced(30, 30, 5, 12)),
                    "deathA": ("deathA", SAME_45),
                    "decayA": ("decayA", SAME_30),
                    "idleA": ("idleA", SAME_60),
@@ -300,6 +305,47 @@ CONVERSIONS: List[Conversion] = [
                    "deathA": [range(60 * d, 60 * d + 60) for d in range(14)] + [range(840, 898)] * 2,
                }),
 ]
+
+# The attack lists of the earlier mods (the table's until 2026-12-01), where the
+# table now has resynced ones: made when the game timed these attacks otherwise,
+# they put the hero's blow or shot 2 to 15 frames from the unit's of today. The
+# user plays the resynced ones since 2026-12-01; earlier() gives these back
+# (scripts/units_mods.py builds the mod with them as well).
+EARLIER_ATTACKS: Dict[Tuple[str, str], Sequence] = {
+    ("scout-guiscard", "attackA"): each(1, 9, step=4) + each(11, 35, step=2) + each(36, 40)
+                                   + each(41, times=2) + each(42, 44) + each(45, times=4),
+    ("light_cavalry-envoy", "attackA"): SAME_30,
+    ("hussar-asian_hero", "attackA"): evenly(60, 30, keep="first"),
+    ("cavalry_archer-girgen_khan", "attackA"): SAME_45,
+    ("heavy_cavalry_archer-kotyan_khan", "attackA"): each(1, 8, times=2) + each(9, 40)
+                                                     + each(41, 44, times=2) + each(45, times=4),
+    ("militia-hippeus", "attackA"): evenly(45, 30, keep="first"),
+    ("two_handed_swordsman-ataulf", "attackA"): evenly(60, 45, keep="first"),
+    ("two_handed_swordsman-ataulf", "attackB"): evenly(60, 45, keep="first"),
+    ("champion-strategos", "attackA"): evenly(30, 45),
+    ("archer-bowman", "attackA"): SAME_30,
+    ("arbalester-recurve_bowman", "attackA"): evenly(30, 45),
+    ("spearman-elite_guardsman", "attackA"): SAME_30,
+    ("steppe_lancer-savar", "attackA"): SAME_30,
+    ("knight-aristagoras", "attackA"): SAME_30,
+    # the user's pattern 5 of 2022
+    ("cavalier-frankish_paladin", "attackA"): each(1, 5, step=2) + each(6, 32) + each(33, 40, times=2)
+                                              + each(41) + each(42, 44, times=2) + each(45, times=7),
+    ("paladin-vytautas", "attackA"): SAME_30,
+    ("janissary-royal_janissary", "attackA"): SAME_30,
+}
+
+
+def earlier(conversions: Sequence[Conversion] = CONVERSIONS) -> List[Conversion]:
+    """The conversions with the attack lists of EARLIER_ATTACKS in place of the table's."""
+    found = []
+    for conversion in conversions:
+        frames = dict(conversion.frames)
+        for (name, animation), pattern in EARLIER_ATTACKS.items():
+            if name == conversion.name:
+                frames[animation] = (frames[animation][0], pattern)
+        found.append(replace(conversion, frames=frames))
+    return found
 
 
 def animations(folder: Path, prefix: str) -> Dict[str, Path]:

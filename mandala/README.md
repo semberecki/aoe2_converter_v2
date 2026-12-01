@@ -869,11 +869,12 @@ cavalier's idles are 60 frames x 0.05 s = 3.0 s, the paladin's 45 x 0.0778 s =
 these idles loop cleanly (last frame to first no bigger than a usual step). The
 SLD update left the attack alone: the paladin's attackA and the cavalier's own
 attackA are the pictures of 2022 (overlap 1.000 and 0.999), and the attack list
-here, read off the earlier mod, is the generator's pattern 5, which puts the
-paladin's hit (frame 33) at frame 31 of 60. The user kept it (2026-12-01) and
-will check the timing in the game. The data plays the cavalier attack's hit
-sound at its frame 26 of 60 and the paladin's own at his frame 26 of 45 (frame
-24 after pattern 5, 34 after a plain `evenly(45, 60)`).
+read off the earlier mod, is the generator's pattern 5, which puts the
+paladin's hit (frame 33) at frame 31 of 60. The data plays the cavalier
+attack's hit sound at its frame 26 of 60 and the paladin's own at his frame 26
+of 45 (frame 24 after pattern 5, 34 after a plain `evenly(45, 60)`). Since
+2026-12-01 the table has `synced(45, 60, 26, 26)` there, which shows it at 26;
+pattern 5 is kept in `EARLIER_ATTACKS` (below).
 
 The game data of 2022 (`old_mandala_models/empires2_x2_p1.dat`, VER 7.5, from
 the user) against today's (VER 8.9): the pictures stayed, the attack timing did
@@ -891,18 +892,30 @@ all idles, walks and deaths checked are unchanged. Vytautas is another model
 (plumed helmet, no lance); he walks like Bernard, but his idles are other
 movements.
 
-**Versions to try in the game.** `scripts/units_mods.py` (67 s on the PC)
-writes `output/units-mods`: `1_current/[sempire] units as heroes` (the mod as
-above) and `2_attack_resynced/[sempire] units as heroes resynced`, where every
-attack whose blow or shot falls more than one frame from the unit's own is
-retimed with `synced` so that they meet; `UNITS_MODS.md` there lists every
-attack's timing. The moments come from the game data (`mandala/genie.py`): a
-shooter's projectile leaves on its record's frame delay (the cavalry archer's
-graphic is named by two kinds of record, `CVRCH` at 35 and `RCARCA` at 17;
-the one at the graphic's sound, 35, is the cavalry archer's), a blow has
-nothing but the attack graphic's sound. Of the 25 attacks 17 were retimed
-(2026-12-01); the man-at-arms, long swordsman (both), crossbowman, pikeman,
-samurai, elephant archer and genitour were within a frame and stayed.
+**Resynced attacks.** Of the 25 attacks, 17 showed the hero's blow or shot
+more than a frame from the unit's own in today's game data; their lists are now
+`synced(hero's frames, unit's frames, hero's moment, unit's moment)`, which
+shows his moment on the unit's frame (the user's choice, 2026-12-01). The earlier mods' lists of those 17 stay in `EARLIER_ATTACKS` in
+`unit_conversions.py`, and `earlier()` gives the conversions with them. The
+man-at-arms, long swordsman (both), crossbowman, pikeman, samurai, elephant
+archer and genitour were within a frame and kept their lists. The moments come
+from the game data (`mandala/genie.py`): a shooter's projectile leaves on its
+record's frame delay (the cavalry archer's graphic is named by two kinds of
+record, `CVRCH` at 35 and `RCARCA` at 17; the one at the graphic's sound, 35,
+is the cavalry archer's), a blow has nothing but the attack graphic's sound.
+Where the hero's moment comes early in a stretched part (the janissary, the
+heavy cavalry archer), it is held over two places and shows first one place
+before the unit's.
+
+**Both versions to try in the game.** `scripts/units_mods.py` (15 s on super,
+after `unit_conversions.py`; `--data`, `--data-2022` for the copies of the data
+there) writes `output/units-mods`: `2_attack_resynced/[sempire] units as heroes
+resynced` (the files of `output/units/mod` under another name) and
+`1_earlier_attacks/[sempire] units as heroes earlier attacks` (the attacks of
+`EARLIER_ATTACKS`; its `files/` are the results it is made of); `UNITS_MODS.md`
+there gives every attack's timing with both lists. If the game data changes
+again, the run names every attack of the table that is out of step and the
+list that would put it right.
 
 **Idles** (`scripts/idle_survey.py`, 6 s on super, `output/units-mods/IDLES.md`):
 every idle file the game has for the 23 units is replaced (none left out).
@@ -1563,7 +1576,7 @@ scripts/
   unit_conversions.py     23 units shown as heroes, as the earlier mods; the mod folder
   read_frame_lists.py     which frame of the hero each frame of an earlier mod shows
   check_unit_conversions.py  the results against the game's files and the earlier mods
-  units_mods.py           the mod as it is and with its attacks resynced, side by side
+  units_mods.py           the mod with its resynced attacks and with the earlier ones, side by side
   idle_survey.py          the units' and heroes' idles: which, how lively, which the unit shows first
   town_center_farms.py    the dark age town center with the outlines of its farms
   buildings_farms.py      the game's other town centers, mills and folwarks with farms
