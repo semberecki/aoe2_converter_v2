@@ -5,6 +5,11 @@
 ;  and the five files it included, now in one file. It sends the same keys, and
 ;  its hotkeys are the same as before, with the same ~ and * prefixes.
 ;
+;  The hotkeys work only while the game is the active window (the AoE2 group
+;  under Settings). Whenever another window is active they are all suspended -
+;  the tray icon shows an S - and other programs get every key untouched.
+;  Switching to the game turns them back on within 0.1 s.
+;
 ;  Written for the in-game hotkey profile HOTKEYS-CIC-35, where:
 ;    Q patrol, R attack move, E follow, A aggressive, S defensive, D stand ground,
 ;    Z line, C staggered, Space go to selected, ` next idle villager,
@@ -50,7 +55,8 @@
 ;    LWin alone ..................... does not open the Start menu
 ;    Alt+F4 ......................... does nothing
 ;    LAlt + Tab ..................... Alt+Tab
-;    CapsLock ....................... never turns caps lock on
+;    CapsLock ....................... never turns caps lock on; caps lock is kept
+;                                     off while the game is active
 ;  The stance and formation combinations (except Space + LAlt) and those with
 ;  Tab or ` send their keys once per hold; the key's auto-repeat does not
 ;  repeat them.
@@ -62,6 +68,9 @@ SetBatchLines -1
 ListLines Off
 
 ; ---- Settings ---------------------------------------------------------------
+; The game window. More windows can be added with further GroupAdd lines.
+GroupAdd, AoE2, ahk_exe AoE2DE_s.exe
+
 defaultStance := "a"  ; stance key of the reset hotkeys: "a" aggressive, "s" defensive
 tapMs := 200           ; a tap, a double tap or a group-then-Space within this many ms
 clickMargin := 35      ; Space+LButton: moving less than this many pixels = double click
@@ -88,7 +97,10 @@ mousePressed := false    ; LButton is down by itself
 tabHold := tabSpaceHold := spaceTabHold := tildeSpaceHold := spaceTildeHold := false
 spaceCtrlHold := spaceWinHold := winSpaceHold := false
 capsSpaceHold := capsAltHold := capsWinHold := spaceCapsHold := false
+gameActive := false      ; the game window was active at the last check
 
+Suspend, On  ; until WatchGameWindow sees the game
+SetTimer, WatchGameWindow, 100
 if showDebugTooltip
     SetTimer, ShowDebugTooltip, 50
 return  ; end of the auto-execute section
@@ -153,6 +165,19 @@ CapsSpaceRelease() {
     global capsSpaceHold
     capsSpaceHold := false
     Hotkey, Space & RButton, SpaceRButton, On
+}
+
+; Forgets the keys noted as held: when they were let go outside the game, their
+; Up hotkeys did not run, as the hotkeys were suspended.
+ResetState() {
+    global
+    if capsSpaceHold
+        CapsSpaceRelease()  ; Space+RButton patrols again
+    altHold := shiftHold := spaceHold := mousePressed := spaceSentEarly := false
+    spaceCount := 0
+    tabHold := tabSpaceHold := spaceTabHold := tildeSpaceHold := spaceTildeHold := false
+    spaceCtrlHold := spaceWinHold := winSpaceHold := false
+    capsAltHold := capsWinHold := spaceCapsHold := false
 }
 
 
@@ -248,7 +273,7 @@ CapsLock & 0 Up::
 return
 
 ; c, v, b: Ctrl+letter, Shift ignored. Ctrl & c also catches AltGr+c (AltGr is
-; Ctrl+RAlt), so the Polish c-acute cannot be typed while the script runs.
+; Ctrl+RAlt), so the Polish c-acute cannot be typed in the game's chat.
 Space & c::
 Space & v::
 Space & b::
@@ -361,12 +386,11 @@ CapsLock & LButton::Send {LCtrl Down}{LButton}{LCtrl Up}
 *LWin::return
 *LWin Up::return
 
-; CapsLock: the first press turns caps lock off for good and makes the RButton
-; combinations. CapsLock & RButton has to be made before Space & RButton: the
-; other way round, Space+CapsLock and Space+LCtrl locked up.
+; CapsLock: the first press makes the RButton combinations. CapsLock & RButton
+; has to be made before Space & RButton: the other way round, Space+CapsLock
+; and Space+LCtrl locked up. (WatchGameWindow keeps caps lock off.)
 *CapsLock::
     if !keysInitialized {
-        SetCapsLockState, AlwaysOff
         Hotkey, CapsLock & RButton, CapsRButton, On
         Hotkey, Space & RButton, SpaceRButton, On
         keysInitialized := true
@@ -480,6 +504,25 @@ LAlt & Space::return
 LAlt & Space Up::Send ca
 
 LAlt & Tab::AltTab
+
+
+; ---- Game window ------------------------------------------------------------
+; Outside the game all hotkeys are suspended and caps lock (or a remap of it)
+; works as usual. In the game caps lock is kept off: on, it locked the keys.
+WatchGameWindow:
+    if (!WinActive("ahk_group AoE2") = !gameActive)
+        return
+    gameActive := !gameActive
+    if gameActive {
+        ResetState()
+        SetCapsLockState, AlwaysOff
+        Suspend, Off
+    } else {
+        Suspend, On
+        ReleaseCombo()  ; modifiers still held down by Space/CapsLock+Shift+key
+        SetCapsLockState, Off
+    }
+return
 
 
 ; ---- Debugging --------------------------------------------------------------
