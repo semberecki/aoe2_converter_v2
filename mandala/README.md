@@ -1120,6 +1120,18 @@ of two stat icons is the user's: the only difference between
   further right and the rows 90 px lower than the game's has now; the rows
   90 px lower are also where the game had them in 2023, so these look like the
   game's own earlier layout and are not kept.
+* `menupanel.json` (May 2023) gets `AccessibilityTextOverride` on its six
+  buttons, the names the game's narration reads, added by the game since
+  (`NEW_FIELDS`, right after each button's `ViewPort` as in the game's file).
+
+All 14 layout files the mod replaces were compared with the game's field by
+field (2026-12-01), three ways with `old/27_backup_org` as the common base:
+after the changes above the game has added or changed nothing in them that
+the mod lacks. What the mod has differently is its own layout - the panels
+moved to the bottom, sizes, depths, font sizes, the bigger minimap, no
+tooltips and coloured worker counts in the resource panel - plus the
+population count at 38 points in all three of its states (the third added by
+the game after 2023, already in the mod's file of August 2025).
 
 `mandala/widgetui.py` makes these edits on the text, so the rest of a file
 stays byte for byte (spacing, tabs, CRLF line ends). The files under

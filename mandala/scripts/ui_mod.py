@@ -44,6 +44,13 @@ Then:
     Champi line, the Ibirapema warrior, the Varangian guard, the Hulk...).
     Kept from the mod's: the size of the panel's frame (FROM_GAME), which
     puts it further left on the screen (3890 wide instead of 1790).
+  - menupanel.json (the mod's is of May 2023) gets the names the game's
+    narration reads for its six buttons, AccessibilityTextOverride, which
+    the game added since (NEW_FIELDS). Compared field by field with the
+    game's files of May 2023 (the mod's widgetui/old/27_backup_org), these
+    and the two files above are all the game added or changed in the
+    layouts the mod replaces; everything else the mod has differently is
+    its own layout.
 
 Run it with the project's Python, from any folder:
 
@@ -113,6 +120,16 @@ GAME_VALUES = {         # layout -> (widget, path): values the game changed and 
         ("StatIconConvert", ("ChildWidgets", 0, "Widget", "ViewPort", "yorigin")),  # 15 -> 20
     ],
 }
+NEW_FIELDS = {          # layout -> (widget, a key the game added since, the key it follows there)
+    "menupanel.json": [                     # what the narration says for the six buttons
+        ("Menu", "AccessibilityTextOverride", "ViewPort"),
+        ("Diplomacy", "AccessibilityTextOverride", "ViewPort"),
+        ("Chat", "AccessibilityTextOverride", "ViewPort"),
+        ("Objectives", "AccessibilityTextOverride", "ViewPort"),
+        ("Settings", "AccessibilityTextOverride", "ViewPort"),
+        ("Techtree", "AccessibilityTextOverride", "ViewPort"),
+    ],
+}
 FROM_GAME = {           # layout taken from the game -> the paths whose values are kept from the mod's
     "techtreepreviewpanel.json": [
         ("Collection", "ViewPort", "width"),
@@ -161,6 +178,10 @@ def update_layout(name: str, mod: str, game: str) -> tuple:
         old, new = widgetui.get_value(text, path, widget), widgetui.get_value(game, path, widget)
         text = widgetui.set_value(text, path, new, widget)
         notes.append(f"  {widget}/{'/'.join(map(str, path))}: {old} -> {new} (the game's)")
+    for widget, key, after in NEW_FIELDS.get(name, []):
+        value = widgetui.get_value(game, (key,), widget)
+        text = widgetui.add_value(text, (key,), value, widget, after=after)
+        notes.append(f"  {widget}/{key} = {value!r} added after {after}")
     json.loads(text)                                         # still a valid layout
     return text, notes
 
@@ -247,7 +268,7 @@ def main():
 
     preview(pairs, OUTPUT / f"{NAME}.png")
 
-    for name in sorted(set(NEW_WIDGETS) | set(GAME_VALUES) | set(FROM_GAME)):
+    for name in sorted(set(NEW_WIDGETS) | set(GAME_VALUES) | set(FROM_GAME) | set(NEW_FIELDS)):
         path = out / "widgetui" / name
         text, notes = update_layout(name, read_layout(path), read_layout(GAME / name))
         with open(path, "w", encoding="utf-8", newline="") as f:

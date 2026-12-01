@@ -67,6 +67,26 @@ class WidgetuiTests(unittest.TestCase):
         self.assertNotIn("\n", edited.replace("\r\n", ""))
         self.assertEqual(widgetui.get_value(edited, ("ViewPort", "width"), widget="New"), 160)
 
+    def test_a_key_is_added_after_another(self):
+        edited = widgetui.add_value(LAYOUT, ("Accessibility",), "IDS_X", widget="StatIconDamage", after="ViewPort")
+        piece = ',\n' + " " * 14 + '"Accessibility": "IDS_X"'
+        self.assertEqual(edited.replace(piece, "", 1), LAYOUT)
+        widget = json.loads(edited)["Collection"]["Widgets"][0]["Widget"]["ChildWidgets"][0]["Widget"]
+        self.assertEqual(list(widget), ["Type", "Name", "ViewPort", "Accessibility", "Help", "ChildWidgets"])
+
+    def test_a_key_is_added_at_the_end_with_the_files_line_ends(self):
+        crlf = LAYOUT.replace("\n", "\r\n")
+        edited = widgetui.add_value(crlf, ("ViewPort", "show2"), False, widget="StatIconArmor")
+        self.assertNotIn("\n", edited.replace("\r\n", ""))
+        self.assertEqual(widgetui.get_value(edited, ("ViewPort", "show2"), widget="StatIconArmor"), False)
+        self.assertEqual(widgetui.get_value(edited, ("ViewPort", "show"), widget="StatIconArmor"), True)
+
+    def test_a_key_that_is_there_is_not_added_again(self):
+        with self.assertRaises(KeyError):
+            widgetui.add_value(LAYOUT, ("Help",), "x", widget="StatIconDamage")
+        with self.assertRaises(KeyError):
+            widgetui.add_value(LAYOUT, ("New",), "x", widget="StatIconDamage", after="Nothing")
+
     def test_names_must_be_unique(self):
         with self.assertRaises(KeyError):
             widgetui.widget_block(LAYOUT, "Label" + "x")

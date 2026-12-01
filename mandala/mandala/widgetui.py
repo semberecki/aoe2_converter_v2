@@ -9,6 +9,8 @@ it was edited.
     text = widget_block(game_text, "StatIconHpLoss")         # the widget, as the game writes it
     text = insert_after(mod_text, "StatIconHpRegeneration", block)
     text = set_value(text, ("ViewPort", "width"), 200, widget="StatIconRange")
+    text = add_value(text, ("AccessibilityTextOverride",), "IDS_SED2_TITLE_MENU",
+                     widget="Menu", after="ViewPort")         # a key the widget lacks
     get_value(text, ("Collection", "ViewPort", "height"))     # from the top of the file
 
 A path is a list of keys and list indices; with ``widget`` it starts inside
@@ -154,3 +156,25 @@ def set_value(text: str, path, value, widget: str = None) -> str:
     """text with the value at path replaced (by a number, string or boolean)."""
     s, e = _find(text, _start(text, widget), path)
     return text[:s] + json.dumps(value) + text[e:]
+
+
+def add_value(text: str, path, value, widget: str = None, after: str = None) -> str:
+    """text with a new key (the last of path) put into the object path leads to.
+
+    It goes on a line of its own right after the member called after (the
+    last member if None), indented as that member's line."""
+    *parent, key = path
+    start, _ = _find(text, _start(text, widget), parent)
+    members = list(_members(text, start))
+    if any(k == key for k, _, _ in members):
+        raise KeyError(f"{key!r} is there already")
+    anchors = [m for m in members if m[0] == after] if after is not None else members[-1:]
+    if not anchors:
+        raise KeyError(f"{after!r} not found")
+    _, value_start, value_end = anchors[0]
+    line_start = text.rfind("\n", 0, value_start) + 1
+    line = text[line_start:value_start]
+    indent = line[:len(line) - len(line.lstrip())]
+    newline = "\r\n" if "\r\n" in text else "\n"
+    member = f"{json.dumps(key)}: {json.dumps(value)}"
+    return text[:value_end] + "," + newline + indent + member + text[value_end:]
