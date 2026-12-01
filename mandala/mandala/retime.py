@@ -82,12 +82,19 @@ def synced(frames: int, count: int, at: int, to: int) -> List[int]:
     ``at``, when ``to`` is the last place; frame ``at`` held on, when ``at`` is
     the last frame). ``synced(45, 60, 26, 26)`` shows frames 1 to 26 one by one
     and spreads 27 to 45 over the 34 places after.
+
+    Frame ``at`` is never shown before place ``to``: where spreading the frames
+    out would hold it there already (``synced(30, 30, 5, 12)``), the frames
+    before it share the places before it, each held as long as the next or a
+    place longer.
     """
     if not 1 <= at <= frames:
         raise ValueError(f"the animation has the frames 1 to {frames}, not {at}")
     if not 1 <= to <= count:
         raise ValueError(f"there are the places 1 to {count}, not {to}")
     before = _spread(1, at, to)
+    if at > 1 and to > 1 and before[-2] == at:
+        before = _share(1, at - 1, to - 1) + [at]
     after = count - to
     if not after:
         return before
@@ -101,6 +108,13 @@ def _spread(first: int, last: int, count: int) -> List[int]:
     if count == 1:
         return [last]
     return [first + int((last - first) * index / (count - 1) + 0.5) for index in range(count)]
+
+
+def _share(first: int, last: int, count: int) -> List[int]:
+    """``count`` places (at least one a frame) for the frames ``first`` to ``last``, each held
+    as long as the next or one place longer."""
+    frames = last - first + 1
+    return [first + index * frames // count for index in range(count)]
 
 
 def frame_order(pattern: Sequence[int], frames: int, directions: int = DIRECTIONS) -> List[int]:

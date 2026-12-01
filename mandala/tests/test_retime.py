@@ -33,6 +33,21 @@ class SyncedTests(unittest.TestCase):
         held = [cavalier[26:].count(n) for n in range(27, 46)]
         self.assertLessEqual(max(held) - min(held), 1)                # none held much longer
 
+    def test_the_frame_is_not_shown_before_its_place(self):
+        janissary = synced(30, 30, 5, 12)
+        self.assertEqual(janissary[:12], [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5])
+        kotyan = synced(45, 60, 23, 46)
+        self.assertEqual(kotyan.index(23), 45)
+        held = [kotyan[:45].count(n) for n in range(1, 23)]
+        self.assertLessEqual(max(held) - min(held), 1)
+        for frames in (30, 45, 60):
+            for count in (30, 45, 60):
+                for at in range(2, frames + 1):
+                    for to in range(1, count + 1):
+                        numbers = synced(frames, count, at, to)
+                        self.assertEqual(numbers.index(at), to - 1, (frames, count, at, to))
+                        self.assertEqual(numbers, sorted(numbers))
+
     def test_the_ends(self):
         self.assertEqual(synced(30, 30, 30, 20)[19:], [30] * 11)
         self.assertEqual(synced(30, 20, 10, 20)[-1], 10)

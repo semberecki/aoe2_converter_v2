@@ -903,9 +903,10 @@ from the game data (`mandala/genie.py`): a shooter's projectile leaves on its
 record's frame delay (the cavalry archer's graphic is named by two kinds of
 record, `CVRCH` at 35 and `RCARCA` at 17; the one at the graphic's sound, 35,
 is the cavalry archer's), a blow has nothing but the attack graphic's sound.
-Where the hero's moment comes early in a stretched part (the janissary, the
-heavy cavalry archer), it is held over two places and shows first one place
-before the unit's.
+`synced` never shows the hero's moment before its place: where spreading the
+frames out would hold it a place early (the janissary, `synced(30, 30, 5, 12)`,
+and the heavy cavalry archer, `synced(45, 60, 23, 46)`: their first resynced
+files showed it so), the frames before it share the places before it instead.
 
 **Both versions to try in the game.** `scripts/units_mods.py` (15 s on super,
 after `unit_conversions.py`; `--data`, `--data-2022` for the copies of the data
