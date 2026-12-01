@@ -1,0 +1,184 @@
+r"""The [sempire] interface mod, v2: cleaned up, two panels cut, four emblems added (2026-12-01).
+
+INPUT is the mod as installed ("[sempire] ui 100-40 bottom - cropped -mix -
+4k": transparent panels, the menu at the bottom, a smaller civ button for
+the tech tree). Over the years it collected 1,965 files the game never
+reads: backups (widgetui/old, textures-pre-kobhv, textures_org), copies and
+trials next to the real files ("— kopia", "-nice", "-old"), reference
+folders, files switched off by a changed name (resource-panel-disabled.png).
+The game reads a picture only under the path its own
+widgetui/materials.json names, so this keeps exactly those, the layout files
+the game has under the same name, and info.json.
+
+Then:
+
+* the single-selection panel (the frame behind a selected unit's
+  details) of the cultures in CUT loses its top bar, as the mod's own
+  panels of the older cultures: every row above CUT[culture] made
+  transparent. Those panels are cut at rows 77 to 85, at 82 most often;
+  ANDE and NORD were not cut yet. Only the panel's
+  transparency changes, its opacity stays (ANDE 50%, NORD 60% as in the
+  mod);
+* the emblems in EMBLEMS (the civ's sign shown when nothing is selected)
+  are made from the game's own at the opacity given, as the mod's other
+  emblems of the newer civs (alpha a -> round(a * 128 / 255), as
+  panel_transparency.py). Danes, Saxons and Varangians had none, so the
+  game showed its own at full strength; the Vikings had the old sign
+  (a compass), the game now has a dragon's head.
+
+Run it with the project's Python, from any folder:
+
+    .venv\Scripts\python.exe scripts\ui_mod.py
+
+It writes OUTPUT/<NAME> (the mod folder, which goes as it is into the
+game's mods\local), OUTPUT/<NAME>.png (the cut panels and the emblems,
+before and after) and OUTPUT/<NAME> - left out.txt (every file not taken,
+by folder). A folder already there is replaced.
+"""
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from panel_transparency import see_through  # noqa: E402
+
+# ---------------------------------------------------------------- settings
+INPUT = PROJECT.parent / "input_data" / "ui" / "[sempire] ui 100-40 bottom - cropped -mix - 4k"
+GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\widgetui")
+OUTPUT = PROJECT.parent / "output" / "ui"
+NAME = "[sempire] ui 100-40 bottom - cropped -mix - 4k v2"     # the folder
+TITLE = "[sempire] ui 100-40 bottom - cropped -mix 4k v2"      # the name in the game's mod list
+DESCRIPTION = ("Transparent panels, menu at the bottom, small civ button for the tech tree. "
+               "v2 (2026-12-01): only the files the game reads (237 of 2,202); the Andean and "
+               "Nordic selection panels cut like the others; emblems for the Danes, Saxons, "
+               "Varangians and the new Vikings sign.")
+
+PANELS = Path("widgetui/textures/ingame/panels")
+EMBLEM_DIR = Path("widgetui/textures/ingame/emblems")
+CUT = {                 # culture -> the first row of single-selection-panel.png kept
+    "ANDE": 82,
+    "NORD": 82,
+}
+EMBLEMS = {             # civ -> opacity out of 255, made from the game's emblem
+    "danes": 128,
+    "saxons": 128,
+    "varangians": 128,
+    "vikings": 128,
+}
+
+
+def game_texture_paths(game: Path) -> set:
+    """Every picture the game's materials name, as lower-case paths below widgetui."""
+    text = (game / "materials.json").read_text(encoding="utf-8", errors="replace")
+    return {m.lower() for m in re.findall(r'"FileName"\s*:\s*"([^"]+)"', text)}
+
+
+def is_read_by_game(rel: Path, textures: set, game: Path) -> bool:
+    """rel is below widgetui: a picture the materials name, or a layout file the game has too."""
+    if rel.suffix.lower() == ".json" and len(rel.parts) == 1:
+        return (game / rel).exists()
+    return rel.as_posix().lower() in textures
+
+
+def cut_top(img: Image.Image, first_kept: int) -> Image.Image:
+    """Rows above first_kept made fully transparent (and black)."""
+    rgba = np.array(img.convert("RGBA"))
+    rgba[:first_kept] = 0
+    return Image.fromarray(rgba)
+
+
+def on_checker(img: Image.Image) -> Image.Image:
+    """The picture over a green checkerboard, so its transparency shows."""
+    yy, xx = np.mgrid[:img.height, :img.width]
+    bg = np.zeros((img.height, img.width, 4), np.uint8)
+    bg[..., 1] = np.where((yy // 16 + xx // 16) % 2 == 0, 150, 110)
+    bg[..., 3] = 255
+    return Image.alpha_composite(Image.fromarray(bg), img.convert("RGBA"))
+
+
+def preview(pairs, path: Path, width: int = 1368):
+    """Rows of (label, before, after), side by side, written as one picture."""
+    rows = []
+    for label, before, after in pairs:
+        scale = width / 2 / before.width
+        size = (round(before.width * scale), round(before.height * scale))
+        row = Image.new("RGB", (width + 10, size[1] + 24), (30, 30, 30))
+        for i, (img, what) in enumerate(((before, "before"), (after, "after"))):
+            row.paste(on_checker(img).resize(size, Image.LANCZOS).convert("RGB"), (i * (size[0] + 10), 24))
+            ImageDraw.Draw(row).text((i * (size[0] + 10) + 4, 6), f"{label} - {what}", fill=(255, 255, 0))
+        rows.append(row)
+    sheet = Image.new("RGB", (width + 10, sum(r.height for r in rows)))
+    y = 0
+    for r in rows:
+        sheet.paste(r, (0, y))
+        y += r.height
+    sheet.save(path)
+
+
+def main():
+    out = OUTPUT / NAME
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    textures = game_texture_paths(GAME)
+    kept, left_out = [], []
+    for f in sorted((INPUT / "widgetui").rglob("*")):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(INPUT / "widgetui")
+        if is_read_by_game(rel, textures, GAME):
+            target = out / "widgetui" / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, target)
+            kept.append(rel)
+        else:
+            left_out.append(rel)
+
+    info = json.loads((INPUT / "info.json").read_text(encoding="utf-8"))
+    info.update(Title=TITLE, Description=DESCRIPTION)
+    (out / "info.json").write_text(json.dumps(info, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(kept)} files kept, {len(left_out)} left out")
+
+    pairs = []
+    for culture, first_kept in CUT.items():
+        path = out / PANELS / culture / "single-selection-panel.png"
+        before = Image.open(path).convert("RGBA")
+        after = cut_top(before, first_kept)
+        after.save(path)
+        removed = int(np.count_nonzero(np.asarray(before)[..., 3]) - np.count_nonzero(np.asarray(after)[..., 3]))
+        print(f"{culture}/single-selection-panel.png: rows 0-{first_kept - 1} cleared, {removed} pixels")
+        pairs.append((f"{culture} single-selection panel", before, after))
+
+    for civ, opacity in EMBLEMS.items():
+        path = out / EMBLEM_DIR / f"{civ}.png"
+        game = Image.open(GAME / "textures/ingame/emblems" / f"{civ}.png")
+        before = Image.open(path).convert("RGBA") if path.exists() else game.convert("RGBA")
+        note = "replaced" if path.exists() else "new (the game's own was shown)"
+        after = see_through(game, opacity)
+        after.save(path)
+        print(f"emblems/{civ}.png at {opacity}/255: {note}")
+        pairs.append((f"{civ} emblem", before, after))
+
+    preview(pairs, OUTPUT / f"{NAME}.png")
+
+    by_folder = {}
+    for rel in left_out:
+        by_folder.setdefault(rel.parent.as_posix(), []).append(rel.name)
+    lines = [f"Files of {INPUT.name} that the game does not read, left out of {NAME}:", ""]
+    for folder, names in by_folder.items():
+        lines.append(f"widgetui/{folder}/  ({len(names)})")
+        lines += [f"    {n}" for n in names]
+    (OUTPUT / f"{NAME} - left out.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"written to {OUTPUT}")
+
+
+if __name__ == "__main__":
+    main()

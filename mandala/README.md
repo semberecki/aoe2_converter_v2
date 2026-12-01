@@ -1065,6 +1065,43 @@ that moved by anything but whole blocks - the gain over the mod is the
 player colour, the foot and the tower, and the shadow. Not yet tried in the
 game (2026-11-30).
 
+## The interface mod (panels, emblems)
+
+`scripts/ui_mod.py` makes v2 of the [sempire] interface mod
+(`input_data/ui/[sempire] ui 100-40 bottom - cropped -mix - 4k`, the same as
+the installed one on 2026-12-01) in `output/ui`. Next to it in `input_data/ui`
+is the Workshop mod 313241 ("Transparent Bigger Center Minimap and In Game
+Tech Tree UI"), where the mod's panels of the newer cultures came from.
+
+* **Only what the game reads.** A widgetui mod replaces a game file under the
+  same path; the game reads a picture only under a path its own
+  `widgetui/materials.json` names (`"FileName"`). Of the mod's 2,202 files 237
+  are such pictures or layout files the game has too; the rest are backups,
+  copies and trials (579 MB -> 56 MB). The list of them goes to
+  `output/ui/<name> - left out.txt`. A name like `resource-panel-disabled.png`
+  is the mod's way to switch a file off.
+* **The single-selection panels** of the older cultures are cut: the rows
+  above 77 to 85 (82 most often) transparent, so the top bar of the frame is
+  gone. `CUT` does the same to ANDE and NORD at 82; nothing else in them
+  changes (ANDE is at 50% opacity, NORD at 60% as the Workshop mod's).
+* **Emblems** of the newer civs are the game's at alpha `round(a * 128 / 255)`
+  (older ones at 96). Danes, Saxons and Varangians (2026-10) had none, and the
+  Vikings the old sign; `EMBLEMS` makes the four from the game's.
+
+The civ button that opens the tech tree is the `Techtree` button of
+`menupanel.json` (72 x 71 here, 104 x 104 in the game); its pictures,
+`civ_techtree_buttons/menu_techtree_<civ>.png`, are the game's for every civ,
+the new ones too.
+
+The mod's layout files are older than the game's. As of 2026-12-01 its
+`commandpanel.json` lacks five stat icons the game has added
+(`StatIconDamageBleed`, `StatIconDamageBypass`, `StatIconHpLoss`,
+`StatIconPierceAttackBleed`, `StatIconPierceAttackBypass`), and its
+`techtreepreviewpanel.json` the rows `Items8`/`Items9` with `Label8`/`Label9`
+(game 2026-10-02). The files under `recordedgames/<CULTURE>/` are not read any
+more: the game now takes `panels/<CULTURE>/record_panel_table_full.png`. None
+of this is changed in v2. Not yet tried in the game.
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
@@ -1250,6 +1287,7 @@ scripts/
   panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
   particle_mods.py        three old particle mods (relic glow, conversion lightning, photon laser) brought up to date
   short_walls.py          RoomOnFire's Short Walls (260 files) made from the game's SLD files; the mod folder
+  ui_mod.py               the [sempire] interface mod cleaned up, ANDE/NORD selection panels cut, new emblems; to output/ui
 icons/            the icons' PNG files
 tests/
 ```
