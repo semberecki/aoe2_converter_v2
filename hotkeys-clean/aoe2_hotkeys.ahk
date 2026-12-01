@@ -6,9 +6,13 @@
 ;  its hotkeys are the same as before, with the same ~ and * prefixes.
 ;
 ;  The hotkeys work only while the game is the active window (the AoE2 group
-;  under Settings). Whenever another window is active they are all suspended -
-;  the tray icon shows an S - and other programs get every key untouched.
-;  Switching to the game turns them back on within 0.1 s.
+;  under Settings). Whenever another window is active they are suspended - the
+;  tray icon shows an S - and other programs get every key untouched, except
+;  CapsLock, which is Ctrl there. Switching to the game turns them back on
+;  within 0.1 s.
+;
+;  This replaces caps.ahk (CapsLock::Ctrl) too: do not run both. A caps.ahk
+;  started after this script would take CapsLock first, also in the game.
 ;
 ;  Written for the in-game hotkey profile HOTKEYS-CIC-35, where:
 ;    Q patrol, R attack move, E follow, A aggressive, S defensive, D stand ground,
@@ -57,6 +61,7 @@
 ;    LAlt + Tab ..................... Alt+Tab
 ;    CapsLock ....................... never turns caps lock on; caps lock is kept
 ;                                     off while the game is active
+;    CapsLock outside the game ...... Ctrl
 ;  The stance and formation combinations (except Space + LAlt) and those with
 ;  Tab or ` send their keys once per hold; the key's auto-repeat does not
 ;  repeat them.
@@ -98,6 +103,7 @@ tabHold := tabSpaceHold := spaceTabHold := tildeSpaceHold := spaceTildeHold := f
 spaceCtrlHold := spaceWinHold := winSpaceHold := false
 capsSpaceHold := capsAltHold := capsWinHold := spaceCapsHold := false
 gameActive := false      ; the game window was active at the last check
+capsCtrl := false        ; CapsLock went down outside the game and holds Ctrl down
 
 Suspend, On  ; until WatchGameWindow sees the game
 SetTimer, WatchGameWindow, 100
@@ -386,17 +392,32 @@ CapsLock & LButton::Send {LCtrl Down}{LButton}{LCtrl Up}
 *LWin::return
 *LWin Up::return
 
-; CapsLock: the first press makes the RButton combinations. CapsLock & RButton
-; has to be made before Space & RButton: the other way round, Space+CapsLock
-; and Space+LCtrl locked up. (WatchGameWindow keeps caps lock off.)
+; CapsLock. Outside the game it is Ctrl, the same as CapsLock::Ctrl: these two
+; hotkeys start with Suspend Permit, so they stay on while the rest are
+; suspended. In the game the first press makes the RButton combinations.
+; CapsLock & RButton has to be made before Space & RButton: the other way
+; round, Space+CapsLock and Space+LCtrl locked up. (WatchGameWindow keeps caps
+; lock off.)
 *CapsLock::
-    if !keysInitialized {
+    Suspend, Permit
+    if !gameActive {
+        SetKeyDelay -1
+        Send {Blind}{Ctrl DownR}
+        capsCtrl := true
+    } else if !keysInitialized {
         Hotkey, CapsLock & RButton, CapsRButton, On
         Hotkey, Space & RButton, SpaceRButton, On
         keysInitialized := true
     }
 return
-*CapsLock Up::return
+*CapsLock Up::
+    Suspend, Permit
+    if capsCtrl {  ; also when the game became active while CapsLock was held
+        SetKeyDelay -1
+        Send {Blind}{Ctrl up}
+        capsCtrl := false
+    }
+return
 
 ; Remapped to themselves so that each press counts as a hotkey: Space reads
 ; A_TimeSincePriorHotkey to go at once to a group just selected.
@@ -507,8 +528,8 @@ LAlt & Tab::AltTab
 
 
 ; ---- Game window ------------------------------------------------------------
-; Outside the game all hotkeys are suspended and caps lock (or a remap of it)
-; works as usual. In the game caps lock is kept off: on, it locked the keys.
+; Outside the game all hotkeys but CapsLock's are suspended. In the game caps
+; lock is kept off: on, it locked the keys.
 WatchGameWindow:
     if (!WinActive("ahk_group AoE2") = !gameActive)
         return
