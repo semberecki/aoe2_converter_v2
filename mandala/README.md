@@ -5,7 +5,8 @@ project, one feature at a time. So far: the **range ring** (mangonel), the
 **farm outlines** (town center), **icons** above units (monks and most
 animals), the **player ring** at a unit's feet (herded chickens) and **another
 number of frames** for an animation (heroes shown for the Mameluke, and for 22
-other units).
+other units). Beside the sprites: particle mods, and unit icons on a coloured
+background (Unit Icon Highlighter).
 
 Every tool is a step in the same pipeline:
 
@@ -960,6 +961,57 @@ liked: the relic glow v2, the Lightning Conversion v2 and the photon-laser v3
 texture without packing anything anew: such a texture is stored as rows of
 4 x 4 blocks from the top down.
 
+## Unit icons on a coloured background (Unit Icon Highlighter)
+
+The "Unit Icon Highlighter" mods (Pasatho; Guaymallen2276's animals and
+monks; HeavenlyChorus's Monks - Updated; copies in
+`input_data/portraits-from-mods`) put a plain colour behind a unit's icon in
+the selection panel: blue villagers, yellow trade, green fishing ships, grey
+siege, purple monks, red herd animals, heroes with a gold band. A file is the
+game's icon `widgetui/textures/ingame/units/NNN_50730.dds` under the same
+number, so it changes the icon of every unit that uses that number. Which
+units those are is read from the game's `empires2_x2_p1.dat` (each unit's
+icon, civ by civ): the regional monks and trade carts have one number per
+group of civs, the Chronicles civs and Puru their own villagers and monk.
+
+`scripts/icon_highlighter_mods.py` makes three mods of them into
+`output/icon_highlighter_mods`, each a folder for `mods\local`, beside a
+picture of its contents (`<mod>.png`: every icon next to the game's, with
+the units and civs it is for and where it comes from):
+
+| Mod | Icons | Taken from the old mods | Made from the game's icon |
+|-----|-------|-------------------------|---------------------------|
+| `[sempire] icon highlighter - villagers and trade` | 36 | Pasatho: villagers and their tasks, trade carts, Trade Cog, Ox Wagon, Fishing Ship | the villagers of the Chronicles civs and Puru (675-680, 695-700), Donkey, Junk, Merchant Ship, Ox Cart |
+| `[sempire] icon highlighter - herd animals` | 10 | Pasatho (= Guaymallen's eight, and the chicken) | Capybara |
+| `[sempire] icon highlighter - monks and priests` | 25 | Monks - Updated (all its 18 but 311), Pasatho's Pagan Priest | the monk of the Chronicles civs and Puru (629), Friar Tuck / Archbishop (311), Imam, Jadwiga, Tamar, Yu Ji, Zhang Jue |
+
+```powershell
+.venv\Scripts\python.exe scripts\icon_highlighter_mods.py
+```
+
+Choices in it: of the monks both Pasatho and HeavenlyChorus drew, the latter's
+(newer cut-outs, the Warrior Priest on the same purple as the rest); 311 made
+anew, as the old mods' picture is an older icon of the game's (a black tunic
+where the game's has the light one that takes the player's colour); the
+Chronicles villagers keep the game's small resource above them (Pasatho
+redrew the other civs' task icons with a large one). Left out: the horses,
+camels, alpaca and Bucephalus (controlled animals in the data, not livestock)
+and icon 337 (a wooden mannequin, unit `VMDL`, no name). The three replace
+different files and can be on together, not with Pasatho's own mod. Not yet
+tried in the game (2026-12-01).
+
+`mandala.highlight.highlight(rgba, colour, halo=False)` makes such an icon by
+rule, measured on the old mods' 77 icons: the nearly black pixels connected
+to the edge and the large enclosed patches of pure black become the colour,
+reaching a few pixels into the dark outline, which fades into the colour
+behind it; with `halo` a hero's soft gold glow becomes the mods' solid gold
+band. On the 60 icons the mods did not redraw by hand it differs from theirs
+in 1.2 % of the pixels on average (by more than 24 of 255), nearly all on the
+cut edge. `mandala.dds.read_rgba` / `rgba_file` read and write the icons'
+uncompressed 32-bit DDS (byte for byte, the byte order from the header's
+masks); `decoded_rgba` also reads the DXT5 ones (255 of the game's 794 icons),
+which go back out uncompressed under `rgba_header`.
+
 ## Lowered walls (RoomOnFire's Short Walls)
 
 "604137_[RoomOnFire] - Short Walls" (a copy in
@@ -1368,7 +1420,8 @@ mandala/
   player_ring.py  a ring in the player's colour behind a unit, the operation
   tile_shadow.py  a shadow over the tiles an object stands on, the operation
   label.py        what an old mod drew onto a sprite, found and laid onto the game's
-  dds.py          DDS textures (the particles' atlases): the size, cutting off empty rows
+  dds.py          DDS textures: the particles' atlases (size, cutting off empty rows), the unit icons' pixels
+  highlight.py    a unit icon on a coloured background, as the Unit Icon Highlighter mods
   rowmap.py       a sprite another tool lowered (rows taken out), rebuilt from the game's SLD
   retime.py       another number of frames: the lists of frames, the step
   recolour.py     an old sprite's colours brought to the game's, learned from the same frames in both
@@ -1400,6 +1453,7 @@ scripts/
   panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
   particle_mods.py        three old particle mods (relic glow, conversion lightning, photon laser) brought up to date
   short_walls.py          RoomOnFire's Short Walls (260 files) made from the game's SLD files; the mod folder
+  icon_highlighter_mods.py  three Unit Icon Highlighter mods (villagers and trade, herd animals, monks), missing icons added
   ui_mod.py               the [sempire] interface mod cleaned up, ANDE/NORD selection panels cut, new emblems; to output/ui
   villager_event_mods.py  the Villager Event mods (stew, banquet, boxers) on the game's current files; to output/villager_event
 icons/            the icons' PNG files

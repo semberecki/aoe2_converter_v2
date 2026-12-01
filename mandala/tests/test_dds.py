@@ -59,5 +59,61 @@ class CutHeightTests(unittest.TestCase):
             dds.cut_height(b"PNG " + bytes(200), 4)
 
 
+def uncompressed(width, height, masks=(0xFF, 0xFF00, 0xFF0000, 0xFF000000), seed=2):
+    """An uncompressed 32-bit DDS file like the game's unit icons (their masks: R, G, B, A)."""
+    header = bytearray(124)
+    struct.pack_into("<IIIIII", header, 0, 124, 0x2100F, height, width, width * 4, 1)
+    struct.pack_into("<IIII", header, 72, 32, 0x41, 0, 32)     # pixel format: size, RGB + alpha, bits
+    struct.pack_into("<IIII", header, 88, *masks)
+    struct.pack_into("<I", header, 104, 0x1000)
+    raw = np.random.default_rng(seed).integers(0, 256, width * height * 4, np.uint8).tobytes()
+    return dds.MAGIC + bytes(header) + raw
+
+
+class UncompressedTests(unittest.TestCase):
+    def test_read_and_written_back_byte_for_byte(self):
+        for masks in [(0xFF, 0xFF00, 0xFF0000, 0xFF000000), (0xFF0000, 0xFF00, 0xFF, 0xFF000000)]:
+            data = uncompressed(8, 4, masks)
+            header, rgba = dds.read_rgba(data)
+            self.assertEqual(rgba.shape, (4, 8, 4))
+            self.assertEqual(dds.rgba_file(header, rgba), data)
+
+    def test_the_masks_say_which_byte_is_which(self):
+        data = uncompressed(4, 4, (0xFF0000, 0xFF00, 0xFF, 0xFF000000))     # B, G, R, A in a pixel
+        _, rgba = dds.read_rgba(data)
+        first = data[dds.HEADER:dds.HEADER + 4]
+        self.assertEqual(tuple(rgba[0, 0]), (first[2], first[1], first[0], first[3]))
+
+    def test_pillow_sees_the_same_pixels(self):
+        data = uncompressed(8, 8, (0xFF0000, 0xFF00, 0xFF, 0xFF000000))
+        _, rgba = dds.read_rgba(data)
+        np.testing.assert_array_equal(rgba, pixels(data))
+
+    def test_a_new_header_reads_back(self):
+        header = dds.rgba_header(8, 4)
+        self.assertEqual(len(header), dds.HEADER)
+        rgba = np.random.default_rng(3).integers(0, 256, (4, 8, 4), np.uint8)
+        data = dds.rgba_file(header, rgba)
+        np.testing.assert_array_equal(dds.read_rgba(data)[1], rgba)
+        np.testing.assert_array_equal(pixels(data), rgba)
+
+    def test_a_compressed_texture_is_decoded_and_written_uncompressed(self):
+        data = texture(8, 8, b"DXT5")
+        header, rgba = dds.decoded_rgba(data)
+        np.testing.assert_array_equal(rgba, pixels(data))
+        self.assertEqual(header, dds.rgba_header(8, 8))
+        plain = uncompressed(8, 8)
+        self.assertEqual(dds.rgba_file(*dds.decoded_rgba(plain)), plain)
+
+    def test_what_cannot_be_read_or_written(self):
+        with self.assertRaises(ValueError):
+            dds.read_rgba(texture(8, 8))                        # compressed
+        header, rgba = dds.read_rgba(uncompressed(8, 8))
+        with self.assertRaises(ValueError):
+            dds.rgba_file(header, rgba[:4])                     # not the header's size
+        with self.assertRaises(ValueError):
+            dds.rgba_file(header, rgba.astype(float))
+
+
 if __name__ == "__main__":
     unittest.main()
