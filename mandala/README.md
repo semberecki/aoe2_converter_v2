@@ -1139,6 +1139,76 @@ stays byte for byte (spacing, tabs, CRLF line ends). The files under
 `panels/<CULTURE>/record_panel_table_full.png`; v2 leaves them out like the
 other unread files. Not yet tried in the game.
 
+## The Villager Event mods (Herdable Stew, Boar Banquet, Boxer Villagers)
+
+Zetnus' three mods of the 2022 villager event exist only as SMX files: the
+folders in `input_data/stew` hold them in `graphics/smx`, beside SLD files made
+from them in 2024. `scripts/villager_event_mods.py` makes them anew on the
+game's current files, into `output/villager_event` (one folder per mod, named
+as in `input_data/stew`, with the mod's `info.json` and thumbnail):
+
+```powershell
+.venv\Scripts\python.exe scripts\villager_event_mods.py collect
+```
+
+copies the game's files it needs (and its data file) to `input_data/stew/game`
+on the PC with the game; then the script without `collect` builds the mods
+anywhere - 7 s on super, 50 s on the PC, 84 files, 97 MB.
+
+What the mods are, found by laying their frames on the game's:
+
+* **Herdable Stew**: a herdable's death is the game's own, except that the
+  last frame of every direction is a pot of stew; its decay is the pot
+  emptying and sinking away. The pot is one picture for every direction and
+  every animal; its decay exists with 30, 45 and 60 frames a direction.
+* **Boar Banquet**: the boar's death with a roast boar on a platter as the
+  last frame of every direction (the platter turns with the boar); the decay
+  is the platter going.
+* **Boxer Villagers**: the villager's attack (`u_vil_male/female_villager_attackA`)
+  is a boxing animation of its own, with player-coloured gloves. The game has
+  nothing like it, so it cannot be rebuilt from the game's files - it is
+  converted afresh from the SMX.
+
+The rebuilt files:
+
+| | Herdable Stew | Boar Banquet | Boxer Villagers |
+|---|---|---|---|
+| animals / files | all 17 herdables of today's game: the mod's 11 and the argali, capybara, three chickens, white llama | boar; tapir (the 2024 folder gave it the boar's dying); javelina | male and female |
+| frames before the last of a direction | the game's own, block for block | the game's own, block for block | the mod's |
+| the pot / platter / boxer | the mod's, recoloured | the mod's, recoloured | the mod's colours |
+| x1 and x2 | both | both | both |
+
+The frame counts are the game's, checked against its data file: every
+animation still has as many frames a direction as in 2022, and the
+villager's attack still strikes on the same frames (16 and 23 for the man, 12
+for the woman); only its frame duration is longer now.
+
+**Recolouring** (`mandala/recolour.py`, `RECOLOUR` in the script): the SMX
+palette (number 28) shows the animals 11 to 19 colour levels darker than the
+game's SLD files do today, with about 560 colours instead of tens of
+thousands. A second degree polynomial in red, green and blue is learned on the
+mod's twelve animals against the game's same frames and applied to the pot and
+the platter, so that they are coloured like the animals around them. Left out
+of the learning in turn, each animal comes 11.5 -> 7.8 colour levels off the
+game's (on average); what the palette lost does not come back. Player colour
+and shadow are not changed - the shadows were as dark as the game's. The
+boxers use another palette (21) and are as light as the game's villager
+animations, so they keep their colours.
+
+**The SMX shadows.** The mods' SMX files give an empty shadow row no end byte
+and can leave a row that its edges call non-empty with nothing but its end
+byte. The smx-converter took such a byte for the empty row's end and read the
+rest of the frame a row too low: horizontal streaks in the shadow (the 2024
+SLD files were right). It now reads a layer the other way when the first does
+not use its data up exactly; then the cow's shadow, as the SMX holds it, lies
+1.4 levels off the game's own on average.
+
+Compared with the SMX, the rebuilt boxers are 6.9 colour levels off (the 2024
+SLD files 8.7) and 0.4 off in player colour strength (2024: 3.8, up to 99 -
+odd spots such as a red one on the man's head). Outline exact in both.
+`output/villager_event/previews` shows game, 2024 SLD and rebuilt side by side.
+Not yet tried in the game (2026-12-01).
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
@@ -1253,7 +1323,10 @@ way through an SLD - the unit exact but for the blocks it shares with the
 ring, the ring the player's colour at full strength. `tests/test_retime.py`
 checks the lists of frames, that frames picked from an SLD are the source's in
 every layer with no block packed anew, and that a ring drawn afterwards leaves
-them so.
+them so. `tests/test_recolour.py` checks that a learned colour change is
+undone, that pixels are paired by their anchors and away from edges and player
+colour, and that an SLD of frames from several sources takes the stored ones
+over and packs only the others.
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests
@@ -1298,9 +1371,11 @@ mandala/
   dds.py          DDS textures (the particles' atlases): the size, cutting off empty rows
   rowmap.py       a sprite another tool lowered (rows taken out), rebuilt from the game's SLD
   retime.py       another number of frames: the lists of frames, the step
+  recolour.py     an old sprite's colours brought to the game's, learned from the same frames in both
+  genie.py        the game's data file: an animation's timing and sounds, a unit's frame delay
   pipeline.py     SLD -> SLX -> operations -> SLX -> SLD
   workers.py      sharing the frames out between several processes
-  sld.py          the SLD steps, handed to the smx-converter; picking frames from an SLD
+  sld.py          the SLD steps, handed to the smx-converter; picking frames from an SLD, or from several sources
   compare.py      comparing two SLX projects
   widgetui.py     small edits to the interface layout files (widgetui/*.json), on the text
   cli.py          the command line
@@ -1326,6 +1401,7 @@ scripts/
   particle_mods.py        three old particle mods (relic glow, conversion lightning, photon laser) brought up to date
   short_walls.py          RoomOnFire's Short Walls (260 files) made from the game's SLD files; the mod folder
   ui_mod.py               the [sempire] interface mod cleaned up, ANDE/NORD selection panels cut, new emblems; to output/ui
+  villager_event_mods.py  the Villager Event mods (stew, banquet, boxers) on the game's current files; to output/villager_event
 icons/            the icons' PNG files
 tests/
 ```

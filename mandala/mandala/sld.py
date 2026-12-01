@@ -148,11 +148,94 @@ def frame_count(source: PathLike) -> int:
 
 @dataclass(frozen=True)
 class Picked:
-    """An SLD written by :func:`pick_frames`."""
+    """An SLD written by :func:`pick_frames` or :func:`write_frames`."""
     path: Path
     frames: int
     blocks: int             # the blocks of 4 x 4 pixels it holds
     packed_anew: int        # those of them that are not, byte for byte, the source's
+
+
+def _files():
+    """The converter's SLD reader and writer, checked to be new enough."""
+    _smxconv()
+    try:
+        from smxconv import sld as files
+        files.Original                              # noqa: B018 - only there in new versions
+        return files
+    except (ImportError, AttributeError) as problem:
+        raise SldError(f"the smx-converter that was found is too old for this ({problem}); "
+                       f"update it") from problem
+
+
+def read_stored(source: PathLike) -> list:
+    """The frames of an SLD file, each with its blocks as the file stores them
+    (``frame.raw``), so that :func:`write_frames` can take them over unchanged.
+    Each frame's canvas is cut down to what is drawn in it, along the blocks.
+    """
+    return _read_stored(source).frames
+
+
+def _read_stored(source: PathLike):
+    source = Path(source)
+    if not source.is_file():
+        raise SldError(f"{source}: no such file")
+    files = _files()
+    try:
+        return files.read_sld(os.fspath(source), keep_raw=True, crop=True)
+    except (TypeError, AttributeError) as problem:
+        raise SldError(f"the smx-converter that was found is too old for this ({problem}); "
+                       f"update it") from problem
+    except (ValueError, IndexError, OSError, struct.error) as problem:
+        raise SldError(f"cannot read {source}: {problem}") from problem
+
+
+def read_sprite_frames(source: PathLike) -> list:
+    """The frames of an SLD, SMX or SLX file as the smx-converter reads them
+    (``anchor_x``, ``anchor_y``, ``rgb``, ``alpha``, ``player``, ``shadow``).
+    """
+    smxconv = _smxconv()
+    try:
+        return smxconv.read_sprite(source).frames
+    except smxconv.ConvertError as problem:
+        raise SldError(str(problem)) from problem
+
+
+def write_frames(target: PathLike, frames: Sequence, overwrite: bool = False,
+                 opacity: int = 255) -> Picked:
+    """Write the SLD ``target`` from frames in the converter's form, in this order.
+
+    A frame read by :func:`read_stored` is written as its file has it: its
+    blocks are taken over byte for byte. Any other frame (from an SMX file, or
+    changed) is packed. ``Picked.packed_anew`` counts the blocks packed.
+    """
+    target, frames = Path(target), list(frames)
+    if target.suffix.lower() != ".sld":
+        raise ValueError(f"{target}: the file to write must end in .sld")
+    if not frames:
+        raise ValueError("no frames to write")
+    if target.exists() and not overwrite:
+        raise FileExistsError(f"{target} already exists - it was not replaced. "
+                              f"Allow overwriting or choose another output folder.")
+    smxconv = _smxconv()
+    files = _files()
+
+    def original(_index, frame):
+        return frame, (None if frame.raw is None else files.Original(frame.raw))
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # written under another name first, so that a run that is stopped does not
+    # leave half a file behind
+    part = target.with_name(target.name + ".part")
+    try:
+        tally = files.write_sld(os.fspath(part), smxconv.Sprite(frames, opacity),
+                                originals=original)
+        os.replace(part, target)
+    finally:
+        if part.exists():
+            part.unlink()
+    blocks = sum(total for _kept, total in tally.values())
+    kept = sum(kept for kept, _total in tally.values())
+    return Picked(target, len(frames), blocks, blocks - kept)
 
 
 def pick_frames(source: PathLike, target: PathLike, frames: Sequence[int],
@@ -173,38 +256,14 @@ def pick_frames(source: PathLike, target: PathLike, frames: Sequence[int],
         raise ValueError(f"{target}: the file to write must end in .sld")
     if not frames:
         raise ValueError("no frames were picked")
-    if not source.is_file():
-        raise SldError(f"{source}: no such file")
     if target.exists() and not overwrite:
         raise FileExistsError(f"{target} already exists - it was not replaced. "
                               f"Allow overwriting or choose another output folder.")
-    smxconv = _smxconv()
-    try:
-        from smxconv import sld as files            # the converter's reader and writer
-        sprite = files.read_sld(os.fspath(source), keep_raw=True, crop=True)
-        take_over = files.Original
-    except (ImportError, AttributeError, TypeError) as problem:
-        raise SldError(f"the smx-converter that was found is too old for this ({problem}); "
-                       f"update it") from problem
-    except (ValueError, IndexError, OSError, struct.error) as problem:
-        raise SldError(f"cannot read {source}: {problem}") from problem
-    there = len(sprite.frames)
+    stored = _read_stored(source)
+    there = len(stored.frames)
     for index in frames:
         if not 0 <= index < there:
             raise ValueError(f"{source.name} has the frames 0 to {there - 1}; "
                              f"there is no frame {index}")
-    picked = smxconv.Sprite([sprite.frames[index] for index in frames], sprite.opacity)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    # written under another name first, so that a run that is stopped does not
-    # leave half a file behind
-    part = target.with_name(target.name + ".part")
-    try:
-        tally = files.write_sld(os.fspath(part), picked,
-                                originals=lambda _index, frame: (frame, take_over(frame.raw)))
-        os.replace(part, target)
-    finally:
-        if part.exists():
-            part.unlink()
-    blocks = sum(total for _kept, total in tally.values())
-    kept = sum(kept for kept, _total in tally.values())
-    return Picked(target, len(frames), blocks, blocks - kept)
+    return write_frames(target, [stored.frames[index] for index in frames], overwrite,
+                        stored.opacity)
