@@ -91,11 +91,11 @@ WORKERS = None          # processes to share the frames out between: None = one 
 
 
 def placed(icon, heights):
-    """An icon of unit_icons.py as an Icon, where it is there: an Above icon at the
-    height of the game's animal it is placed like."""
+    """An icon of unit_icons.py as an Icon, where it is there: an Above icon at its
+    ``bottom``, or at the height of the game's animal it is placed like."""
     if not isinstance(icon, unit_icons.Above):
         return icon
-    if icon.middle is not None:
+    if icon.bottom is not None:
         return unit_icons.placed(icon)
     if icon.like is None:
         raise ValueError(f"{icon.picture.name}: only an icon placed like one of the game's "

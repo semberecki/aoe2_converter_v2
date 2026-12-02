@@ -40,10 +40,9 @@ Where an icon goes:
   same place in all of an animal's animations;
 * ``Above(picture, width, like="a_hunt_zebra")`` - the same, but every animal
   of the group gets the height of that one, so all their icons are at one
-  height; ``gap=`` another number of pixels than GAP between them;
-* ``Above(picture, width, middle=middle(RHINO))`` - the middle of what it draws
-  as high as the middle of another icon: level with it, although one is
-  flatter than the other.
+  height;
+* ``Above(picture, width, bottom=HEALTH_BAR)`` - its lowest pixel that many
+  pixels above the anchor, whatever the animal: on the game's health bar.
 """
 import math
 import re
@@ -76,8 +75,8 @@ class Above:
     picture: Path
     width: Optional[int] = None
     like: Optional[str] = None      # every animal gets this animal's height
-    middle: Optional[float] = None  # or: its drawn middle this many pixels above the anchor
-    gap: Optional[int] = None       # pixels between it and the animal's height; None: GAP
+    bottom: Optional[int] = None    # or: its lowest pixel this many pixels above the anchor
+                                    # (this wins over like)
 
 
 @dataclass(frozen=True)
@@ -95,17 +94,12 @@ def drawn_rows(picture, width):
     return int(rows[0]), int(rows[-1]) + 1
 
 
-def middle(icon):
-    """How high above the anchor the middle of what an Icon draws is (see Above.middle)."""
-    start, end = drawn_rows(icon.picture, icon.width)
-    return icon.top - (start + end) / 2
-
-
 GAP = 16                # pixels between an Above icon and the animal below it
-# The icons on the zebra's line: 7 more, so that their lowest pixel (at 129) is just above
-# the health bar the game draws when such an animal is selected, which covered the bottom
-# 5 or 6 pixels of them at 122 (measured on a screenshot of the herd, 2026-12-02)
-ABOVE_THE_BAR = GAP + 7
+# The top of the health bar the game draws over a selected animal, in pixels above its
+# anchor: 126 for every animal measured - pig, guanaco, tapir, javelina, boar, elephant,
+# rhino, pheasant, cow (the user's screenshots, 2026-12-02; the bar is about 11 tall). The
+# hunt's and the herd's icons have their lowest pixel there, on the bar.
+HEALTH_BAR = 126
 
 # An icon: its file, how many pixels wide it is drawn (the height follows;
 # None = as large as it is in the file) and, for Icon, how many pixels above
@@ -119,21 +113,22 @@ ABOVE_THE_BAR = GAP + 7
 # 45 x 43. (The numbers after the lines are the size of the drawing.)
 HANDS = Icon(ICONS / "folded-hands.256x247_blue.png", width=62, top=182)                # 62 x 60
 SUN = Icon(ICONS / "0001_no_alpha3_cropped_borderize_alpha255.png", width=None, top=250)    # 120 x 120
-# smaller than the old tool's 84: as tall as the elephant's, its drawing from 182 down to 126
+# The big hunt's icons all end on the health bar (126):
+# the boar's smaller than the old tool's 84, as tall as the elephant's: from 182 down to 126
 BOAR = Icon(ICONS / "5896_floink_contour2_0.png", width=65, top=186)                    # 61 x 56
-RHINO = Icon(ICONS / "rhinoceros.256x168_contour1.png", width=76, top=182)              # 76 x 50
+RHINO = Icon(ICONS / "rhinoceros.256x168_contour1.png", width=76, top=176)              # 76 x 50
 ELEPHANT = Icon(ICONS / "elephant.256x178_contour1.png", width=80, top=182)             # 80 x 56
 # the elk: its own moose head (the user's large-hunt-elk.png), as large as the boar's head
 # and in the same place, its drawing from 182 down to 126
 ELK = Icon(ICONS / "large-hunt-elk.png", width=64, top=186)                             # 60 x 56
 # the walrus: its own (the user's walrus.png), the same size and place
 WALRUS = Icon(ICONS / "large-hunt-walrus.png", width=64, top=186)                       # 60 x 56
-# level with the rhino's icon (80 x 48 drawn: as wide as the boar's was at 84)
-JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=middle(RHINO))
-# all small hunt at the zebra's height, just above the health bar; the hunted chickens,
-# hares, peacock and pheasant too, the foxes, and all herdables (the cows and the buffalo
-# with their own icon)
-LINE = dict(like="a_hunt_zebra", gap=ABOVE_THE_BAR)
+# 80 x 48 drawn: as wide as the boar's was at 84
+JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, bottom=HEALTH_BAR)
+# all small hunt on the health bar; the hunted chickens, hares, peacock and pheasant too,
+# the foxes, and all herdables (the cows and the buffalo with their own icon). (like: the
+# zebra, for scripts that measure it - golden_sheep_icons.py; bottom decides.)
+LINE = dict(like="a_hunt_zebra", bottom=HEALTH_BAR)
 DEER = Above(ICONS / "small-hunt-deer-outline.png", width=50, **LINE)       # 36 x 48
 CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=48, **LINE)     # 46 x 44
 FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=65, **LINE)           # 45 x 43; -fox.png: orange
@@ -231,12 +226,10 @@ def standing_heights(paths, processes):
 
 
 def placed(icon, tall=None):
-    """An Above icon as an Icon: above an animal ``tall`` high, or with its middle at ``middle``."""
-    start, end = drawn_rows(icon.picture, icon.width)
-    if icon.middle is not None:
-        return Icon(icon.picture, icon.width, top=round(icon.middle + (start + end) / 2))
-    gap = GAP if icon.gap is None else icon.gap
-    return Icon(icon.picture, icon.width, top=tall + gap + end)
+    """An Above icon as an Icon: its lowest pixel at ``bottom``, or GAP above an animal ``tall`` high."""
+    end = drawn_rows(icon.picture, icon.width)[1]
+    bottom = icon.bottom if icon.bottom is not None else tall + GAP
+    return Icon(icon.picture, icon.width, top=bottom + end)
 
 
 @dataclass(frozen=True)
@@ -252,7 +245,7 @@ def plan(groups):
     # the animals whose height is needed: their own, or the one they are placed like
     measure = set()
     for group, source in chosen:
-        if isinstance(group.icon, Above) and group.icon.middle is None:
+        if isinstance(group.icon, Above) and group.icon.bottom is None:
             who = group.icon.like or animal(source)
             measure.update(sources(group.folder, re.escape(who) + r"_(idle|walk|run)[A-Z]?_x2"))
     heights = standing_heights(measure, WORKERS or workers.usual())
@@ -260,7 +253,7 @@ def plan(groups):
     for group, source in chosen:
         icon = group.icon
         if isinstance(icon, Above):
-            if icon.middle is None:
+            if icon.bottom is None:
                 who = icon.like or animal(source)
                 if who not in heights:
                     raise ValueError(f"{source.name}: no idle, walk or run animation of {who} "

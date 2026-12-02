@@ -329,32 +329,33 @@ the other 164331 hold pixels that are new or changed and were packed anew (pictu
 `scripts/unit_icons.py` runs whole groups of the game's SLD files, each with
 its icon. The icons are in `icons/`. The first five groups have the old tool's
 sizes and places, but for the boar's icon, drawn smaller (65 x 65, 61 x 56 of
-drawing) and 4 pixels higher, so that its drawing, like the rhino's and the
-elephant's, starts 182 pixels above the anchor and is as tall as the
-elephant's:
+drawing, as tall as the elephant's) and 4 pixels higher, and the rhino's, 6
+pixels lower: so that the drawings of the boar's, the rhino's and the
+elephant's icons all end 126 pixels above the anchor, on the game's health bar
+(`HEALTH_BAR`, see below):
 
 | Group (name in the script)            | Animations                    | Icon (`icons/`)                              | Drawn at  | Top edge above the anchor |
 |---------------------------------------|-------------------------------|----------------------------------------------|-----------|-----|
 | monks, priests, priestess, warrior priest (`monks`, `input_data/priests`) | idle, attack, walk, task | `folded-hands.256x247_blue.png`   | 62 x 60   | 182 |
 | the same, carrying a relic (`relics`) | carryidle, carrywalk          | `0001_no_alpha3_cropped_borderize_alpha255.png` | 120 x 120 | 250 |
 | boar (`boar`, `input_data/animals`)   | idle, attack, run, walk       | `5896_floink_contour2_0.png`                 | 65 x 65 (old tool: 84 x 84) | 186 (old tool: 182) |
-| rhino (`rhino`)                       | idle, attack, run, walk       | `rhinoceros.256x168_contour1.png`            | 76 x 50   | 182 |
+| rhino (`rhino`)                       | idle, attack, run, walk       | `rhinoceros.256x168_contour1.png`            | 76 x 50   | 176 (old tool: 182) |
 | elephant (`elephant`)                 | idle, attack, run, walk       | `elephant.256x178_contour1.png`              | 80 x 56   | 182 |
 
 The other animals get one icon for each kind:
 
 | Group (name in the script)            | Animals                       | Icon (`icons/`)            | Where |
 |---------------------------------------|-------------------------------|----------------------------|-------|
-| javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-outline.png`, drawn at 84 x 84 | level with the rhino's icon |
+| javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-outline.png`, drawn at 84 x 84 | on the health bar (126) |
 | tapir (`tapir`)                       | tapir                         | the boar's, 65 x 65        | as above the boar: top edge 186 |
 | elk (`elk`)                           | elk                           | `large-hunt-elk.png` (a moose head), drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186, its drawing from 182 down to 126 |
 | walrus (`walrus`)                     | walrus                        | `large-hunt-walrus.png`, drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186 |
-| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png`, drawn at 50 x 50 | all at the zebra's height |
-| hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png`, drawn at 48 x 48 | at the zebra's height too |
-| foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png`, drawn at 65 x 65 | at the zebra's height too |
-| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png`, drawn at 50 x 50 | all at the zebra's height too |
-| cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow.png`, drawn at 50 x 50 | at the zebra's height too |
-| herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-white.png`, drawn at 50 x 50 | at the zebra's height too |
+| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png`, drawn at 50 x 50 | all on the health bar (126) |
+| hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png`, drawn at 48 x 48 | on the health bar too |
+| foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png`, drawn at 65 x 65 | on the health bar too |
+| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png`, drawn at 50 x 50 | all on the health bar too |
+| cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow.png`, drawn at 50 x 50 | on the health bar too |
+| herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-white.png`, drawn at 50 x 50 | on the health bar too |
 | predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | above each animal |
 
 Their icons are 256 x 256 pictures, drawn at 72 x 72, all at the same scale,
@@ -373,18 +374,19 @@ icon (`Above(...)` in the script) is placed with its lowest pixel 16 pixels
 and run animations, in nine frames of ten. For the predators that is each
 animal's own height, so a lion's icon is higher than a crocodile's, and an
 animal's icon is in the same place in all its animations. A group can instead
-take one animal's height for all (`like="a_hunt_zebra"`: small hunt, the
-unlurable hunt, the foxes and all herd animals at the zebra's, 106 pixels, so
-they are all on one line) and a gap of its own (`gap=ABOVE_THE_BAR`: those
-icons' lowest pixel at 129, 23 pixels above the zebra's height instead of 16,
-just above the health bar the game draws over a selected animal - at 122 the
-bar covered their bottom 5 or 6 pixels, the sheep's legs, measured on a
-screenshot of the herd in the game), or
-put its icon level with another icon (`middle=middle(RHINO)`: the middle of
-what the javelina's icon draws as high as the middle of the rhino's icon, 157
-pixels above the anchor, its drawing from 181 down to 133; lining up icons of
-different shapes by their middles, not their lowest pixels, keeps a flat one
-from looking too low).
+take one animal's height for all (`like="a_hunt_zebra"`), or put its icon's
+lowest pixel at a fixed height (`bottom=HEALTH_BAR`).
+
+**On the health bar.** The game draws a health bar over a selected animal, and
+its top is 126 pixels above the animal's anchor for every animal measured - a
+pig, a guanaco, a tapir, a javelina, a boar, an elephant, a rhino, a pheasant
+and a cow, whatever their size (the user's screenshots, 2026-12-02: the icons'
+red outlines and the bar's black border measured at the shots' scale, 1.28
+screen pixels to one of the sprite, within half a pixel; the bar is about 11
+pixels tall). So every icon of the hunt and the herd has its lowest pixel
+there (`HEALTH_BAR = 126`), sitting right on the bar: the big hunt's by their
+top edges, the others by `bottom=HEALTH_BAR`. (Before, at 122, the bar
+covered the bottom of the herd's icons - the sheep's legs.)
 
 The elk's moose head (`large-hunt-elk.png`) and the walrus (`large-hunt-walrus.png`)
 are the user's pictures (`input_data/animals-new-icons`, the walrus's file there
