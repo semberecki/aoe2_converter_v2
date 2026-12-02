@@ -344,18 +344,20 @@ The other animals get one icon for each kind:
 |---------------------------------------|-------------------------------|----------------------------|-------|
 | javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-outline.png`, drawn at 84 x 84 | level with the rhino's icon |
 | tapir, walrus, elk (`tapir-walrus-elk`) | tapir, walrus, elk          | the boar's, 84 x 84        | as above the boar: top edge 182 |
-| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png` | all at the zebra's height |
+| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png`, drawn at 60 x 60 | all at the zebra's height |
 | hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png` | at the zebra's height too |
 | foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png` | above each fox |
-| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png` | all at the llama's height |
-| cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow.png`        | at the llama's height |
-| herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-white.png` | at the llama's height |
+| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png`, drawn at 60 x 60 | all at the llama's height |
+| cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow.png`, drawn at 60 x 60 | at the llama's height |
+| herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-white.png`, drawn at 60 x 60 | at the llama's height |
 | predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | above each animal |
 
 Their icons are 256 x 256 pictures, drawn at 72 x 72, all at the same scale,
 so they keep the sizes they have against each other - but for the javelina's,
 drawn at 84 x 84 to be as wide as the boar's icon it is seen with (80 pixels
-of drawing, 48 high). Such an icon
+of drawing, 48 high), and the small hunt's and the herd's, drawn smaller at 60
+x 60: the deer 43 x 58 pixels of drawing, the sheep 57 x 36, the cow 57 x 41.
+The reindeer, Alfred and the golden sheep (below) have the same. Such an icon
 (`Above(...)` in the script) is placed with its lowest pixel 16 pixels
 (`GAP`) above an animal's height: the height it stands to in its idle, walk
 and run animations, in nine frames of ten. For the foxes and the predators

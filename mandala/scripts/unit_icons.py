@@ -107,7 +107,8 @@ GAP = 16                # pixels between an Above icon and the animal below it
 # the unit's anchor its top edge is. HANDS to ELEPHANT: sizes and places of the
 # old tool. The others are 256 x 256 pictures drawn at 72 x 72, all at the same
 # scale, so the icons keep the sizes they have against each other - but for the
-# javelina's, drawn at 84 x 84 to match the boar's icon.
+# javelina's, drawn at 84 x 84 to match the boar's icon, and the small hunt's
+# and herdables' (deer, sheep, cow), drawn smaller at 60 x 60.
 HANDS = Icon(ICONS / "folded-hands.256x247_blue.png", width=62, top=182)                # 62 x 60
 SUN = Icon(ICONS / "0001_no_alpha3_cropped_borderize_alpha255.png", width=None, top=250)    # 120 x 120
 BOAR = Icon(ICONS / "5896_floink_contour2_0.png", width=84, top=182)                    # 84 x 84
@@ -116,11 +117,11 @@ ELEPHANT = Icon(ICONS / "elephant.256x178_contour1.png", width=80, top=182)     
 # level with the rhino's icon, and as wide as the boar's draws (80 x 48 drawn)
 JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=middle(RHINO))
 # all small hunt at the zebra's height; the hunted chickens, hares, peacock and pheasant too
-DEER = Above(ICONS / "small-hunt-deer-outline.png", width=72, like="a_hunt_zebra")
+DEER = Above(ICONS / "small-hunt-deer-outline.png", width=60, like="a_hunt_zebra")      # 43 x 58
 CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=72, like="a_hunt_zebra")
 # all herdables at the (white) llama's height; the cows and the buffalo with their own icon
-SHEEP = Above(ICONS / "herdables-sheep-white.png", width=72, like="a_herd_llama_white")
-COW = Above(ICONS / "herdables-cow.png", width=72, like="a_herd_llama_white")
+SHEEP = Above(ICONS / "herdables-sheep-white.png", width=60, like="a_herd_llama_white")  # 57 x 36
+COW = Above(ICONS / "herdables-cow.png", width=60, like="a_herd_llama_white")            # 57 x 41
 FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=72)       # 51 x 48; gold-hunt-fox.png: orange
 WARNING = Above(ICONS / "predators-warning.png", width=72)                              # 70 x 61
 
