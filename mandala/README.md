@@ -1589,6 +1589,47 @@ is today's `wpfg/emberwindow.xaml` without its two ember layers, and **No
 Intro** (2019, a 0.37 s blank title video) does what the game's own launch
 option `SKIPINTRO` does.
 
+## Terrain grid, player colours, minimap colours
+
+Three of the installed mods (copies in
+`input_data/mods_for_inverstigation8_other2`), rebuilt by
+`scripts/other2_mods.py` into `output/other2_mods`, one folder per mod named
+as its title; `scripts/other2_mods_review.py` wrote the review they started
+from (`output/other2_mods_review`). The script's docstring says what each
+step does and why.
+
+- **Ten Five One Grid v2** (0xDB, with its Dark Snow And Ice add-on and the
+  user's grass in place of dirt, desert, quicksand and white beach). Every
+  terrain texture covers 10 x 10 tiles whatever its size; the author's lines
+  are one blue-grey, (56, 60, 175), at 25 % opacity, 16, 8 and 4 pixels wide
+  on a 2048 texture. v2 keeps his 60 files byte for byte, draws the same
+  lines on the 11 textures the game added since (pastures, grass with flowers,
+  weedy water; soft snow and soft and navigable ice then darkened per channel
+  as the add-on darkened snow and ice), and gives grass to the other sandy
+  ground (beaches, cracked and gravel desert, savannah) and ordinary water to
+  the yellow river (NO_SAND). New files are DXT5 with one level, like the
+  mod's, under a header of one of the mod's files.
+- **GABES Vibrant Color Palette v2**: the mod's `spritecolors.json` (SLD
+  graphics) plus the eight `playercolor_<colour>.pal` that older SMX graphics
+  take their player colour from, made from the same colours by the rule the
+  game's own follow (within 1 level): 8 rows of 16 shades towards black, greys,
+  white and a brown.
+- **Simplified Minimap Colors v2**: the game's current `palette.json` with the
+  mod's changes (its 2022 copy was 1-4 levels off in 174 others) except its
+  lighter water: the game's darker water blues (MINIMAP_GAME) let the blue
+  player's light blue show on water as on the brown land. The user's
+  `UIColors.json` with UI_CHANGES: the grey player charcoal on the minimap
+  (light grey looked like relics) and the blue, yellow and purple interface
+  icons in GABES's unit colours; the minimap's yellow stays pure, as golden
+  would meet the gold mines.
+
+```powershell
+.venv\Scripts\python.exe scripts\other2_mods.py collect
+```
+
+then on super (about 4 s): `.venv/bin/python scripts/other2_mods.py`. Pictures
+in `output/other2_mods/previews`. Not yet tried in the game (2026-12-02).
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data

@@ -48,8 +48,11 @@ Its palette.json is the game's palette of March 2022 with 25 colours changed
 (all land one brown, forests dark green, water lighter blue, farms olive, gold
 mines darker gold, ...). The game's file has moved by 1-4 levels in 174 other
 colours since; v2 is the game's current file with only the mod's changes
-(those more than DRIFT levels off) and MINIMAP_CHANGES; UIColors.json is the
-user's, with UI_CHANGES. The eleven old copies of UIColors.json are left out.
+(those more than DRIFT levels off) but its water (MINIMAP_GAME: the game's
+darker blues, on which the blue player's light blue shows as well as on the
+brown land), and MINIMAP_CHANGES; UIColors.json is the user's, with
+UI_CHANGES (the grey player's minimap dots charcoal, three interface icon
+colours as GABES's units). The eleven old copies of UIColors.json are left out.
 """
 import io
 import json
@@ -114,8 +117,16 @@ SHADE_TARGETS = [(0, 0, 0), (32, 32, 32), (64, 64, 64), (128, 128, 128), (191, 1
 MINIMAP = SOURCE / "[sempire] map 21749_Simplified Minimap Colors"
 MINIMAP_V2 = "[sempire] map 21749_Simplified Minimap Colors v2"
 DRIFT = 4                      # palette.json: up to this many levels off the game's is the game's own drift
+# palette indices that keep the game's colour, not the mod's: the water (1 deep, 3 medium, 4 azure, 19 shallow and
+# all other water). The mod's lighter water left the blue player's light blue dots nearly invisible on it.
+MINIMAP_GAME = (1, 3, 4, 19)
 MINIMAP_CHANGES = {}           # palette index -> (r, g, b), on top of the mod's own
-UI_CHANGES = {}                # (colour table, key) -> (r, g, b, a), e.g. ("Blue", "MiniMap"): (0, 51, 255, 255)
+UI_CHANGES = {                 # (colour table, key) -> (r, g, b, a)
+    ("Grey", "MiniMap"): (30, 30, 30, 255),       # charcoal like GABES's units; light grey looked like relics
+    ("Blue", "Icons"): (0, 51, 255, 255),         # GABES's unit colours (spritecolors.json TeamColors)
+    ("Yellow", "Icons"): (255, 217, 0, 255),
+    ("Purple", "Icons"): (189, 19, 247, 255),
+}                              # the minimap's yellow stays pure (255, 255, 0): golden would meet the gold mines
 
 INFO = {
     GRID_V2: {
@@ -140,10 +151,12 @@ INFO = {
     },
     MINIMAP_V2: {
         "Author": "Unpublished",
-        "Description": "The minimap in few colours - all land one brown, forests dark green, water blue, farms "
-                       "olive, gold mines darker gold - with player colours to suit vibrant player colours "
-                       "(Simplified Minimap Colors, 21749). v2 (" + DATE + "): the minimap palette is the game's "
-                       "current one with only this mod's changes; old copies left out.",
+        "Description": "The minimap in few colours - all land one brown, forests dark green, farms olive, gold "
+                       "mines darker gold - with player colours to suit vibrant player colours (Simplified Minimap "
+                       "Colors, 21749). v2 (" + DATE + "): the minimap palette is the game's current one with only "
+                       "this mod's changes; water in the game's darker blues, so blue units show on it; the grey "
+                       "player charcoal on the minimap, like its units, not like relics; the blue, yellow and purple "
+                       "interface icons in the units' colours; old copies left out.",
         "thumbnail": "thumbnail.jpg",
     },
 }
@@ -336,7 +349,7 @@ def minimap_v2():
     palette = [dict(entry) for entry in game["Palette"]]
     kept = 0
     for i, (g, m) in enumerate(zip(game["Palette"], mod["Palette"])):
-        if max(abs(g[c] - m[c]) for c in "rgb") > DRIFT:
+        if i not in MINIMAP_GAME and max(abs(g[c] - m[c]) for c in "rgb") > DRIFT:
             palette[i].update({c: m[c] for c in "rgb"})
             kept += 1
     for i, (r, g, b) in MINIMAP_CHANGES.items():
@@ -350,7 +363,8 @@ def minimap_v2():
             raise ValueError(f"UIColors.json: {table}.{key} not found once")
     json.loads(ui_text)
     (out / "UIColors.json").write_text(ui_text, encoding="utf-8")
-    print(f"{MINIMAP_V2}: palette.json = the game's with the mod's {kept} changes and {len(MINIMAP_CHANGES)} more; "
+    print(f"{MINIMAP_V2}: palette.json = the game's with {kept} of the mod's changes (not {MINIMAP_GAME}) and "
+          f"{len(MINIMAP_CHANGES)} more; "
           f"UIColors.json with {len(UI_CHANGES)} changes")
 
 
