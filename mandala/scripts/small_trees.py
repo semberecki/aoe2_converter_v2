@@ -72,6 +72,23 @@ OLD_MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation3_anne_visual"
 INPUT = PROJECT.parent / "input_data" / "small_trees"
 OUTPUT = PROJECT.parent / "output" / "small_trees"
 MOD_NAME = "[sempire] sld 22781_Anne_HK - Selected Small Trees with Grid Shadow"
+DESCRIPTION = (
+    "Every tree drawn small, standing on its own darkened tile, so woodlines, gaps and single "
+    "trees are easy to see and to click; felled trees tidied up, no stumps. The original mod "
+    "\"Anne_HK - Selected Small Trees with Grid Shadow\" (22781, by Anne HK), rebuilt from the "
+    "game's own graphics (2026-12-02), standard and UHD.\n\n"
+    "What is different from the original:\n"
+    "- True colours: every tree is the game's own current picture, shrunk to the original's "
+    "size and put at the same place. The original's SMX files showed them in palette "
+    "colours.\n"
+    "- Scenario trees D and J are small too: the original's files for them had a space in "
+    "the name and were never loaded.\n"
+    "- Unchanged: which tree stands in for each kind, the dark tiles and their shades, the "
+    "retouched felled trees, the empty stumps and the thumbnail are Anne HK's.\n\n"
+    "Turn off the original (22781) when using this one: both replace the same files. Like the "
+    "original, it also does what \"No Stumps\" and \"Clickable Felled Trees\" do, so those "
+    "can be turned off too.\n\n"
+    "Original by Anne HK - all of Anne HK's mods: search anne_hk. Graphics only.")
 
 SIZES = ("x1", "x2")
 TILE = {"x1": 0.5, "x2": 1}     # her tile: one tile, in TileShadow's x2 tiles
@@ -285,13 +302,9 @@ def make_mod(output=OUTPUT):
             shutil.copy2(INPUT / "old" / name, graphics / name)
     shutil.copy2(INPUT / "old" / "mod" / "thumbnail.jpg", mod / "thumbnail.jpg")
     (mod / "info.json").write_text(json.dumps({
-        "Author": "Anne HK",
+        "Author": "Anne HK; rebuilt by [sempire]",
         "CacheStatus": 0,
-        "Description": "Anne HK's Selected Small Trees with Grid Shadow (mod 22781) made from the "
-                       "game's own SLD trees: the trees she chose, at her size and place, on her "
-                       "dark tile, in true colour. Her retouched felled trees as she drew them, "
-                       "no stumps. Scenario trees D and J are small too (her files for them were "
-                       "misnamed).",
+        "Description": DESCRIPTION,
         "Title": MOD_NAME}, indent=1), encoding="utf-8")
     print(f"mod: {mod} ({len(list(graphics.iterdir()))} files)")
 

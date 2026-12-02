@@ -62,6 +62,19 @@ OLD_MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation3_anne_visual"
 INPUT = PROJECT.parent / "input_data" / "fish_border"
 OUTPUT = PROJECT.parent / "output" / "fish_border"
 MOD_NAME = "[sempire] sld 72359_Anne_HK - Bold Fish Border"
+DESCRIPTION = (
+    "A bold ring around every fish, so fish, shore fish and whales stand out on the water: "
+    "light blue, and gold with a heap of treasure around the whale. The original mod "
+    "\"Anne_HK - Bold Fish Border\" (72359, by Anne HK), rebuilt from the game's own graphics "
+    "(2026-12-02), standard and UHD.\n\n"
+    "What is different from the original:\n"
+    "- True colours: the fish are the game's own. The original's SMX files showed them in "
+    "palette colours (the blue marlin came out grey, the red snapper orange).\n"
+    "- Only the surface layer is replaced: the fish under water are the game's own files.\n"
+    "- Unchanged: the rings, where they sit (the perch's on its shoal, with its jumps, as in "
+    "the original) and the thumbnail are Anne HK's.\n\n"
+    "Turn off the original (72359) when using this one: both replace the same files.\n\n"
+    "Original by Anne HK - all of Anne HK's mods: search anne_hk. Graphics only.")
 
 SIZES = ("x1", "x2")
 LEAST = 30              # frames with fewer fish pixels do not count when lining hers up
@@ -185,11 +198,9 @@ def make_mod(output=OUTPUT):
             shutil.copy2(output / f"{name}.sld", graphics / f"{name}.sld")
     shutil.copy2(INPUT / "old" / "mod" / "thumbnail.jpg", mod / "thumbnail.jpg")
     (mod / "info.json").write_text(json.dumps({
-        "Author": "Anne HK",
+        "Author": "Anne HK; rebuilt by [sempire]",
         "CacheStatus": 0,
-        "Description": "Anne HK's Bold Fish Border (mod 72359) laid onto the game's own SLD fish: "
-                       "her ring and her layout, the game's fish in true colour. The game's "
-                       "under-water fish are used as they are.",
+        "Description": DESCRIPTION,
         "Title": MOD_NAME}, indent=1), encoding="utf-8")
     print(f"mod: {mod} ({len(list(graphics.iterdir()))} files)")
 
