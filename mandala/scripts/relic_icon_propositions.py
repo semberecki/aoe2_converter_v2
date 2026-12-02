@@ -59,6 +59,8 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
 MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation" / "[sempire] relic glow sun light"
+OFFICIAL = PROJECT.parent / "dds" / "dds-original-mods" / "94225_[SunFestival] Relic Sun Marker"
+OFFICIAL_CUT = (100, 72)    # where the relic glow mod's frames lie in the official mod's (2026-12-02)
 UNITS = PROJECT.parent / "input_data" / "priests_carry"         # the test files get the icons
 OUTPUT = PROJECT.parent / "output" / "relic_icons"
 TODAY = PROJECT.parent / "output" / "priests_carry"             # the same files with today's sun
@@ -74,6 +76,16 @@ GLOW_GOLD = (210, 148, 33)      # the mod's glow, away from the sun
 GLOW_PLAYER = (60, 60, 255)     # 3: the glow in the player's colour, a shade lighter than pure blue
 RIM = 3                 # pixels of player's colour around the sun, on every proposition: it shows
                         # whose monk carries the relic, as the rim of today's icon does
+TALL = 1.228            # 14, 15: the game draws the mod's sun over a relic this much taller than wide:
+                        # its ray tips lie on an ellipse of 108 x 132 px in the user's movie
+                        # (input_data/priests_carry/AoE2DE_s_yL8Tb12RUt.gif, 2026-12-02); 1-13 are round
+LIFT = 9                # 14, 15: pixels the taller sun is moved up, so that its lowest point stays where
+                        # 13's is, at the tip of the monk's crook
+RAYS = 205              # 15: beyond the sun's round middle only the rays, this bright, are solid; the
+                        # darker gaps between them show the glow, as the game shows them
+HALO = (255, 204, 112)  # 15: the glow's pixels, light gold: the game lays the mod's glow on the ground as
+HALO_SHARE = 0.8        # light, which brightens it; this much as many of them as of the mod's glow,
+HALO_ENDS = (42, 62)    # fading out between these distances (the mod's: GLOW_ENDS), as in the movie
 PNG = True
 WORKERS = None
 # -------------------------------------------------------------------------
@@ -86,6 +98,7 @@ TRIMMED = (122, 14, 278, 249)   # the part of a mod frame its atlas keeps (left,
 GLOW_ENDS = (66, 78)            # the glow fades out between these distances from the sun's middle
 BEAM = 36                       # 5: the beam of light: this far left and right of the sun's middle
 HALF = 78                       # 6: the mod's frames in which its sun turns by one ray: half its loop
+CORE = 26                       # 15: the sun's round middle reaches this far, in the mod's frames
 GIF_SHORTEST = 0.02             # seconds: browsers slow down GIF frames shorter than this
 HALF_SOLID = 128
 CANVAS = (240, 440)             # an icon is built on this, the sun's middle at (120, 200), then cut
@@ -99,9 +112,24 @@ THRESHOLD = (BAYER + 0.5) / 64  # a glow pixel is drawn where its strength is ov
 @lru_cache(maxsize=1)
 def mod_frames():
     """The mod's 156 frames, 400 x 400, see-through around the sun: cut out of its atlas."""
-    atlases = MOD / "resources" / "_common" / "particles" / "textures" / "atlases"
-    listing = json.loads((atlases / "relic_sunlight.json").read_text())
-    with Image.open(atlases / "relic_sunlight.dds") as opened:
+    return atlas_frames(MOD, "relic_sunlight")
+
+
+@lru_cache(maxsize=1)
+def official_frames():
+    """The official mod's 156 frames: the same sun without the beam of light, which the user
+    laid over it to make the relic glow mod. Its frames are 600 x 600; the relic glow mod's are
+    those cut at OFFICIAL_CUT to 400 x 400, not made smaller, so cut so they lie as those do."""
+    x, y = OFFICIAL_CUT
+    return [frame.crop((x, y, x + 400, y + 400)) for frame in atlas_frames(OFFICIAL, "relic_sun")]
+
+
+def atlas_frames(mod, name):
+    """The frames of a particle mod's atlas ``name`` (.dds, with its .json), each as large as
+    its whole frame, see-through where the atlas keeps nothing of it."""
+    atlases = mod / "resources" / "_common" / "particles" / "textures" / "atlases"
+    listing = json.loads((atlases / f"{name}.json").read_text())
+    with Image.open(atlases / f"{name}.dds") as opened:
         atlas = opened.convert("RGBA")
     frames = []
     for entry in listing["frames"]:
@@ -116,15 +144,18 @@ def mod_frames():
     return frames
 
 
-def placed(picture, turn=0.0):
-    """A mod frame on the CANVAS, SCALE times as large, turned ``turn`` degrees: (rgb, opacity 0-1)."""
+def placed(picture, turn=0.0, tall=1.0):
+    """A mod frame on the CANVAS, SCALE times as large and ``tall`` times as tall again, turned
+    ``turn`` degrees: (rgb, opacity 0-1)."""
     width, height = CANVAS
     mx, my = width / 2, 200
     angle = math.radians(turn)
     cos, sin = math.cos(angle) / SCALE, math.sin(angle) / SCALE
     sx, sy = SUN_MIDDLE
-    # for every pixel of the canvas, where in the mod frame it comes from
-    coefficients = (cos, sin, sx - cos * mx - sin * my, -sin, cos, sy + sin * mx - cos * my)
+    # for every pixel of the canvas, where in the mod frame it comes from: the extra height
+    # taken back first, then the turn and the size
+    coefficients = (cos, sin / tall, sx - cos * mx - sin * my / tall,
+                    -sin, cos / tall, sy + sin * mx - cos * my / tall)
     turned = picture.convert("RGBa").transform(CANVAS, Image.AFFINE, coefficients, Image.BICUBIC)
     pixels = np.asarray(turned.convert("RGBA")).astype(np.float32)
     return pixels[..., :3], pixels[..., 3] / 255
@@ -138,33 +169,34 @@ def mixed(*parts):
     return light / np.maximum(opacity, 1e-6)[..., np.newaxis], opacity
 
 
-def at(position):
+def at(position, tall=1.0):
     """The mod's animation, placed, at a ``position`` counted in its frames, which may fall
     between two of them: then those two mixed, the nearer the more."""
     frames = mod_frames()
     first = math.floor(position)
     part = position - first
-    here = placed(frames[first % len(frames)])
+    here = placed(frames[first % len(frames)], tall=tall)
     if part == 0:
         return here
-    return mixed((*here, 1 - part), (*placed(frames[(first + 1) % len(frames)]), part))
+    return mixed((*here, 1 - part), (*placed(frames[(first + 1) % len(frames)], tall=tall), part))
 
 
-def offsets():
-    """Every canvas pixel's place from the sun's middle, in pixels of the mod's frames: (dx, dy)."""
+def offsets(tall=1.0):
+    """Every canvas pixel's place from the sun's middle, in pixels of the mod's frames placed
+    ``tall`` times as tall: (dx, dy)."""
     rows, columns = np.mgrid[:CANVAS[1], :CANVAS[0]]
-    return (columns + 0.5 - CANVAS[0] / 2) / SCALE, (rows + 0.5 - 200) / SCALE
+    return (columns + 0.5 - CANVAS[0] / 2) / SCALE, (rows + 0.5 - 200) / (SCALE * tall)
 
 
-def distance():
+def distance(tall=1.0):
     """Every canvas pixel's distance from the sun's middle, in pixels of the mod's frames."""
-    return np.hypot(*offsets())
+    return np.hypot(*offsets(tall))
 
 
-def fading():
-    """0-1: 1 near the sun, falling to 0 between the GLOW_ENDS."""
-    near, far = GLOW_ENDS
-    return np.clip((far - distance()) / (far - near), 0, 1)
+def fading(tall=1.0, ends=GLOW_ENDS):
+    """0-1: 1 near the sun, falling to 0 between the two distances ``ends``."""
+    near, far = ends
+    return np.clip((far - distance(tall)) / (far - near), 0, 1)
 
 
 def glow(opacity, strength=1.0):
@@ -177,15 +209,16 @@ def glow(opacity, strength=1.0):
     return np.clip(shines * fading(), 0, 1)
 
 
-def glow_and_beam(opacity):
+def glow_and_beam(opacity, tall=1.0, ends=GLOW_ENDS, beam=True):
     """The mod's glow as it is in a placed frame, with its beam of light: faded out round the
-    sun, except below it, where the beam falls, and at the edge of the atlas piece."""
-    dx, dy = offsets()
-    beam = np.clip((BEAM - np.abs(dx)) / 8, 0, 1) * np.clip(dy / 20, 0, 1)
+    sun between the distances ``ends``, except below it, where the beam falls (not with
+    ``beam=False``), and at the edge of the atlas piece."""
+    dx, dy = offsets(tall)
+    beam = np.clip((BEAM - np.abs(dx)) / 8, 0, 1) * np.clip(dy / 20, 0, 1) * beam
     x, y = dx + SUN_MIDDLE[0], dy + SUN_MIDDLE[1]
     left, top, right, bottom = TRIMMED
     edge = np.clip(np.minimum.reduce([x - left, right - x, y - top, bottom - y]) / 12, 0, 1)
-    return opacity * np.maximum(fading(), beam) * edge
+    return opacity * np.maximum(fading(tall, ends), beam) * edge
 
 
 def dithered(strength):
@@ -213,11 +246,17 @@ class Picture:
     player: np.ndarray              # (h, w) bool - in the player's colour
 
 
-def picture(rgb, opacity, around=None, around_colour=None, rim=0):
+def picture(rgb, opacity, around=None, around_colour=None, rim=0, tall=1.0, rays=None,
+            solid=HALF_SOLID / 255):
     """An icon picture: the sun of a placed mod frame, and a glow ``around`` it (0-1) behind,
-    in the mod's own colours or in ``around_colour``."""
+    in the mod's own colours or in ``around_colour``. With ``rays``, beyond the sun's round
+    middle (CORE) only what is this bright belongs to the sun: its rays, not the gaps. Only
+    what is at least ``solid`` opaque belongs to the sun; with 0.9 the top of the beam of light,
+    less opaque, no longer does (it bulges out under the sun otherwise)."""
     brightness = rgb @ np.array([0.3, 0.59, 0.11], np.float32)
-    sun = (opacity >= HALF_SOLID / 255) & (brightness >= BRIGHT) & (distance() <= SUN_RADIUS)
+    sun = (opacity >= solid) & (brightness >= BRIGHT) & (distance(tall) <= SUN_RADIUS)
+    if rays is not None:
+        sun &= (distance(tall) <= CORE) | (brightness >= rays)
     colour = np.where(sun[..., np.newaxis], rgb, 0)
     rgb = np.where((opacity < 0.02)[..., np.newaxis], GLOW_GOLD, rgb)   # beyond the mod's picture
     player = np.zeros_like(sun)
@@ -233,7 +272,7 @@ def picture(rgb, opacity, around=None, around_colour=None, rim=0):
         if around_colour is None:   # the glow's own colours
             colour[back] = rgb[back]
         elif around_colour == GLOW_GOLD:    # its own colours between the rays, the
-            between = back & (distance() < 40)          # average further out: no beam
+            between = back & (distance(tall) < 40)      # average further out: no beam
             colour[back] = GLOW_GOLD
             colour[between] = rgb[between]
         else:
@@ -315,6 +354,103 @@ def sunbeam_slow_walking_still():
     picture, where its standing round starts."""
     standing = sunbeam_slow()
     return {"idle": standing, "walk": standing[:1]}
+
+
+def sunbeam_slow_walking_slow():
+    """13 - as 6 standing; walking, the sun turns as fast as it does standing, not 3.5 times
+    as fast. The game plays a walking round in 0.85 s and starts it again, so a round has to
+    end where it starts: it can't turn the sun a whole ray, as a standing round does, and
+    showing pictures twice would only make the jump back larger. So a walking round shows the
+    mod's animation on from where 6's standing round starts, as far as standing shows it in
+    0.85 s, and mixes in more and more the same stretch just before it, which ends where the
+    round started. Each of the two turns on all the time; midway through the round they are
+    mixed half and half, a quarter of a ray apart, and the rays look a little softer."""
+    standing = sunbeam_slow()
+    span = HALF * FRAME_TIME["walk"] / FRAME_TIME["idle"]   # the mod's frames a walking round shows
+    walking = []
+    for step in range(PER_DIRECTION):
+        share = step / PER_DIRECTION
+        position = HALF + share * span
+        rgb, opacity = mixed((*at(position), 1 - share), (*at(position - span), share))
+        walking.append(picture(rgb, opacity, glow_and_beam(opacity), rim=RIM))
+    return {"idle": standing, "walk": walking}
+
+
+def slow_rounds(make, tall):
+    """13's two rounds - standing, half the mod's loop; walking, as much of it as standing shows
+    in a walking round - from the mod's animation placed ``tall`` times as tall, each picture
+    made by ``make(rgb, opacity)``: {kind of FRAME_TIME: pictures}."""
+    rounds = {}
+    for kind, seconds in FRAME_TIME.items():
+        span = HALF * seconds / FRAME_TIME["idle"]
+        pictures = []
+        for step in range(PER_DIRECTION):
+            share = step / PER_DIRECTION
+            position = HALF + share * span
+            rgb, opacity = mixed((*at(position, tall), 1 - share), (*at(position - span, tall), share))
+            pictures.append(make(rgb, opacity))
+        rounds[kind] = pictures
+    return rounds
+
+
+def fast_round(make, tall):
+    """A round at 5's speed - the sun turns two rays, 2.6 of the mod's frames a picture, standing
+    and walking alike - but without the jump where the mod's loop starts again, which 5 has:
+    6's round, which turns one ray without a jump, twice. From the mod's animation placed
+    ``tall`` times as tall, each picture made by ``make(rgb, opacity)``."""
+    steps = PER_DIRECTION // 2
+    half = []
+    for step in range(steps):
+        share = step / steps
+        position = share * HALF
+        rgb, opacity = mixed((*at(HALF + position, tall), 1 - share), (*at(position, tall), share))
+        half.append(make(rgb, opacity))
+    return half + half
+
+
+def lifted(one, by=LIFT):
+    """A picture moved up ``by`` pixels on the canvas."""
+    def up(layer):
+        out = np.zeros_like(layer)
+        out[:-by] = layer[by:]
+        return out
+    return Picture(*(up(getattr(one, name)) for name in ("colour", "front", "back", "player")))
+
+
+def tall_picture(rgb, opacity):
+    """14, 16: a picture as 13's, but as tall as the game draws the mod's sun over a relic: TALL
+    times its width, moved up by LIFT so that it reaches no lower than 13's."""
+    return lifted(picture(rgb, opacity, glow_and_beam(opacity, TALL), rim=RIM, tall=TALL))
+
+
+def game_picture(rgb, opacity):
+    """15, 17: as ``tall_picture``, and the rest as the game shows the mod's sun over a relic too:
+    its rays apart, with the glow between them (RAYS), and the glow around it lighter and nearer
+    the sun (HALO): the game lays the glow on the ground as light, so that it brightens the
+    ground, where the mod's own orange pixels darken it."""
+    return lifted(picture(rgb, opacity, HALO_SHARE * glow_and_beam(opacity, TALL, HALO_ENDS), HALO,
+                          rim=RIM, tall=TALL, rays=RAYS))
+
+
+def sunbeam_tall():
+    """14 - as 13, as tall as the game draws the mod's sun over a relic (``tall_picture``)."""
+    return slow_rounds(tall_picture, TALL)
+
+
+def sunbeam_as_in_game():
+    """15 - as 13, the sun as the game shows it over a relic (``game_picture``)."""
+    return slow_rounds(game_picture, TALL)
+
+
+def sunbeam_5_tall():
+    """16 - 14's sun at 5's speed, without 5's jump (``fast_round``; asked for 2026-12-02: "the
+    option 5 have good speed both on walking and in standing")."""
+    return fast_round(tall_picture, TALL)
+
+
+def sunbeam_5_as_in_game():
+    """17 - 15's sun at 5's speed, without 5's jump."""
+    return fast_round(game_picture, TALL)
 
 
 def enamel_frames(art, glint, steps=PER_DIRECTION):
@@ -439,7 +575,11 @@ PROPOSITIONS = [(1, "gold", gold), (2, "gold-glow", gold_glow), (3, "player-glow
                 (7, "sunbeam-slow-walking-still", sunbeam_slow_walking_still),
                 (8, "pilgrim-shrine", pilgrim_shrine), (9, "garnet-sun", garnet_sun),
                 (10, "relic-sunbeam", relic_sunbeam), (11, "relic-player-sunbeam", relic_player_sunbeam),
-                (12, "wide-player-sunbeam", wide_player_sunbeam)]
+                (12, "wide-player-sunbeam", wide_player_sunbeam),
+                (13, "sunbeam-slow-walking-slow", sunbeam_slow_walking_slow),
+                (14, "sunbeam-tall", sunbeam_tall), (15, "sunbeam-as-in-game", sunbeam_as_in_game),
+                (16, "sunbeam-5-tall", sunbeam_5_tall),
+                (17, "sunbeam-5-as-in-game", sunbeam_5_as_in_game)]
 
 
 # ------------------------------------------------------------ drawing it on the frames
