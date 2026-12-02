@@ -346,8 +346,9 @@ The other animals get one icon for each kind:
 | Group (name in the script)            | Animals                       | Icon (`icons/`)            | Where |
 |---------------------------------------|-------------------------------|----------------------------|-------|
 | javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-outline.png`, drawn at 84 x 84 | level with the rhino's icon |
-| tapir, walrus (`tapir-walrus`)        | tapir, walrus                 | the boar's, 65 x 65        | as above the boar: top edge 186 |
-| elk (`elk`)                           | elk                           | `small-hunt-deer-outline.png`, drawn at 70 x 70 (50 x 66 of drawing, as large as the big hunt's icons) | its lowest pixel at 126, as the boar's and the elephant's: from 192 down to 126 |
+| tapir (`tapir`)                       | tapir                         | the boar's, 65 x 65        | as above the boar: top edge 186 |
+| elk (`elk`)                           | elk                           | `large-hunt-elk.png` (a moose head), drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186, its drawing from 182 down to 126 |
+| walrus (`walrus`)                     | walrus                        | `large-hunt-walrus.png`, drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186 |
 | small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png`, drawn at 50 x 50 | all at the zebra's height |
 | hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png`, drawn at 48 x 48 | at the zebra's height too |
 | foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png`, drawn at 65 x 65 | at the zebra's height too |
@@ -385,6 +386,10 @@ pixels above the anchor, its drawing from 181 down to 133; lining up icons of
 different shapes by their middles, not their lowest pixels, keeps a flat one
 from looking too low).
 
+The elk's moose head (`large-hunt-elk.png`) and the walrus (`large-hunt-walrus.png`)
+are the user's pictures (`input_data/animals-new-icons`, the walrus's file there
+is `walrus.png`), as they are.
+
 The javelina and the deer have the same red outline as the sheep now, about 5
 pixels of the 256 wide; the deer was drawn 1 % smaller to make room for it,
 and some narrow gaps (between its antlers and ears) are filled red. The sheep's wool is white instead of cream,
@@ -407,13 +412,11 @@ some frames (a bear on 67 of 721); the icon is drawn over it.
 
 Where the icons come close:
 
-* The elk is taller than the boar (it stands 129 pixels tall), and its deer
-  icon, level at the bottom with the other big hunt's, lies on the tips of its
-  antlers in 161 of its 961 frames standing (idleA), 26 of 481 running, 2 of
-  961 walking, and rearing up to attack in 112 of 721 - about as often as the
-  boar's icon did. With its top on the big hunt's line (182) it would be 365
-  of the 961 standing; 16 pixels above the elk's own height (211 down to 145)
-  never, standing. The tapir and the walrus stay clear of the boar's icon.
+* The elk is taller than the boar (it stands 129 pixels tall), and its moose
+  head, in the boar's icon's place, lies on the tips of its antlers in 212 of
+  its 961 frames standing (idleA), 31 of 481 running, none walking, and
+  rearing up to attack in 122 of 721. The tapir stays clear of the boar's
+  icon, the walrus of its own.
 * The herd animals have the zebra's height. The water buffalo, the tallest of
   them, reaches 100 pixels with its horns and stays clear of its (cow) icon;
   the small ones (pig, turkey, sheep, capybara) have their icon well above

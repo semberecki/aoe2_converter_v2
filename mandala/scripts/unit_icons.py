@@ -1,8 +1,7 @@
 r"""Icons above units: the game's SLD files -> SLD files with an icon on every frame.
 
 Monks get folded hands, monks who carry a relic a sun; the boar, the rhino, the
-elephant, the tapir and the walrus the boar's or their own picture, the elk a
-large deer;
+elephant, the tapir, the elk and the walrus the boar's or their own picture;
 the other animals one icon for each kind: a deer above small hunt, a chicken
 above the hunted chickens, hares, peacock and pheasant (which are also drawn
 half again as large), a sheep above the herdables - the herded chickens too,
@@ -124,9 +123,11 @@ SUN = Icon(ICONS / "0001_no_alpha3_cropped_borderize_alpha255.png", width=None, 
 BOAR = Icon(ICONS / "5896_floink_contour2_0.png", width=65, top=186)                    # 61 x 56
 RHINO = Icon(ICONS / "rhinoceros.256x168_contour1.png", width=76, top=182)              # 76 x 50
 ELEPHANT = Icon(ICONS / "elephant.256x178_contour1.png", width=80, top=182)             # 80 x 56
-# the elk: the small hunt's deer, drawn as large as the big hunt's icons (its longer side
-# 66, as they are 61 to 80 wide), its lowest pixel at 126 like the boar's and the elephant's
-ELK = Icon(ICONS / "small-hunt-deer-outline.png", width=70, top=194)                    # 50 x 66
+# the elk: its own moose head (the user's large-hunt-elk.png), as large as the boar's head
+# and in the same place, its drawing from 182 down to 126
+ELK = Icon(ICONS / "large-hunt-elk.png", width=64, top=186)                             # 60 x 56
+# the walrus: its own (the user's walrus.png), the same size and place
+WALRUS = Icon(ICONS / "large-hunt-walrus.png", width=64, top=186)                       # 60 x 56
 # level with the rhino's icon (80 x 48 drawn: as wide as the boar's was at 84)
 JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=middle(RHINO))
 # all small hunt at the zebra's height, just above the health bar; the hunted chickens,
@@ -160,9 +161,10 @@ GROUPS = [
     Group("elephant", "animals", r"a_hunt_elephant_(idle|attack|run|walk)[AB]_x2", ELEPHANT),
     Group("javelina", "animals", r"a_hunt_javelina" + MOVING, JAVELINA),
     # the boar's icon, where it is above the boar
-    Group("tapir-walrus", "animals", r"a_hunt_(tapir|walrus)" + MOVING, BOAR),
-    # the deer, as large as the big hunt's icons
+    Group("tapir", "animals", r"a_hunt_tapir" + MOVING, BOAR),
+    # their own, as large as the boar's: a moose head, a walrus
     Group("elk", "animals", r"a_hunt_elk" + MOVING, ELK),
+    Group("walrus", "animals", r"a_hunt_walrus" + MOVING, WALRUS),
     # small hunt; the argali is hunted, although its files are named "herd"
     Group("small-hunt", "animals",
           r"a_(hunt_(deer|zebra|ostrich|ibex|gazelle|mouflon|guanaco|rhea|seal)|herd_argali)"
