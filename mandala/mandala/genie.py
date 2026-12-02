@@ -19,6 +19,12 @@ duration, replay delay (float), sequence type (byte), id (int16), two bytes,
 sound (int32)) for every angle. It is so in the data of 2022 (VER 7.5) and of
 2026 (VER 8.9).
 
+The sound table is read whole (``sounds``): a count (uint16), then every sound
+numbered from 0: id, play delay, item count (int16 each), cache time (int32),
+total probability (int16), and its items: file name (``0x0A60``, length,
+text), resource id (int32), probability, civilization, icon set (int16 each).
+A file name is ``name.wav``, a bare name, or a Wwise event (``Play_...``).
+
 The units are found the other way round: where a unit's record names the
 graphic as its attack graphic, the combat values before that number are read
 (max range, blast width, reload time (float), projectile (int16), accuracy
@@ -34,7 +40,7 @@ import struct
 import zlib
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Set, Tuple
 
 MARK = b"`\n"           # 0x0A60: what comes before every text in the file
 
@@ -129,6 +135,73 @@ def attacks(data: bytes, graphic_id: int) -> List[Attack]:
         unit = names[-1].decode("latin-1") if names else "?"
         found.append(Attack(unit, round(max_range, 3), round(reload_time, 3), projectile, frame_delay))
     return found
+
+
+@dataclass(frozen=True)
+class SoundItem:
+    file: str                   # as the data names it: "ready.wav", "wolfattack1", "Play_Mace_Attack"
+    probability: int
+    civilization: int           # -1: every civilization
+
+
+@dataclass(frozen=True)
+class Sound:
+    id: int
+    items: Tuple[SoundItem, ...]
+
+
+def _sound_table(data: bytes, p: int, count: int):
+    """The ``count`` sounds from ``p`` on, or None where the bytes are not such a table."""
+    found = []
+    for number in range(count):
+        if p + 12 > len(data):
+            return None
+        own, _delay, items, _cache, _total = struct.unpack_from("<hhhih", data, p)
+        if own != number or items < 0:
+            return None
+        p += 12
+        read = []
+        for _ in range(items):
+            if data[p:p + 2] != MARK:
+                return None
+            length, = struct.unpack_from("<H", data, p + 2)
+            name = data[p + 4:p + 4 + length].decode("latin-1")
+            p += 4 + length
+            if p + 10 > len(data):
+                return None
+            _resource, probability, civilization, _icons = struct.unpack_from("<ihhh", data, p)
+            p += 10
+            read.append(SoundItem(name, probability, civilization))
+        found.append(Sound(own, tuple(read)))
+    return found
+
+
+def sounds(data: bytes, within: int = 1_000_000) -> List[Sound]:
+    """The data's sound table: where a count is followed by that many sounds numbered from 0, in
+    the first ``within`` bytes (it lies near the start of the file). Runs of zeros look like short
+    tables of empty sounds, so the one with the most items is taken."""
+    best, most = None, 0
+    for match in re.finditer(rb"(?=\x00\x00)", data[2:within]):
+        p = match.start() + 2
+        count, = struct.unpack_from("<H", data, p - 2)
+        if count:
+            table = _sound_table(data, p, count)
+            if table is not None:
+                items = sum(len(s.items) for s in table)
+                if items > most:
+                    best, most = table, items
+    if best is None:
+        raise ValueError("no sound table found")
+    return best
+
+
+def sound_names(data: bytes) -> Set[str]:
+    """Every file name the sound table gives, without ``.wav`` (``ready``, ``Play_Mace_Attack``)."""
+    names = set()
+    for sound in sounds(data):
+        for item in sound.items:
+            names.add(item.file[:-4] if item.file.lower().endswith(".wav") else item.file)
+    return names
 
 
 def pair_count(data: bytes, first: int, second: int) -> int:
