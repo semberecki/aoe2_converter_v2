@@ -350,7 +350,7 @@ The other animals get one icon for each kind:
 | tapir (`tapir`)                       | tapir                         | the boar's, 65 x 65        | as above the boar: top edge 186 |
 | elk (`elk`)                           | elk                           | `large-hunt-elk.png` (a moose head), drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186, its drawing from 182 down to 126 |
 | walrus (`walrus`)                     | walrus                        | `large-hunt-walrus.png`, drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186 |
-| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png`, drawn at 50 x 50 | all on the health bar (126) |
+| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png`, drawn at 46 x 46 | all on the health bar (126) |
 | hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png`, drawn at 48 x 48 | on the health bar too |
 | foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png`, drawn at 65 x 65 | on the health bar too |
 | herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png`, drawn at 50 x 50 | all on the health bar too |
@@ -363,11 +363,12 @@ so they keep the sizes they have against each other - but for the javelina's,
 drawn at 84 x 84 to be as wide as the boar's icon was at the old tool's size
 (80 pixels of drawing, 48 high), and the icons of the small hunt, the unlurable hunt, the
 foxes and the herd, drawn smaller and to look as large as each other: the
-deer, sheep and cow at 50 x 50 (36 x 48 pixels of drawing, 48 x 30, 48 x 34),
-the chicken at 48 x 48 (46 x 44) and the fox's head, which fills less of its
-picture, at 65 x 65 (45 x 43). Square drawings look larger than flat or narrow
-ones of the same width, so these two are kept a little inside the others' 48
-pixels. The reindeer, Alfred and the golden sheep (below) have the same icons.
+sheep and cow at 50 x 50 (48 x 30 and 48 x 34 pixels of drawing), the chicken
+at 48 x 48 (46 x 44) and the fox's head, which fills less of its picture, at
+65 x 65 (45 x 43). Square drawings look larger than flat or narrow ones of the
+same width, so these two are kept a little inside the others' 48 pixels; the
+narrow deer, at 46 x 46 (33 x 44), is no taller than the chicken. The
+reindeer, Alfred and the golden sheep (below) have the same icons.
 The predators' warning sign is still drawn at 72 (70 x 61), larger. Such an
 icon (`Above(...)` in the script) is placed, without more, with its lowest
 pixel 16 pixels (`GAP`) above an animal's height: the height it stands to in
@@ -532,7 +533,7 @@ puts the mod together again without redoing the icon.
 
 `scripts/animal_mod.py` puts everything above together as one mod for the
 game, `output/animal_mod/[sempire] animal icons`, a folder that goes as it is
-into the game's `mods\local` (250 SLD files, 849 MB):
+into the game's `mods\local` (250 SLD files, 848 MB):
 
 | Files | From |
 |-------|------|
