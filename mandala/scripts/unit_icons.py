@@ -105,19 +105,20 @@ GAP = 16                # pixels between an Above icon and the animal below it
 # An icon: its file, how many pixels wide it is drawn (the height follows;
 # None = as large as it is in the file) and, for Icon, how many pixels above
 # the unit's anchor its top edge is. HANDS to ELEPHANT: sizes and places of the
-# old tool. The others are 256 x 256 pictures drawn at 72 x 72, all at the same
-# scale, so the icons keep the sizes they have against each other - but for the
-# javelina's, drawn at 84 x 84 to match the boar's icon, and the icons of the
+# old tool, but for the boar's, drawn smaller. The others are 256 x 256 pictures
+# drawn at 72 x 72, all at the same scale, so the icons keep the sizes they have
+# against each other - but for the javelina's, drawn at 84 x 84, and the icons of the
 # small hunt, the unlurable hunt, the foxes and the herd, drawn smaller and to
 # look as large as each other: the deer, sheep and cow 48 pixels on their
 # longer side, the square chicken and fox head a little less, 46 x 44 and
 # 45 x 43. (The numbers after the lines are the size of the drawing.)
 HANDS = Icon(ICONS / "folded-hands.256x247_blue.png", width=62, top=182)                # 62 x 60
 SUN = Icon(ICONS / "0001_no_alpha3_cropped_borderize_alpha255.png", width=None, top=250)    # 120 x 120
-BOAR = Icon(ICONS / "5896_floink_contour2_0.png", width=84, top=182)                    # 84 x 84
+# smaller than the old tool's 84: as tall as the elephant's, its drawing from 182 down to 126
+BOAR = Icon(ICONS / "5896_floink_contour2_0.png", width=65, top=186)                    # 61 x 56
 RHINO = Icon(ICONS / "rhinoceros.256x168_contour1.png", width=76, top=182)              # 76 x 50
 ELEPHANT = Icon(ICONS / "elephant.256x178_contour1.png", width=80, top=182)             # 80 x 56
-# level with the rhino's icon, and as wide as the boar's draws (80 x 48 drawn)
+# level with the rhino's icon (80 x 48 drawn: as wide as the boar's was at 84)
 JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=middle(RHINO))
 # all small hunt at the zebra's height; the hunted chickens, hares, peacock and
 # pheasant too, the foxes, and all herdables (the cows and the buffalo with their own icon)

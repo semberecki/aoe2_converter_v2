@@ -328,13 +328,16 @@ the other 164331 hold pixels that are new or changed and were packed anew (pictu
 
 `scripts/unit_icons.py` runs whole groups of the game's SLD files, each with
 its icon. The icons are in `icons/`. The first five groups have the old tool's
-sizes and places:
+sizes and places, but for the boar's icon, drawn smaller (65 x 65, 61 x 56 of
+drawing) and 4 pixels higher, so that its drawing, like the rhino's and the
+elephant's, starts 182 pixels above the anchor and is as tall as the
+elephant's:
 
 | Group (name in the script)            | Animations                    | Icon (`icons/`)                              | Drawn at  | Top edge above the anchor |
 |---------------------------------------|-------------------------------|----------------------------------------------|-----------|-----|
 | monks, priests, priestess, warrior priest (`monks`, `input_data/priests`) | idle, attack, walk, task | `folded-hands.256x247_blue.png`   | 62 x 60   | 182 |
 | the same, carrying a relic (`relics`) | carryidle, carrywalk          | `0001_no_alpha3_cropped_borderize_alpha255.png` | 120 x 120 | 250 |
-| boar (`boar`, `input_data/animals`)   | idle, attack, run, walk       | `5896_floink_contour2_0.png`                 | 84 x 84   | 182 |
+| boar (`boar`, `input_data/animals`)   | idle, attack, run, walk       | `5896_floink_contour2_0.png`                 | 65 x 65 (old tool: 84 x 84) | 186 (old tool: 182) |
 | rhino (`rhino`)                       | idle, attack, run, walk       | `rhinoceros.256x168_contour1.png`            | 76 x 50   | 182 |
 | elephant (`elephant`)                 | idle, attack, run, walk       | `elephant.256x178_contour1.png`              | 80 x 56   | 182 |
 
@@ -343,7 +346,7 @@ The other animals get one icon for each kind:
 | Group (name in the script)            | Animals                       | Icon (`icons/`)            | Where |
 |---------------------------------------|-------------------------------|----------------------------|-------|
 | javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-outline.png`, drawn at 84 x 84 | level with the rhino's icon |
-| tapir, walrus, elk (`tapir-walrus-elk`) | tapir, walrus, elk          | the boar's, 84 x 84        | as above the boar: top edge 182 |
+| tapir, walrus, elk (`tapir-walrus-elk`) | tapir, walrus, elk          | the boar's, 65 x 65        | as above the boar: top edge 186 |
 | small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png`, drawn at 50 x 50 | all at the zebra's height |
 | hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png`, drawn at 48 x 48 | at the zebra's height too |
 | foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png`, drawn at 65 x 65 | at the zebra's height too |
@@ -354,8 +357,8 @@ The other animals get one icon for each kind:
 
 Their icons are 256 x 256 pictures, drawn at 72 x 72, all at the same scale,
 so they keep the sizes they have against each other - but for the javelina's,
-drawn at 84 x 84 to be as wide as the boar's icon it is seen with (80 pixels
-of drawing, 48 high), and the icons of the small hunt, the unlurable hunt, the
+drawn at 84 x 84 to be as wide as the boar's icon was at the old tool's size
+(80 pixels of drawing, 48 high), and the icons of the small hunt, the unlurable hunt, the
 foxes and the herd, drawn smaller and to look as large as each other: the
 deer, sheep and cow at 50 x 50 (36 x 48 pixels of drawing, 48 x 30, 48 x 34),
 the chicken at 48 x 48 (46 x 44) and the fox's head, which fills less of its
@@ -400,8 +403,10 @@ some frames (a bear on 67 of 721); the icon is drawn over it.
 Where the icons come close:
 
 * The elk is taller than the boar, and the boar's icon at the boar's place
-  lies on its antlers in more than half its frames (541 of 961 standing). The
-  tapir and the walrus touch it only rearing up to attack, on a few frames.
+  lies on the tips of its antlers in 176 of its 961 frames standing (idleA),
+  22 of 481 running, 8 of 961 walking, and rearing up to attack in 115 of
+  721 (at the old tool's size it was 541 of the 961 standing). The tapir and
+  the walrus stay clear of it.
 * The herd animals have the zebra's height. The water buffalo, the tallest of
   them, reaches 100 pixels with its horns and stays clear of its (cow) icon;
   the small ones (pig, turkey, sheep, capybara) have their icon well above
@@ -503,7 +508,7 @@ not made: the mod's own files serve for those.
 
 `scripts/animal_mod.py` puts everything above together as one mod for the
 game, `output/animal_mod/[sempire] animal icons`, a folder that goes as it is
-into the game's `mods\local` (250 SLD files, 864 MB):
+into the game's `mods\local` (250 SLD files, 850 MB):
 
 | Files | From |
 |-------|------|
