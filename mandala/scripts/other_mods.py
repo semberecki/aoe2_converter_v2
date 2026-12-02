@@ -15,9 +15,11 @@ r"""Revised versions of three old interface mods (reviewed by other_mods_review.
   identical file for both.
 - Tooltip Background faint, from Tooltip Background Remover (15311): the
   game's own tooltip box (ttlistbox_*_4k.png: black at 217/255 with a gold
-  edge) made see-through at OPACITY/255, instead of the original mod's empty
-  1x1 pictures. The user chose 32 (after trying 128, and 1, which looks just
-  like the original): the box at 27/255, its edge at 32/255.
+  edge at 255) made see-through, the box at BOX_ALPHA and the edge at
+  EDGE_ALPHA, instead of the original mod's empty 1x1 pictures. The user's
+  choice, after trying the whole box at 128/255, then 1 (which looks just
+  like the original), then 32 (box 27, edge 32): the box at 10, the edge
+  kept at 32.
 - [KoBHV] Mouse Cursor Set v2, from the [KoBHV] Mouse Cursor Set (17305): all
   60 files, with two quirks it copied from the game fixed. convert32x32.cur
   gets its hotspot on the arrow tip, 0,0 like convert48x48.cur and every other
@@ -48,11 +50,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from other_mods_review import (CURSOR_SET, CURSORS, GAME, GAP, GRAPHICS, GRASS, LISTBOXES, MODS,  # noqa: E402
                                NINE, NUMBERS, bigger, cursor_cell, digits_mod, font, palette, put,
                                read_cur, to_image)
-from panel_transparency import see_through  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 OUTPUT = Path(__file__).resolve().parents[2] / "output" / "other_mods"
-OPACITY = 32            # out of 255: a faint trace of the tooltip box (the user's choice)
+BOX_ALPHA = 10          # out of 255: the tooltip box's fill (the game: 217) - the user's choice
+EDGE_ALPHA = 32         # out of 255: its gold edge (the game: 255)
 NUMBERS_MOD = "[sempire] Control Group Numbers v2 - from 3526_Improved Control Group Numbers"
 TOOLTIP_MOD = "[sempire] Tooltip Background faint - from 15311_Tooltip Background Remover"
 CURSOR_MOD = "[sempire] [KoBHV] Mouse Cursor Set v2 - from 17305_[KoBHV] Mouse Cursor Set"
@@ -73,7 +75,7 @@ DESCRIPTIONS = {
         "filled, and both files hold the same digits, as in the game. These are the 4K (UHD) digits; with "
         "standard graphics they show twice as big as before. Group 20 still overlaps a little.",
     TOOLTIP_MOD:
-        "Tooltips with only a faint trace of the game's dark box: the box at 27/255 instead of 217/255, "
+        "Tooltips with only a faint trace of the game's dark box: the box at 10/255 instead of 217/255, "
         "its gold edge at 32/255, so the map shows through almost as if there were no box while the "
         "tooltip keeps its outline. Made 2026-12-02 from Tooltip Background Remover (15311, ByTheHoser), "
         "which removed the box completely.",
@@ -232,13 +234,25 @@ def numbers_preview(folder):
     return path
 
 
+def faint(img, fill, box, edge):
+    """The game's alpha mapped: its box's fill alpha -> box, 255 (the edge) -> edge, in between in a line."""
+    rgba = np.array(img.convert("RGBA"))
+    a = rgba[..., 3].astype(float)
+    share = np.clip((a - fill) / (255 - fill), 0, 1)
+    new = np.rint(box + share * (edge - box)).astype(np.uint8)
+    new[a == 0] = 0
+    rgba[..., 3] = new
+    return Image.fromarray(rgba)
+
+
 def tooltip_mod():
     folder = fresh(TOOLTIP_MOD)
     target = folder / LISTBOXES
     target.mkdir(parents=True)
+    fill = int(np.array(Image.open(GAME / LISTBOXES / "ttlistbox_c_4k.png").convert("RGBA"))[..., 3].max())
     for k in NINE:
         name = f"ttlistbox_{k}_4k.png"
-        see_through(Image.open(GAME / LISTBOXES / name), OPACITY).save(target / name)
+        faint(Image.open(GAME / LISTBOXES / name), fill, BOX_ALPHA, EDGE_ALPHA).save(target / name)
     write_info(folder, TOOLTIP_MOD)
     return folder
 
