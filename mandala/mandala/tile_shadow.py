@@ -21,6 +21,11 @@ bottom row 2 pixels wide, the two middle rows 190.
 The shadow is drawn on the ground only: where the data mask says there is
 nothing, and through shadows, where the darker of the two stays. The object
 itself is never drawn over.
+
+Anne HK's small trees lay the two over each other instead (``over=True``):
+each shadow lets the other show through, as two layers of tinted glass, so a
+tree's shadow stays to be seen on its dark tile. Their own shadows are lighter
+than the game's, which :class:`ShadowStrength` does.
 """
 from __future__ import annotations
 
@@ -77,9 +82,12 @@ class TileShadow:
 
     size       tiles along each side
     darkness   how dark the shadow is, 0-255 (255 = black)
+    over       through the object's own shadow: False, the darker of the two;
+               True, the two over each other (darker than either)
     """
     size: float = SIZE
     darkness: int = DARKNESS
+    over: bool = False
 
     def __post_init__(self) -> None:
         if self.size <= 0:
@@ -99,7 +107,31 @@ class TileShadow:
         on_empty_ground = tiles & _is(frame.mask, MASK_EMPTY)
         image[on_empty_ground] = colour
         mask[on_empty_ground] = MASK_SHADOW
-        # through a shadow: where the object's own shadow is the darker one, it stays
         in_shadow = tiles & _is(frame.mask, MASK_SHADOW)
-        image[in_shadow] = np.minimum(image[in_shadow], colour)
+        if self.over:
+            # light let through by both: (255 - darkness) / 255 of each
+            through = image[in_shadow].astype(np.int32) * (255 - self.darkness)
+            image[in_shadow] = ((through + 127) // 255).astype(np.uint8)
+            image[in_shadow, 1] = 0
+        else:
+            # where the object's own shadow is the darker one, it stays
+            image[in_shadow] = np.minimum(image[in_shadow], colour)
         return frame.drawn(image, mask)
+
+
+@dataclass(frozen=True)
+class ShadowStrength:
+    """Frame operation: the frame's own shadow ``factor`` times as dark (0.5: half)."""
+    factor: float
+
+    def __post_init__(self) -> None:
+        if not self.factor >= 0:
+            raise ValueError(f"a shadow cannot be made {self.factor} times as dark")
+
+    def __call__(self, frame: Frame) -> Frame:
+        in_shadow = _is(frame.mask, MASK_SHADOW)
+        darkness = 255 - frame.image[in_shadow][:, 0].astype(np.float64)
+        level = 255 - np.clip(np.rint(darkness * self.factor), 0, 255)
+        image = frame.image.copy()
+        image[in_shadow] = np.stack([level, np.zeros_like(level), level], axis=1).astype(np.uint8)
+        return frame.drawn(image, frame.mask)

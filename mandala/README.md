@@ -1085,6 +1085,52 @@ the ring (4 px) up to 9% of them (box turtles; whale 2%, most under 1%) are
 more than 40 off: the SLD packs a block of 4 x 4 pixels in at most four
 colours, and a block shared by ring and fish is packed anew.
 
+## Small trees on a dark tile (Anne HK's Selected Small Trees)
+
+Anne HK's "Selected Small Trees with Grid Shadow" (subscribed mod 22781, SMX of
+2026-09) shows every tree small on a darkened tile. Matching her frames
+against every frame of every game tree, shrunk to her tree's size, shows how
+she made them: each is one of the game's frames shrunk around its anchor - to
+0.42 (the oaks), 0.40, 0.50, 0.37 (rainforest) or 0.75 (bamboo, reeds) - with
+its own shadow at about a third of its darkness, laid over the tile diamond
+(darkness 26 mostly; 18-20 under bamboo and reeds, 33-38 under the snowy
+trees, the mangrove and the felled trees), the two shadows letting each other
+show through. Many kinds take another kind's trees: the bushes, green oak,
+the green Asian maple and most scenario trees are oaks, the autumn Asian
+maple is the autumn oak, cypress (x2) and Italian pine are olives, jungle and
+wax palm are palms, the snowy autumn oak is the snowy pine. Her x1 files do
+not always follow the x2 ones (her x1 cypress is a cypress). Her felled
+generic and lush bamboo trees, three felled bamboo, three dead trees and
+three reeds are retouched past a plain shrink and are taken as she drew
+them; her stumps are empty frames. Two of her files are called
+`n_tree_scenario_d_x2 .smx` and `..._j_x2 .smx`, with a space, so the game
+never loaded them; here they have their right names.
+
+New operations for it: `TileShadow(..., over=True)` lays the tile's shadow
+over the object's own (each lets the other through, instead of the darker
+one staying), `ShadowStrength(factor)` makes a frame's shadow lighter or
+darker, `Moved(right, down)` draws a frame elsewhere around its anchor, and
+`EachFrame(operations)` gives every frame operations of its own.
+
+```powershell
+.venv\Scripts\python.exe scripts\small_trees.py collect
+.venv\Scripts\python.exe scripts\small_trees.py
+```
+
+`collect` copies the game's trees and her files into `input_data/small_trees`.
+A run (46 s on super) finds the sources per size (`recipe.json`; an x1 frame
+that matches nothing takes its x2 frame's source), lines the chosen game
+frames up block for block (`picked/`), shrinks, shades, places and lays every
+frame on its tile, and writes `output/small_trees/<tree>.sld`, the mod folder
+`mod/[sempire] sld 22781_Anne_HK - Selected Small Trees with Grid Shadow` (102
+SLD files, and her 8 empty stump SMX files as they are: the converter writes
+an empty frame with an empty picture layer, the game's own empty frames have
+none, and that has not been tried in the game), `check.txt` and
+`compare_<n>.png` (hers | the new | the game's own tree). Against hers, what a
+tree draws overlaps by a median of 0.82-0.97 at x2 for most kinds (thin dead
+trees, reeds and bamboo 0.6-0.8, her palette and her resampling against the
+new one), the shadows on the ground by a median of 0-7 of 255.
+
 ## Particle mods
 
 Not sprites: a particle (the relic's glow, the smoke behind a shot, the flash

@@ -17,11 +17,13 @@ a chicken) easier to see.
 The result has to be packed anew when it is written to an SLD: none of the
 frame's blocks are the same as before. Buildings (frames with a damage mask)
 are not scaled.
+
+:class:`Moved` draws a frame elsewhere around its anchor, as it is.
 """
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 from PIL import Image
@@ -104,3 +106,14 @@ class Scale:
         mask[new_player] = MASK_PLAYER
         mask[new_shadow] = MASK_SHADOW
         return Frame(image, mask, (new_x, new_y))
+
+
+@dataclass(frozen=True)
+class Moved:
+    """Frame operation: the frame drawn ``right`` and ``down`` pixels further from its
+    anchor (negative: left, up). Only the anchor moves; the picture stays as it is."""
+    right: int = 0
+    down: int = 0
+
+    def __call__(self, frame: Frame) -> Frame:
+        return replace(frame, anchor=(frame.anchor[0] - self.right, frame.anchor[1] - self.down))

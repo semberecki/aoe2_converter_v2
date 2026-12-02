@@ -24,6 +24,7 @@ SLD without loss: whatever the operations did not change comes back exactly.
 An operation takes a frame and returns the new frame. One that does something
 else to every frame (:class:`mandala.label.Labels`) says so with an attribute
 ``numbered = True`` and is then also given the frame's number, from 0.
+:class:`EachFrame` gives every frame operations of its own.
 
 The frames of an animation are shared out between several processes, one for
 every core of the computer (up to 32) unless ``workers`` says otherwise (see
@@ -43,6 +44,29 @@ from .slx import PathLike
 
 Operation = Callable[[Frame], Frame]
 Log = Callable[[str], None]
+
+
+def _apply(operation: Operation, frame: Frame, index: int) -> Frame:
+    if getattr(operation, "numbered", False):
+        return operation(frame, index)     # it does something else to every frame
+    return operation(frame)
+
+
+@dataclass(frozen=True)
+class EachFrame:
+    """Frame operation: frame N goes through the operations ``operations[N]``, in
+    order (none: it stays as it is). For frames that each need something of their
+    own - another scale, another place."""
+    operations: Tuple[Tuple[Operation, ...], ...]
+    numbered = True
+
+    def __call__(self, frame: Frame, index: int) -> Frame:
+        if index >= len(self.operations):
+            raise ValueError(f"there are no operations for frame {index + 1}: only for "
+                             f"{len(self.operations)}")
+        for operation in self.operations[index]:
+            frame = _apply(operation, frame, index)
+        return frame
 
 
 @dataclass(frozen=True)
@@ -73,10 +97,7 @@ class _Job:
         entry = self.project.entries[index]
         frame = self.project.load(entry)
         for operation in self.operations:
-            if getattr(operation, "numbered", False):
-                frame = operation(frame, index)     # it does something else to every frame
-            else:
-                frame = operation(frame)
+            frame = _apply(operation, frame, index)
         return slx.write_frame(self.folder, frame, self.named(entry.image_name),
                                self.named(entry.mask_name), self.overwrite)
 

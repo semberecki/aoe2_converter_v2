@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 
 from helpers import is_colour
-from mandala import TileShadow
+from mandala import EachFrame, Moved, ShadowStrength, TileShadow
 from mandala.frame import MAGENTA, MASK_EMPTY, MASK_NORMAL, MASK_PLAYER, MASK_SHADOW, Frame
 from mandala.tile_shadow import tile_pixels, tile_reach
 
@@ -85,6 +85,47 @@ class TileShadowTests(unittest.TestCase):
         for size, darkness in ((0, 45), (-1, 45), (1, 256), (1, -1), (0.1, 45)):
             with self.assertRaises(ValueError):
                 TileShadow(size, darkness)
+
+    def test_over_the_objects_own_shadow(self):
+        before = bush()
+        after = TileShadow(darkness=60, over=True)(before)
+        dx, dy = after.anchor[0] - 20, after.anchor[1] - 20
+        # the dark shadow: 155 and 60 over each other, 255 - 100 * 195 / 255 = 179
+        self.assertTrue(is_colour(after.image[dy + 16:dy + 26, dx + 4:dx + 12], (76, 0, 76)).all())
+        # the light one: 15 and 60, darker than either
+        self.assertTrue(is_colour(after.image[dy + 20:dy + 26, dx + 28:dx + 34], (184, 0, 184)).all())
+        # the ground: as without
+        self.assertTrue(is_colour(after.image[dy + 20:dy + 21, dx - 10:dx], (195, 0, 195)).all())
+
+
+class ShadowStrengthTests(unittest.TestCase):
+    def test_lighter_and_darker(self):
+        before = bush()
+        third = ShadowStrength(1 / 3)(before)
+        self.assertTrue(is_colour(third.image[16:26, 0:12], (203, 0, 203)).all())     # 155 / 3
+        self.assertTrue(is_colour(third.image[16:26, 28:40], (250, 0, 250)).all())    # 15 / 3
+        np.testing.assert_array_equal(third.mask, before.mask)
+        np.testing.assert_array_equal(third.image[4:20, 12:28], before.image[4:20, 12:28])
+        twice = ShadowStrength(2)(before)
+        self.assertTrue(is_colour(twice.image[16:26, 0:12], (0, 0, 0)).all())         # at most black
+        with self.assertRaises(ValueError):
+            ShadowStrength(-1)
+
+
+class MovedAndEachFrameTests(unittest.TestCase):
+    def test_moved_around_the_anchor(self):
+        before = bush()
+        after = Moved(right=5, down=-3)(before)
+        self.assertEqual(after.anchor, (15, 23))
+        np.testing.assert_array_equal(after.image, before.image)
+
+    def test_every_frame_its_own(self):
+        each = EachFrame(((Moved(1, 0),), (), (Moved(0, 2), ShadowStrength(0))))
+        frames = [each(bush(), index) for index in range(3)]
+        self.assertEqual([f.anchor for f in frames], [(19, 20), (20, 20), (20, 18)])
+        self.assertTrue(is_colour(frames[2].image[16:26, 0:12], (255, 0, 255)).all())
+        with self.assertRaises(ValueError):
+            each(bush(), 3)
 
 
 if __name__ == "__main__":
