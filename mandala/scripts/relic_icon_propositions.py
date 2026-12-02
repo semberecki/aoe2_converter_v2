@@ -263,12 +263,14 @@ class Picture:
 
 
 def picture(rgb, opacity, around=None, around_colour=None, rim=0, tall=1.0, rays=None,
-            solid=HALF_SOLID / 255):
+            solid=HALF_SOLID / 255, round_rim=0):
     """An icon picture: the sun of a placed mod frame, and a glow ``around`` it (0-1) behind,
     in the mod's own colours or in ``around_colour``. With ``rays``, beyond the sun's round
     middle (CORE) only what is this bright belongs to the sun: its rays, not the gaps. Only
     what is at least ``solid`` opaque belongs to the sun; with 0.9 the top of the beam of light,
-    less opaque, no longer does (it bulges out under the sun otherwise)."""
+    less opaque, no longer does (it bulges out under the sun otherwise). The player's colour:
+    ``rim`` pixels around the sun's outline, or with ``round_rim`` all of a circle of that many
+    pixels about the sun's middle that the sun leaves, its gaps between the rays too."""
     brightness = rgb @ np.array([0.3, 0.59, 0.11], np.float32)
     sun = (opacity >= solid) & (brightness >= BRIGHT) & (distance(tall) <= SUN_RADIUS)
     if rays is not None:
@@ -282,6 +284,12 @@ def picture(rgb, opacity, around=None, around_colour=None, rim=0, tall=1.0, rays
         colour[ring] = (0, 0, 255)
         player |= ring
         front = sun | ring
+    if round_rim:
+        rows, columns = np.mgrid[:CANVAS[1], :CANVAS[0]]
+        ring = (np.hypot(columns + 0.5 - CANVAS[0] / 2, rows + 0.5 - 200) <= round_rim) & ~sun
+        colour[ring] = (0, 0, 255)
+        player |= ring
+        front = front | ring
     back = np.zeros_like(sun)
     if around is not None:
         back = dithered(around) & ~front

@@ -76,7 +76,8 @@ PROJECT = Path(__file__).resolve().parents[1]
 # ---------------------------------------------------------------- settings
 PRIESTS = PROJECT.parent / "output" / "priests"         # what unit_icons.py wrote
 OUTPUT = PROJECT.parent / "output" / "priest_sunbeam_mod"
-MOD_NAME = "[sempire] priests with relic sunbeam v2"     # v2: the sun less wobbly (SMOOTH)
+MOD_NAME = "[sempire] priests with relic sunbeam v3"     # v2: the sun less wobbly (SMOOTH);
+                                                        # v3: a round border (RIM, ROUND)
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 CARRIERS = ("relics", "priests-carry")  # unit_icons.py's groups; a later one's file in place of
                                         # an earlier one's of the same name
@@ -85,6 +86,12 @@ SOURCE = "official"     # the sun's frames: "official" - the official "[SunFesti
                         # with the beam of light the user laid over it (5's frames)
 SMOOTH = 8              # each picture the animation averaged over this many of its frames each way:
                         # the rays shimmer less ("less wobbly"); 0 = its nearest frame, as 5
+RIM = 8                 # pixels of the player's colour beyond the sun (v3, "go with 8"; v1, v2: 3,
+                        # along its outline)
+ROUND = True            # the rim a circle about the sun's middle, RIM px beyond the farthest the sun
+                        # reaches, filling the gaps between its rays ("make it circular the
+                        # border"); False: RIM px along the sun's outline
+REACH = 41              # pixels from its middle the smoothed sun reaches at most (40.4-40.9)
 BEAM = False            # with the glow mod's frames: keep their beam of light, behind the monk
 SOLID = 0.9             # with them, without the beam: only what is this opaque is sun, not the beam's top
 DATE = "2026-12-02"
@@ -101,12 +108,13 @@ DESCRIPTION = (
     + ": its wavy rays shimmering and turning as there, in its golden glow"
     + (", with its beam of light falling behind the monk" if BEAM and SOURCE != "official" else "")
     + ", and a rim in the owner's colour\n\n"
-    + ("v2: the sun's shimmer smoothed, so that it turns calmly, standing and walking.\n\n"
+    + ("v2: the sun's shimmer smoothed, so that it turns calmly, standing and walking.\n"
        if SMOOTH else "")
-    + "The western monk carries his relic on a cart (the 2022 animations). The icons are drawn into "
-    "the units' own graphics, high-resolution graphics (x2) only. Turn off \"[sempire] priests with "
-    "relic sunbeam\" (v1), \"[sempire] new priest_mod\" and other mods that change the same monks "
-    "when using this one: they replace the same files.")
+    + (f"v3: a round border in the owner's colour, {RIM} px beyond the sun's rays.\n" if ROUND else "")
+    + "\nThe western monk carries his relic on a cart (the 2022 animations). The icons are drawn into "
+    "the units' own graphics, high-resolution graphics (x2) only. Turn off the earlier versions of "
+    "\"[sempire] priests with relic sunbeam\", \"[sempire] new priest_mod\" and other mods that "
+    "change the same monks when using this one: they replace the same files.")
 THUMBNAIL_UNITS = [
     ("western monk", "u_monk_west_carryidleA_x2"), ("monk", "u_monk_medi_carryidleA_x2"),
     ("African monk", "u_monk_afri_carryidleA_x2"), ("Asian monk", "u_monk_asia_carryidleA_x2"),
@@ -147,6 +155,7 @@ def sunbeam(per_direction):
     middle in them."""
     official = SOURCE == "official"
     frames = propositions.official_frames() if official else propositions.mod_frames()
+    rim = dict(round_rim=REACH + RIM) if ROUND else dict(rim=RIM)
     pictures = []
     for step in range(per_direction):
         if SMOOTH:
@@ -156,13 +165,12 @@ def sunbeam(per_direction):
         rgb, opacity = propositions.placed(frame)
         if official:            # no beam to take out: the official mod's glow and colours, as 5's
             one = propositions.picture(rgb, opacity, propositions.glow_and_beam(opacity, beam=False),
-                                       rim=propositions.RIM)
+                                       **rim)
         elif BEAM:
-            one = propositions.picture(rgb, opacity, propositions.glow_and_beam(opacity),
-                                       rim=propositions.RIM)
+            one = propositions.picture(rgb, opacity, propositions.glow_and_beam(opacity), **rim)
         else:
             one = propositions.picture(rgb, opacity, propositions.glow(opacity), propositions.GLOW_GOLD,
-                                       rim=propositions.RIM, solid=SOLID)
+                                       solid=SOLID, **rim)
         pictures.append(one)
     return propositions.cut(pictures)
 
