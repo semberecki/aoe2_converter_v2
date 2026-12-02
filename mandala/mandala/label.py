@@ -40,6 +40,12 @@ shadow here and there, which are not taken.
 A Label draws over whatever is there, including the shadow, and nothing of
 the game's frame outside it changes. On a building it also brings along its
 own damage mask, in both forms the SLX project keeps (see :class:`Frame`).
+
+An animation that got the same addition in every frame - Anne's ring around
+the fish, over which the fish swim - is read with :func:`find_overlay`: a
+pixel belongs to the addition when it stands out in most of the frames, which
+leaves out the fish wherever they swim. The :class:`Overlay` it gives lies
+under the game's own picture, as in her frames.
 """
 from __future__ import annotations
 
@@ -50,12 +56,13 @@ from typing import Optional, Sequence, Tuple
 import numpy as np
 from PIL import Image, ImageDraw
 
-from .frame import (DAMAGE_EMPTY, MASK_NORMAL, MASK_PLAYER, MASK_SHADOW, SLD_DAMAGE_EMPTY,
-                    Frame)
+from .frame import (DAMAGE_EMPTY, MAGENTA, MASK_EMPTY, MASK_NORMAL, MASK_PLAYER, MASK_SHADOW,
+                    SLD_DAMAGE_EMPTY, Frame)
 
 THRESHOLD = 60          # a channel this much off the game's colour: the pixel was drawn anew
 REACH = 2               # pixels standing out this close to each other belong together
 GROUP = 50              # groups of fewer pixels are the palette's noise (new shadow; hull=False)
+SHARE = 0.5             # find_overlay: standing out in at least this share of the frames
 
 NO_DAMAGE = (255, 255, 255)     # in SLX Studio's damage picture, on a solid pixel
 
@@ -272,6 +279,102 @@ def find_label(game: Frame, old: Frame, threshold: int = THRESHOLD, reach: int =
 
     return Label((int(left - game.anchor[0]), int(top - game.anchor[1])), cut(old.image),
                  cut(old.mask), take[box].copy(), cut(old.damage), cut(old.sld_damage))
+
+
+def _window(frame: Frame, left: int, top: int, width: int, height: int):
+    """(picture as int16, kinds) of the part of ``frame`` that lies ``left`` columns
+    left of its anchor and ``top`` rows above it, ``width`` x ``height`` pixels."""
+    image = np.zeros((height, width, 3), np.int16)
+    kinds = np.full((height, width), _NOTHING, np.uint8)
+    x0, y0 = left - frame.anchor[0], top - frame.anchor[1]      # the frame's corner, in the window
+    rows = slice(max(0, y0), min(height, y0 + frame.height))
+    columns = slice(max(0, x0), min(width, x0 + frame.width))
+    if rows.start < rows.stop and columns.start < columns.stop:
+        inside = (slice(rows.start - y0, rows.stop - y0), slice(columns.start - x0, columns.stop - x0))
+        image[rows, columns] = frame.image[inside]
+        kinds[rows, columns] = _kinds(frame.mask[inside])
+    return image, kinds
+
+
+@dataclass(frozen=True)
+class Overlay:
+    """Frame operation: a label laid under the frame's own picture.
+
+    The label's pixels go only where the frame has no picture (they cover its
+    shadow), so what moves across the label - fish across a ring - stays in
+    front of it.
+    """
+    label: Label
+
+    def __call__(self, frame: Frame) -> Frame:
+        label = self.label
+        height, width = label.take.shape
+        left, top = -label.offset[0], -label.offset[1]
+        frame = frame.with_room(left=left, top=top, right=width - left, bottom=height - top)
+        x, y = frame.anchor[0] + label.offset[0], frame.anchor[1] + label.offset[1]
+        take = label.take & ~_solid(_kinds(frame.mask[y:y + height, x:x + width]))
+        return replace(label, take=take)(frame)
+
+
+def find_overlay(games: Sequence[Frame], olds: Sequence[Frame], threshold: int = THRESHOLD,
+                 share: float = SHARE) -> Overlay:
+    """What an old mod drew onto every frame of an animation, as an :class:`Overlay`.
+
+    ``games`` and ``olds`` are the frames of the same sprite, frame N with
+    frame N, matched at their anchors. A pixel belongs to the addition when
+    it stands out (as in :func:`find_label`) in at least ``share`` of the
+    frames; its colour and kind are the old frames' (the median, over the
+    frames in which the game's has no picture there). Shadow the old frames
+    add where the game's have nothing, in as many frames, goes along. Raises
+    ValueError if nothing stands out that often.
+    """
+    if len(games) != len(olds) or not games:
+        raise ValueError(f"{len(games)} frames of the game's against {len(olds)} of the old mod's")
+    left = max(f.anchor[0] for f in olds)
+    top = max(f.anchor[1] for f in olds)
+    width = left + max(f.width - f.anchor[0] for f in olds)
+    height = top + max(f.height - f.anchor[1] for f in olds)
+    pairs = [(_window(g, left, top, width, height), _window(o, left, top, width, height))
+             for g, o in zip(games, olds)]
+    standing = np.zeros((height, width), np.int32)
+    shadowed = np.zeros((height, width), np.int32)
+    for (game_image, game_kinds), (old_image, old_kinds) in pairs:
+        off = np.abs(game_image - old_image).max(axis=2)
+        standing += _solid(old_kinds) & (~_solid(game_kinds) | (game_kinds != old_kinds)
+                                         | (off > threshold))
+        shadowed += (old_kinds == _SHADOW) & (game_kinds == _NOTHING)
+    enough = share * len(pairs)
+    solid_take = standing >= enough
+    shadow_take = (shadowed >= enough) & ~solid_take
+    if not (solid_take.any() or shadow_take.any()):
+        raise ValueError(f"nothing stands out in {share:.0%} of the frames")
+    take = solid_take | shadow_take
+    ys, xs = np.nonzero(take)
+    old_colours = np.stack([old[0][ys, xs] for _game, old in pairs]).astype(np.float32)
+    old_kinds = np.stack([old[1][ys, xs] for _game, old in pairs])
+    game_solid = np.stack([_solid(game[1][ys, xs]) for game, _old in pairs])
+    is_solid = solid_take[ys, xs]
+    # the frames that show the addition's own colour at a pixel: where the game has no picture
+    showing = np.where(is_solid, _solid(old_kinds) & ~game_solid, old_kinds == _SHADOW)
+    always_under = is_solid & ~showing.any(axis=0)
+    showing[:, always_under] = _solid(old_kinds[:, always_under])
+    colours = np.nanmedian(np.where(showing[..., np.newaxis], old_colours, np.nan), axis=0)
+    players = ((old_kinds == _PLAYER) & showing).sum(axis=0)
+    image = np.zeros((height, width, 3), np.int16)
+    kinds = np.full((height, width), _NOTHING, np.uint8)
+    image[ys, xs] = np.rint(colours).astype(np.int16)
+    kinds[ys, xs] = np.where(is_solid, np.where(players * 2 > showing.sum(axis=0), _PLAYER, _NORMAL),
+                             _SHADOW)
+    rows, columns = np.nonzero(take)
+    box = (slice(rows.min(), rows.max() + 1), slice(columns.min(), columns.max() + 1))
+    picture = np.full((height, width, 3), MAGENTA, np.uint8)
+    mask = np.full((height, width, 3), MASK_EMPTY, np.uint8)
+    picture[take] = image[take].clip(0, 255).astype(np.uint8)
+    for kind, colour in ((_NORMAL, MASK_NORMAL), (_PLAYER, MASK_PLAYER), (_SHADOW, MASK_SHADOW)):
+        mask[take & (kinds == kind)] = colour
+    label = Label((int(columns.min() - left), int(rows.min() - top)), picture[box].copy(),
+                  mask[box].copy(), take[box].copy())
+    return Overlay(label)
 
 
 @dataclass(frozen=True)

@@ -1040,6 +1040,51 @@ the panel none (Anne's x2 SMX has none to take; her x1 panel's goes along).
 The files are larger than the old mod's (x2: 101 KB against 19 KB, the game's
 palisade 126 KB): the old ones store frames 2 to 5 as repeats of the first.
 
+### The fish border (an addition in every frame of an animation)
+
+Anne HK's "Bold Fish Border" (subscribed mod 72359, SMX of 2026-03, copied into
+`input_data/mods_for_inverstigation3_anne_visual`) draws a thick ring around
+every fish's tiles - light blue, gold around the whale, which also gets a heap
+of treasure - into the fish's surface file (`a_fish_<fish>_x1/x2`), the layer
+the game draws over the fish under water (`..._underwater_...`). Her
+under-water files are the game's pixels in palette colours (a mean of 9 to 30
+off; her blue marlin is grey), her whale's under-water file the game's own.
+
+The fish swim through the ring, so it is not one patch in one frame:
+`find_overlay(game_frames, old_frames)` takes a pixel for the addition when it
+stands out (as for `find_label`) in at least half of the frames, which leaves
+out the fish wherever they swim, with the old frames' colour (the median over
+the frames in which the game's has nothing there). The `Overlay` it gives lies
+under the frame's own picture: its pixels go only where the frame has none.
+
+Two of her surface files lie elsewhere than the game's. Her perch is 55
+pixels lower (x2; 30 at x1): the game's perch shoal swims about 57 pixels
+below the anchor while its jumps come up at the anchor, and she moved jumps
+and ring down onto the shoal. Her whale is 2 pixels higher (1 at x1). The
+script finds that by matching her frames, without the ring, against the
+game's (cross-correlation, the shift most frames agree on) and moves the
+game's file there first: `sld.move(source, target, right, down)` changes only
+the anchors and takes every block over byte for byte, by any number of
+pixels (the pipeline packs a frame anew when it moves by other than a
+multiple of 4).
+
+```powershell
+.venv\Scripts\python.exe scripts\fish_border.py collect
+.venv\Scripts\python.exe scripts\fish_border.py
+```
+
+`collect` copies the game's fish and her files into `input_data/fish_border`
+(`org`, `old`, `old/mod`). A run (48 s on super, both sizes) writes
+`output/fish_border/<fish>.sld`, `moved/` (perch and whale, moved), the mod
+folder `mod/[sempire] sld 72359_Anne_HK - Bold Fish Border` (the 20 surface
+files: the game's under-water files are used as they are), `check.txt` and
+`compare_1/2.png` (her fish | the new | the game's, five frames each). The
+check: her frames now lie where the new ones do; at most 17 pixels of a frame
+are hers only, the game's pixels away from the ring are unchanged, and next to
+the ring (4 px) up to 9% of them (box turtles; whale 2%, most under 1%) are
+more than 40 off: the SLD packs a block of 4 x 4 pixels in at most four
+colours, and a block shared by ring and fish is packed anew.
+
 ## Particle mods
 
 Not sprites: a particle (the relic's glow, the smoke behind a shot, the flash

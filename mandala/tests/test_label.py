@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from helpers import is_colour
-from mandala import Label, Labels, find_label, process_slx, slx
+from mandala import Label, Labels, find_label, find_overlay, process_slx, slx
 from mandala.frame import (MAGENTA, MASK_EMPTY, MASK_NORMAL, MASK_PLAYER, MASK_SHADOW,
                            SLD_DAMAGE_EMPTY, Frame)
 from mandala.label import NO_DAMAGE
@@ -213,6 +213,88 @@ class LabelsInThePipelineTest(unittest.TestCase):
         labels = Labels((find_label(game, with_sign(game)[0]),))
         with self.assertRaises(ValueError):
             labels(game, 1)
+
+
+RING_BLUE = (160, 220, 250)
+FISH = (200, 120, 40)
+
+
+def pond(frames=6, anchor=(30, 20)):
+    """A fish animation: in frame N a 6 x 4 fish swims N * 8 pixels further right,
+    over a strip of shadow; the canvases differ in size from frame to frame."""
+    out = []
+    for index in range(frames):
+        width, height = 60 + index * 4, 40
+        image = np.full((height, width, 3), MAGENTA, np.uint8)
+        mask = np.full((height, width, 3), MASK_EMPTY, np.uint8)
+        image[30:32, :] = (90, 0, 90)
+        mask[30:32, :] = MASK_SHADOW
+        fish = (slice(18, 22), slice(4 + index * 8, 10 + index * 8))
+        image[fish] = FISH
+        mask[fish] = MASK_NORMAL
+        out.append(Frame(image, mask, anchor))
+    return out
+
+
+def ringed(frame):
+    """The frame as the old mod has it: a ring (rows 16 to 23, columns 20 to 40, hollow)
+    under the fish, palette noise on the fish."""
+    image, mask = frame.image.copy(), frame.mask.copy()
+    fish = is_colour(mask, MASK_NORMAL)
+    image[fish] = np.clip(image[fish].astype(int) + 9, 0, 255).astype(np.uint8)
+    ring = np.zeros(mask.shape[:2], bool)
+    ring[16:24, 20:40] = True
+    ring[18:22, 22:38] = False
+    ring &= ~fish
+    image[ring] = RING_BLUE
+    mask[ring] = MASK_NORMAL
+    return Frame(image, mask, frame.anchor), ring
+
+
+class OverlayTest(unittest.TestCase):
+    def test_finds_the_ring_not_the_fish(self):
+        games = pond()
+        olds = [ringed(frame)[0] for frame in games]
+        overlay = find_overlay(games, olds)
+        self.assertEqual(overlay.label.pixels, 20 * 8 - 16 * 4)
+        self.assertEqual(overlay.label.offset, (20 - 30, 16 - 20))
+        self.assertTrue((overlay.label.image[overlay.label.take] == RING_BLUE).all())
+
+    def test_laid_under_the_fish_and_over_the_shadow(self):
+        games = pond()
+        olds = [ringed(frame) for frame in games]
+        overlay = find_overlay(games, [old for old, _ring in olds])
+        for game, (_old, ring) in zip(games, olds):
+            new = overlay(game)
+            dx, dy = new.anchor[0] - game.anchor[0], new.anchor[1] - game.anchor[1]
+            here = new.image[dy:dy + game.height, dx:dx + game.width]
+            # the ring where the old frame has it, the game's own fish (not the noisy one) elsewhere
+            self.assertTrue((here[ring] == RING_BLUE).all())
+            fish = is_colour(game.mask, MASK_NORMAL)
+            np.testing.assert_array_equal(here[fish], game.image[fish])
+
+    def test_nothing_that_often(self):
+        games = pond()
+        olds = [ringed(frame)[0] if index == 0 else frame for index, frame in enumerate(games)]
+        with self.assertRaises(ValueError):
+            find_overlay(games, olds)
+
+    def test_in_the_pipeline(self):
+        games = pond(frames=3, anchor=(30, 20))
+        same = [Frame(games[0].image, games[0].mask, games[0].anchor)] * 3
+        overlay = find_overlay(same, [ringed(frame)[0] for frame in same])
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            with slx.SlxWriter(temp / "src", "src") as writer:
+                for index, frame in enumerate(same):
+                    writer.add(frame, f"src_{index + 1}.png", f"src_{index + 1}d.png")
+            result = process_slx(temp / "src", temp / "out", [overlay], workers=1)
+            frames = [frame for _entry, frame in slx.read_project(result).frames()]
+        ring = ringed(same[0])[1]
+        for frame in frames:
+            dx, dy = frame.anchor[0] - 30, frame.anchor[1] - 20
+            here = frame.image[dy:dy + 40, dx:dx + 60]
+            self.assertTrue((here[ring] == RING_BLUE).all())
 
 
 if __name__ == "__main__":

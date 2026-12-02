@@ -169,6 +169,19 @@ class PickFramesTests(unittest.TestCase):
         self.assertFalse(np.array_equal(self.was[0].alpha, self.was[1].alpha))
         np.testing.assert_array_equal(now[0].rgb, now[1].rgb)
 
+    def test_moved_by_any_number_of_pixels_block_for_block(self):
+        moved = sld.move(self.source, self.temp / "out" / "moved.sld", right=-3, down=55)
+        self.assertEqual(moved.frames, 7)
+        self.assertEqual(moved.packed_anew, 0)              # byte for byte the source's blocks
+        now = smxconv.read_sprite(moved.path).frames
+        for new, old in zip(now, self.was):
+            old = old.cropped(align=4).padded(4)
+            self.assertEqual((new.anchor_x, new.anchor_y), (old.anchor_x + 3, old.anchor_y - 55))
+            np.testing.assert_array_equal(new.rgb, old.rgb)
+            np.testing.assert_array_equal(new.alpha, old.alpha)
+        with self.assertRaises(FileExistsError):
+            sld.move(self.source, moved.path, down=1)
+
     def test_nothing_existing_is_replaced_unasked(self):
         target = self.temp / "unit.sld"
         sld.pick_frames(self.source, target, [0])

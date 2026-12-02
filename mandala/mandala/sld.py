@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 import struct
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Callable, Optional, Sequence
 
@@ -236,6 +236,24 @@ def write_frames(target: PathLike, frames: Sequence, overwrite: bool = False,
     blocks = sum(total for _kept, total in tally.values())
     kept = sum(kept for kept, _total in tally.values())
     return Picked(target, len(frames), blocks, blocks - kept)
+
+
+def move(source: PathLike, target: PathLike, right: int = 0, down: int = 0,
+         overwrite: bool = False) -> Picked:
+    """Write the SLD ``target`` as ``source``, every frame drawn ``right`` and ``down``
+    pixels further from its anchor (negative: left, up).
+
+    Only the anchors change: every block of 4 x 4 pixels is taken over byte for
+    byte, by any number of pixels (the pipeline would pack a frame anew when
+    it moves by other than a multiple of 4).
+    """
+    source, target = Path(source), Path(target)
+    if target.suffix.lower() != ".sld":
+        raise ValueError(f"{target}: the file to write must end in .sld")
+    stored = _read_stored(source)
+    frames = [replace(frame, anchor_x=frame.anchor_x - right,
+                                  anchor_y=frame.anchor_y - down) for frame in stored.frames]
+    return write_frames(target, frames, overwrite, stored.opacity)
 
 
 def pick_frames(source: PathLike, target: PathLike, frames: Sequence[int],
