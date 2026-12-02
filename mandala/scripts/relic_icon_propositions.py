@@ -404,13 +404,42 @@ def relic_player_sunbeam():
     return relic_light(player_streams=True)
 
 
+def wide_player_sunbeam():
+    """Two tapered shafts flank the priest, leaving the original gold sun and core visible."""
+    dx, dy = offsets()
+    fall = np.clip((dy - 18) / 88, 0, 1)
+    centre = 16 + 17 * fall
+    width = 8 + 4 * fall
+    # One long ray and one shorter reflection, like the two unequal streaks of the relic.
+    emerge = np.clip((dy - 18) / 19, 0, 1)
+    right = (np.exp(-((dx - centre) / width)**2)
+             * np.clip((150 - dy) / 43, 0, 1))
+    left = (0.86 * np.exp(-((dx + centre) / (width * 0.88))**2)
+            * np.clip((119 - dy) / 45, 0, 1))
+    intensity = emerge * (left + right)
+    rays = dithered(intensity)
+    # Player pixels encode their shade as lightness. Give each shaft a light core.
+    light = np.rint(16 + 124 * intensity**2).astype(np.uint8)
+    made = relic_sunbeam()
+    pictures = []
+    for base in made["idle"]:
+        visible = rays & ~base.front
+        colour = base.colour.copy()
+        colour[visible, 0] = light[visible]
+        colour[visible, 1] = light[visible]
+        colour[visible, 2] = 255
+        pictures.append(Picture(colour, base.front, base.back | visible, base.player | visible))
+    return {"idle": pictures, "walk": pictures[:1]}
+
+
 # a proposition makes the pictures of its icon - or {kind of FRAME_TIME: pictures} when the
 # standing and the walking files get different ones
 PROPOSITIONS = [(1, "gold", gold), (2, "gold-glow", gold_glow), (3, "player-glow", player_glow),
                 (4, "shining", shining), (5, "sunbeam", sunbeam), (6, "sunbeam-slow", sunbeam_slow),
                 (7, "sunbeam-slow-walking-still", sunbeam_slow_walking_still),
                 (8, "pilgrim-shrine", pilgrim_shrine), (9, "garnet-sun", garnet_sun),
-                (10, "relic-sunbeam", relic_sunbeam), (11, "relic-player-sunbeam", relic_player_sunbeam)]
+                (10, "relic-sunbeam", relic_sunbeam), (11, "relic-player-sunbeam", relic_player_sunbeam),
+                (12, "wide-player-sunbeam", wide_player_sunbeam)]
 
 
 # ------------------------------------------------------------ drawing it on the frames
