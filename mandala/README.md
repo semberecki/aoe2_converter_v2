@@ -372,8 +372,12 @@ and run animations, in nine frames of ten. For the predators that is each
 animal's own height, so a lion's icon is higher than a crocodile's, and an
 animal's icon is in the same place in all its animations. A group can instead
 take one animal's height for all (`like="a_hunt_zebra"`: small hunt, the
-unlurable hunt, the foxes and all herd animals at the zebra's, 106 pixels, the
-icons' lowest pixel at 122, so they are all on one line), or
+unlurable hunt, the foxes and all herd animals at the zebra's, 106 pixels, so
+they are all on one line) and a gap of its own (`gap=ABOVE_THE_BAR`: those
+icons' lowest pixel at 129, 23 pixels above the zebra's height instead of 16,
+just above the health bar the game draws over a selected animal - at 122 the
+bar covered their bottom 5 or 6 pixels, the sheep's legs, measured on a
+screenshot of the herd in the game), or
 put its icon level with another icon (`middle=middle(RHINO)`: the middle of
 what the javelina's icon draws as high as the middle of the rhino's icon, 157
 pixels above the anchor, its drawing from 181 down to 133; lining up icons of
@@ -508,7 +512,7 @@ not made: the mod's own files serve for those.
 
 `scripts/animal_mod.py` puts everything above together as one mod for the
 game, `output/animal_mod/[sempire] animal icons`, a folder that goes as it is
-into the game's `mods\local` (250 SLD files, 850 MB):
+into the game's `mods\local` (250 SLD files, 851 MB):
 
 | Files | From |
 |-------|------|

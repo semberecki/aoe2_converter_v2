@@ -40,7 +40,7 @@ Where an icon goes:
   same place in all of an animal's animations;
 * ``Above(picture, width, like="a_hunt_zebra")`` - the same, but every animal
   of the group gets the height of that one, so all their icons are at one
-  height;
+  height; ``gap=`` another number of pixels than GAP between them;
 * ``Above(picture, width, middle=middle(RHINO))`` - the middle of what it draws
   as high as the middle of another icon: level with it, although one is
   flatter than the other.
@@ -77,6 +77,7 @@ class Above:
     width: Optional[int] = None
     like: Optional[str] = None      # every animal gets this animal's height
     middle: Optional[float] = None  # or: its drawn middle this many pixels above the anchor
+    gap: Optional[int] = None       # pixels between it and the animal's height; None: GAP
 
 
 @dataclass(frozen=True)
@@ -101,6 +102,10 @@ def middle(icon):
 
 
 GAP = 16                # pixels between an Above icon and the animal below it
+# The icons on the zebra's line: 7 more, so that their lowest pixel (at 129) is just above
+# the health bar the game draws when such an animal is selected, which covered the bottom
+# 5 or 6 pixels of them at 122 (measured on a screenshot of the herd, 2026-12-02)
+ABOVE_THE_BAR = GAP + 7
 
 # An icon: its file, how many pixels wide it is drawn (the height follows;
 # None = as large as it is in the file) and, for Icon, how many pixels above
@@ -120,13 +125,15 @@ RHINO = Icon(ICONS / "rhinoceros.256x168_contour1.png", width=76, top=182)      
 ELEPHANT = Icon(ICONS / "elephant.256x178_contour1.png", width=80, top=182)             # 80 x 56
 # level with the rhino's icon (80 x 48 drawn: as wide as the boar's was at 84)
 JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=middle(RHINO))
-# all small hunt at the zebra's height; the hunted chickens, hares, peacock and
-# pheasant too, the foxes, and all herdables (the cows and the buffalo with their own icon)
-DEER = Above(ICONS / "small-hunt-deer-outline.png", width=50, like="a_hunt_zebra")      # 36 x 48
-CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=48, like="a_hunt_zebra")    # 46 x 44
-FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=65, like="a_hunt_zebra")  # 45 x 43; -fox.png: orange
-SHEEP = Above(ICONS / "herdables-sheep-white.png", width=50, like="a_hunt_zebra")        # 48 x 30
-COW = Above(ICONS / "herdables-cow.png", width=50, like="a_hunt_zebra")                  # 48 x 34
+# all small hunt at the zebra's height, just above the health bar; the hunted chickens,
+# hares, peacock and pheasant too, the foxes, and all herdables (the cows and the buffalo
+# with their own icon)
+LINE = dict(like="a_hunt_zebra", gap=ABOVE_THE_BAR)
+DEER = Above(ICONS / "small-hunt-deer-outline.png", width=50, **LINE)       # 36 x 48
+CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=48, **LINE)     # 46 x 44
+FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=65, **LINE)           # 45 x 43; -fox.png: orange
+SHEEP = Above(ICONS / "herdables-sheep-white.png", width=50, **LINE)        # 48 x 30
+COW = Above(ICONS / "herdables-cow.png", width=50, **LINE)                  # 48 x 34
 WARNING = Above(ICONS / "predators-warning.png", width=72)                              # 70 x 61
 
 LARGER = Scale(1.5)     # the hunted chickens, hares, peacock and pheasant: half again as large
@@ -220,7 +227,8 @@ def placed(icon, tall=None):
     start, end = drawn_rows(icon.picture, icon.width)
     if icon.middle is not None:
         return Icon(icon.picture, icon.width, top=round(icon.middle + (start + end) / 2))
-    return Icon(icon.picture, icon.width, top=tall + GAP + end)
+    gap = GAP if icon.gap is None else icon.gap
+    return Icon(icon.picture, icon.width, top=tall + gap + end)
 
 
 @dataclass(frozen=True)
