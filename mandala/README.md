@@ -783,10 +783,10 @@ together, the whole output folder with its SLX projects 800 MB.
 
 ### Units shown as heroes
 
-`scripts/unit_conversions.py` shows 23 ordinary units as heroes, without
-rings: every animation of the unit gets the hero's frames, as many a
-direction as the unit's own file has, under the unit's file name. Then all
-the files, with six portraits, go into one mod folder,
+`scripts/unit_conversions.py` shows 25 ordinary units as heroes (or as the
+Chronicles' units), without rings: every animation of the unit gets the
+hero's frames, as many a direction as the unit's own file has, under the
+unit's file name. Then all the files, with eight portraits, go into one mod folder,
 `output/units/mod/[sempire] units as heroes`, which goes as it is into the
 game's `mods\local`.
 
@@ -805,6 +805,8 @@ game's `mods\local`.
 | archer (`u_arc_archer`) | the bowman (`u_arc_bowman`) | chronicles |
 | crossbowman (`u_arc_crossbowman`) | the gastraphetoros (`u_arc_gastraphetes`) | chronicles |
 | arbalester (`u_arc_arbalest`) | the recurve bowman (`u_arc_recurve_bowman`): the chronicles' arbalester of the earlier mod | chronicles |
+| skirmisher (`u_arc_skirmisher`) | the Chronicles' skirmisher (`u_arc_ant_skirmisher`), with its portrait | none |
+| elite skirmisher (`u_arc_eliteskirmisher`) | the Chronicles' elite skirmisher (`u_arc_ant_elite_skirmisher`), with its portrait | none |
 | spearman (`u_inf_spearman`) | the elite guardsman (`u_inf_elite_guardsman`), with its portrait | none |
 | pikeman (`u_inf_pikeman`) | the heavy pikeman (`u_inf_heavypikeman`), with its portrait | heavy-pikeman |
 | steppe lancer (`u_cav_steppe_lancer`) | the hero savar (`u_cav_hero_savar`) | steppe as savar |
@@ -857,6 +859,18 @@ Where the script does not follow the earlier mods:
   many frames as the spearman's, so they are shown as they are; his one
   idling stands for all three of the spearman's (idleA, idleB, idleC), as the
   heavy pikeman's idleB does for the pikeman's idleC.
+* The skirmishers (2026-12-02) had no earlier mod either. The Chronicles'
+  skirmishers (`u_arc_ant_...`: the game's units 7 and 6 for the Athenians,
+  Spartans, Achaemenids, Macedonians, Thracians and Puru) have as many frames
+  a direction as the game's (attack 45, death, decay and walk 30, idle 60)
+  and the same frame durations, so they are shown as they are; nothing in
+  the SLD files needs converting. The one exception is the elite attack (see
+  "Resynced attacks"). The elite's one idling stands for both of the elite
+  skirmisher's (idleA, idleB; both nearly still). The Chronicles' plain
+  skirmisher has an `attackB` that its data does not use; the game's
+  skirmisher has no second attack, so it is left out. The imperial
+  skirmisher (`u_arc_imperialskirmisher`) has no Chronicles counterpart and
+  stays as the game has it.
 * The cavalier's idleA and idleC were the paladin's idleB, spread from 45 to
   60 frames, in every second direction; in the other directions the earlier
   mod shows an idling (the horse turning its head) that the hero's files of
@@ -881,7 +895,7 @@ stops sinking a moment early; the earlier mod had it so). The ninja's
 `scripts/check_unit_conversions.py` checks the results: as many frames as the
 game's files, and laid over the earlier mods' frame by frame. All 22 take
 7 seconds on super; the 126 SLD files are 613 MB. The spearman (23rd) takes
-19 s on the PC on its own.
+19 s on the PC on its own. All 25 (144 files) take 6.3 s on super.
 
 `scripts/animation_compare.py` makes a page that plays two versions of the
 same SLD files side by side (by default the earlier mods' cavalier and paladin
@@ -973,6 +987,21 @@ frames out would hold it a place early (the janissary, `synced(30, 30, 5, 12)`,
 and the heavy cavalry archer, `synced(45, 60, 23, 46)`: their first resynced
 files showed it so), the frames before it share the places before it instead.
 
+The skirmishers (added 2026-12-02, 27 attacks now): all four animations, the
+game's two and the Chronicles' two, throw on the same frame of 45 (the javelin
+leaves the hand between frames 13 and 14, checked in several directions). The game's
+skirmishers and the Chronicles' plain one let the projectile go on frame 19 at
+0.0267 s a frame, so the plain one is in step as it is. The Chronicles' elite
+plays the same 45 frames at 0.0362 s and lets go on 14: the same 0.51 s
+after the attack begins, and on his throw. With the game's elite skirmisher data
+(19, 0.0267 s) his frames as they are would let go 5 frames after his hand;
+`synced(45, 45, 14, 19)` shows his 14 on place 19, so the windup takes
+those 0.51 s, as in the Chronicles, and the follow-through is shorter
+(`EARLIER_ATTACKS` keeps his frames as they are). His graphic still plays its sound on
+19, so `units_mods.moment` now keeps shot records that are not near the
+graphic's sound when they are most of its records (his 6 of 6). The militia's
+graphic, named by 126 genitour records of 309, still goes by its sound.
+
 **Both versions to try in the game.** `scripts/units_mods.py` (15 s on super,
 after `unit_conversions.py`; `--data`, `--data-2022` for the copies of the data
 there) writes `output/units-mods`: `2_attack_resynced/[sempire] units as heroes
@@ -984,7 +1013,7 @@ again, the run names every attack of the table that is out of step and the
 list that would put it right.
 
 **Idles** (`scripts/idle_survey.py`, 6 s on super, `output/units-mods/IDLES.md`):
-every idle file the game has for the 23 units is replaced (none left out).
+every idle file the game has for the 25 units is replaced (none left out).
 New since 2022 on the units' side: the spearman's idleB and idleC, the
 pikeman's idleC, the samurai's idleB and the elite genitour's own idleA - the
 earlier mods have them too, but for the militia: its earlier mod (Hippeus)
@@ -1004,7 +1033,8 @@ one idle.
 `widgetui/textures/ingame/units` under the number of the unit's icon (the
 "Picture Index" of the unit in `resources/_common/dat/CivTechTrees/*.json`):
 011 (pikeman) is the game's 136 (heavy pikeman), 031 (spearman) the game's
-606 (elite guardsman), both byte for byte; 039 and 044 came from the earlier
+606 (elite guardsman), 020 (skirmisher) and 021 (elite skirmisher) the game's
+617 and 618 (the Chronicles' skirmishers), all byte for byte; 039 and 044 came from the earlier
 mods, 008 and 010 from the user.
 
 ## Labels from an old mod (building foundations)

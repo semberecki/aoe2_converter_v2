@@ -196,6 +196,31 @@ CONVERSIONS: List[Conversion] = [
                    "idleA": ("idleA", SAME_60),
                    "walkA": ("walk", SAME_30),
                }),
+    # The skirmishers of the Chronicles (the game's units 7 and 6 for the Greeks,
+    # Macedonians, Thracians and Puru; no earlier mod). Their animations have as
+    # many frames as the game's skirmishers' and, but for the elite attack, the
+    # same frame durations. All four throw on the same frame (the javelin leaves
+    # the hand between 13 and 14); the game's two and the Chronicles' plain one
+    # let it go on 19 (frame delay). The Chronicles' elite plays its attack slower
+    # (0.0362 s a frame, not 0.0267) and lets go on 14, at the same 0.51 s: synced
+    # shows his 14 at the game's 19, so his windup takes those 0.51 s here too.
+    Conversion("skirmisher-antiquity_skirmisher", "u_arc_skirmisher", "u_arc_ant_skirmisher", None, {
+                   "attackA": ("attackA", SAME_45),
+                   "deathA": ("death", SAME_30),
+                   "decayA": ("decay", SAME_30),
+                   "idleA": ("idleA", SAME_60),
+                   "walkA": ("walk", SAME_30),
+               }, portraits=["020_50730.dds"]),    # the game's 617 as 020 (skirmisher)
+    # he has one idling, so it stands for both of the elite skirmisher's
+    Conversion("elite_skirmisher-elite_antiquity_skirmisher", "u_arc_eliteskirmisher",
+               "u_arc_ant_elite_skirmisher", None, {
+                   "attackA": ("attackA", synced(45, 45, 14, 19)),
+                   "deathA": ("death", SAME_30),
+                   "decayA": ("decay", SAME_30),
+                   "idleA": ("idleA", SAME_60),
+                   "idleB": ("idleA", SAME_60),
+                   "walkA": ("walk", SAME_30),
+               }, portraits=["021_50730.dds"]),    # the game's 618 as 021 (elite skirmisher)
     # no earlier mod: the guardsman's frames as they are, as for the pikeman;
     # he has one idling, so it stands for all three of the spearman's
     Conversion("spearman-elite_guardsman", "u_inf_spearman", "u_inf_elite_guardsman", None, {
@@ -326,6 +351,7 @@ EARLIER_ATTACKS: Dict[Tuple[str, str], Sequence] = {
     ("archer-bowman", "attackA"): SAME_30,
     ("arbalester-recurve_bowman", "attackA"): evenly(30, 45),
     ("spearman-elite_guardsman", "attackA"): SAME_30,
+    ("elite_skirmisher-elite_antiquity_skirmisher", "attackA"): SAME_45,    # no earlier mod: as they are
     ("steppe_lancer-savar", "attackA"): SAME_30,
     ("knight-aristagoras", "attackA"): SAME_30,
     # the user's pattern 5 of 2022

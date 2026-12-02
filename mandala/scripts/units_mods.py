@@ -78,8 +78,12 @@ def moment(data: bytes, file_name: str) -> Optional[Moment]:
     shots = [a for a in hits if a.max_range >= 1 and a.projectile >= 0 and a.frame_delay > 0]
     if graphic.sound_frames:
         # a shooter lets go at its graphic's sound (within a frame); other units' records
-        # that name the graphic as well (the genitour's name the militia's) are left out
-        shots = [a for a in shots if min(abs(a.frame_delay - s) for s in graphic.sound_frames) <= 1]
+        # that name the graphic as well (the genitour's name the militia's) are left out -
+        # unless no record is near the sound and the shots are most of the records: the
+        # Chronicles' elite skirmisher lets go on 14, its graphic's sound is still on 19
+        near = [a for a in shots if min(abs(a.frame_delay - s) for s in graphic.sound_frames) <= 1]
+        if near or 2 * len(shots) <= len(hits):
+            shots = near
     elif 2 * len(shots) <= len(hits):
         shots = []
     if shots:
