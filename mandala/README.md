@@ -500,32 +500,34 @@ herdables' height, on its x2 idle and walk animations, into
 `output/animals2/golden_sheep`. Its dying and dead sheep and its x1 files are
 not made: the mod's own files serve for those.
 
-### The animals as mods
+### All the animals in one mod
 
-`scripts/animal_mods.py` puts everything above together as mods for the game,
-in `output/animal_mods`, one folder each that goes as it is into the game's
-`mods\local`:
+`scripts/animal_mod.py` puts everything above together as one mod for the
+game, `output/animal_mod/[sempire] animal icons`, a folder that goes as it is
+into the game's `mods\local` (250 SLD files, 892 MB):
 
-| Mod | What it holds |
-|-----|---------------|
-| `[sempire] animal icons` | the full mod: all 232 SLD files of `output/animals` - every animal with its icon, the unlurable hunt half again as large (dying and dead too), the herded chickens with their ring (873 MB) |
-| `[sempire] official 126035_[FrostyFriends] Reindeers - with icon` | the official reindeer mod, its living x2 reindeer with the deer icon |
-| `[sempire] Alfred the alpaca as the llama - with icon` | Alfred's four files as the llama's |
-| `[sempire] official 96732_[DressToImpress] Golden Sheep - with icon` | the official golden sheep mod, its living x2 sheep with the sheep icon (from `golden_sheep_icons.py`) |
+| Files | From |
+|-------|------|
+| every animal with its icon, the unlurable hunt half again as large (dying and dead too), the herded chickens with their ring | the 232 SLD files of `output/animals` |
+| the deer: Santa's reindeer | all 12 files of the official mod "[FrostyFriends] Reindeers" (x1 and x2), its standing, walking and running x2 files with the deer icon (`output/animals2/reindeer`) |
+| the llama: Alfred the alpaca | his 4 files as the llama's (`output/animals2/alfred`) |
+| the sheep: golden sheep | all 10 files of the official mod "[DressToImpress] Golden Sheep", its standing and walking x2 files with the sheep icon (`output/animals2/golden_sheep`) |
 
 ```powershell
-.venv\Scripts\python.exe scripts\animal_mods.py
+.venv\Scripts\python.exe scripts\animal_mod.py
 ```
 
-The last three are add-ons: each replaces files of the full mod (the deer, the
-llama, the sheep), so the ones wanted go above it in the game's mod list. The
+Each row goes in after the ones above it, in place of the files of the same
+name: so the deer, the llama and the sheep of the first row are replaced by
+the reindeer, Alfred and the golden sheep (`STAND_INS` in the script). The
 script only copies: run `unit_icons.py`, `stand_in_animals.py` and
 `golden_sheep_icons.py` first (on super, then fetch the SLD files). It takes
-the full mod's files from the groups of `unit_icons.py` and stops if one is
-missing. Every mod gets an `info.json` saying what it does and a 1280 x 720
-thumbnail: the full mod's and Alfred's are drawn from their own files, the
-others are the official mods'. Only x2 graphics have the icons. Not yet tried
-in the game (2026-12-02).
+the files of the first row from the groups of `unit_icons.py` and stops if one
+is missing. The mod gets an `info.json` saying what it does and a 1280 x 720
+thumbnail drawn from its own files: each kind of animal with its icon. Only
+the x2 graphics have the icons; at standard graphics the animals are the
+game's, or the official mods' reindeer and golden sheep. Not yet tried in the
+game (2026-12-02).
 
 ### Larger units
 
@@ -1842,7 +1844,7 @@ scripts/
   town_center_ranges.py   the same with three range rings around it
   unit_icons.py           monks and animals with an icon above them
   stand_in_animals.py     the reindeer for the deer, Alfred the alpaca for the llama, with icons
-  animal_mods.py          all the animal changes as mods: the full mod and three add-ons
+  animal_mod.py           all the animal changes in one mod, "[sempire] animal icons"
   animal_previews.py      a picture of every animal from eight directions, with its icon
   chicken_rings.py        the herded chickens with a ring in their owner's colour
   mule_cart_smaller.py    the mule cart at 0.75 of its size
