@@ -6,12 +6,13 @@ Until now the user edited the game's own resources\en\strings\key-value\
 key-value-strings-utf8.txt by hand after every patch (the copies _org..._org6
 and _mod..._mod6 beside it): the same buttons' tooltips each time, cut to
 their bold first line - "<b>Diplomacy<b>\nChange your diplomatic stance ..."
-becomes "<b>Diplomacy<b>" - and two blanked.
+becomes "<b>Diplomacy<b>" - and two blanked. The blanked two are left out
+here (see the end of SHORTEN): with them the game crashed on quitting.
 
 The game has a file meant for this: key-value-modded-strings-utf8.txt. A mod
 that carries it changes only the strings listed in it; everything else comes
 from the game's file of the day ("copy only the strings you wish to modify
-into this file", says the game's own copy). So the mod holds 18 lines and
+into this file", says the game's own copy). So the mod holds 16 lines and
 keeps working after patches, as long as the game keeps these numbers.
 
 The texts are taken from the game's current file: TITLE keeps the text before
@@ -31,7 +32,7 @@ GAME_STRINGS = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE"
                     r"\resources\en\strings\key-value\key-value-strings-utf8.txt")
 STRINGS_FILE = Path("resources") / "en" / "strings" / "key-value" / "key-value-modded-strings-utf8.txt"
 OUTPUT = PROJECT.parent / "output" / "strings_mod"
-NAME = "[sempire] short tooltips"           # the folder and the title in the game
+NAME = "[sempire] short tooltips v2"        # the folder and the title in the game
 
 TITLE = object()                            # keep only the first line (the bold title)
 
@@ -50,19 +51,23 @@ SHORTEN = {
     300186: TITLE,              # Objectives
     300187: "Options",          # "Options\nClick to open ..." (the copies had "Options.", the cut's leftover)
     300289: TITLE,              # Chat
-    300190: "",                 # "Show player tech progress panels"
     # cut in the earlier copies only (dropped from the later ones)
     300177: TITLE,              # Control Group Icons (_mod ... _mod5)
     41115: TITLE,               # Town Center, "Go to Town Center." (_mod ... _mod3)
-    170068: "",                 # "Click to open the Options menu." (_mod ... _mod3)
     40048: "Toggle Mini-map",   # "Toggle Mini-map terrain filter. Full Terrain, ..." (_mod, _mod2)
+    # Blanked in the copies, left out here: the first version also had 300190 "" ("Show player
+    # tech progress panels", every copy) and 170068 "" ("Click to open the Options menu.",
+    # _mod ... _mod3), and the game crashed on quitting in 3 of 4 launches with it (2026-12-02).
+    # Empty strings work in the game's own file but are the suspects in this one.
 }
 
 DESCRIPTION = ("Cuts the long help texts off the interface tooltips and keeps only their title: "
                "Diplomacy, Menu, Signal Allies, the three mini-map modes, Technology Tree, Idle Villager, "
-               "Town Center, Mini-map, Global Queue, Objectives, Options, Chat and the control group icons; "
-               "the tech progress panel's tooltip is left empty. Only these 18 strings are replaced "
-               "(key-value-modded-strings-utf8.txt), so the mod keeps working after game patches. English.")
+               "Town Center, Mini-map, Global Queue, Objectives, Options, Chat and the control group icons, "
+               "and \"Toggle Mini-map\" for the terrain filter. Only these 16 strings are replaced "
+               "(key-value-modded-strings-utf8.txt), so the mod keeps working after game patches. English. "
+               "v2 (2026-12-02): no empty strings (the first version blanked two and the game crashed "
+               "on quitting).")
 # -------------------------------------------------------------------------
 
 LINE = re.compile(r'^(\S+)\s+"(.*)"\s*$')
@@ -97,7 +102,7 @@ def main():
     folder = OUTPUT / NAME
     target = folder / STRINGS_FILE
     target.parent.mkdir(parents=True, exist_ok=True)
-    lines = ["// [sempire] short tooltips: these strings replace the game's own; all others stay.",
+    lines = ["// %s: these strings replace the game's own; all others stay." % NAME,
              "// Made by new_mandala/mandala/scripts/short_tooltips_mod.py.", ""]
     lines += ['%d "%s"' % (key, new) for key, _, new in sorted(rows)]
     target.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))     # LF, no BOM, as the game's files

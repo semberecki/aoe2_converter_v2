@@ -1736,9 +1736,9 @@ game folder): the same interface tooltips cut to their bold title line
 strings listed there, and the rest comes from the game's file of the day, so
 the mod outlives patches as long as the game keeps the string numbers.
 
-`scripts/short_tooltips_mod.py` writes the 18 strings of `SHORTEN` (13 cut in
-every copy, 1 blanked in every copy, 4 cut only in the older copies) into
-`output/strings_mod/[sempire] short tooltips`, a folder that goes as it is
+`scripts/short_tooltips_mod.py` writes the 16 strings of `SHORTEN` (13 cut in
+every copy, 3 cut only in the older copies) into
+`output/strings_mod/[sempire] short tooltips v2`, a folder that goes as it is
 into `mods\local`, and prints each string with the game's text it replaces,
 plus any number the game no longer has. Titles are read from the game's
 current file, so a rerun after a patch picks up a renamed title.
@@ -1747,11 +1747,21 @@ current file, so a rerun after a patch picks up a renamed title.
 .venv\Scripts\python.exe scripts\short_tooltips_mod.py
 ```
 
-The game's file with this mod laid over it equals each hand-edited copy
-(`_org6` + mod = `_mod6`, and so on back to the first), except for "Options"
-(the copies had "Options.", a full stop left over from the cut) and the four
-strings that only the older copies cut. Not yet tried in the game
-(2026-12-02).
+The first version also had the two strings the copies blank, as empty
+strings (300190 "Show player tech progress panels", 170068 "Click to open
+the Options menu."). The game's file with it laid over it equalled each
+hand-edited copy (`_org6` + mod = `_mod6`, and so on back to the first),
+except for "Options" (the copies had "Options.", a full stop left over from
+the cut) and the strings only the older copies cut. In the game (2026-12-02)
+the tooltips came out short, but with the game's file restored from `_org6`
+the game crashed in 3 of 4 launches, each time while quitting or reloading
+the mods, just after "Terminating Localization Manager" in `MainLog.txt`;
+with the mod removed it ran fine. The crash dumps
+(`%LOCALAPPDATA%\CrashDumps`) show null pointers inside the game's code,
+which does not tell what in the file it disliked. Empty strings work in the
+game's own file, so in this one they are only the main suspect: v2 leaves
+them out. v2 in the game (2026-12-02, game's file restored from `_org6`): two
+launches, both quit cleanly, and the user found it working.
 
 ## Damage masks
 
