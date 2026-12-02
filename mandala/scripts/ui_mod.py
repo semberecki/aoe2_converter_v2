@@ -1,4 +1,8 @@
-r"""The [sempire] interface mod, v2: cleaned up, two panels cut, four emblems added, the minimap marked (2026-12-01).
+r"""The [sempire] interface mod, v3: cleaned up, the bottom panels fitted together, four emblems added, the minimap marked.
+
+v2 (2026-12-01) was all of this but the command panels and the Chronicles
+cultures' selection panels; in the game (2026-12-02) the Vikings' and the
+Achaemenids' bottom panels ran into each other, which v3 mends.
 
 INPUT is the mod as installed ("[sempire] ui 100-40 bottom - cropped -mix -
 4k": transparent panels, the menu at the bottom, a smaller civ button for
@@ -12,13 +16,29 @@ the game has under the same name, and info.json.
 
 Then:
 
-* the single-selection panel (the frame behind a selected unit's
-  details) of the cultures in CUT loses its top bar, as the mod's own
-  panels of the older cultures: every row above CUT[culture] made
-  transparent. Those panels are cut at rows 77 to 85, at 82 most often;
-  ANDE and NORD were not cut yet. Only the panel's
-  transparency changes, its opacity stays (ANDE 50%, NORD 60% as in the
-  mod);
+* the bottom panels of the cultures in CUT are cut to fit together as the
+  mod's own panels of the older cultures do; ANDE, NORD and the five
+  Chronicles cultures were never cut. On the screen the map panel covers the
+  command panel up to its column MAP_EDGE, and the single-selection panel
+  starts at the command panel's column JUNCTION (SCREEN, from the mod's
+  layouts). Each culture's panels were whole frames, so there the Vikings'
+  roof and the Achaemenids' cornice ran on into the selection panel, with
+  two pillars side by side where the panels meet, and the Achaemenids' two
+  top bars sat at different heights:
+
+  - the single-selection panel (the frame behind a selected unit's details)
+    loses its top bar: every row above CUT[culture], where the frame's
+    pillars start, made transparent. The older cultures' are cut at rows 77
+    to 85, at 82 most often;
+  - the command panel (command-panel_extended.png, the one shown in play)
+    keeps only columns MAP_EDGE to BAR_END, and from row CUT[culture] down
+    only those left of JUNCTION: the selection panel's pillar is the one
+    where they meet, and the command panel's top bar ends at BAR_END as
+    the older cultures' do, short of the + button there.
+
+  Nothing else in the panels changes: ANDE stays at 50% opacity and NORD at
+  60% as in the mod, and the Chronicles cultures' command panels keep their
+  dark inside (the older cultures' show only the culture's ornament);
 * the emblems in EMBLEMS (the civ's sign shown when nothing is selected)
   are made from the game's own at the opacity given, as the mod's other
   emblems of the newer civs (alpha a -> round(a * 128 / 255), as
@@ -67,7 +87,9 @@ Run it with the project's Python, from any folder:
 
 It writes OUTPUT/<NAME> (the mod folder, which goes as it is into the
 game's mods\local), OUTPUT/<NAME>.png (the cut panels, the emblems and the
-ORIE map panel, before and after) and OUTPUT/<NAME> - left out.txt (every
+ORIE map panel, before and after), OUTPUT/<NAME> - bottom panels.png (the
+panels of each culture in CUT put together as the layouts place them on a
+4K screen, before and after) and OUTPUT/<NAME> - left out.txt (every
 file not taken, by folder). A folder already there is replaced.
 """
 import json
@@ -91,25 +113,40 @@ from panel_transparency import see_through  # noqa: E402
 INPUT = PROJECT.parent / "input_data" / "ui" / "[sempire] ui 100-40 bottom - cropped -mix - 4k"
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\widgetui")
 OUTPUT = PROJECT.parent / "output" / "ui"
-NAME = "[sempire] ui 100-40 bottom - cropped -mix - 4k v2"     # the folder
-TITLE = "[sempire] ui 100-40 bottom - cropped -mix 4k v2"      # the name in the game's mod list
+NAME = "[sempire] ui 100-40 bottom - cropped -mix - 4k v3"     # the folder
+TITLE = "[sempire] ui 100-40 bottom - cropped -mix 4k v3"      # the name in the game's mod list
 DESCRIPTION = ("Transparent panels, menu at the bottom, small civ button for the tech tree. "
-               "v2 (2026-12-01): only the files the game reads (237 of 2,202); the Andean and "
-               "Nordic selection panels cut like the others; emblems for the Danes, Saxons, "
-               "Varangians and the new Vikings sign; the game's new stat icons (bleed, bypass, "
-               "HP loss) and its current civ overview (9 rows, the newer civs' units); the "
-               "minimap marked with a ring and a cross at its centre (the earlier map panels "
-               "are kept in widgetui/old).")
+               "v2 (2026-12-01): only the files the game reads (237 of 2,202); emblems for the "
+               "Danes, Saxons, Varangians and the new Vikings sign; the game's new stat icons "
+               "(bleed, bypass, HP loss) and its current civ overview (9 rows, the newer civs' "
+               "units); the minimap marked with a ring and a cross at its centre (the earlier "
+               "map panels are kept in widgetui/old). v3 (2026-12-02): the bottom panels of the "
+               "Nordic, Andean and Chronicles cultures cut to fit together like the others', "
+               "so they no longer overlap.")
 
 PANELS = Path("widgetui/textures/ingame/panels")
 EMBLEM_DIR = Path("widgetui/textures/ingame/emblems")
 MAP_PANELS = PROJECT.parent / "input_data" / "ui" / "map_panels_orbit"   # map-panel_<CULTURE>.png
 RING_SHIFT = (5, -1)    # px right and down: the ring onto the crossing of the lines
 OLD_MAP_PANELS = Path("widgetui/old/map-panels-before-orbit")             # <CULTURE>/map-panel.png
-CUT = {                 # culture -> the first row of single-selection-panel.png kept
+CUT = {                 # culture -> the first row of single-selection-panel.png kept, where its pillars start
     "ANDE": 82,
-    "NORD": 82,
+    "NORD": 82,         # the Vikings
+    "GREEK": 82,        # Athenians, Spartans; the same selection panel as MEDI's, cut there at 82
+    "MACEDONIAN": 82,
+    "THRACIAN": 82,
+    "PERSIAN": 82,      # the Achaemenids
+    "PURU": 82,
 }
+SCREEN = {              # where the mod's layouts put the bottom panels on a 4K screen: x, y, width, height
+    "map": (-140, 1540, 1290, 620),          # mappanel.json: 860 x 413 drawn 1.5 times; above the others
+    "command": (1120, 1711, 660, 413),       # commandpanel.json BackgroundLeft; the panel is clipped at x 2795
+    "selection": (1616, 1711, 1282, 413),    # BackgroundRight: 3344 wide, aligned right in 3840 (xopen) from 1120
+}
+CLIP = 1120 + 1675      # the right edge of the command panel's viewport
+MAP_EDGE = SCREEN["map"][0] + SCREEN["map"][2] - SCREEN["command"][0]   # 30: columns left of it under the map panel
+JUNCTION = SCREEN["selection"][0] - SCREEN["command"][0]                # 496: the selection panel starts here
+BAR_END = 530           # the last column of the top bar in the older cultures' command panels
 EMBLEMS = {             # civ -> opacity out of 255, made from the game's emblem
     "danes": 128,
     "saxons": 128,
@@ -208,6 +245,32 @@ def cut_top(img: Image.Image, first_kept: int) -> Image.Image:
     return Image.fromarray(rgba)
 
 
+def fit_command_panel(img: Image.Image, frame_row: int) -> Image.Image:
+    """Only columns MAP_EDGE to BAR_END kept, and from frame_row down only those left of JUNCTION."""
+    rgba = np.array(img.convert("RGBA"))
+    rgba[:, :MAP_EDGE] = 0
+    rgba[:, BAR_END + 1:] = 0
+    rgba[frame_row:, JUNCTION:] = 0
+    return Image.fromarray(rgba)
+
+
+def bottom_panels(map_panel: Image.Image, command: Image.Image, selection: Image.Image) -> Image.Image:
+    """The three panels as SCREEN places them, over grass green: the part of the screen around the command panel."""
+    x0, y0, x1, y1 = 1050, 1690, CLIP + 10, 2124
+    screen = Image.new("RGBA", (x1 - x0, y1 - y0), (96, 128, 64, 255))
+    x, y, w, h = SCREEN["selection"]
+    layer = Image.new("RGBA", screen.size, (0, 0, 0, 0))
+    layer.paste(selection.convert("RGBA").resize((w, h), Image.LANCZOS), (x - x0, y - y0))
+    layer.paste((0, 0, 0, 0), (CLIP - x0, 0, x1 - x0, y1 - y0))
+    screen.alpha_composite(layer)
+    x, y, w, h = SCREEN["command"]
+    screen.alpha_composite(command.convert("RGBA"), (x - x0, y - y0))
+    x, y, w, h = SCREEN["map"]
+    big = map_panel.convert("RGBA").resize((w, h), Image.LANCZOS)
+    screen.alpha_composite(big.crop((x0 - x, 0, w, h)), (0, y - y0))
+    return screen
+
+
 def on_checker(img: Image.Image) -> Image.Image:
     """The picture over a green checkerboard, so its transparency shows."""
     yy, xx = np.mgrid[:img.height, :img.width]
@@ -261,15 +324,21 @@ def main():
     (out / "info.json").write_text(json.dumps(info, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(kept)} files kept, {len(left_out)} left out")
 
-    pairs = []
+    pairs, uncut = [], {}
     for culture, first_kept in CUT.items():
-        path = out / PANELS / culture / "single-selection-panel.png"
-        before = Image.open(path).convert("RGBA")
-        after = cut_top(before, first_kept)
-        after.save(path)
-        removed = int(np.count_nonzero(np.asarray(before)[..., 3]) - np.count_nonzero(np.asarray(after)[..., 3]))
-        print(f"{culture}/single-selection-panel.png: rows 0-{first_kept - 1} cleared, {removed} pixels")
-        pairs.append((f"{culture} single-selection panel", before, after))
+        folder = out / PANELS / culture
+        selection = Image.open(folder / "single-selection-panel.png").convert("RGBA")
+        command = Image.open(folder / "command-panel_extended.png").convert("RGBA")
+        uncut[culture] = (command, selection)
+        for name, before, after, what in (
+                ("single-selection-panel.png", selection, cut_top(selection, first_kept),
+                 f"rows 0-{first_kept - 1} cleared"),
+                ("command-panel_extended.png", command, fit_command_panel(command, first_kept),
+                 f"columns {MAP_EDGE}-{BAR_END} kept, from row {first_kept} only {MAP_EDGE}-{JUNCTION - 1}")):
+            after.save(folder / name)
+            removed = int(np.count_nonzero(np.asarray(before)[..., 3]) - np.count_nonzero(np.asarray(after)[..., 3]))
+            print(f"{culture}/{name}: {what}, {removed} pixels")
+        pairs.append((f"{culture} single-selection panel", selection, Image.open(folder / "single-selection-panel.png")))
 
     for civ, opacity in EMBLEMS.items():
         path = out / EMBLEM_DIR / f"{civ}.png"
@@ -298,6 +367,14 @@ def main():
             pairs.append(("ORIE map panel", Image.open(old).convert("RGBA"), after))
 
     preview(pairs, OUTPUT / f"{NAME}.png")
+    together = []
+    for culture, (command, selection) in uncut.items():
+        folder = out / PANELS / culture
+        map_panel = Image.open(folder / "map-panel.png")
+        together.append((f"{culture} bottom panels", bottom_panels(map_panel, command, selection),
+                         bottom_panels(map_panel, Image.open(folder / "command-panel_extended.png"),
+                                       Image.open(folder / "single-selection-panel.png"))))
+    preview(together, OUTPUT / f"{NAME} - bottom panels.png")
 
     for name in sorted(set(NEW_WIDGETS) | set(GAME_VALUES) | set(FROM_GAME) | set(NEW_FIELDS)):
         path = out / "widgetui" / name

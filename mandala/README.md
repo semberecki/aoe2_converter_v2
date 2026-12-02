@@ -1433,7 +1433,7 @@ game (2026-11-30).
 
 ## The interface mod (panels, emblems)
 
-`scripts/ui_mod.py` makes v2 of the [sempire] interface mod
+`scripts/ui_mod.py` makes v3 of the [sempire] interface mod
 (`input_data/ui/[sempire] ui 100-40 bottom - cropped -mix - 4k`, the same as
 the installed one on 2026-12-01) in `output/ui`. Next to it in `input_data/ui`
 is the Workshop mod 313241 ("Transparent Bigger Center Minimap and In Game
@@ -1446,10 +1446,25 @@ Tech Tree UI"), where the mod's panels of the newer cultures came from.
   copies and trials (579 MB -> 56 MB). The list of them goes to
   `output/ui/<name> - left out.txt`. A name like `resource-panel-disabled.png`
   is the mod's way to switch a file off.
-* **The single-selection panels** of the older cultures are cut: the rows
-  above 77 to 85 (82 most often) transparent, so the top bar of the frame is
-  gone. `CUT` does the same to ANDE and NORD at 82; nothing else in them
-  changes (ANDE is at 50% opacity, NORD at 60% as the Workshop mod's).
+* **The bottom panels fit together.** The mod's panels of the older cultures
+  are cut so that the command panel and the single-selection panel meet at
+  one pillar: the selection panel's rows above 77 to 85 (82 most often) are
+  transparent, so its top bar is gone, and the command panel keeps only
+  columns 30 to 530 and, below its top bar, 30 to 495. Those are where the
+  layouts put its neighbours on the screen: the map panel covers the command
+  panel up to its column 30 (map panel to x 1150, command panel from 1120),
+  and the selection panel starts at its column 496 (1616: the `BackgroundRight`
+  widget, 3344 wide, aligned right in the 3840 of `xopen`, from 1120). ANDE,
+  NORD and the five Chronicles cultures (GREEK, MACEDONIAN, THRACIAN,
+  PERSIAN, PURU) were whole frames, so in the game (2026-12-02) the Vikings'
+  roof and the Achaemenids' cornice ran into the selection panel, two
+  pillars stood side by side, and the Achaemenids' two top bars sat at
+  different heights. v3 cuts these seven the same way (`CUT`, at row 82; v2
+  had cut only the selection panels of ANDE and NORD). Nothing else in them
+  changes: ANDE is at 50% opacity, NORD at 60% as the Workshop mod's, and
+  the Chronicles cultures' command panels keep the dark inside, where the
+  older cultures' show only their ornament. `output/ui/<name> - bottom
+  panels.png` shows the seven before and after, put together as on the screen.
 * **Emblems** of the newer civs are the game's at alpha `round(a * 128 / 255)`
   (older ones at 96). Danes, Saxons and Varangians (2026-10) had none, and the
   Vikings the old sign; `EMBLEMS` makes the four from the game's.
@@ -1961,8 +1976,8 @@ scripts/
   short_walls.py          RoomOnFire's Short Walls (260 files) made from the game's SLD files; the mod folder
   icon_highlighter_mods.py  three Unit Icon Highlighter mods (villagers and trade, herd animals, monks), missing icons added
   map_panel_ring.py       moves the ring of the minimap marks on the map panels by whole pixels (for ui_mod.py)
-  ui_mod.py               the [sempire] interface mod cleaned up, ANDE/NORD selection panels cut, new emblems,
-                          the minimap marks; to output/ui
+  ui_mod.py               the [sempire] interface mod cleaned up, the bottom panels fitted together, new emblems,
+                          the minimap marks; v3 to output/ui
   villager_event_mods.py  the Villager Event mods (stew, banquet, boxers) on the game's current files; to output/villager_event
   loading_screen_mod.py   Mr. Bean's face on the game's current loading picture; to output/menu_mods
 icons/            the icons' PNG files
