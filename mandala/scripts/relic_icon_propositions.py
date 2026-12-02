@@ -181,6 +181,22 @@ def at(position, tall=1.0):
     return mixed((*here, 1 - part), (*placed(frames[(first + 1) % len(frames)], tall=tall), part))
 
 
+def smoothed(frames, position, smooth):
+    """The animation ``frames`` at a ``position`` counted in its frames, which may fall between
+    two of them, averaged over ``smooth`` frames each way, the nearer the more: its shimmer
+    calmed, so that its rays change less from picture to picture (the user, 2026-12-02: "is it
+    possible to make the icon less wobbly, especially for idle?"). A PIL picture, as a frame."""
+    first = math.floor(position)
+    part = position - first
+    light, total = 0.0, 0.0
+    for k in range(-smooth, smooth + 2):
+        weight = 1 - abs(k - part) / (smooth + 1)
+        if weight > 0:
+            light = light + np.asarray(frames[(first + k) % len(frames)].convert("RGBa"), np.float32) * weight
+            total += weight
+    return Image.fromarray(np.clip(light / total + 0.5, 0, 255).astype(np.uint8), "RGBa").convert("RGBA")
+
+
 def offsets(tall=1.0):
     """Every canvas pixel's place from the sun's middle, in pixels of the mod's frames placed
     ``tall`` times as tall: (dx, dy)."""

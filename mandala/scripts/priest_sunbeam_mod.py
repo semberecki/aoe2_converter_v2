@@ -27,8 +27,13 @@ unless BEAM, the glow round about the sun as in proposition 2, and only what is 
 SOLID opaque is sun, so that the top of the beam does not bulge out under it; with
 BEAM = True the sun is 5 itself, as it was on the western monk's relic cart.
 
+Less wobbly (the user, 2026-12-02: "is it possible to make the icon less wobbly,
+especially for idle?"): with SMOOTH, each picture is the animation at its exact place,
+averaged over SMOOTH of its frames each way, the nearer the more. The sun turns as fast,
+its rays shimmer less from picture to picture, and the round starts again without a jump.
+
 A sample goes to OUTPUT/sample_<word>/ (sample_<word>_official from the official
-frames): the carriers' SLD files, preview.png (the
+frames, _smooth<n> with SMOOTH): the carriers' SLD files, preview.png (the
 walk's eight directions, at the usual zoom and full size), preview_idle.gif and
 preview_walk.gif (one direction as fast as the game plays it: right for files of 60
 frames a direction, timed as the western monk's), and work/ with the SLX projects.
@@ -71,13 +76,15 @@ PROJECT = Path(__file__).resolve().parents[1]
 # ---------------------------------------------------------------- settings
 PRIESTS = PROJECT.parent / "output" / "priests"         # what unit_icons.py wrote
 OUTPUT = PROJECT.parent / "output" / "priest_sunbeam_mod"
-MOD_NAME = "[sempire] priests with relic sunbeam"
+MOD_NAME = "[sempire] priests with relic sunbeam v2"     # v2: the sun less wobbly (SMOOTH)
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 CARRIERS = ("relics", "priests-carry")  # unit_icons.py's groups; a later one's file in place of
                                         # an earlier one's of the same name
 SOURCE = "official"     # the sun's frames: "official" - the official "[SunFestival] Relic Sun
                         # Marker" mod's, the sun alone; "glow mod" - the relic glow mod's, that sun
                         # with the beam of light the user laid over it (5's frames)
+SMOOTH = 8              # each picture the animation averaged over this many of its frames each way:
+                        # the rays shimmer less ("less wobbly"); 0 = its nearest frame, as 5
 BEAM = False            # with the glow mod's frames: keep their beam of light, behind the monk
 SOLID = 0.9             # with them, without the beam: only what is this opaque is sun, not the beam's top
 DATE = "2026-12-02"
@@ -94,10 +101,12 @@ DESCRIPTION = (
     + ": its wavy rays shimmering and turning as there, in its golden glow"
     + (", with its beam of light falling behind the monk" if BEAM and SOURCE != "official" else "")
     + ", and a rim in the owner's colour\n\n"
-    "The western monk carries his relic on a cart (the 2022 animations). The icons are drawn into "
-    "the units' own graphics, high-resolution graphics (x2) only. Turn off \"[sempire] new "
-    "priest_mod\" and other mods that change the same monks when using this one: they replace the "
-    "same files.")
+    + ("v2: the sun's shimmer smoothed, so that it turns calmly, standing and walking.\n\n"
+       if SMOOTH else "")
+    + "The western monk carries his relic on a cart (the 2022 animations). The icons are drawn into "
+    "the units' own graphics, high-resolution graphics (x2) only. Turn off \"[sempire] priests with "
+    "relic sunbeam\" (v1), \"[sempire] new priest_mod\" and other mods that change the same monks "
+    "when using this one: they replace the same files.")
 THUMBNAIL_UNITS = [
     ("western monk", "u_monk_west_carryidleA_x2"), ("monk", "u_monk_medi_carryidleA_x2"),
     ("African monk", "u_monk_afri_carryidleA_x2"), ("Asian monk", "u_monk_asia_carryidleA_x2"),
@@ -140,7 +149,11 @@ def sunbeam(per_direction):
     frames = propositions.official_frames() if official else propositions.mod_frames()
     pictures = []
     for step in range(per_direction):
-        rgb, opacity = propositions.placed(frames[step * len(frames) // per_direction])
+        if SMOOTH:
+            frame = propositions.smoothed(frames, step * len(frames) / per_direction, SMOOTH)
+        else:
+            frame = frames[step * len(frames) // per_direction]
+        rgb, opacity = propositions.placed(frame)
         if official:            # no beam to take out: the official mod's glow and colours, as 5's
             one = propositions.picture(rgb, opacity, propositions.glow_and_beam(opacity, beam=False),
                                        rim=propositions.RIM)
@@ -244,7 +257,8 @@ def sample(word, output=OUTPUT):
     sources = {name: path for name, path in carriers().items() if word in name}
     if not sources:
         raise SystemExit(f"no carrier's file has {word!r} in its name")
-    folder = output / (f"sample_{word}" + ("_official" if SOURCE == "official" else ""))
+    folder = output / (f"sample_{word}" + ("_official" if SOURCE == "official" else "")
+                       + (f"_smooth{SMOOTH}" if SMOOTH else ""))
     made = with_sun(sources, folder / "work")
     for name, path in made.items():
         shutil.copy2(path, folder / name)
