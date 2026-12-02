@@ -1238,6 +1238,42 @@ liked: the relic glow v2, the Lightning Conversion v2 and the photon-laser v3
 texture without packing anything anew: such a texture is stored as rows of
 4 x 4 blocks from the top down.
 
+### The relic's sun made again (v3)
+
+The relic glow mod is the user's own (2024): the sun of the official
+"[SunFestival] Relic Sun Marker" (94225, in
+`dds/dds-original-mods`) over the game's beam of light, baked into one atlas
+(a particle draws one atlas; the game's `Sprites` lists pick one picture at
+random). `scripts/relic_sun_mod.py` makes it anew from those two sources,
+with what v2's frames showed to be wrong put right: the beam under the sun as
+a layer of light (v2 took each pixel whole from one picture, so the beam made
+dark streaks in the glow and vanished inside the sun's box), a round glow
+(the official sun's is cut by a square box), loops without a jump (crossfaded
+starts), the beam's frames blended at the exact time instead of repeated by a
+pattern, the beam at the game's `Alpha` 2, the sun on the official anchor,
+transparent pixels in the colour of their neighbours. It writes two mods into
+`output/particle_mods`, `[sempire] relic glow sun light v3` (the beam one
+round a loop, as v2) and `... v3 fast beam` (two rounds, about the game's
+speed), and `relic glow v3 previews` (a frame of v2 and both, and a GIF of
+each at the game's speed, in the fog and on grass).
+
+```powershell
+.venv\Scripts\python.exe scripts\relic_sun_mod.py collect
+```
+
+copies the game's relic glow into `input_data/relic_sun/game` (on the PC);
+then the script without arguments builds, anywhere (on super 38 s, 2026-12-02).
+
+It packs its own atlas: one frame size for all (their joint box), each frame
+in cells of whole 4 x 4 blocks, and the frame list in the game's
+(TexturePacker's) layout; the game reads only the frames (its own
+`rope.json` has no `meta`). `mandala.dds.dxt5_file(rgba)` writes the DXT5:
+Pillow can, but its end values are the block's extremes, about twice the
+error of TexturePacker's on the glow (alpha 1.9 against 0.9) and up to 96 off
+in blue; fitted end values bring it below TexturePacker's (premultiplied rms
+1.3 / 1.7 / 2.6 / 0.85 for R G B A on the relic, v2's atlas 1.4 / 1.8 / 3.6 /
+0.9). The header is field for field the game's.
+
 ## Unit icons on a coloured background (Unit Icon Highlighter)
 
 The "Unit Icon Highlighter" mods (Pasatho; Guaymallen2276's animals and
@@ -1846,7 +1882,7 @@ mandala/
   player_ring.py  a ring in the player's colour behind a unit, the operation
   tile_shadow.py  a shadow over the tiles an object stands on, the operation
   label.py        what an old mod drew onto a sprite, found and laid onto the game's
-  dds.py          DDS textures: the particles' atlases (size, cutting off empty rows), the unit icons' pixels
+  dds.py          DDS textures: the particles' atlases (size, cutting off empty rows, writing DXT5), the unit icons' pixels
   highlight.py    a unit icon on a coloured background, as the Unit Icon Highlighter mods
   rowmap.py       a sprite another tool lowered (rows taken out), rebuilt from the game's SLD
   retime.py       another number of frames: the lists of frames, the step
@@ -1881,6 +1917,7 @@ scripts/
   palisade_wall.py        Anne HK's palisade wall: the game's fence with her panel, no flags
   panel_transparency.py   the interface panels at half opacity like input_data/panels/ande-ref, to output/panels (PNG -> PNG)
   particle_mods.py        three old particle mods (relic glow, conversion lightning, photon laser) brought up to date
+  relic_sun_mod.py        the relic glow (official sun over the game's beam) made again from its sources: v3, v3 fast beam
   short_walls.py          RoomOnFire's Short Walls (260 files) made from the game's SLD files; the mod folder
   icon_highlighter_mods.py  three Unit Icon Highlighter mods (villagers and trade, herd animals, monks), missing icons added
   map_panel_ring.py       moves the ring of the minimap marks on the map panels by whole pixels (for ui_mod.py)
