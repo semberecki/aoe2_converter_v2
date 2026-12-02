@@ -61,7 +61,7 @@ OLD_MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation3_anne_visual"
     "72359_Anne_HK - Bold Fish Border"
 INPUT = PROJECT.parent / "input_data" / "fish_border"
 OUTPUT = PROJECT.parent / "output" / "fish_border"
-MOD_NAME = "[sempire] sld 72359_Anne_HK - Bold Fish Border"
+MOD_NAME = "[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border"
 DESCRIPTION = (
     "A bold ring around every fish, so fish, shore fish and whales stand out on the water: "
     "light blue, and gold with a heap of treasure around the whale. The original mod "

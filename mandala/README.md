@@ -1076,8 +1076,10 @@ multiple of 4).
 `collect` copies the game's fish and her files into `input_data/fish_border`
 (`org`, `old`, `old/mod`). A run (48 s on super, both sizes) writes
 `output/fish_border/<fish>.sld`, `moved/` (perch and whale, moved), the mod
-folder `mod/[sempire] sld 72359_Anne_HK - Bold Fish Border` (the 20 surface
-files: the game's under-water files are used as they are), `check.txt` and
+folder `mod/[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold
+Fish Border` (the 20 surface files: the game's under-water files are used as
+they are; named, with author "Anne HK; rebuilt by [sempire]" and a description
+of what is different, as the Short Walls), `check.txt` and
 `compare_1/2.png` (her fish | the new | the game's, five frames each). The
 check: her frames now lie where the new ones do; at most 17 pixels of a frame
 are hers only, the game's pixels away from the ring are unchanged, and next to
@@ -1122,8 +1124,9 @@ A run (46 s on super) finds the sources per size (`recipe.json`; an x1 frame
 that matches nothing takes its x2 frame's source), lines the chosen game
 frames up block for block (`picked/`), shrinks, shades, places and lays every
 frame on its tile, and writes `output/small_trees/<tree>.sld`, the mod folder
-`mod/[sempire] sld 22781_Anne_HK - Selected Small Trees with Grid Shadow` (102
-SLD files, and her 8 empty stump SMX files as they are: the converter writes
+`mod/[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small
+Trees with Grid Shadow` (named and described as the fish border's; 102 SLD
+files, and her 8 empty stump SMX files as they are: the converter writes
 an empty frame with an empty picture layer, the game's own empty frames have
 none, and that has not been tried in the game), `check.txt` and
 `compare_<n>.png` (hers | the new | the game's own tree). Against hers, what a

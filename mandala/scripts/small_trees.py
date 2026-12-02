@@ -71,7 +71,7 @@ OLD_MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation3_anne_visual"
     "22781_Anne_HK - Selected Small Trees with Grid Shadow"
 INPUT = PROJECT.parent / "input_data" / "small_trees"
 OUTPUT = PROJECT.parent / "output" / "small_trees"
-MOD_NAME = "[sempire] sld 22781_Anne_HK - Selected Small Trees with Grid Shadow"
+MOD_NAME = "[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow"
 DESCRIPTION = (
     "Every tree drawn small, standing on its own darkened tile, so woodlines, gaps and single "
     "trees are easy to see and to click; felled trees tidied up, no stumps. The original mod "
