@@ -108,10 +108,10 @@ GAP = 16                # pixels between an Above icon and the animal below it
 # old tool. The others are 256 x 256 pictures drawn at 72 x 72, all at the same
 # scale, so the icons keep the sizes they have against each other - but for the
 # javelina's, drawn at 84 x 84 to match the boar's icon, and the icons of the
-# small hunt, the unlurable hunt, the foxes and the herd, drawn to look as
-# large as each other: the deer, sheep and cow about 57 pixels on their longer
-# side, the square chicken and fox head a little less, 54 x 52. (The numbers
-# after the lines are the size of the drawing.)
+# small hunt, the unlurable hunt, the foxes and the herd, drawn smaller and to
+# look as large as each other: the deer, sheep and cow 48 pixels on their
+# longer side, the square chicken and fox head a little less, 46 x 44 and
+# 45 x 43. (The numbers after the lines are the size of the drawing.)
 HANDS = Icon(ICONS / "folded-hands.256x247_blue.png", width=62, top=182)                # 62 x 60
 SUN = Icon(ICONS / "0001_no_alpha3_cropped_borderize_alpha255.png", width=None, top=250)    # 120 x 120
 BOAR = Icon(ICONS / "5896_floink_contour2_0.png", width=84, top=182)                    # 84 x 84
@@ -119,13 +119,14 @@ RHINO = Icon(ICONS / "rhinoceros.256x168_contour1.png", width=76, top=182)      
 ELEPHANT = Icon(ICONS / "elephant.256x178_contour1.png", width=80, top=182)             # 80 x 56
 # level with the rhino's icon, and as wide as the boar's draws (80 x 48 drawn)
 JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, middle=middle(RHINO))
-# all small hunt at the zebra's height; the hunted chickens, hares, peacock and pheasant too
-DEER = Above(ICONS / "small-hunt-deer-outline.png", width=60, like="a_hunt_zebra")      # 43 x 58
-CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=58, like="a_hunt_zebra")    # 54 x 52
+# all small hunt at the zebra's height; the hunted chickens, hares, peacock and
+# pheasant too, and the foxes
+DEER = Above(ICONS / "small-hunt-deer-outline.png", width=50, like="a_hunt_zebra")      # 36 x 48
+CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=48, like="a_hunt_zebra")    # 46 x 44
+FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=65, like="a_hunt_zebra")  # 45 x 43; -fox.png: orange
 # all herdables at the (white) llama's height; the cows and the buffalo with their own icon
-SHEEP = Above(ICONS / "herdables-sheep-white.png", width=60, like="a_herd_llama_white")  # 57 x 36
-COW = Above(ICONS / "herdables-cow.png", width=60, like="a_herd_llama_white")            # 57 x 41
-FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=78)       # 54 x 52; gold-hunt-fox.png: orange
+SHEEP = Above(ICONS / "herdables-sheep-white.png", width=50, like="a_herd_llama_white")  # 48 x 30
+COW = Above(ICONS / "herdables-cow.png", width=50, like="a_herd_llama_white")            # 48 x 34
 WARNING = Above(ICONS / "predators-warning.png", width=72)                              # 70 x 61
 
 LARGER = Scale(1.5)     # the hunted chickens, hares, peacock and pheasant: half again as large
