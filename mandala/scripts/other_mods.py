@@ -2,11 +2,17 @@ r"""Revised versions of three old interface mods (reviewed by other_mods_review.
 
 - Control Group Numbers v2, from Improved Control Group Numbers (3526): the
   mod's UHD digits with the palette's coloured edge pixels (purple, blue,
-  green) turned into the nearest grey or cream the digits already use, written
-  into both groupnum.smx and groupnum_x2.smx. The game's own groupnum.smp and
-  groupnum_x2.smp are one identical file; the mod had two sizes (9x11 and
-  20x26), and in groups 10-19 one digit came out smaller - most likely the
-  game takes the two digits from different files.
+  green) turned into the nearest grey or cream the digits already use, and the
+  holes in their black edge (empty pixels the ground showed through) filled
+  black. For groups 10-20 the game draws the second digit DIGIT_STEP pixels
+  after the first - made for its own 6-pixel digits; measured on a screenshot
+  of group 11 - so the mod's 18-pixel 1 was mostly hidden under the next
+  digit. The 1 is redrawn as narrow as that allows (a stem with a small flag,
+  10 pixels with its edge), its right edge under the next digit's edge; the
+  other digits keep their size, as the 1 (and the 2 of group 20) is the only
+  one ever drawn first. Group 20 still overlaps: its 2 is also group 2.
+  Written into both groupnum.smx and groupnum_x2.smx, as the game ships one
+  identical file for both.
 - Tooltip Background half see-through, from Tooltip Background Remover
   (15311): the game's own tooltip box (ttlistbox_*_4k.png: black at 217/255
   with a gold edge) made see-through at OPACITY/255, instead of the original
@@ -51,15 +57,20 @@ TOOLTIP_MOD = "[sempire] Tooltip Background half see-through - from 15311_Toolti
 CURSOR_MOD = "[sempire] [KoBHV] Mouse Cursor Set v2 - from 17305_[KoBHV] Mouse Cursor Set"
 CONVERT_HOTSPOT = (0, 0)
 TINT = 3                # a digit colour is clean if neutral or warm (R >= G >= B) within this
+DIGIT_STEP = 7          # pixels from the first digit of 10-20 to the second, as the game draws them
+ONE_STEM = 3            # white stem of the narrow 1; with its edge (grey 1, black 2) on both sides
+OVERLAP = 2             # how much of the 1's black edge the next digit's black edge covers
 # -------------------------------------------------------------------------
 
 DESCRIPTIONS = {
     NUMBERS_MOD:
         "Bigger, clearer control group numbers above units: white digits with a dark outline. "
-        "v2 (2026-12-02), made from Improved Control Group Numbers (3526, HeavenlyChorus): the coloured "
-        "specks along the edges are gone (the palette had turned them purple, blue and green), and both "
-        "files now hold the same digits, as in the game, so in groups 10-19 the 1 should be as big as the "
-        "other digit. These are the 4K (UHD) digits; with standard graphics they show twice as big as before.",
+        "v2 (2026-12-02), made from Improved Control Group Numbers (3526, HeavenlyChorus): groups 10-19 "
+        "are readable - the game puts the second digit only 7 pixels after the first, so the wide 1 was "
+        "hidden under it; the 1 is now a narrow stem and fits. The coloured specks along the edges are "
+        "gone (the palette had turned them purple, blue and green), the holes in the black outline are "
+        "filled, and both files hold the same digits, as in the game. These are the 4K (UHD) digits; with "
+        "standard graphics they show twice as big as before. Group 20 still overlaps a little.",
     TOOLTIP_MOD:
         "Tooltips keep the game's dark box with its gold edge, but half see-through (128/255 instead of "
         "217/255): the map shows through and light text stays readable over sand and snow. Made 2026-12-02 "
@@ -96,8 +107,58 @@ def luminance(rgb):
     return 0.299 * int(rgb[0]) + 0.587 * int(rgb[1]) + 0.114 * int(rgb[2])
 
 
+def enclosed(empty):
+    """The empty pixels that the frame's border cannot reach through other empty ones: holes in the edge."""
+    h, w = empty.shape
+    reached = np.zeros_like(empty)
+    stack = [(y, x) for y in range(h) for x in range(w) if empty[y, x] and (y in (0, h - 1) or x in (0, w - 1))]
+    for y, x in stack:
+        reached[y, x] = True
+    while stack:
+        y, x = stack.pop()
+        for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= yy < h and 0 <= xx < w and empty[yy, xx] and not reached[yy, xx]:
+                reached[yy, xx] = True
+                stack.append((yy, xx))
+    return empty & ~reached
+
+
+def narrow_one(old, pal, smx):
+    """A 1 that fits the game's digit step: a white stem with a small flag, edged like the other digits
+    (a dark-grey ring, then 2 pixels of black), as tall as the old 1, its right edge OVERLAP pixels
+    into where the next digit's edge begins."""
+    h = old.main.height
+    used = {int(i) for i in old.main.index[old.main.kind > 0]}
+
+    def nearest(target):
+        return min(used, key=lambda i: abs(luminance(pal[i]) - target))
+
+    white, light, grey, black = nearest(255), nearest(188), nearest(60), nearest(0)
+    pad = 3                                         # grey 1 + black 2
+    left = 1 + pad                                  # one column more on the left for the flag's edge
+    w = left + ONE_STEM + pad
+    core = np.zeros((h, w), bool)
+    core[pad:h - pad, left:left + ONE_STEM] = True
+    core[pad + 1:pad + 3, left - 1] = True          # the flag
+    yy, xx = np.mgrid[0:h, 0:w]
+    dist = np.full((h, w), 99.0)
+    for y, x in zip(*np.nonzero(core)):
+        dist = np.minimum(dist, np.hypot(yy - y, xx - x))
+    index = np.zeros((h, w), np.uint16)
+    index[dist <= 3.3] = black
+    index[(dist > 0) & (dist <= 1.5)] = grey
+    index[core] = white
+    index[core & (xx == left + ONE_STEM - 1)] = light
+    kind = np.where(dist <= 3.3, smx.KIND_NORMAL, smx.KIND_EMPTY).astype(np.uint8)
+    # the next digit's frame starts at DIGIT_STEP + (its own left offset); this 1 ends OVERLAP into it
+    start = -old.main.hotspot_x
+    hotspot_x = -(DIGIT_STEP + start + OVERLAP - w)
+    old.main = smx.SmxMainLayer(hotspot_x, old.main.hotspot_y, kind, index)
+    return old
+
+
 def numbers_mod():
-    """Both groupnum files = the UHD digits with every off-colour pixel made a clean colour of like brightness."""
+    """Both groupnum files = the UHD digits, off-colour pixels made clean, edge holes filled, a narrow 1."""
     from mandala import sld
     sld._smxconv()                              # puts the smx-converter on the path
     from smxconv import smx
@@ -107,13 +168,21 @@ def numbers_mod():
     used = sorted({int(i) for f in sprite.frames for i in f.main.index[f.main.kind > 0]})
     keep = [i for i in used if clean(pal[i])]
     swap = {i: min(keep, key=lambda k: abs(luminance(pal[k]) - luminance(pal[i]))) for i in used if i not in keep}
-    changed = 0
+    black = min(keep, key=lambda i: luminance(pal[i]))
+    changed = filled = 0
     for f in sprite.frames:
         drawn = f.main.kind > 0
         for old, new in swap.items():
             hit = drawn & (f.main.index == old)
             changed += int(hit.sum())
             f.main.index[hit] = new
+        holes = enclosed(~drawn)
+        filled += int(holes.sum())
+        f.main.kind[holes] = smx.KIND_NORMAL
+        f.main.index[holes] = black
+    total = sum(int((f.main.kind > 0).sum()) for f in sprite.frames)
+    old_width = sprite.frames[1].main.width
+    narrow_one(sprite.frames[1], pal, smx)
     folder = fresh(NUMBERS_MOD)
     target = folder / GRAPHICS
     target.mkdir(parents=True)
@@ -121,36 +190,37 @@ def numbers_mod():
         smx.write_smx(target / name, sprite)
     shutil.copy2(MODS / NUMBERS / "thumbnail.png", folder / "thumbnail.png")
     write_info(folder, NUMBERS_MOD)
-    total = sum(int((f.main.kind > 0).sum()) for f in sprite.frames)
-    return folder, [f"{len(used)} colours, {len(swap)} off-colour ones replaced: {changed} of {total} pixels",
-                    f"colours now {len(keep)}; both files hold {len(sprite.frames)} digits of "
+    one = sprite.frames[1].main
+    return folder, [f"{len(used)} colours, {len(swap)} off-colour ones replaced: {changed} of {total} pixels; "
+                    f"{filled} holes in the edges filled black",
+                    f"the 1: {old_width} -> {one.width} pixels wide, hotspot {one.hotspot_x},{one.hotspot_y}",
+                    f"both files hold {len(sprite.frames)} digits of "
                     + ", ".join(f"{f.main.width}x{f.main.height}" for f in sprite.frames)]
 
 
+def draw_number(canvas, frames, number, x, y, scale):
+    """A group number as the game draws it: one digit, or two with the second DIGIT_STEP pixels on."""
+    digits = [int(c) for c in str(number)]
+    for k, d in enumerate(digits):
+        rgba, ax, ay = frames[d]
+        put(canvas, bigger(rgba, scale), x + (k * DIGIT_STEP - ax) * scale, y - ay * scale)
+
+
 def numbers_preview(folder):
-    """The mod's digits before (FHD and UHD files) and after, at the size they show; '12' as the game may draw it."""
-    rows = [("before: groupnum.smx (FHD file)", digits_mod(MODS / NUMBERS / GRAPHICS / "groupnum.smx"), 2),
-            ("before: groupnum_x2.smx (UHD file)", digits_mod(MODS / NUMBERS / GRAPHICS / "groupnum_x2.smx"), 1),
-            ("after: both files", digits_mod(folder / GRAPHICS / "groupnum_x2.smx"), 1)]
-    scale = 3               # one UHD pixel; an FHD pixel is twice that on the same screen
-    step = 40 * scale
-    row_h = 36 + 45 * scale
-    canvas = np.zeros((GAP + (len(rows) + 1) * row_h, GAP + 10 * step + 20, 3)) + GRASS
+    """Groups 1-20 with the old mod's UHD digits and with the new ones, spaced as the game spaces them."""
+    rows = [("before (old mod, UHD file)", digits_mod(MODS / NUMBERS / GRAPHICS / "groupnum_x2.smx")),
+            ("after", digits_mod(folder / GRAPHICS / "groupnum_x2.smx"))]
+    scale = 3
+    step = 46 * scale
+    line_h = 40 * scale
+    canvas = np.zeros((GAP + len(rows) * (30 + 2 * line_h), GAP + 11 * step, 3)) + GRASS
     labels = []
-    for r, (label, frames, file_scale) in enumerate(rows):
-        y0 = GAP + r * row_h + 30
-        labels.append(((GAP, y0 - 30), label))
-        for i, (rgba, ax, ay) in enumerate(frames):
-            s = scale * file_scale
-            put(canvas, bigger(rgba, s), GAP + 10 + i * step - ax * s, y0 - ay * s)
-    # "12" drawn in UHD with the tens digit taken from the FHD file (a guess at the game's way)
-    y0 = GAP + len(rows) * row_h + 30
-    labels.append(((GAP, y0 - 30), "'12' if the game takes the 1 from the other file (a guess): before  |  after"))
-    old_small, old_big, new = rows[0][1], rows[1][1], rows[2][1]
-    for x, one, two in ((GAP + 10, old_small[1], old_big[2]), (GAP + 10 + 4 * step, new[1], new[2])):
-        put(canvas, bigger(one[0], scale), x - one[1] * scale, y0 - one[2] * scale)
-        x2 = x + (one[0].shape[1] - one[1]) * scale
-        put(canvas, bigger(two[0], scale), x2 - two[1] * scale, y0 - two[2] * scale)
+    for r, (label, frames) in enumerate(rows):
+        top = GAP + r * (30 + 2 * line_h)
+        labels.append(((GAP, top), label))
+        for line, numbers in enumerate((range(1, 10), range(10, 21))):
+            for i, n in enumerate(numbers):
+                draw_number(canvas, frames, n, GAP + i * step, top + 30 + line * line_h, scale)
     image = to_image(canvas)
     draw = ImageDraw.Draw(image)
     for (x, y), text in labels:
