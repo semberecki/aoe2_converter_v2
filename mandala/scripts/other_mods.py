@@ -13,10 +13,11 @@ r"""Revised versions of three old interface mods (reviewed by other_mods_review.
   one ever drawn first. Group 20 still overlaps: its 2 is also group 2.
   Written into both groupnum.smx and groupnum_x2.smx, as the game ships one
   identical file for both.
-- Tooltip Background half see-through, from Tooltip Background Remover
-  (15311): the game's own tooltip box (ttlistbox_*_4k.png: black at 217/255
-  with a gold edge) made see-through at OPACITY/255, instead of the original
-  mod's empty 1x1 pictures, which left light text over light ground hard to read.
+- Tooltip Background faint, from Tooltip Background Remover (15311): the
+  game's own tooltip box (ttlistbox_*_4k.png: black at 217/255 with a gold
+  edge) made see-through at OPACITY/255, instead of the original mod's empty
+  1x1 pictures. The user chose 32 (after trying 128, and 1, which looks just
+  like the original): the box at 27/255, its edge at 32/255.
 - [KoBHV] Mouse Cursor Set v2, from the [KoBHV] Mouse Cursor Set (17305): all
   60 files, with two quirks it copied from the game fixed. convert32x32.cur
   gets its hotspot on the arrow tip, 0,0 like convert48x48.cur and every other
@@ -51,9 +52,9 @@ from panel_transparency import see_through  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 OUTPUT = Path(__file__).resolve().parents[2] / "output" / "other_mods"
-OPACITY = 128           # out of 255, as the panels of the user's interface mod
+OPACITY = 32            # out of 255: a faint trace of the tooltip box (the user's choice)
 NUMBERS_MOD = "[sempire] Control Group Numbers v2 - from 3526_Improved Control Group Numbers"
-TOOLTIP_MOD = "[sempire] Tooltip Background half see-through - from 15311_Tooltip Background Remover"
+TOOLTIP_MOD = "[sempire] Tooltip Background faint - from 15311_Tooltip Background Remover"
 CURSOR_MOD = "[sempire] [KoBHV] Mouse Cursor Set v2 - from 17305_[KoBHV] Mouse Cursor Set"
 CONVERT_HOTSPOT = (0, 0)
 TINT = 3                # a digit colour is clean if neutral or warm (R >= G >= B) within this
@@ -72,9 +73,10 @@ DESCRIPTIONS = {
         "filled, and both files hold the same digits, as in the game. These are the 4K (UHD) digits; with "
         "standard graphics they show twice as big as before. Group 20 still overlaps a little.",
     TOOLTIP_MOD:
-        "Tooltips keep the game's dark box with its gold edge, but half see-through (128/255 instead of "
-        "217/255): the map shows through and light text stays readable over sand and snow. Made 2026-12-02 "
-        "from Tooltip Background Remover (15311, ByTheHoser), which removed the box completely.",
+        "Tooltips with only a faint trace of the game's dark box: the box at 27/255 instead of 217/255, "
+        "its gold edge at 32/255, so the map shows through almost as if there were no box while the "
+        "tooltip keeps its outline. Made 2026-12-02 from Tooltip Background Remover (15311, ByTheHoser), "
+        "which removed the box completely.",
     CURSOR_MOD:
         "All mouse cursors replaced by the [KoBHV] set (Addy607623): a clear arrow with a small task icon, "
         "easy to see and to aim with. v2 (2026-12-02): the small convert cursor now acts at its arrow tip "
