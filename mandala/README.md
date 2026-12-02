@@ -521,7 +521,12 @@ super.
 Sheep" mod (`input_data/animals_special`): the herdables' sheep icon, at the
 herdables' height, on its x2 idle and walk animations, into
 `output/animals2/golden_sheep`. Its dying and dead sheep and its x1 files are
-not made: the mod's own files serve for those.
+not made: the mod's own files serve for those. It then puts together the mod,
+`output/animals2/[sempire] official 96732_[DressToImpress] Golden Sheep - with
+icon`, a folder that goes as it is into the game's `mods\local`: every file of
+the official mod, the three with the icon in place of its own, its thumbnail
+and an `info.json` that says what was changed. `golden_sheep_icons.py mod`
+puts the mod together again without redoing the icon.
 
 ### All the animals in one mod
 
