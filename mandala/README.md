@@ -1565,9 +1565,9 @@ shift where they agree, takes the face as the pixels more than those 18 levels
 apart (holes inside filled: 228,617 pixels, 1413-1895 x 521-1083) and writes
 the game's own picture, transparency and colour profile included, with only
 the face's colours from the mod, into both files of
-`output/menu_mods/Mr. Bean Loading Screen v2` (with the mod's thumbnail and
-its `info.json`, title and description changed); a folder that goes as it is
-into `mods\local`. About 30 s on the PC.
+`output/menu_mods/[sempire] Mr. Bean Loading Screen v2` (with the mod's
+thumbnail and its `info.json`, title and description changed); a folder that
+goes as it is into `mods\local`. About 30 s on the PC.
 
 ```powershell
 .venv\Scripts\python.exe scripts\loading_screen_mod.py

@@ -35,7 +35,7 @@ INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\
 PICTURES = Path("wpfg") / "resources"
 FILES = ["loading_slash.png", "loading_slash_alt.png"]
 OUTPUT = PROJECT.parent / "output" / "menu_mods"
-NAME = "Mr. Bean Loading Screen v2"
+NAME = "[sempire] Mr. Bean Loading Screen v2"         # the folder and the title in the game
 DESCRIPTION = ("Mr. Bean Loading Screen :))) v2 (2026-12-02): the face put on the game's current "
                "loading picture, at its place and size (the old picture sat 39 pixels too high "
                "and 12 too far right).")
