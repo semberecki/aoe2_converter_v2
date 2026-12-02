@@ -168,6 +168,25 @@ class IconTests(unittest.TestCase):
         self.assertEqual((rows.min(), rows.max()), (y - 60 + 2, y - 60 + 9))
         self.assertEqual((columns.min(), columns.max()), (x - 10 + 2, x - 10 + 17))
 
+    def test_shift_moves_the_icon_sideways_and_the_canvas_follows(self):
+        centred = Icon(self.picture, top=60)(sprite())
+        for shift in (-8, 6):
+            with self.subTest(shift=shift):
+                after = Icon(self.picture, top=60, shift=shift)(sprite())
+                x, y = after.anchor
+                drawn = is_colour(after.image, YELLOW) | is_colour(after.image, PLAYER_BLUE)
+                columns = np.nonzero(drawn[:y - 34].any(axis=0))[0]          # above the unit
+                cx = centred.anchor[0]
+                was = np.nonzero((is_colour(centred.image, YELLOW)
+                                  | is_colour(centred.image, PLAYER_BLUE))[:y - 34].any(axis=0))[0]
+                self.assertEqual((columns.min() - x, columns.max() - x),
+                                 (was.min() - cx + shift, was.max() - cx + shift))
+        # moved left by 8, the icon reaches 28 left of the anchor (12 in the sprite): the
+        # canvas grows by 16 on the left, whole SLD blocks; the unit is where it was
+        after = Icon(self.picture, top=60, shift=-8)(sprite())
+        self.assertEqual(after.anchor, (28, 62))
+        np.testing.assert_array_equal(after.image[32:64, 16:40], sprite().image)
+
     def test_an_icon_taller_than_its_place_reaches_below_the_anchor(self):
         before = sprite(width=64, height=20, anchor=(32, 16))
         after = Icon(self.picture, top=12)(before)          # 24 rows from 12 above the anchor

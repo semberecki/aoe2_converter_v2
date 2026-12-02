@@ -356,7 +356,7 @@ The other animals get one icon for each kind:
 | herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png`, drawn at 50 x 50 | all on the health bar too |
 | cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow.png`, drawn at 50 x 50 | on the health bar too |
 | herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-white.png`, drawn at 50 x 50 | on the health bar too |
-| predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | above each animal |
+| predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | on the health bar too |
 
 Their icons are 256 x 256 pictures, drawn at 72 x 72, all at the same scale,
 so they keep the sizes they have against each other - but for the javelina's,
@@ -369,13 +369,12 @@ picture, at 65 x 65 (45 x 43). Square drawings look larger than flat or narrow
 ones of the same width, so these two are kept a little inside the others' 48
 pixels. The reindeer, Alfred and the golden sheep (below) have the same icons.
 The predators' warning sign is still drawn at 72 (70 x 61), larger. Such an
-icon (`Above(...)` in the script) is placed with its lowest pixel 16 pixels
-(`GAP`) above an animal's height: the height it stands to in its idle, walk
-and run animations, in nine frames of ten. For the predators that is each
-animal's own height, so a lion's icon is higher than a crocodile's, and an
-animal's icon is in the same place in all its animations. A group can instead
-take one animal's height for all (`like="a_hunt_zebra"`), or put its icon's
-lowest pixel at a fixed height (`bottom=HEALTH_BAR`).
+icon (`Above(...)` in the script) is placed, without more, with its lowest
+pixel 16 pixels (`GAP`) above an animal's height: the height it stands to in
+its idle, walk and run animations, in nine frames of ten, so that a lion's
+icon would be higher than a crocodile's. A group can instead take one
+animal's height for all (`like="a_hunt_zebra"`), or put its icon's lowest
+pixel at a fixed height (`bottom=HEALTH_BAR`) - as every group does now.
 
 **On the health bar.** The game draws a health bar over a selected animal, and
 its top is 126 pixels above the animal's anchor for every animal measured - a
@@ -383,10 +382,17 @@ pig, a guanaco, a tapir, a javelina, a boar, an elephant, a rhino, a pheasant
 and a cow, whatever their size (the user's screenshots, 2026-12-02: the icons'
 red outlines and the bar's black border measured at the shots' scale, 1.28
 screen pixels to one of the sprite, within half a pixel; the bar is about 11
-pixels tall). So every icon of the hunt and the herd has its lowest pixel
-there (`HEALTH_BAR = 126`), sitting right on the bar: the big hunt's by their
-top edges, the others by `bottom=HEALTH_BAR`. (Before, at 122, the bar
-covered the bottom of the herd's icons - the sheep's legs.)
+pixels tall). So every icon - the hunt's, the herd's and the predators' - has
+its lowest pixel there (`HEALTH_BAR = 126`), sitting right on the bar: the big
+hunt's by their top edges, the others by `bottom=HEALTH_BAR`. (Before, at 122,
+the bar covered the bottom of the herd's icons - the sheep's legs; the
+predators' bar was not measured, but every animal measured, small or large,
+has it at 126.) The bar runs from about 32 pixels left of the anchor to 32
+right of it, 64 wide; the icons wider than that - the javelina's and the
+elephant's (80) and the rhino's (76) - are moved left (`shift` of `Icon` and
+`Above`, worked out by `to_bar_right`) so that they end with the bar on the
+right, `BAR_RIGHT = 32`: the javelina's and the elephant's 8 pixels, the
+rhino's 6.
 
 The elk's moose head (`large-hunt-elk.png`) and the walrus (`large-hunt-walrus.png`)
 are the user's pictures (`input_data/animals-new-icons`, the walrus's file there
@@ -409,8 +415,9 @@ gives gold: its orange fur turned to a metallic gold, light at the top and
 deep below, its white cheeks cream and its red outline dark gold; the orange
 original is still in `icons/`.
 
-Rearing up to attack, a bear, tiger, lynx or wolf reaches into its icon on
-some frames (a bear on 67 of 721); the icon is drawn over it.
+On the health bar, the predators' signs are clear of them, rearing up to
+attack too (above each animal, a bear reached into its sign on 67 of 721
+frames).
 
 Where the icons come close:
 

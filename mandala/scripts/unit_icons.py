@@ -77,6 +77,7 @@ class Above:
     like: Optional[str] = None      # every animal gets this animal's height
     bottom: Optional[int] = None    # or: its lowest pixel this many pixels above the anchor
                                     # (this wins over like)
+    shift: int = 0                  # pixels right of its middle place (negative: left)
 
 
 @dataclass(frozen=True)
@@ -100,6 +101,16 @@ GAP = 16                # pixels between an Above icon and the animal below it
 # rhino, pheasant, cow (the user's screenshots, 2026-12-02; the bar is about 11 tall). The
 # hunt's and the herd's icons have their lowest pixel there, on the bar.
 HEALTH_BAR = 126
+# The bar's right end, in pixels right of the anchor (it runs from about 32 left of it to 32
+# right of it, the same screenshots). Icons wider than the bar end there on the right.
+BAR_RIGHT = 32
+
+
+def to_bar_right(picture, width):
+    """How far to move an icon sideways (Icon.shift) for its drawing to end at BAR_RIGHT."""
+    pixels = Icon(picture, width).pixels()
+    right = int(np.nonzero(pixels.solid.any(axis=0))[0][-1]) + 1 - pixels.width // 2
+    return BAR_RIGHT - right
 
 # An icon: its file, how many pixels wide it is drawn (the height follows;
 # None = as large as it is in the file) and, for Icon, how many pixels above
@@ -116,15 +127,21 @@ SUN = Icon(ICONS / "0001_no_alpha3_cropped_borderize_alpha255.png", width=None, 
 # The big hunt's icons all end on the health bar (126):
 # the boar's smaller than the old tool's 84, as tall as the elephant's: from 182 down to 126
 BOAR = Icon(ICONS / "5896_floink_contour2_0.png", width=65, top=186)                    # 61 x 56
-RHINO = Icon(ICONS / "rhinoceros.256x168_contour1.png", width=76, top=176)              # 76 x 50
-ELEPHANT = Icon(ICONS / "elephant.256x178_contour1.png", width=80, top=182)             # 80 x 56
+# the rhino's, the elephant's and the javelina's, wider than the bar, end with it on the right
+RHINO_PICTURE, ELEPHANT_PICTURE = (ICONS / "rhinoceros.256x168_contour1.png",
+                                   ICONS / "elephant.256x178_contour1.png")
+RHINO = Icon(RHINO_PICTURE, width=76, top=176, shift=to_bar_right(RHINO_PICTURE, 76))    # 76 x 50
+ELEPHANT = Icon(ELEPHANT_PICTURE, width=80, top=182,
+                shift=to_bar_right(ELEPHANT_PICTURE, 80))                               # 80 x 56
 # the elk: its own moose head (the user's large-hunt-elk.png), as large as the boar's head
 # and in the same place, its drawing from 182 down to 126
 ELK = Icon(ICONS / "large-hunt-elk.png", width=64, top=186)                             # 60 x 56
 # the walrus: its own (the user's walrus.png), the same size and place
 WALRUS = Icon(ICONS / "large-hunt-walrus.png", width=64, top=186)                       # 60 x 56
 # 80 x 48 drawn: as wide as the boar's was at 84
-JAVELINA = Above(ICONS / "medium-hunt-javelina-outline.png", width=84, bottom=HEALTH_BAR)
+JAVELINA_PICTURE = ICONS / "medium-hunt-javelina-outline.png"
+JAVELINA = Above(JAVELINA_PICTURE, width=84, bottom=HEALTH_BAR,
+                 shift=to_bar_right(JAVELINA_PICTURE, 84))
 # all small hunt on the health bar; the hunted chickens, hares, peacock and pheasant too,
 # the foxes, and all herdables (the cows and the buffalo with their own icon). (like: the
 # zebra, for scripts that measure it - golden_sheep_icons.py; bottom decides.)
@@ -134,7 +151,8 @@ CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=48, **LINE)     # 46
 FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=65, **LINE)           # 45 x 43; -fox.png: orange
 SHEEP = Above(ICONS / "herdables-sheep-white.png", width=50, **LINE)        # 48 x 30
 COW = Above(ICONS / "herdables-cow.png", width=50, **LINE)                  # 48 x 34
-WARNING = Above(ICONS / "predators-warning.png", width=72)                              # 70 x 61
+# the predators' warning sign on the health bar too
+WARNING = Above(ICONS / "predators-warning.png", width=72, bottom=HEALTH_BAR)           # 70 x 61
 
 LARGER = Scale(1.5)     # the hunted chickens, hares, peacock and pheasant: half again as large
 RING = PlayerRing(chicken_rings.TILES, chicken_rings.WIDTH)     # at the herded chickens' feet
@@ -229,7 +247,7 @@ def placed(icon, tall=None):
     """An Above icon as an Icon: its lowest pixel at ``bottom``, or GAP above an animal ``tall`` high."""
     end = drawn_rows(icon.picture, icon.width)[1]
     bottom = icon.bottom if icon.bottom is not None else tall + GAP
-    return Icon(icon.picture, icon.width, top=bottom + end)
+    return Icon(icon.picture, icon.width, top=bottom + end, shift=icon.shift)
 
 
 @dataclass(frozen=True)

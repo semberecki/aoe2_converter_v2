@@ -111,10 +111,13 @@ class Icon:
     width      the icon is scaled to this many pixels across, its height
                following; None draws it as large as it is in the file
     top        how many pixels above the anchor the icon's top edge is
+    shift      how many pixels right of its middle place above the anchor it is
+               drawn; negative: to the left
     """
     picture: Union[str, "os.PathLike[str]"]
     width: Optional[int] = None
     top: int = TOP
+    shift: int = 0
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "picture", os.fspath(self.picture))
@@ -126,9 +129,9 @@ class Icon:
 
     def __call__(self, frame: Frame) -> Frame:
         icon = self.pixels()
-        left = icon.width // 2                          # of the anchor; the rest lies right of it
-        frame = frame.with_room(left=left, top=self.top, right=icon.width - left,
-                                bottom=icon.height - self.top)
+        left = icon.width // 2 - self.shift             # of the anchor; the rest lies right of it
+        frame = frame.with_room(left=max(0, left), top=self.top,
+                                right=max(0, icon.width - left), bottom=icon.height - self.top)
         x, y = frame.anchor
         above_anchor = (slice(y - self.top, y - self.top + icon.height),
                         slice(x - left, x - left + icon.width))
