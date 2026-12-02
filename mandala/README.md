@@ -347,9 +347,9 @@ The other animals get one icon for each kind:
 | small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png`, drawn at 50 x 50 | all at the zebra's height |
 | hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png`, drawn at 48 x 48 | at the zebra's height too |
 | foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png`, drawn at 65 x 65 | at the zebra's height too |
-| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png`, drawn at 50 x 50 | all at the llama's height |
-| cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow.png`, drawn at 50 x 50 | at the llama's height |
-| herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-white.png`, drawn at 50 x 50 | at the llama's height |
+| herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png`, drawn at 50 x 50 | all at the zebra's height too |
+| cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow.png`, drawn at 50 x 50 | at the zebra's height too |
+| herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-white.png`, drawn at 50 x 50 | at the zebra's height too |
 | predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | above each animal |
 
 Their icons are 256 x 256 pictures, drawn at 72 x 72, all at the same scale,
@@ -369,8 +369,8 @@ and run animations, in nine frames of ten. For the predators that is each
 animal's own height, so a lion's icon is higher than a crocodile's, and an
 animal's icon is in the same place in all its animations. A group can instead
 take one animal's height for all (`like="a_hunt_zebra"`: small hunt, the
-unlurable hunt and the foxes at the zebra's, 106 pixels, the icons' lowest
-pixel at 122; `like="a_herd_llama_white"`: the herdables at the llama's, 95), or
+unlurable hunt, the foxes and all herd animals at the zebra's, 106 pixels, the
+icons' lowest pixel at 122, so they are all on one line), or
 put its icon level with another icon (`middle=middle(RHINO)`: the middle of
 what the javelina's icon draws as high as the middle of the rhino's icon, 157
 pixels above the anchor, its drawing from 181 down to 133; lining up icons of
@@ -402,11 +402,10 @@ Where the icons come close:
 * The elk is taller than the boar, and the boar's icon at the boar's place
   lies on its antlers in more than half its frames (541 of 961 standing). The
   tapir and the walrus touch it only rearing up to attack, on a few frames.
-* The herdables, cows and buffalo all have the llama's height, but the water
-  buffalo's horns reach 100 pixels: 8 pixels below its (cow) icon at the most,
-  never touching it.
-  The small herdables (pig, turkey, sheep, capybara) have their icon about an
-  icon's height above them, the herded chickens even more.
+* The herd animals have the zebra's height. The water buffalo, the tallest of
+  them, reaches 100 pixels with its horns and stays clear of its (cow) icon;
+  the small ones (pig, turkey, sheep, capybara) have their icon well above
+  them, the herded chickens even more.
 
 The herded chickens get the ring first (`before=(RING,)`, the same
 `PlayerRing` as `chicken_rings.py` draws), then the icon: away from the icon
@@ -470,7 +469,7 @@ with the icons of `unit_icons.py`, each into a folder of its own in
 | In place of                | The animal                                   | Icon | Folder |
 |----------------------------|----------------------------------------------|------|--------|
 | the deer (`a_hunt_deer_`)  | the reindeer of the "[FrostyFriends] Reindeers" mod (`input_data/animals_special`) | the deer's, at the zebra's height, as on all small hunt | `output/animals2/reindeer` |
-| the llama (`a_herd_llama_`, not the white one) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input_data/animals`) | the sheep's, at the llama's height | `output/animals2/alfred` |
+| the llama (`a_herd_llama_`, not the white one) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input_data/animals`) | the sheep's, at the zebra's height, as on all herd animals | `output/animals2/alfred` |
 
 ```powershell
 .venv\Scripts\python.exe scripts\stand_in_animals.py
@@ -504,7 +503,7 @@ not made: the mod's own files serve for those.
 
 `scripts/animal_mod.py` puts everything above together as one mod for the
 game, `output/animal_mod/[sempire] animal icons`, a folder that goes as it is
-into the game's `mods\local` (250 SLD files, 866 MB):
+into the game's `mods\local` (250 SLD files, 864 MB):
 
 | Files | From |
 |-------|------|

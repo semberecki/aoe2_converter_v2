@@ -3,8 +3,8 @@ r"""Other animals shown in place of the game's, with the icons of unit_icons.py.
 The reindeer of the "[FrostyFriends] Reindeers" mod take the deer's place, with
 the deer's icon; Alfred the alpaca, of the campaigns, takes the llama's, with
 the sheep's icon. Every file is named as the game's file it replaces, and the
-icon goes where unit_icons.py puts it: the deer's at the zebra's height, the
-sheep's at the llama's.
+icon goes where unit_icons.py puts it: the deer's and the sheep's both at the
+zebra's height.
 
 Run it with the project's Python, from any folder:
 
