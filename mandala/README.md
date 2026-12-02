@@ -1470,6 +1470,40 @@ rebuilt files side by side (`stew_*`, `banquet`, `boxer_male/female`), and the
 official boxers against the SMX conversions (`boxer_official_*.png`). Not yet
 tried in the game (2026-12-01).
 
+## The loading screen (Mr. Bean Loading Screen)
+
+While a game loads, the game shows `wpfg/resources/loading_slash.png` - or,
+by its own choice, `loading_slash_alt.png`, the same picture with another face
+in the middle: 3313 x 1651 pixels, transparent around the art. The Workshop
+mod 37430 (2021, copy in `input_data/mods_for_inverstigation7_menus`) puts one
+picture in both files: the game's `loading_slash.png`, pixel for pixel, with
+Mr. Bean's face over the king's - but on a canvas of 3312 x 1648 with the art
+12 pixels to the right and 39 higher (the faint glow above the crown, alpha 16
+at most, cut off), and the king fully opaque where the game's is very slightly
+see-through (alpha 237-254) and up to 18 levels off in colour.
+
+`scripts/loading_screen_mod.py` lays the mod's picture on the game's at the
+shift where they agree, takes the face as the pixels more than those 18 levels
+apart (holes inside filled: 228,617 pixels, 1413-1895 x 521-1083) and writes
+the game's own picture, transparency and colour profile included, with only
+the face's colours from the mod, into both files of
+`output/menu_mods/Mr. Bean Loading Screen v2` (with the mod's thumbnail and
+its `info.json`, title and description changed); a folder that goes as it is
+into `mods\local`. About 30 s on the PC.
+
+```powershell
+.venv\Scripts\python.exe scripts\loading_screen_mod.py
+```
+
+`output/menu_mods/previews/mr_bean_loading.png` shows the game's, the old and
+the new picture, and the crown close up. Not yet tried in the game
+(2026-12-02).
+
+The two other menu mods there need no rebuild: **Zetnus No Embers** (2025)
+is today's `wpfg/emberwindow.xaml` without its two ember layers, and **No
+Intro** (2019, a 0.37 s blank title video) does what the game's own launch
+option `SKIPINTRO` does.
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
@@ -1669,6 +1703,7 @@ scripts/
   ui_mod.py               the [sempire] interface mod cleaned up, ANDE/NORD selection panels cut, new emblems,
                           the minimap marks; to output/ui
   villager_event_mods.py  the Villager Event mods (stew, banquet, boxers) on the game's current files; to output/villager_event
+  loading_screen_mod.py   Mr. Bean's face on the game's current loading picture; to output/menu_mods
 icons/            the icons' PNG files
 tests/
 ```
