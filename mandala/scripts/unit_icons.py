@@ -120,9 +120,10 @@ def to_bar_right(picture, width):
 # against each other - but for the javelina's, drawn at 84 x 84, and the icons of the
 # small hunt, the unlurable hunt, the foxes and the herd, drawn smaller and to
 # look as large as each other: the sheep and cow 48 pixels on their longer
-# side, the square chicken and fox head a little less, 46 x 44 and 45 x 43, and
-# the narrow deer no taller than they, 33 x 44. (The numbers after the lines are
-# the size of the drawing.)
+# side, the square fox head a little less, 45 x 43, the chicken and the narrow
+# deer (no taller than the chicken) the same with a thicker green border around
+# them, 49 x 46 and 36 x 47. (The numbers after the lines are the size of the
+# drawing.)
 HANDS = Icon(ICONS / "folded-hands.256x247_blue.png", width=62, top=182)                # 62 x 60
 SUN = Icon(ICONS / "0001_no_alpha3_cropped_borderize_alpha255.png", width=None, top=250)    # 120 x 120
 # The big hunt's icons all end on the health bar (126):
@@ -147,8 +148,11 @@ JAVELINA = Above(JAVELINA_PICTURE, width=84, bottom=HEALTH_BAR,
 # the foxes, and all herdables (the cows and the buffalo with their own icon). (like: the
 # zebra, for scripts that measure it - golden_sheep_icons.py; bottom decides.)
 LINE = dict(like="a_hunt_zebra", bottom=HEALTH_BAR)
-DEER = Above(ICONS / "small-hunt-deer-outline.png", width=46, **LINE)       # 33 x 44, as tall as the chicken
-CHICKEN = Above(ICONS / "unlurable-hunt-chicken.png", width=48, **LINE)     # 46 x 44
+# the deer and the chicken with a thick dark-green border (green_icon_borders.py), their
+# pictures 272 wide instead of 256 for it: drawn as much wider (46 and 48 before), the
+# animals inside keep their size
+DEER = Above(ICONS / "small-hunt-deer-green.png", width=49, **LINE)         # 36 x 47
+CHICKEN = Above(ICONS / "unlurable-hunt-chicken-green.png", width=51, **LINE)   # 49 x 46
 FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=65, **LINE)           # 45 x 43; -fox.png: orange
 SHEEP = Above(ICONS / "herdables-sheep-white.png", width=50, **LINE)        # 48 x 30
 COW = Above(ICONS / "herdables-cow.png", width=50, **LINE)                  # 48 x 34

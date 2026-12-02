@@ -350,8 +350,8 @@ The other animals get one icon for each kind:
 | tapir (`tapir`)                       | tapir                         | the boar's, 65 x 65        | as above the boar: top edge 186 |
 | elk (`elk`)                           | elk                           | `large-hunt-elk.png` (a moose head), drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186, its drawing from 182 down to 126 |
 | walrus (`walrus`)                     | walrus                        | `large-hunt-walrus.png`, drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186 |
-| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-outline.png`, drawn at 46 x 46 | all on the health bar (126) |
-| hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken.png`, drawn at 48 x 48 | on the health bar too |
+| small hunt (`small-hunt`)             | deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal | `small-hunt-deer-green.png` (dark green border), drawn at 49 x 49 | all on the health bar (126) |
+| hunt that cannot be lured (`unlurable`) | the three wild chickens, the three hares, peacock, pheasant - drawn half again as large | `unlurable-hunt-chicken-green.png` (dark green border), drawn at 51 x 51 | on the health bar too |
 | foxes (`foxes`)                       | red fox, arctic fox           | `gold-hunt-fox-golden.png`, drawn at 65 x 65 | on the health bar too |
 | herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-white.png`, drawn at 50 x 50 | all on the health bar too |
 | cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow.png`, drawn at 50 x 50 | on the health bar too |
@@ -367,7 +367,9 @@ sheep and cow at 50 x 50 (48 x 30 and 48 x 34 pixels of drawing), the chicken
 at 48 x 48 (46 x 44) and the fox's head, which fills less of its picture, at
 65 x 65 (45 x 43). Square drawings look larger than flat or narrow ones of the
 same width, so these two are kept a little inside the others' 48 pixels; the
-narrow deer, at 46 x 46 (33 x 44), is no taller than the chicken. The
+narrow deer, at 46 x 46 (33 x 44), is no taller than the chicken. (Those are
+the sizes of the drawings inside; the deer and the chicken now have a thicker
+green border around them, 36 x 47 and 49 x 46 with it - see below.) The
 reindeer, Alfred and the golden sheep (below) have the same icons.
 The predators' warning sign is still drawn at 72 (70 x 61), larger. Such an
 icon (`Above(...)` in the script) is placed, without more, with its lowest
@@ -405,6 +407,18 @@ and some narrow gaps (between its antlers and ears) are filled red. The sheep's 
 with a faint grey shade along its lower outline so that it still reads as
 wool. The originals (`medium-hunt-javelina.png`, `small-hunt-deer.png`,
 `herdables-sheep.png`) are still in `icons/`.
+
+The small hunt's deer and the unlurable hunt's chicken have a thick dark-green
+border instead of the red one (2026-12-02; `small-hunt-deer-green.png`,
+`unlurable-hunt-chicken-green.png`, made by `scripts/green_icon_borders.py` from
+the red ones, which stay in `icons/`). The red border - the near-pure red
+around the drawing; the chicken's comb, a different red, stays - is made dark
+green, (0, 110, 30), its soft inner edge mixed as it was; then it is grown 8
+pixels of the picture outwards, the canvas widened to 272 to hold it. Drawn as
+much wider (49 and 51 instead of 46 and 48), the animals inside keep their
+size: only the border is thicker, about 2.5 pixels in the game instead of 1.
+Bright (40, 220, 40) and medium (0, 170, 40) green were tried too
+(`output/review/green-borders`).
 
 The wild chickens, hares, peacock and pheasant are drawn half again as large
 (`Scale(1.5)`, in `before` of their groups) - all their animations, dying and
@@ -532,8 +546,11 @@ puts the mod together again without redoing the icon.
 ### All the animals in one mod
 
 `scripts/animal_mod.py` puts everything above together as one mod for the
-game, `output/animal_mod/[sempire] animal icons`, a folder that goes as it is
-into the game's `mods\local` (250 SLD files, 848 MB):
+game, `output/animal_mod/[sempire] animal icons v2`, a folder that goes as it
+is into the game's `mods\local` (250 SLD files, 856 MB). v2 (2026-12-02) has
+the small hunt's and the unlurable hunt's icons with the dark-green border; the
+first version, with red borders, is kept as it was beside it,
+`output/animal_mod/[sempire] animal icons` (the script no longer touches it):
 
 | Files | From |
 |-------|------|
@@ -2003,7 +2020,8 @@ scripts/
   town_center_ranges.py   the same with three range rings around it
   unit_icons.py           monks and animals with an icon above them
   stand_in_animals.py     the reindeer for the deer, Alfred the alpaca for the llama, with icons
-  animal_mod.py           all the animal changes in one mod, "[sempire] animal icons"
+  animal_mod.py           all the animal changes in one mod, "[sempire] animal icons v2"
+  green_icon_borders.py   the deer's and the chicken's icons with a thick dark-green border
   animal_previews.py      a picture of every animal from eight directions, with its icon
   chicken_rings.py        the herded chickens with a ring in their owner's colour
   mule_cart_smaller.py    the mule cart at 0.75 of its size

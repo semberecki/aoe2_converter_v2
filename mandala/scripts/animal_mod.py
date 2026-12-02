@@ -1,4 +1,8 @@
-r"""All the animal changes in one mod for the game: "[sempire] animal icons".
+r"""All the animal changes in one mod for the game: "[sempire] animal icons v2".
+
+v2 (2026-12-02): the small hunt's and the unlurable hunt's icons with a thick dark-green
+border instead of red. The first version, made before, is left as it was in OUTPUT as
+"[sempire] animal icons" (this script does not touch it).
 
     .venv\Scripts\python.exe scripts\animal_mod.py
 
@@ -47,7 +51,7 @@ ANIMALS2 = PROJECT.parent / "output" / "animals2"       # reindeer/, alfred/ (st
 SPECIAL = PROJECT.parent / "input_data" / "animals_special"     # the official mods
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 OUTPUT = PROJECT.parent / "output" / "animal_mod"
-MOD_NAME = "[sempire] animal icons"
+MOD_NAME = "[sempire] animal icons v2"
 DATE = "2026-12-02"
 
 STAND_INS = [
@@ -61,15 +65,15 @@ STAND_INS = [
 DESCRIPTION = (
     "An icon above every hunted, herded and dangerous animal, so you can tell at a glance what "
     f"it is ({DATE}):\n"
-    "- big hunt: a pig's head above the boar, tapir, walrus and elk; the rhino and the elephant "
-    "their own; the javelina its own, level with the rhino's\n"
+    "- big hunt: a pig's head above the boar and the tapir; the elk, walrus, rhino, elephant "
+    "and javelina their own\n"
     "- small hunt (deer, zebra, ostrich, ibex, gazelle, argali, mouflon, guanaco, rhea, seal): "
-    "a deer, all at one height\n"
-    "- hunt that cannot be lured (wild chickens, hares, peacock, pheasant): a chicken; these "
-    "animals are also drawn half again as large, dying and dead too\n"
+    "a deer with a dark green border\n"
+    "- hunt that cannot be lured (wild chickens, hares, peacock, pheasant): a chicken with a "
+    "dark green border; these animals are also drawn half again as large, dying and dead too\n"
     "- foxes, which give gold: a golden fox's head\n"
     "- herdables (sheep, goat, llamas, turkey, pig, goose, capybara): a white sheep; the cows "
-    "and the water buffalo a cow; all at one height\n"
+    "and the water buffalo a cow\n"
     "- herded chickens: a ring in their owner's colour at their feet, and the sheep\n"
     "- predators (wolves, bears, big cats, crocodiles, komodo dragon, snakes) and the "
     "campaigns' monkey boy: a warning sign\n\n"
@@ -80,8 +84,10 @@ DESCRIPTION = (
     "96732, by AoE Official)\n"
     "- the llama is Alfred the alpaca, of the campaigns, his animations given as many frames as "
     "the game expects of a llama; the white llama stays a llama\n\n"
-    "The icons are drawn into the animals' own graphics, at a fixed place above each kind, on "
-    "every frame of standing, walking, running and attacking; dying and dead animals have none. "
+    "The icons are drawn into the animals' own graphics, every one just on top of the health "
+    "bar the game shows over a selected animal, on every frame of standing, walking, running "
+    "and attacking; dying and dead animals have none. v2: the small hunt's and the unlurable "
+    "hunt's icons have a thick dark green border instead of red. "
     "High-resolution graphics (x2) only: at standard graphics the animals are the game's, or "
     "the official mods' reindeer and golden sheep. Turn off other mods that change the same "
     "animals, the two official ones among them.")
