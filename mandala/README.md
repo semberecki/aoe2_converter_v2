@@ -1723,6 +1723,35 @@ step does and why.
 then on super (about 4 s): `.venv/bin/python scripts/other2_mods.py`. Pictures
 in `output/other2_mods/previews`. Not yet tried in the game (2026-12-02).
 
+## Short tooltips (instead of editing the game's strings file)
+
+The user used to edit the game's own
+`resources/en/strings/key-value/key-value-strings-utf8.txt` by hand after
+every patch (copies `_org` ... `_org6` and `_mod` ... `_mod6` beside it in the
+game folder): the same interface tooltips cut to their bold title line
+("<b>Diplomacy<b>\nChange your diplomatic stance ..." becomes
+"<b>Diplomacy<b>"), and two blanked. The game has a file for this,
+`key-value-modded-strings-utf8.txt`: a mod that carries it replaces only the
+strings listed there, and the rest comes from the game's file of the day, so
+the mod outlives patches as long as the game keeps the string numbers.
+
+`scripts/short_tooltips_mod.py` writes the 18 strings of `SHORTEN` (13 cut in
+every copy, 1 blanked in every copy, 4 cut only in the older copies) into
+`output/strings_mod/[sempire] short tooltips`, a folder that goes as it is
+into `mods\local`, and prints each string with the game's text it replaces,
+plus any number the game no longer has. Titles are read from the game's
+current file, so a rerun after a patch picks up a renamed title.
+
+```powershell
+.venv\Scripts\python.exe scripts\short_tooltips_mod.py
+```
+
+The game's file with this mod laid over it equals each hand-edited copy
+(`_org6` + mod = `_mod6`, and so on back to the first), except for "Options"
+(the copies had "Options.", a full stop left over from the cut) and the four
+strings that only the older copies cut. Not yet tried in the game
+(2026-12-02).
+
 ## Damage masks
 
 A building's frame has a third picture, its damage mask, named after the data
