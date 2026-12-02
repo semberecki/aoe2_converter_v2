@@ -29,6 +29,11 @@ with the game's:
 * Boxer Villagers: the villager's attack is a boxing animation of its own,
   which the game has nothing of; the official files are copied as they are.
 
+The golden sheep and Alfred the alpaca, which "[sempire] animal icons" puts in
+place of the sheep and the llama, die as themselves before the pot (STAND_INS),
+so the stew goes with that mod: the stew stands above it in the mod list and
+wins the files both have (the sheep's and the llama's deaths and decays).
+
 So the stew and the banquet are built from the game's SLD files and the
 official ones, every frame taken over block for block (nothing is packed
 anew). Animals the game has today and the official mods had not get the same:
@@ -71,6 +76,17 @@ OFFICIAL = {STEW: "60286_[Villager] Herdable Stew",
 HERDABLES = ["argali", "buffalo", "capybara", "chicken_black", "chicken_brown", "chicken_white",
              "cow_black", "cow_blackandwhite", "cow_brown", "cow_brownandwhite", "goat", "goose",
              "llama", "llama_white", "pig", "sheep", "turkey"]
+# herdables that "[sempire] animal icons" shows as other animals: their death is that animal's,
+# with the pot as the last frame of every direction, so that both mods can be on together
+# (the stew above the icons in the mod list); {} for the stew on the game's animals only.
+# (herdable, resolution): the death file whose frames come before the pot
+SPECIAL = PROJECT.parent / "input_data" / "animals_special" / "96732_[DressToImpress] Golden Sheep"
+STAND_INS = {
+    ("sheep", "x1"): SPECIAL / "resources" / "_common" / "drs" / "graphics" / "a_herd_sheep_deathA_x1.sld",
+    ("sheep", "x2"): SPECIAL / "resources" / "_common" / "drs" / "graphics" / "a_herd_sheep_deathA_x2.sld",
+    # Alfred the alpaca, given the llama's frames by stand_in_animals.py (x2 only, as in the icons mod)
+    ("llama", "x2"): PROJECT.parent / "output" / "animals2" / "alfred" / "a_herd_llama_deathA_x2.sld",
+}
 # the hunted animals (a_hunt_<name>_...) that get the boar's platter
 ROASTED = ["boar", "tapir", "javelina"]
 BOXING = ["u_vil_male_villager_attackA", "u_vil_female_villager_attackA"]
@@ -127,7 +143,7 @@ def collect():
 class Job:
     kind: str                   # "death", "decay" or "boxer"
     target: Path
-    game: Path                  # the game's file it stands in for
+    game: Path                  # the game's file it stands in for (a death: or a stand-in's)
     per: int                    # frames a direction, as the game shows them
     source: Path                # the official file: the pot or platter, the decay, the boxer
     leading: int = 0            # frames of ``source`` before its first direction
@@ -161,14 +177,20 @@ def jobs(data: Optional[bytes]) -> List[Job]:
         for animal in HERDABLES:
             death = game_file("a_herd", animal, "death", resolution)
             decay = game_file("a_herd", animal, "decay", resolution)
-            per = frames_a_direction(data, decay)
-            if per not in POT_DECAY:
-                raise ValueError(f"{decay.name}: no decay of the pot with {per} frames a direction")
-            out.append(Job("death", OUTPUT / STEW / graphics / death.name, death,
-                           frames_a_direction(data, death),
+            decay_per = frames_a_direction(data, decay)
+            if decay_per not in POT_DECAY:
+                raise ValueError(f"{decay.name}: no decay of the pot with {decay_per} frames a direction")
+            # the frames before the pot: the game's, or the stand-in animal's
+            falls = STAND_INS.get((animal, resolution), death)
+            if falls.name != death.name:
+                raise ValueError(f"{falls} cannot stand in for {death.name}")
+            per = frames_a_direction(data, falls)
+            if per != frames_a_direction(data, death) or sld.frame_count(falls) != sld.frame_count(death):
+                raise ValueError(f"{falls}: not as many frames as the game's {death.name}")
+            out.append(Job("death", OUTPUT / STEW / graphics / death.name, falls, per,
                            _own_or(STEW, f"a_herd_{animal}_deathA", POT_PICTURE, resolution)))
-            source = _own_or(STEW, f"a_herd_{animal}_decayA", POT_DECAY[per], resolution)
-            out.append(Job("decay", OUTPUT / STEW / graphics / decay.name, decay, per, source,
+            source = _own_or(STEW, f"a_herd_{animal}_decayA", POT_DECAY[decay_per], resolution)
+            out.append(Job("decay", OUTPUT / STEW / graphics / decay.name, decay, decay_per, source,
                            LEADING.get(source.stem[:-3], 0)))
         for animal in ROASTED:
             death = game_file("a_hunt", animal, "death", resolution)

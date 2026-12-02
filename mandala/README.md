@@ -1627,6 +1627,16 @@ The rebuilt files:
 | decay | the official one with as many frames a direction | the official boar's | - |
 | x1 and x2 | both | both | both |
 
+**With the animal icons mod** ("[sempire] animal icons", which shows golden
+sheep and Alfred the alpaca in place of the sheep and the llama): the stew
+stands above it in the mod list, so its sheep and llama deaths win. Since
+2026-12-02 those deaths are the golden sheep's (x1 and x2, from the official
+mod 96732) and Alfred's (x2, from `output/animals2/alfred`) before the pot,
+so they no longer fall as a white sheep or an ordinary llama (`STAND_INS` in
+the script; `{}` for the stew on the game's animals only). The pots and the
+decays are unchanged; `output/villager_event/previews/stew_golden_sheep_alfred.png`
+shows one direction of each, before and after.
+
 Every frame is taken over block for block from the game's or the official
 files: nothing is packed anew. The frame counts are the game's, checked
 against its data file (where an official file has another number of frames
@@ -2010,6 +2020,8 @@ scripts/
                           the minimap marks; v3 to output/ui
   villager_event_mods.py  the Villager Event mods (stew, banquet, boxers) on the game's current files; to output/villager_event
   loading_screen_mod.py   Mr. Bean's face on the game's current loading picture; to output/menu_mods
+  mod_map.py              output/MODS.md: every mod built here, its game folder, place in the mod list,
+                          whether the installed copy is the build, description and changelog (reads only)
 icons/            the icons' PNG files
 tests/
 ```
