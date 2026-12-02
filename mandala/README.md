@@ -1470,6 +1470,35 @@ rebuilt files side by side (`stew_*`, `banquet`, `boxer_male/female`), and the
 official boxers against the SMX conversions (`boxer_official_*.png`). Not yet
 tried in the game (2026-12-01).
 
+## Laser Beam Arrows v2
+
+The official event mod "Feb2021 - Laser Beam Arrows" (Zetnus, 16 SMX files,
+copy in `input_data/mods_for_inverstigation5_official-not`) draws arrows and
+spears as laser beams. Its files still match the game's (32 directions, 11
+frames for arrows, 10 for spears; the beams centred where the game's
+projectiles are), but two units came later and kept their wooden ones: the
+Blackwood Archer and its elite (`p_arrow_bwa*`) and the War Chariot
+(`p_spear_small*`). `scripts/laser_arrows_v2.py` writes
+`output/laser_beam_arrows/[sempire] Laser Beam Arrows v2`:
+
+- the mod's 16 files, byte for byte;
+- the Blackwood Archer's files as copies of the mod's arrow files: the game's
+  arrows of that unit are as long as its plain arrow (within 4 %) and centred
+  the same way. The elite gets the same laser. `p_arrow_bwa_elite_shadow` is
+  among the game's files though no graphic of the data names it; it is there
+  all the same;
+- the War Chariot's files as the mod's spear, fire spear and spear shadow
+  shrunk to 0.48 around the anchor (the game's small spear is its spear at
+  0.46-0.49, shadow included), each new pixel the mean of what it covers;
+  written as SLD, in which every drawn pixel stays where it was meant to and
+  colours come out 5-10 levels off (the SLD's packing).
+
+`output/laser_beam_arrows/check_v2.png` shows the new files next to the
+game's. `scripts/official_mods_review.py` drew the review the work started
+from (`output/official_mods_review`: the mod's files against the game's, and
+the two sound mods of the same events taken out as `.ogg`). Not yet tried in
+the game (2026-12-02).
+
 ## The loading screen (Mr. Bean Loading Screen)
 
 While a game loads, the game shows `wpfg/resources/loading_slash.png` - or,
