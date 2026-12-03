@@ -20,6 +20,19 @@ here.
   `aoe2-mods-ai` folder: `new_mandala/{mandala,input_data,output}` and
   `smx-converter` next to it (found as a sibling, as here). It is a plain copy
   of the working tree, not a git clone, and does not follow local changes.
+  Since it was tidied on 2026-12-03 it holds only the code (`mandala` with its
+  `.venv`, and `smx-converter`): push the input a run needs first, and fetch
+  every result worth keeping to this PC - nothing should exist on super only.
+- **Everything stays in the mirror** (the user, 2026-12-03: "make the agents
+  to have everything in the folder that I told to use"). All work for this
+  project on super goes under `~/intel/aoe2-mods-ai/new_mandala`: one-off
+  checks and analysis scripts in `new_mandala/experiments/<date>_<topic>/`,
+  with a line on what they are for in `experiments/README.md` (the user keeps
+  them to redo experiments, and they come back to this PC); bulky temporary
+  data a check makes goes in a subfolder there and is deleted when the check
+  is done. Never `~/intel/scratch`, other folders in `~`, or `/tmp` for files
+  that outlive one command. `~/workspace/AoE2DE` on super is some other copy
+  of the game, not this project's: leave it alone.
 - **Python:** `new_mandala/mandala/.venv` (Python 3.12, numpy 2.5, pillow 13;
   this PC has 3.9, numpy 2.0, pillow 11). Results are bit-identical between the
   two. The environment was made with `~/.local/bin/uv`, which is not on PATH
@@ -34,11 +47,14 @@ here.
 Push the code before a run (Git Bash; there is no rsync on this PC):
 
 ```bash
-cd /c/Users/Piotr/workspace/aoe2-mods-ai && tar -cf - --exclude=.venv --exclude=.idea --exclude=__pycache__ --exclude='*.egg-info' --exclude=.git --exclude=source-data new_mandala/mandala smx-converter | ssh piotr@192.168.2.212 'tar -xf - -C ~/intel/aoe2-mods-ai'
+cd /c/Users/Piotr/workspace/aoe2-mods-ai && tar -cf - --exclude=.venv --exclude=.idea --exclude=__pycache__ --exclude='*.egg-info' --exclude=.git --exclude=source-data new_mandala/mandala new_mandala/experiments smx-converter | ssh piotr@192.168.2.212 'tar -xf - -C ~/intel/aoe2-mods-ai'
 ```
 
 From PowerShell use `scp -r` instead: its pipeline is not binary-safe. New
-input goes the same way (`new_mandala/input_data/<unit>`).
+input goes the same way (`new_mandala/input_data/<unit>`); so do the game
+files a script reads from the game folder on this PC, as the game is not
+installed on super. Scripts written or changed on super come back to this PC
+the same way, the other direction.
 
 Run a script and fetch the result:
 
@@ -66,13 +82,16 @@ of `input_data/priests` and `input_data/animals`, 82,901 frames, in 2.3 minutes
 on super. Its output there is 332,000 files, nearly all of them the pictures of
 the SLX projects, so only the SLD files were fetched (662 MB, a few seconds):
 `scp 'super:intel/aoe2-mods-ai/new_mandala/output/priests/*.sld' output/priests/`,
-and the same for `animals`. The priests' SLX projects exist on super only.
+and the same for `animals`. The SLX projects were deleted on 2026-12-03 (the
+user does not need them; a rerun makes them again).
 
 On 2026-11-30 the other animals got icons too (157 animations, 117,252
 frames, 2.7 minutes on super). The whole `output/animals` - SLD files and SLX
 projects, 513,000 files, 5.7 GB - was then copied to this PC with
 `ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/output && tar -cf - animals' | tar -xf -`
 (run from `output/`): 6.5 minutes. For files that many, a tar pipe beats `scp -r`.
+(The PC's `output/animals` holds only the SLD files now; the SLX projects are
+gone from both machines.)
 
 When checking for a running job over ssh, do not wait on `pgrep -f <name>`:
 it also matches the remote shell that runs the check, and never ends.

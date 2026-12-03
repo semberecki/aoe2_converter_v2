@@ -1,0 +1,172 @@
+# Experiments
+
+One-off scripts written while building and checking mods, kept so the
+experiments can be run again. They are not part of the `mandala` library or
+its `scripts/`; each answered one question at the time. They were written on
+super in `~/intel/scratch` and `~/intel/aoe2-mods-ai/scratch_stew` and moved
+here on 2026-12-03, when super was tidied. Their output pictures and data
+were not kept: the scripts make them again.
+
+Each folder is `<date>_<topic>`. The only change made to the scripts when they
+were moved: paths that pointed at `~/intel/scratch` or `scratch_stew` now point
+at their folder here (`~/intel/aoe2-mods-ai/new_mandala/experiments/<folder>`
+on super).
+
+## Running one again
+
+They were run on super, with the project's environment
+(`new_mandala/mandala/.venv`), and they read files from the mirror
+(`~/intel/aoe2-mods-ai/new_mandala/input_data`, `output`). Super keeps only the
+code, so first push this folder (the push command in `../CLAUDE.md` includes
+`new_mandala/experiments`) and the input folders named below. Bulky data a
+script makes stays in a subfolder of its experiment folder: delete it there
+once you are done.
+
+```bash
+ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../experiments/<folder>/<script>.py [arguments]'
+```
+
+---
+
+## 2026-12-01_villager_event
+
+Rebuilding the Villager Event mods (Herdable Stew, Boar Banquet, Boxer
+Villagers) on the game's own SLD files; the build itself is
+`mandala/scripts/villager_event_mods.py` (README "Villager Event mods").
+
+Most scripts take the root of the mirror as their first argument:
+`.../experiments/2026-12-01_villager_event/<script>.py ~/intel/aoe2-mods-ai`.
+They need `input_data/stew` (the mods, the 2024 SLDs and `game/` with the
+game's files and `empires2_x2_p1.dat`), `output/villager_event` and
+`smx-converter`.
+
+| Script | Question | What it found |
+|---|---|---|
+| `previews.py`, `sheet.py` | Preview and contact sheets: game / 2024 SLD / rebuilt, laid on the anchor (`sheet.py out.png "frames" files...`) | - |
+| `verify.py` | Every output file against its sources: game frames exact, mod frames as the mod has them | all 84 files passed (first build) |
+| `why.py` | Which layers differ, for frames that should equal the game's (`why.py ROOT a_herd_buffalo_deathA_x2.sld`) | - |
+| `shadows.py`, `shadow_pics.py`, `shadow_rows.py`, `shadow_bytes.py`, `shadow_variant.py`, `shadow_truth.py` | Why the SMX shadows read wrong | the mods write empty shadow rows without an end byte; fixed in smx-converter (`_read_rows`, commit f33ea2f). About 2% of shadow pixels stay missing at row ends: the mod's own writing error |
+| `denoise_test.py` | Does smoothing the SMX palette noise bring the pictures closer to the game's true colour? | no: difference 8.85 as built, 9.1-12.9 with blurs, 8.6 with an edge-preserving filter (3%, not worth it). The SMX lost the fine shading |
+| `vil_attacks.py`, `vil_tasks.py` | Do lumberjacks, shepherds etc. fight as themselves? (combat task, action type 7, in the data) | no: they switch to the plain villager, whose generic attack the boxers replace; hunters keep their spear for hunting |
+| `boxer_official.py`, `boxer_quality.py`, `boxer_tone.py`, `boxer_zoom.py` | The official SLD Boxer Villagers (60285) against the game, my rebuild and the 2024 SLD | the same animation (outlines agree 99.7% at x2), made from the original renders (skin red-minus-green 51, game 49, SMX-based 37-41): used as it is |
+| `official_food.py`, `official_map.py`, `official_align.py` | The official Herdable Stew (60286) and Boar Banquet (60287) against the game's files | stew = the game's death frames with the pot as each direction's last frame; the official goat and goose decays have one extra leading frame (dropped in the build); the official boar shows the platter in all death frames (the build keeps the falling boar) |
+| `verify_official.py` | The rebuilt stew and banquet, frame by frame, against the game's and the official files | every frame matched, nothing re-encoded |
+| `boar_units.py`, `boar_units2.py`, `boar_units3.py` | Which units use the boar's death (2454) and decay (2456) graphics | tapir and javelina too: they got the platter |
+| `boar_preview.py` | Animated previews of the boar's death: rebuilt above official | went to `output/villager_event/previews` |
+| `ve_rebuild.sh` | Rebuild the three mods and list which output files changed | - |
+
+## 2026-12-02_relic_sun_and_sunbeam
+
+The relic icon propositions and the "[sempire] priests with relic sunbeam"
+mod (`mandala/scripts/relic_icon_propositions.py`, `priest_sunbeam_mod.py`).
+They need `input_data/priests_carry` (your movie `AoE2DE_s_yL8Tb12RUt.gif` and
+the carry files), `output/relic_icons` (its `measure_motion.py` is imported),
+`output/priests`, `output/priest_sunbeam_mod`, and for the official frames
+`dds/dds-original-mods` (not in the push: copy it by hand).
+
+| Script | Question | What it found |
+|---|---|---|
+| `check_relic.py` | The review agent's relic icons 10-12 against 6 and the input, from the SLDs | - |
+| `movie_shape.py`, `movie_radial.py` | Shape and reach of the relic's sun and the monk's icon in your movie | used for propositions 13-15 |
+| `compare_movie.py` | The sun from the movie beside 13, 14 and 15, at the movie's zoom and the usual one | - |
+| `try_looks.py` | First pictures of 14 and 15 with a few settings | - |
+| `try_nobeam.py` | Proposition 5 with and without its beam of light | the beam's top left a bulge: `SOLID = 0.9` removes it |
+| `check_mod.py` | Checks of the built sunbeam mod from its files | carriers changed only in the icon, the rest identical to `output/priests` |
+| `check_official.py` | The Saracen sample from the official frames against the glow mod's | loop restart 3.1 against largest step 3.0: the official glow hides the loop-end step; the mod was rebuilt from the official frames |
+| `wobble.py` | What makes the sun wobble, and how steady smoothed variants are | the rays' shimmer made jumpy by 1-bit pixels and the rim; averaging over +-8 frames: usual step 2.2 -> 1.0, restart jump gone (v2, `SMOOTH = 8`) |
+| `rim_preview.py` | Thicker player-colour rims drawn over the Saracen monk's frames, without SLDs (writes `output/priest_sunbeam_mod/rim_preview`) | you chose a round 8 px rim (v3) |
+| `v3check.txt` | The check report of v3 | 95 SLDs; 63 non-carriers identical to `output/priests`; nothing changed outside the icon |
+
+## 2026-12-02_grid_review
+
+The review of the terrain grid mod (17205 "0xDB Ten Five One Grid") and its
+Grid v2 (`mandala/scripts/other2_mods.py`, README "Terrain grid, player colours,
+minimap colours"). They need `input_data/grid_review/game/2x` (the game's
+terrain textures, from `resources/_common/terrain/textures/2x`) and
+`input_data/mods_for_inverstigation8_other2/map-grid`.
+
+| Script | Question | What it found |
+|---|---|---|
+| `grid_check.py` | Art under the grid against today's textures, the grid lines' profile, the dark snow add-on's darkening (small PNGs into this folder) | - |
+| `grid_fit.py`, `grid_fit2.py`, `grid_fit3.py` | Fit the grid: line colour, opacity, widths, crossings | colour (56, 60, 175) at 0.25 opacity, lines 16/8/4 px at 2048, crossings = the maximum; matches the author within 2.4-3.9 levels |
+| `yellowness.py` | Colour, brightness and yellowness of every game terrain | the "no bright sand" rule: hue 25-50, brightness >= 140, saturation >= 0.25 |
+
+## 2026-12-02_mangonel_check
+
+Was the installed mangonel (`mods\local\[sempire] manadala mango`) the
+current build? Checked while comparing every installed mod with its build
+(`output/MODS.md`).
+
+Before a run: copy the installed `u_sie_mangonel_{idleA,walkA,attackA}_x2.sld`
+into `game/` here; it also needs `output/mango` (the 29 November build) and
+`input_data/mango/org` (the game's own mangonel). `check_mango.py` builds
+`fresh/` with today's code and reads all four into SLX projects in `slx/`
+(about 1 GB together); `mango_magnitude.py` and `mango_picture.py` read those.
+Delete `game/`, `fresh/` and `slx/` afterwards.
+
+What it found: the ring was identical, and all differences lay on the mangonel
+itself - the installed files were an older build. The current build was
+copied into the mod on 2026-12-02.
+
+| Script | Question |
+|---|---|
+| `check_mango.py` | Installed against a fresh build and the 29 Nov build, frame by frame; do the differences lie on the ring or on the unit? |
+| `mango_magnitude.py` | How large are the unit differences, and does the fresh build equal the game's own unit? |
+| `mango_picture.py` | Idle frame 1: game's own / installed / today's / where they differ (`mangonel_idle_compare.png`) |
+
+## 2026-12-03_sunbeam5_rebuild
+
+Which build of relic icon proposition 5 is the proper one? Two builds of
+`output/relic_icons/5_sunbeam/u_monk_west_carry{idle,walk}A_x2.sld` existed:
+30 November (on the PC) and 1 December (on super, found when super was tidied).
+`rebuild_and_compare.py` builds 5 again with today's
+`relic_icon_propositions.py` into `build/` (never into `output/relic_icons`)
+and compares the three, frame by frame. Before a run: push
+`input_data/priests_carry/*.sld`, `input_data/mods_for_inverstigation/[sempire] relic glow sun light`
+and the PC's two SLDs into `pc_2026-11-30/` here; delete `build/` and
+`pc_2026-11-30/` afterwards.
+
+What it found: today's code makes the 1 December build, byte for byte (also
+propositions 1-4: all 128 pictures and SLDs of that run, checked against their
+MD5s). The 30 November build differs in one pixel of the icon's picture 7 of
+60: a pixel at the sun's upper right edge is player blue there and gold now.
+The SLD stores pictures in 4 x 4 blocks, so in the files that one pixel moves
+the colours of its block a little: 10 pixels in frame 7 of every direction.
+`sun_frame7_compare.png` shows the sun of frame 7 in both, the block marked;
+`spot_*.png` the block enlarged. The script was not in git until 2 December,
+so what changed between the two days is not recorded.
+
+`recreate_30_november.py` makes the 30 November build again: today's code with
+that one pixel put back (picture 7, x 93, y 49 of the cut icon, player blue),
+into `build_30nov/`. Checked 2026-12-03: both SLDs byte for byte the 30
+November files (it says so when it runs), and every picture of the folder pixel
+for pixel; only the preview GIFs differ, as the PC's are from the 1 December
+run. 10 s on super. So the 30 November variant needs no copy kept.
+
+## 2026-12-02_game_program_search
+
+Does the game still load the control group number pictures (`groupnum`), the
+ones "Improved Control Group Numbers" (3526) replaces? A static search of the
+game program for references to the `groupnum` string and its loader.
+
+**The answer it gave was wrong:** it found no calls and I concluded the game
+draws the numbers itself, but you said the mod works in the game (2026-12-02).
+"No references found" in `AoE2DE_s.exe` is no proof; the numbers may be drawn
+through a DLL or an indirect call.
+
+Searched build: `AoE2DE_s.exe` of 2026-12-02, 72,176,952 bytes, MD5
+`affb19f03ca96965abf9e56775cab688`. A game update moves the addresses, so
+compare the program's MD5 before reusing any address.
+
+Before a run: copy `AoE2DE_s.exe` from the game folder into this folder and
+make an environment here with `pefile`, `capstone` and `numpy`
+(`~/.local/bin/uv venv venv && ~/.local/bin/uv pip install --python venv pefile capstone numpy`),
+then run the scripts from this folder with `venv/bin/python`. Delete the
+program copy and `venv/` afterwards.
+
+| Script | What it does |
+|---|---|
+| `xref.py` | Finds the `groupnum` string and every RIP-relative instruction that points at it |
+| `disasm_at.py VA[:before:after] ...` | Disassembles the function holding an address (from `.pdata`), lines around it |
+| `callers.py TARGET_VA [lines_before]` | Every direct call to a function, with the instructions before it |
+| `uses_bb8.py` | The function that loads `groupnum` keeps the picture at `[object + 0xbb8]`; this lists every function reading that field, those that divide by 10 (two-digit numbers) first |

@@ -1,0 +1,38 @@
+title: [sempire] priests with relic sunbeam v3
+95 SLD files; other files in graphics: []
+same names as output/priests: True
+non-carriers identical to output/priests: 63 of 63
+u_monk_west_carryidleA_x2.sld = super's proposition 5: False
+u_monk_west_carrywalkA_x2.sld = super's proposition 5: False
+  u_inf_warrior_priest_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_inf_warrior_priest_carrywalkA_x2.sld: 481 frames (input 481), 30/direction, (280, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_afri_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_afri_carrywalkA_x2.sld: 481 frames (input 481), 30/direction, (280, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_ande_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_ande_carrywalkA_x2.sld: 481 frames (input 481), 30/direction, (280, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_asia_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_asia_carrywalkA_x2.sld: 481 frames (input 481), 30/direction, (280, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_ceas_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (288, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_ceas_carrywalkA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_indi_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_indi_carrywalkA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_medi_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (288, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_medi_carrywalkA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_meso_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (288, 164, 3) first; changed outside the icon: 1; rim pixels (player colour) 2974
+  u_monk_meso_carrywalkA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_missionary_carryidleA_x2.sld: 721 frames (input 721), 45/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_missionary_carrywalkA_x2.sld: 481 frames (input 481), 30/direction, (280, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_nors_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_nors_carrywalkA_x2.sld: 481 frames (input 481), 30/direction, (280, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_orie_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (288, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_orie_carrywalkA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_pagan_priest_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (288, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_pagan_priest_carrywalkA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_priest_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (288, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_priest_carrywalkA_x2.sld: 480 frames (input 480), 30/direction, (280, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_slav_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (288, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_slav_carrywalkA_x2.sld: 481 frames (input 481), 30/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_west_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (296, 168, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_monk_west_carrywalkA_x2.sld: 960 frames (input 960), 60/direction, (296, 168, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_priestess_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
+  u_priestess_carrywalk_x2.sld: 481 frames (input 481), 30/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974
