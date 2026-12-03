@@ -95,11 +95,44 @@ files.** What was verified on 2026-12-03:
    `info.json`, `mandala/README.md`, `output/MODS.md` (2026-12-02 23:31) and
    the notes kept from earlier sessions.
 
-Not covered: what the mods look like in the game (only the user can check
-that), and rebuilding every mod from the committed scripts to prove the
-scripts still make the installed files byte for byte (earlier sessions did
-this per mod when each was built; a full rerun is heavy and is offered as a
-follow-up in 7).
+### What was checked and what was not
+
+**Checked (2026-12-03):**
+
+- Every installed `[sempire]` mod against its build in `output/`: all 39
+  the same, file for file (SHA-1).
+- Every SLD of those mods: read to its last byte, frame counts against the
+  game's own files and the data file, frame widths (4096 px limit), anchors
+  on the 4-px grid (no unexplained re-packing, so no hidden blur).
+- Which mod takes which files from another (load order), switched-on mods
+  that add nothing, `mod-status.json` entries without a folder, leftovers in
+  the mods folder, `info.json` files.
+- That the game's data has not changed since the builds.
+- All build scripts, the `mandala` library and the smx-converter, read by
+  six reviewers; both test suites run (63 and 217 tests, all passed).
+- Coverage against today's data file: whether each mod covers every unit,
+  building, animal, plant, sound or interface file it should by its own rule.
+
+**Not checked:**
+
+- **How the mods look and behave in the game.** Only the user can see that;
+  most mods have not been confirmed in the game since their last change
+  (list in 3.3).
+- **A rebuild of every mod from the committed scripts**, proving they still
+  make exactly the installed files. Done again only for animal icons v2 (all
+  250 files) and parts of the priest mod (icons reviewer); every other mod
+  was checked like this when it was built, not again now. Offered as a
+  follow-up in 7.
+- **Some reviewer findings.** Re-checked on the files by me: the mill damage
+  masks, the janissary timing, the missing Puru Castle Age town center and
+  the stale Short Walls input path. All other "Review" findings (for example
+  the Greek art on Macedonians and Thracians, the minimap palette 129/242,
+  the paladin and hussar timing, the rim over the cart monk's crook) are the
+  reviewers' own, with the file and line they give: verify before acting.
+- **Eight third-party mods in the list** were never reviewed (section 8:
+  Larger Onager Projectiles, the four particle event mods, Wololo Sound for
+  Monks, Age 3 DE Gunpowder Sound, and the user's own night main menu).
+- The hotkey scripts and the folders beside the project (section 9).
 
 ---
 
