@@ -2,7 +2,7 @@ r"""All the animal changes in one mod for the game: "[sempire] animal icons v3".
 
 v2 (2026-12-02): the small hunt's and the unlurable hunt's icons with a thick dark-green
 border instead of red. v3 (2026-12-03): the herd's icons - the sheep and the cow - with a
-thick gold border too. The earlier versions, made before, are left as they were in OUTPUT
+thick gold border too, and the javelina's icon a brighter brown. The earlier versions, made before, are left as they were in OUTPUT
 as "[sempire] animal icons" and "[sempire] animal icons v2" (this script does not touch
 them).
 
@@ -91,7 +91,7 @@ DESCRIPTION = (
     "bar the game shows over a selected animal, on every frame of standing, walking, running "
     "and attacking; dying and dead animals have none. v2: the small hunt's and the unlurable "
     "hunt's icons have a thick dark green border instead of red. v3: the herd's, a thick gold "
-    "one. "
+    "one, and the javelina's icon a brighter brown. "
     "High-resolution graphics (x2) only: at standard graphics the animals are the game's, or "
     "the official mods' reindeer and golden sheep. Turn off other mods that change the same "
     "animals, the two official ones among them.")

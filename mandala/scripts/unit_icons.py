@@ -140,8 +140,8 @@ ELEPHANT = Icon(ELEPHANT_PICTURE, width=80, top=182,
 ELK = Icon(ICONS / "large-hunt-elk.png", width=64, top=186)                             # 60 x 56
 # the walrus: its own (the user's walrus.png), the same size and place
 WALRUS = Icon(ICONS / "large-hunt-walrus.png", width=64, top=186)                       # 60 x 56
-# 80 x 48 drawn: as wide as the boar's was at 84
-JAVELINA_PICTURE = ICONS / "medium-hunt-javelina-outline.png"
+# 80 x 48 drawn: as wide as the boar's was at 84; its brown 50% brighter (icon_colours.py)
+JAVELINA_PICTURE = ICONS / "medium-hunt-javelina-brighter.png"
 JAVELINA = Above(JAVELINA_PICTURE, width=84, bottom=HEALTH_BAR,
                  shift=to_bar_right(JAVELINA_PICTURE, 84))
 # all small hunt on the health bar; the hunted chickens, hares, peacock and pheasant too,

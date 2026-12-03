@@ -346,7 +346,7 @@ The other animals get one icon for each kind:
 
 | Group (name in the script)            | Animals                       | Icon (`icons/`)            | Where |
 |---------------------------------------|-------------------------------|----------------------------|-------|
-| javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-outline.png`, drawn at 84 x 84 | on the health bar (126) |
+| javelina (`javelina`)                 | javelina                      | `medium-hunt-javelina-brighter.png` (its brown brighter), drawn at 84 x 84 | on the health bar (126) |
 | tapir (`tapir`)                       | tapir                         | the boar's, 65 x 65        | as above the boar: top edge 186 |
 | elk (`elk`)                           | elk                           | `large-hunt-elk.png` (a moose head), drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186, its drawing from 182 down to 126 |
 | walrus (`walrus`)                     | walrus                        | `large-hunt-walrus.png`, drawn at 64 x 64: 60 x 56 of drawing, as the boar's | as the boar's: top edge 186 |
@@ -413,7 +413,7 @@ The small hunt's deer and the unlurable hunt's chicken have a thick dark-green
 border instead of the red one (2026-12-02; `small-hunt-deer-green.png`,
 `unlurable-hunt-chicken-green.png`), the herd's sheep and cow a thick gold one
 (2026-12-03; `herdables-sheep-gold.png`, `herdables-cow-gold.png`) - all made by
-`scripts/icon_borders.py` from the red ones, which stay in `icons/`. The red
+`scripts/icon_colours.py` from the red ones, which stay in `icons/`. The red
 border - the near-pure red around the drawing; the chicken's comb, a different
 red, and the cow's pink stay - takes the new colour, dark green (0, 110, 30) or
 gold (235, 170, 0), its soft inner edge mixed as it was; then it is grown 8
@@ -424,6 +424,12 @@ game instead of 1. Bright (40, 220, 40) and medium (0, 170, 40) green, bright
 yellow (255, 215, 0) and dark gold (190, 130, 0) were tried too
 (`output/review/green-borders`, `output/review/yellow-borders`). The sheep's
 legs, which looked red, are brown: only the border around them was red.
+
+The javelina's icon has its brown 50% brighter (2026-12-03;
+`medium-hunt-javelina-brighter.png`, by the same script): the dark reddish brown
+of its body, its value times 1.5 with its hue and saturation kept, a warm
+mid-brown; the near-black lines, the cream collar and the red border stay. 20%
+to 80% were tried (`output/review/javelina-brighter`).
 
 The wild chickens, hares, peacock and pheasant are drawn half again as large
 (`Scale(1.5)`, in `before` of their groups) - all their animations, dying and
@@ -554,7 +560,7 @@ puts the mod together again without redoing the icon.
 game, `output/animal_mod/[sempire] animal icons v3`, a folder that goes as it
 is into the game's `mods\local` (250 SLD files, 862 MB). v2 (2026-12-02) has
 the small hunt's and the unlurable hunt's icons with the dark-green border, v3
-(2026-12-03) the herd's too with the gold one; the earlier versions are kept
+(2026-12-03) the herd's too with the gold one, and the javelina brighter; the earlier versions are kept
 as they were beside it, `output/animal_mod/[sempire] animal icons` (red borders)
 and `... v2` (the script no longer touches them):
 
@@ -2027,7 +2033,7 @@ scripts/
   unit_icons.py           monks and animals with an icon above them
   stand_in_animals.py     the reindeer for the deer, Alfred the alpaca for the llama, with icons
   animal_mod.py           all the animal changes in one mod, "[sempire] animal icons v3"
-  icon_borders.py         icons with a thick border of another colour: deer, chicken green; sheep, cow gold
+  icon_colours.py         icons recoloured: deer, chicken green borders; sheep, cow gold; javelina brighter
   animal_previews.py      a picture of every animal from eight directions, with its icon
   chicken_rings.py        the herded chickens with a ring in their owner's colour
   mule_cart_smaller.py    the mule cart at 0.75 of its size

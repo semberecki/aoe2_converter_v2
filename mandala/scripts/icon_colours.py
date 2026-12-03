@@ -1,10 +1,18 @@
-r"""Icons with a thick border of another colour instead of red: the small hunt's deer and the
-unlurable hunt's chicken dark green, the herd's sheep and cow gold.
+r"""Icons in other colours: the small hunt's deer and the unlurable hunt's chicken with a thick
+dark-green border instead of red, the herd's sheep and cow with a thick gold one; the
+javelina's brown brighter.
 
-    .venv\Scripts\python.exe scripts\icon_borders.py
+    .venv\Scripts\python.exe scripts\icon_colours.py
 
-From the red-bordered icons in icons/ to the new ones (ICONS below), which unit_icons.py
-draws. Two steps on every picture:
+From the icons in icons/ to the new ones (ICONS and BRIGHTER below), which unit_icons.py
+draws.
+
+The javelina (BRIGHTER): its brown - the pixels whose red is 50 to 170, more than their green
+and more than their blue by 15, their green no less than their blue less 12 - made brighter,
+its value (of hue, saturation and value) times FACTOR, its hue and saturation kept. The
+near-black lines, the cream collar and the red border are not brown and stay.
+
+The borders (ICONS), two steps on every picture:
 
 1. **Another colour instead of red.** The border is the near-pure red around the drawing (red
    at least 200, green at most 30, blue at most 15) - the chicken's comb (224, 16, 32), its
@@ -17,6 +25,7 @@ draws. Two steps on every picture:
    it. Drawn EXTRA * 2 / its old width wider (see unit_icons.py), the animal inside keeps
    its size in the game and only the border is thicker.
 """
+import colorsys
 import math
 from pathlib import Path
 
@@ -35,6 +44,10 @@ ICONS = [                       # (red-bordered icon, the one written, its borde
     ("herdables-cow.png", "herdables-cow-gold.png", GOLD),
 ]
 EXTRA = 8                       # pixels of the 256 picture the border grows by
+BRIGHTER = [                    # (icon, the one written, its brown's value times this)
+    # 1.2 to 1.8 were tried (output/review/javelina-brighter)
+    ("medium-hunt-javelina-outline.png", "medium-hunt-javelina-brighter.png", 1.5),
+]
 # -------------------------------------------------------------------------
 
 RED = np.array([255, 0, 0], float)
@@ -103,8 +116,24 @@ def thicker(rgba, extra, paint):
     return rgba
 
 
+def brighter_brown(rgba, factor):
+    """The brown of a picture brighter: its value times ``factor``, hue and saturation kept."""
+    rgb = rgba[..., :3]
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    brown = (rgba[..., 3] > 0) & (r >= 50) & (r <= 170) & (r > g) & (g + 12 >= b) & (r - b > 15)
+    out = rgba.copy()
+    out[brown, :3] = [np.array(colorsys.hsv_to_rgb(h, s, min(1.0, v * factor))) * 255
+                      for h, s, v in (colorsys.rgb_to_hsv(*(pixel / 255)) for pixel in rgb[brown])]
+    return out, int(brown.sum())
+
+
 def main():
     icons = PROJECT / "icons"
+    for source, written, factor in BRIGHTER:
+        rgba = np.asarray(Image.open(icons / source).convert("RGBA")).astype(float)
+        rgba, count = brighter_brown(rgba, factor)
+        Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8)).save(icons / written)
+        print(f"{source} -> {written}: {count} brown pixels, their value times {factor}")
     for red, written, colour in ICONS:
         rgba = np.asarray(Image.open(icons / red).convert("RGBA")).astype(float)
         rgba, border, edge = recoloured_border(rgba, colour)
