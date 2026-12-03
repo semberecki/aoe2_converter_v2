@@ -205,3 +205,26 @@ v3 against panels made from the game's own art; writes
 `output/ui/macedonian_thracian_panels_preview.png`) and `preview_cart_monk.py`
 (on super: how much of the cart monk's crook the v3 sun covers, and the sun
 moved up; pictures in `output/priest_sunbeam_mod/cart_monk_crook_preview*.png`).
+
+## 2026-12-03_animal_icons_check
+
+Checks of the animals' icons (`mandala/scripts/unit_icons.py`, the stand-ins of
+`stand_in_animals.py`, the golden sheep of `golden_sheep_icons.py`): each
+result against the file it was made from. Run after the build, on super, from
+the `mandala` folder; they need the input the build read (`input_data/animals`,
+`input_data/animals_special`) and its results (`output/animals`,
+`output/animals2`) in the mirror.
+
+| Script | What it answers |
+|--------|-----------------|
+| `check_icons.py GROUP ...` | Per frame of every animation of the groups: every pixel of the icon there, in its colours, not in player colour; the animal's shape the same; nothing changed away from the icon. Against the game's file for groups drawn on it as it is; for groups packed anew (scaled, ringed) its colour tolerance is too strict - use `check_without_icon.py` for those |
+| `check_icons.py stand-ins` | The same for the reindeer, Alfred (against his retimed files) and the golden sheep; their dying and dead files must be the same bytes as the files they are copied from |
+| `check_without_icon.py GROUP` | A group packed anew (`unlurable`, `herd-chickens`) against the same operations without the icon, written to `without_icon/` here and deleted afterwards: away from the icon not one pixel may differ |
+| `check_ring_chickens.py` | The herded chickens against `chicken_rings.py`'s ring-only chickens in `output/chickens` (its `check` is also what `check_without_icon.py` compares with) |
+
+```bash
+ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../experiments/2026-12-03_animal_icons_check/check_icons.py herdables cows'
+```
+
+Runs of 2026-11-30 to 2026-12-03 (from `/tmp` until super was tidied): every
+group and the stand-ins after each change of the icons, no problem.

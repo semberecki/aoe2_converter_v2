@@ -1,8 +1,10 @@
-r"""All the animal changes in one mod for the game: "[sempire] animal icons v2".
+r"""All the animal changes in one mod for the game: "[sempire] animal icons v3".
 
 v2 (2026-12-02): the small hunt's and the unlurable hunt's icons with a thick dark-green
-border instead of red. The first version, made before, is left as it was in OUTPUT as
-"[sempire] animal icons" (this script does not touch it).
+border instead of red. v3 (2026-12-03): the herd's icons - the sheep and the cow - with a
+thick gold border too. The earlier versions, made before, are left as they were in OUTPUT
+as "[sempire] animal icons" and "[sempire] animal icons v2" (this script does not touch
+them).
 
     .venv\Scripts\python.exe scripts\animal_mod.py
 
@@ -52,8 +54,8 @@ ANIMALS2 = PROJECT.parent / "output" / "animals2"       # reindeer/, alfred/ (st
 SPECIAL = PROJECT.parent / "input_data" / "animals_special"     # the official mods
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 OUTPUT = PROJECT.parent / "output" / "animal_mod"
-MOD_NAME = "[sempire] animal icons v2"
-DATE = "2026-12-02"
+MOD_NAME = "[sempire] animal icons v3"
+DATE = "2026-12-03"
 
 STAND_INS = [
     # (in place of, the official mod whose files all go in first (None: none),
@@ -73,8 +75,8 @@ DESCRIPTION = (
     "- hunt that cannot be lured (wild chickens, hares, peacock, pheasant): a chicken with a "
     "dark green border; these animals are also drawn half again as large, dying and dead too\n"
     "- foxes, which give gold: a golden fox's head\n"
-    "- herdables (sheep, goat, llamas, turkey, pig, goose, capybara): a white sheep; the cows "
-    "and the water buffalo a cow\n"
+    "- herdables (sheep, goat, llamas, turkey, pig, goose, capybara): a white sheep with a gold "
+    "border; the cows and the water buffalo a cow with a gold border\n"
     "- herded chickens: a ring in their owner's colour at their feet, and the sheep\n"
     "- predators (wolves, bears, big cats, crocodiles, komodo dragon, snakes) and the "
     "campaigns' monkey boy: a warning sign\n\n"
@@ -88,7 +90,8 @@ DESCRIPTION = (
     "The icons are drawn into the animals' own graphics, every one just on top of the health "
     "bar the game shows over a selected animal, on every frame of standing, walking, running "
     "and attacking; dying and dead animals have none. v2: the small hunt's and the unlurable "
-    "hunt's icons have a thick dark green border instead of red. "
+    "hunt's icons have a thick dark green border instead of red. v3: the herd's, a thick gold "
+    "one. "
     "High-resolution graphics (x2) only: at standard graphics the animals are the game's, or "
     "the official mods' reindeer and golden sheep. Turn off other mods that change the same "
     "animals, the two official ones among them.")

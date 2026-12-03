@@ -148,14 +148,14 @@ JAVELINA = Above(JAVELINA_PICTURE, width=84, bottom=HEALTH_BAR,
 # the foxes, and all herdables (the cows and the buffalo with their own icon). (like: the
 # zebra, for scripts that measure it - golden_sheep_icons.py; bottom decides.)
 LINE = dict(like="a_hunt_zebra", bottom=HEALTH_BAR)
-# the deer and the chicken with a thick dark-green border (green_icon_borders.py), their
-# pictures 272 wide instead of 256 for it: drawn as much wider (46 and 48 before), the
-# animals inside keep their size
+# the deer and the chicken with a thick dark-green border, the sheep and the cow with a thick
+# gold one (icon_borders.py), their pictures 272 wide instead of 256 for it: drawn as much
+# wider (46, 48, 50 and 50 before), the animals inside keep their size
 DEER = Above(ICONS / "small-hunt-deer-green.png", width=49, **LINE)         # 36 x 47
 CHICKEN = Above(ICONS / "unlurable-hunt-chicken-green.png", width=51, **LINE)   # 49 x 46
 FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=65, **LINE)           # 45 x 43; -fox.png: orange
-SHEEP = Above(ICONS / "herdables-sheep-white.png", width=50, **LINE)        # 48 x 30
-COW = Above(ICONS / "herdables-cow.png", width=50, **LINE)                  # 48 x 34
+SHEEP = Above(ICONS / "herdables-sheep-gold.png", width=53, **LINE)         # 51 x 33
+COW = Above(ICONS / "herdables-cow-gold.png", width=53, **LINE)             # 51 x 37
 # the predators' warning sign on the health bar too
 WARNING = Above(ICONS / "predators-warning.png", width=72, bottom=HEALTH_BAR)           # 70 x 61
 
