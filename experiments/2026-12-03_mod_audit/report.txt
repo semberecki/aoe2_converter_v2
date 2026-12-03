@@ -1,0 +1,420 @@
+# Audit of the installed mods (read-only), mod-status.json has 69 entries
+
+## 1. Mod list against the folders
+- entry 28 (off) `local/[sempire] priests with relic sunbeam`: folder missing
+- entry 34 (off) `local/[sempire] animal icons`: folder missing
+- entry 68 (off) `local/[sempire] priests with relic sunbeam v2`: folder missing
+- loose item in the mods folder (the game does not read it): `[sempire] units as heroes`
+- loose item in the mods folder (the game does not read it): `grep.exe.stackdump`
+- loose item in the mods folder (the game does not read it): `mod-status - before animal icons v2.json`
+- loose item in the mods folder (the game does not read it): `mod-status - before priests with relic sunbeam v2.json`
+- loose item in the mods folder (the game does not read it): `mod-status - before priests with relic sunbeam v3.json`
+- loose item in the mods folder (the game does not read it): `mod-status — kopia (2).json`
+- loose item in the mods folder (the game does not read it): `mod-status — kopia (3).json`
+- loose item in the mods folder (the game does not read it): `mod-status — kopia (4).json`
+- loose item in the mods folder (the game does not read it): `mod-status — kopia (5).json`
+- loose item in the mods folder (the game does not read it): `mod-status — kopia (6).json`
+- loose item in the mods folder (the game does not read it): `mod-status — kopia.json`
+
+## 2. What each mod's files are, and files carried by two or more switched-on mods (priority 1 wins)
+- 1 on  `local/[sempire] ui 100-40 bottom - cropped -mix - 4k v3`: 1 mod root (info.json, thumbnail), 240 replace a game file, 16 side folders the game does not have
+- 2 on  `local/[sempire] icon highlighter - villagers and trade`: 2 mod root (info.json, thumbnail), 36 replace a game file
+- 3 on  `local/[sempire] icon highlighter - monks and priests`: 2 mod root (info.json, thumbnail), 25 replace a game file
+- 4 on  `local/[sempire] icon highlighter - herd animals`: 2 mod root (info.json, thumbnail), 10 replace a game file
+- 5 on  `subscribed/3259_Better Civ Emblems`: 2 mod root (info.json, thumbnail), 79 replace a game file
+- 6 on  `local/[sempire] Control Group Numbers v2 - from 3526_Improved Control Group Numbers`: 2 mod root (info.json, thumbnail), 2 new files in game folders
+- 7 on  `local/[sempire] Tooltip Background faint - from 15311_Tooltip Background Remover`: 1 mod root (info.json, thumbnail), 9 replace a game file
+- 8 on  `local/[sempire] short tooltips v2`: 1 mod root (info.json, thumbnail), 1 replace a game file
+- 9 on  `subscribed/17159_[KoBHV] Knock Out Area Attack Cursor`: 2 mod root (info.json, thumbnail), 2 replace a game file
+- 10 on  `local/[sempire] [KoBHV] Mouse Cursor Set v2 - from 17305_[KoBHV] Mouse Cursor Set`: 2 mod root (info.json, thumbnail), 60 replace a game file; loses 2 of its 60 live files to: subscribed/17159_[KoBHV] Knock Out Area Attack Cursor (2)
+- 11 on  `subscribed/2416_No Intro`: 2 mod root (info.json, thumbnail), 1 replace a game file
+- 12 on  `subscribed/15618_Zetnus No Embers`: 2 mod root (info.json, thumbnail), 1 replace a game file
+- 13 on  `local/[sempire] Fixed Anniversary 2021 Main Menu night`: 1 mod root (info.json, thumbnail), 1 replace a game file
+- 14 off `subscribed/47104_Fixed Anniversary 2021 Main Menu`: 2 mod root (info.json, thumbnail), 3 replace a game file, 1 side folders the game does not have
+- 15 on  `local/[sempire] Mr. Bean Loading Screen v2`: 2 mod root (info.json, thumbnail), 2 replace a game file
+- 16 on  `local/[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia v2`: 2 mod root (info.json, thumbnail), 74 replace a game file
+- 17 on  `local/[sempire] 14940_GABES Vibrant Color Palette v2`: 2 mod root (info.json, thumbnail), 9 replace a game file
+- 18 on  `local/[sempire] map 21749_Simplified Minimap Colors v2`: 2 mod root (info.json, thumbnail), 2 replace a game file
+- 19 on  `local/[sempire] units as heroes resynced`: 1 mod root (info.json, thumbnail), 152 replace a game file
+- 20 on  `local/[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed`: 2 mod root (info.json, thumbnail), 38 replace a game file; loses 13 of its 38 live files to: local/[sempire] units as heroes resynced (13)
+- 21 on  `local/[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed`: 2 mod root (info.json, thumbnail), 10 replace a game file
+- 22 on  `local/[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed`: 2 mod root (info.json, thumbnail), 10 replace a game file
+- 23 on  `local/[sempire] official 21735_[WomensHistory] Gbeto to Princess Yodit - fixed`: 2 mod root (info.json, thumbnail), 24 replace a game file
+- 24 on  `subscribed/96741_[PenguinParty] Winter Eagle Warriors`: 2 mod root (info.json, thumbnail), 10 replace a game file
+- 25 on  `subscribed/94223_[SunFestival] Elite Eagle Warrior Incan Halberd`: 2 mod root (info.json, thumbnail), 10 replace a game file
+- 26 on  `subscribed/57504_[India] Battle Elephant Death Machines`: 2 mod root (info.json, thumbnail), 10 replace a game file
+- 27 on  `subscribed/127197_[UpsideDown] PetardBarrel`: 2 mod root (info.json, thumbnail), 4 replace a game file
+- 29 on  `local/[sempire] jarl mameluke_range and mule cart`: 1 mod root (info.json, thumbnail), 19 replace a game file, 63 side folders the game does not have
+- 30 on  `local/[sempire] manadala mango`: 1 mod root (info.json, thumbnail), 8 new files in game folders, 3 replace a game file, 3 side folders the game does not have
+- 31 on  `local/[sempire] sld 94071_Villager Event - Boxer Villagers`: 2 mod root (info.json, thumbnail), 4 replace a game file
+- 32 on  `local/[sempire] sld 94070_Villager Event - Boar Banquet`: 2 mod root (info.json, thumbnail), 12 replace a game file
+- 33 on  `local/[sempire] sld 94072_Villager Event - Herdable Stew`: 2 mod root (info.json, thumbnail), 68 replace a game file
+- 35 on  `local/[sempire] town center farms`: 1 mod root (info.json, thumbnail), 54 replace a game file, 150 side folders the game does not have
+- 36 on  `local/[sempire] town center farms - mill`: 1 mod root (info.json, thumbnail), 44 replace a game file, 126 side folders the game does not have
+- 37 on  `local/[sempire] Building Foundation Label (with Player Colors) regenerated`: 2 mod root (info.json, thumbnail), 20 replace a game file, 1 new files in game folders
+- 38 on  `local/[sempire] sld 55841_Anne_HK - New Palisade Wall (with Player Color) No Flags version`: 2 mod root (info.json, thumbnail), 4 replace a game file, 8 side folders the game does not have
+- 39 on  `local/[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls`: 2 mod root (info.json, thumbnail), 260 replace a game file
+- 40 on  `subscribed/211153_Anne_HK - New Dock for Fish Boom`: 2 mod root (info.json, thumbnail), 74 new files in game folders
+- 41 on  `local/[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow`: 2 mod root (info.json, thumbnail), 102 replace a game file, 8 new files in game folders
+- 42 on  `local/[sempire] No more plants v2 - from 2553_No more plants`: 2 mod root (info.json, thumbnail), 52 new files in game folders
+- 43 on  `local/[sempire] berries dark 50 210`: 1 mod root (info.json, thumbnail), 12 replace a game file, 12 side folders the game does not have
+- 44 on  `local/[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border`: 2 mod root (info.json, thumbnail), 20 replace a game file
+- 45 on  `subscribed/14786_[GreatestTech] Larger Onager Projectiles`: 2 mod root (info.json, thumbnail), 6 replace a game file
+- 46 on  `local/[sempire] Laser Beam Arrows v2`: 2 mod root (info.json, thumbnail), 28 new files in game folders, 6 replace a game file
+- 47 on  `local/[sempire] photon-laser v3 aligned`: 1 mod root (info.json, thumbnail), 1 replace a game file
+- 48 on  `local/[sempire]Lightning Conversion plus fx v2`: 2 mod root (info.json, thumbnail), 3 replace a game file, 2 new files in game folders
+- 49 on  `local/[sempire] relic glow sun light v3 fast beam`: 1 mod root (info.json, thumbnail), 1 replace a game file, 2 new files in game folders
+- 50 on  `subscribed/125105_[SpicyExpeditions] Paprika Gunpowder`: 2 mod root (info.json, thumbnail), 13 replace a game file
+- 51 on  `subscribed/57501_[India] Unit Fire Footstep Particles`: 2 mod root (info.json, thumbnail), 4 replace a game file, 2 new files in game folders
+- 52 on  `subscribed/48132_[Dec2021] Unit Upgrade Sunshine Particles`: 2 mod root (info.json, thumbnail), 3 replace a game file
+- 53 on  `subscribed/15544_[Mayhem] Calculating Research FX`: 2 mod root (info.json, thumbnail), 3 replace a game file, 2 new files in game folders
+- 54 on  `subscribed/19319_[Anniversary2020] Research Complete Confetti FX`: 2 mod root (info.json, thumbnail), 6 replace a game file, 2 new files in game folders
+- 55 on  `local/[sempire] 14329_Clear Villager Creation Sound v2`: 2 mod root (info.json, thumbnail), 1 loose sounds or music (read from mods only)
+- 56 on  `subscribed/3635_[AOEDE] Wololo Sound for Monks`: 2 mod root (info.json, thumbnail), 3 loose sounds or music (read from mods only)
+- 57 on  `subscribed/18719_[Age3DE] Age 3 DE Gunpowder Sound`: 2 mod root (info.json, thumbnail), 9 loose sounds or music (read from mods only)
+- 58 on  `subscribed/27921_Apr2021 - Age 1 DE Military Unit Creation SFX`: 2 mod root (info.json, thumbnail), 7 loose sounds or music (read from mods only)
+- 59 on  `subscribed/27925_Apr2021 - Age 3 DE Shipment Available Age Up SFX`: 2 mod root (info.json, thumbnail), 1 loose sounds or music (read from mods only)
+- 60 on  `local/[sempire] 2397_Original Sounds v2`: 2 mod root (info.json, thumbnail), 825 loose sounds or music (read from mods only); loses 21 of its 825 live files to: subscribed/18719_[Age3DE] Age 3 DE Gunpowder Sound (9), subscribed/27921_Apr2021 - Age 1 DE Military Unit Creation SFX (7), subscribed/3635_[AOEDE] Wololo Sound for Monks (3), local/[sempire] 14329_Clear Villager Creation Sound v2 (1), subscribed/27925_Apr2021 - Age 3 DE Shipment Available Age Up SFX (1)
+- 61 off `subscribed/2548_Original Music`: 2 mod root (info.json, thumbnail), 45 loose sounds or music (read from mods only)
+- 62 off `local/[sempire] dat mod`: 1 mod root (info.json, thumbnail), 1 replace a game file
+- 63 on  `subscribed/14329_Clear Villager Creation Sound`: 2 mod root (info.json, thumbnail), 1 loose sounds or music (read from mods only); loses 1 of its 1 live files - ALL of them, the mod adds nothing to: local/[sempire] 14329_Clear Villager Creation Sound v2 (1)
+- 64 on  `local/[sempire] map 21749_Simplified Minimap Colors`: 2 mod root (info.json, thumbnail), 2 replace a game file, 11 new files in game folders; loses 2 of its 13 live files to: local/[sempire] map 21749_Simplified Minimap Colors v2 (2)
+- 65 on  `local/[sempire] 14940_GABES Vibrant Color Palette`: 2 mod root (info.json, thumbnail), 3 new files in game folders, 1 replace a game file, 8 side folders the game does not have; loses 1 of its 4 live files to: local/[sempire] 14940_GABES Vibrant Color Palette v2 (1)
+- 66 on  `local/[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia`: 2 mod root (info.json, thumbnail), 60 replace a game file, 77 side folders the game does not have; loses 60 of its 60 live files - ALL of them, the mod adds nothing to: local/[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia v2 (60)
+- 67 on  `local/[sempire] animal icons v2`: 2 mod root (info.json, thumbnail), 248 replace a game file, 2 new files in game folders; loses 6 of its 250 live files to: local/[sempire] sld 94072_Villager Event - Herdable Stew (6)
+- 69 on  `local/[sempire] priests with relic sunbeam v3`: 2 mod root (info.json, thumbnail), 95 replace a game file
+
+## 3. Sprites of the [sempire] mods
+- 1 on  `local/[sempire] ui 100-40 bottom - cropped -mix - 4k v3`: no sprites
+- 2 on  `local/[sempire] icon highlighter - villagers and trade`: no sprites
+- 3 on  `local/[sempire] icon highlighter - monks and priests`: no sprites
+- 4 on  `local/[sempire] icon highlighter - herd animals`: no sprites
+- 6 on  `local/[sempire] Control Group Numbers v2 - from 3526_Improved Control Group Numbers`: sprites 2, smx 2, smx not asked for 2
+  - groupnum.smx: SMX, neither the data file nor the game's folder has this name
+  - groupnum_x2.smx: SMX, neither the data file nor the game's folder has this name
+- 7 on  `local/[sempire] Tooltip Background faint - from 15311_Tooltip Background Remover`: no sprites
+- 8 on  `local/[sempire] short tooltips v2`: no sprites
+- 10 on  `local/[sempire] [KoBHV] Mouse Cursor Set v2 - from 17305_[KoBHV] Mouse Cursor Set`: no sprites
+- 13 on  `local/[sempire] Fixed Anniversary 2021 Main Menu night`: no sprites
+- 15 on  `local/[sempire] Mr. Bean Loading Screen v2`: no sprites
+- 16 on  `local/[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia v2`: no sprites
+- 17 on  `local/[sempire] 14940_GABES Vibrant Color Palette v2`: no sprites
+- 18 on  `local/[sempire] map 21749_Simplified Minimap Colors v2`: no sprites
+- 19 on  `local/[sempire] units as heroes resynced`: sprites 144, on the grid 139, anchor off the 4-px grid 5
+  - u_inf_manatarms_decayA_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-86,-126)x10, (-110,-114)x8, (-94,-94)x7
+  - u_inf_pikeman_idleC_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-106,-74)x173, (-90,-74)x60, (-98,-46)x48
+  - u_inf_samurai_deathA_x2.sld: 721 of 721 frames moved by a non-multiple of 4 against the game's file: (-110,-122)x31, (-94,-82)x22, (-90,-82)x21
+  - u_inf_samurai_decayA_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-130,-142)x27, (-78,-130)x17, (-102,-106)x14
+  - u_inf_spearman_idleC_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-110,-46)x61, (-106,-50)x60, (-86,-50)x60
+- 20 on  `local/[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed`: sprites 38, on the grid 22, anchor off the 4-px grid 16, frame count +-1 14
+  - u_inf_halberdier_idleA_x1.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x961
+  - u_inf_halberdier_idleA_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x961
+  - u_inf_halberdier_walkA_x1.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x481
+  - u_inf_halberdier_walkA_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x481
+  - u_inf_pikeman_decayA_x1.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x481
+  - u_inf_pikeman_decayA_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x481
+  - u_inf_pikeman_idleA_x1.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x961
+  - u_inf_pikeman_idleA_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x961
+  - u_inf_pikeman_idleB_x1.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x961
+  - u_inf_pikeman_idleB_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x961
+  - u_inf_pikeman_walkA_x1.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x481
+  - u_inf_pikeman_walkA_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x481
+  - u_inf_spearman_idleA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x960
+  - u_inf_spearman_idleA_x2.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x960
+  - u_inf_spearman_walkA_x1.sld: 480 of 480 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x480
+  - u_inf_spearman_walkA_x2.sld: 480 of 480 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x480
+- 21 on  `local/[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed`: sprites 10, frame count +-1 6, on the grid 10
+- 22 on  `local/[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed`: sprites 10, frame count +-1 8, anchor off the 4-px grid 8, on the grid 2
+  - u_sie_siege_ram_attackA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x960
+  - u_sie_siege_ram_attackA_x2.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x960
+  - u_sie_siege_ram_decayA_x1.sld: 480 of 480 frames moved by a non-multiple of 4 against the game's file: (-25,-25)x480
+  - u_sie_siege_ram_decayA_x2.sld: 480 of 480 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x480
+  - u_sie_siege_ram_idleA_x1.sld: 16 of 16 frames moved by a non-multiple of 4 against the game's file: (-91,-87)x4, (-95,-87)x4, (-91,-91)x2
+  - u_sie_siege_ram_idleA_x2.sld: 16 of 16 frames moved by a non-multiple of 4 against the game's file: (-182,-178)x3, (-158,-182)x2, (-190,-178)x2
+  - u_sie_siege_ram_walkA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (-225,-225)x960
+  - u_sie_siege_ram_walkA_x2.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (-450,-450)x960
+- 23 on  `local/[sempire] official 21735_[WomensHistory] Gbeto to Princess Yodit - fixed`: sprites 24, frame count +-1 16, anchor off the 4-px grid 14, on the grid 10
+  - u_inf_gbeto_attackA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (25,25)x960
+  - u_inf_gbeto_attackA_x2.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (50,50)x960
+  - u_inf_gbeto_deathA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (25,25)x960
+  - u_inf_gbeto_deathA_x2.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (50,50)x960
+  - u_inf_gbeto_decayA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (25,25)x960
+  - u_inf_gbeto_decayA_x2.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (50,50)x960
+  - u_inf_gbeto_elite_attackA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (25,25)x960
+  - u_inf_gbeto_elite_attackA_x2.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (50,50)x960
+  - u_inf_gbeto_elite_deathA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (25,25)x960
+  - u_inf_gbeto_elite_deathA_x2.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (50,50)x960
+  - u_inf_gbeto_elite_decayA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (25,25)x960
+  - u_inf_gbeto_elite_decayA_x2.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (50,50)x960
+  - u_inf_gbeto_elite_walkA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (50,50)x960
+  - u_inf_gbeto_walkA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (50,50)x960
+- 29 on  `local/[sempire] jarl mameluke_range and mule cart`: sprites 82, in side folders (not read) 63, anchor off the 4-px grid 9, on the grid 10
+  - side folder resources/_common/drs/graphics/axe: 4 sprites
+  - side folder resources/_common/drs/graphics/elite-yarl: 6 sprites
+  - side folder resources/_common/drs/graphics/ismail: 12 sprites
+  - side folder resources/_common/drs/graphics/old_sld: 12 sprites
+  - side folder resources/_common/drs/graphics/range_elipse_wrong: 3 sprites
+  - side folder resources/_common/drs/graphics/range_extended_proper_black: 3 sprites
+  - side folder resources/_common/drs/graphics/scythe: 6 sprites
+  - side folder resources/_common/drs/graphics/shah_from_smx: 6 sprites
+  - side folder resources/_common/drs/graphics/shah_org: 1 sprites
+  - side folder resources/_common/drs/graphics/smx: 9 sprites
+  - side folder resources/_common/drs/graphics/trash: 1 sprites
+  - b_foundation_mule_cart_destruction_x2.sld: 121 of 135 frames moved by a non-multiple of 4 against the game's file: (-188,-224)x8, (-188,-227)x7, (-197,-236)x7
+  - b_foundation_mule_cart_rubble_x2.sld: 3 of 3 frames moved by a non-multiple of 4 against the game's file: (-131,-254)x1, (-197,-236)x1, (-104,-170)x1
+  - b_misc_cart_mule_deathA_x2.sld: 687 of 721 frames moved by a non-multiple of 4 against the game's file: (-124,-130)x17, (-97,-136)x16, (-64,-151)x12
+  - b_misc_cart_mule_decayA_x2.sld: 456 of 481 frames moved by a non-multiple of 4 against the game's file: (-124,-130)x9, (-97,-139)x8, (-145,-151)x8
+  - b_misc_cart_mule_idleA_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-58,-127)x61, (-64,-109)x60, (-106,-82)x60
+  - b_misc_cart_mule_walkA_x2.sld: 448 of 481 frames moved by a non-multiple of 4 against the game's file: (-58,-127)x31, (-64,-109)x30, (-106,-82)x30
+  - b_misc_foundation_mule_cart_x2.sld: 2 of 3 frames moved by a non-multiple of 4 against the game's file: (-206,-257)x1, (-188,-233)x1, (-188,-200)x1
+  - u_cam_mameluke_elite_idleA_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (310,58)x961
+  - u_cam_mameluke_elite_walkA_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (310,58)x961
+- 30 on  `local/[sempire] manadala mango`: sprites 14, smx 5, smx not asked for 5, in side folders (not read) 3, on the grid 3, name not in the game 3
+  - side folder resources/_common/drs/graphics/smx: 3 sprites
+  - blue_u_sie_mangonel_idleA_x2.smx: SMX, neither the data file nor the game's folder has this name
+  - u_sie_mangonel_attackA_x2_old.sld: the game has no file and the data file no sprite of this name
+  - u_sie_mangonel_attackA_x2_sie_eng.smx: SMX, neither the data file nor the game's folder has this name
+  - u_sie_mangonel_idleA_x2_old.sld: the game has no file and the data file no sprite of this name
+  - u_sie_mangonel_idleA_x2_sie_eng.smx: SMX, neither the data file nor the game's folder has this name
+  - u_sie_mangonel_idleA_x2_silver.smx: SMX, neither the data file nor the game's folder has this name
+  - u_sie_mangonel_walkA_x2_old.sld: the game has no file and the data file no sprite of this name
+  - u_sie_mangonel_walkA_x2_sie_eng.smx: SMX, neither the data file nor the game's folder has this name
+- 31 on  `local/[sempire] sld 94071_Villager Event - Boxer Villagers`: sprites 4, anchor off the 4-px grid 2, on the grid 2
+  - u_vil_female_villager_attackA_x1.sld: 721 of 721 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x721
+  - u_vil_male_villager_attackA_x1.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x961
+- 32 on  `local/[sempire] sld 94070_Villager Event - Boar Banquet`: sprites 12, anchor off the 4-px grid 4, on the grid 8
+  - a_hunt_boar_deathA_x1.sld: 16 of 721 frames moved by a non-multiple of 4 against the game's file: (-72,-64)x40, (-68,-68)x39, (-72,-72)x35
+  - a_hunt_boar_decayA_x1.sld: 480 of 480 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x101, (-74,-82)x63, (-66,-86)x60
+  - a_hunt_tapir_deathA_x2.sld: 16 of 721 frames moved by a non-multiple of 4 against the game's file: (-124,-116)x18, (-128,-112)x16, (-140,-148)x16
+  - a_hunt_tapir_decayA_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-87,-87)x64, (-127,-155)x33, (-119,-159)x28
+- 33 on  `local/[sempire] sld 94072_Villager Event - Herdable Stew`: sprites 68, anchor off the 4-px grid 30, on the grid 38
+  - a_herd_argali_death_x1.sld: 16 of 481 frames moved by a non-multiple of 4 against the game's file: (-24,-28)x34, (-16,-20)x31, (-20,-20)x30
+  - a_herd_argali_death_x2.sld: 16 of 481 frames moved by a non-multiple of 4 against the game's file: (-15,-27)x16, (-52,-56)x15, (-48,-56)x13
+  - a_herd_argali_decay_x1.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-15,-15)x80, (-15,-19)x80, (-15,-23)x80
+  - a_herd_argali_decay_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-27,-27)x81, (-35,-55)x64, (-27,-31)x48
+  - a_herd_buffalo_deathA_x1.sld: 16 of 721 frames moved by a non-multiple of 4 against the game's file: (-60,-64)x46, (-56,-64)x28, (-64,-60)x28
+  - a_herd_buffalo_decayA_x1.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-78,-78)x80, (-78,-82)x80, (-78,-86)x80
+  - a_herd_capybara_deathA_x2.sld: 16 of 721 frames moved by a non-multiple of 4 against the game's file: (-88,-80)x32, (-84,-80)x25, (-84,-76)x23
+  - a_herd_capybara_decayA_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-77,-77)x81, (-85,-105)x64, (-77,-81)x48
+  - a_herd_cow_black_deathA_x1.sld: 16 of 721 frames moved by a non-multiple of 4 against the game's file: (-80,-80)x50, (-68,-72)x42, (-60,-80)x39
+  - a_herd_cow_black_decayA_x1.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-78,-78)x80, (-78,-82)x80, (-78,-86)x80
+  - a_herd_cow_blackandwhite_deathA_x1.sld: 16 of 720 frames moved by a non-multiple of 4 against the game's file: (-80,-80)x50, (-68,-72)x42, (-60,-80)x39
+  - a_herd_cow_blackandwhite_decayA_x1.sld: 480 of 480 frames moved by a non-multiple of 4 against the game's file: (-78,-78)x80, (-78,-82)x80, (-78,-86)x80
+  - a_herd_cow_brown_deathA_x1.sld: 16 of 720 frames moved by a non-multiple of 4 against the game's file: (-80,-80)x50, (-68,-72)x42, (-60,-80)x39
+  - a_herd_cow_brown_decayA_x1.sld: 480 of 480 frames moved by a non-multiple of 4 against the game's file: (-78,-78)x80, (-78,-82)x80, (-78,-86)x80
+  - a_herd_cow_brownandwhite_deathA_x1.sld: 16 of 720 frames moved by a non-multiple of 4 against the game's file: (-80,-80)x50, (-68,-72)x42, (-60,-80)x39
+  - a_herd_cow_brownandwhite_decayA_x1.sld: 480 of 480 frames moved by a non-multiple of 4 against the game's file: (-78,-78)x80, (-78,-82)x80, (-78,-86)x80
+  - a_herd_goat_deathA_x1.sld: 16 of 961 frames moved by a non-multiple of 4 against the game's file: (-76,-88)x96, (-80,-76)x58, (-68,-88)x53
+  - a_herd_goat_decayA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (-78,-78)x176, (-78,-86)x160, (-78,-82)x144
+  - a_herd_goose_deathA_x1.sld: 16 of 721 frames moved by a non-multiple of 4 against the game's file: (-80,-88)x26, (-80,-72)x19, (-80,-64)x18
+  - a_herd_goose_decayA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (-78,-78)x176, (-78,-86)x160, (-78,-82)x144
+  - a_herd_llama_deathA_x1.sld: 16 of 480 frames moved by a non-multiple of 4 against the game's file: (-76,-52)x31, (-72,-80)x28, (-80,-68)x21
+  - a_herd_llama_decayA_x1.sld: 480 of 480 frames moved by a non-multiple of 4 against the game's file: (-78,-78)x80, (-78,-82)x80, (-78,-86)x80
+  - a_herd_llama_white_deathA_x1.sld: 16 of 481 frames moved by a non-multiple of 4 against the game's file: (-52,-24)x27, (-48,-56)x24, (-56,-44)x20
+  - a_herd_llama_white_deathA_x2.sld: 16 of 481 frames moved by a non-multiple of 4 against the game's file: (-90,-102)x16, (-104,-52)x11, (-104,-48)x11
+  - a_herd_pig_deathA_x1.sld: 16 of 721 frames moved by a non-multiple of 4 against the game's file: (-80,-84)x64, (-80,-76)x58, (-72,-84)x57
+  - ... and 5 more
+- 35 on  `local/[sempire] town center farms`: sprites 204, on the grid 53, anchor off the 4-px grid 1, in side folders (not read) 150
+  - side folder resources/_common/drs/graphics/dark-new: 2 sprites
+  - side folder resources/_common/drs/graphics/dark-old: 1 sprites
+  - side folder resources/_common/drs/graphics/old: 6 sprites
+  - side folder resources/_common/drs/graphics/old_slds: 69 sprites
+  - side folder resources/_common/drs/graphics/smx: 69 sprites
+  - side folder resources/_common/drs/graphics/thickness4: 1 sprites
+  - side folder resources/_common/drs/graphics/thickness5: 1 sprites
+  - side folder resources/_common/drs/graphics/thickness6: 1 sprites
+  - b_dark_town_center_age1_main_x2.sld: 1 of 1 frames moved by a non-multiple of 4 against the game's file: (267,-163)x1
+- 36 on  `local/[sempire] town center farms - mill`: sprites 170, in side folders (not read) 126, on the grid 44
+  - side folder resources/_common/drs/graphics/aligned-tc: 24 sprites
+  - side folder resources/_common/drs/graphics/aligned-tc/smx: 24 sprites
+  - side folder resources/_common/drs/graphics/folwark-disabled: 6 sprites
+  - side folder resources/_common/drs/graphics/inverse-to-tc: 24 sprites
+  - side folder resources/_common/drs/graphics/inverse-to-tc/smx: 24 sprites
+  - side folder resources/_common/drs/graphics/old_sld: 24 sprites
+- 37 on  `local/[sempire] Building Foundation Label (with Player Colors) regenerated`: sprites 21, on the grid 20, name not in the game 1
+  - b_misc_foundation_castle_x2_non_daut.sld: the game has no file and the data file no sprite of this name
+- 38 on  `local/[sempire] sld 55841_Anne_HK - New Palisade Wall (with Player Color) No Flags version`: sprites 12, on the grid 3, anchor off the 4-px grid 1, in side folders (not read) 8
+  - side folder resources/_common/drs/graphics/old-sld: 4 sprites
+  - side folder resources/_common/drs/graphics/smx: 4 sprites
+  - b_dark_wall_palisade_x1.sld: 5 of 5 frames moved by a non-multiple of 4 against the game's file: (-146,-158)x4, (-46,-58)x1
+- 39 on  `local/[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls`: sprites 260, on the grid 260
+- 41 on  `local/[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow`: sprites 110, anchor off the 4-px grid 101, on the grid 1, smx 8
+  - n_tree_acacia_x1.sld: 30 of 30 frames moved by a non-multiple of 4 against the game's file: (-149,-156)x3, (-151,-157)x3, (-150,-151)x3
+  - n_tree_acacia_x2.sld: 27 of 30 frames moved by a non-multiple of 4 against the game's file: (-304,-310)x3, (-304,-312)x3, (-301,-304)x2
+  - n_tree_asian_maple_autumn_x1.sld: 14 of 18 frames moved by a non-multiple of 4 against the game's file: (-145,-120)x2, (-149,-121)x2, (-152,-133)x1
+  - n_tree_asian_maple_autumn_x2.sld: 16 of 18 frames moved by a non-multiple of 4 against the game's file: (-303,-266)x1, (-300,-264)x1, (-303,-231)x1
+  - n_tree_asian_maple_green_x1.sld: 8 of 9 frames moved by a non-multiple of 4 against the game's file: (-151,-132)x2, (-151,-140)x1, (-150,-139)x1
+  - n_tree_asian_maple_green_x2.sld: 9 of 9 frames moved by a non-multiple of 4 against the game's file: (-302,-277)x2, (-301,-280)x1, (-303,-262)x1
+  - n_tree_asian_pine_x1.sld: 2 of 4 frames moved by a non-multiple of 4 against the game's file: (-96,-92)x2, (-101,-79)x1, (-101,-88)x1
+  - n_tree_asian_pine_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-192,-186)x2, (-201,-158)x1, (-201,-169)x1
+  - n_tree_autumn_oak_x1.sld: 36 of 42 frames moved by a non-multiple of 4 against the game's file: (-151,-121)x3, (-145,-120)x2, (-149,-121)x2
+  - n_tree_autumn_oak_x2.sld: 39 of 42 frames moved by a non-multiple of 4 against the game's file: (-304,-259)x2, (-303,-258)x2, (-303,-266)x1
+  - n_tree_bamboo_x1.sld: 11 of 12 frames moved by a non-multiple of 4 against the game's file: (-52,-46)x3, (-51,-43)x2, (-47,-45)x2
+  - n_tree_bamboo_x2.sld: 12 of 12 frames moved by a non-multiple of 4 against the game's file: (-101,-91)x2, (-101,-90)x2, (-98,-92)x2
+  - n_tree_baobab_x1.sld: 41 of 45 frames moved by a non-multiple of 4 against the game's file: (-141,-119)x2, (-130,-101)x1, (-129,-110)x1
+  - n_tree_baobab_x2.sld: 43 of 45 frames moved by a non-multiple of 4 against the game's file: (-282,-232)x4, (-272,-237)x2, (-294,-242)x2
+  - n_tree_birch_x1.sld: 39 of 42 frames moved by a non-multiple of 4 against the game's file: (-251,-217)x4, (-249,-222)x3, (-252,-228)x3
+  - n_tree_birch_x2.sld: 39 of 42 frames moved by a non-multiple of 4 against the game's file: (-491,-439)x2, (-498,-447)x2, (-488,-441)x2
+  - n_tree_brazilwood_x1.sld: 14 of 14 frames moved by a non-multiple of 4 against the game's file: (-147,-130)x3, (-149,-141)x3, (-150,-133)x2
+  - n_tree_brazilwood_x2.sld: 14 of 14 frames moved by a non-multiple of 4 against the game's file: (-295,-259)x2, (-296,-282)x2, (-301,-267)x2
+  - n_tree_bush_a_x1.sld: 6 of 6 frames moved by a non-multiple of 4 against the game's file: (-101,-90)x1, (-100,-89)x1, (-99,-89)x1
+  - n_tree_bush_a_x2.sld: 6 of 6 frames moved by a non-multiple of 4 against the game's file: (-202,-177)x2, (-201,-180)x1, (-203,-162)x1
+  - n_tree_bush_b_x1.sld: 46 of 54 frames moved by a non-multiple of 4 against the game's file: (-51,-32)x6, (-51,-31)x4, (-52,-32)x4
+  - n_tree_bush_b_x2.sld: 49 of 54 frames moved by a non-multiple of 4 against the game's file: (-102,-77)x6, (-103,-62)x4, (-101,-65)x4
+  - n_tree_bush_c_x1.sld: 21 of 27 frames moved by a non-multiple of 4 against the game's file: (-51,-21)x4, (-49,-25)x2, (-49,-27)x2
+  - n_tree_bush_c_x2.sld: 21 of 27 frames moved by a non-multiple of 4 against the game's file: (-104,-44)x3, (-104,-55)x2, (-101,-53)x2
+  - n_tree_bush_d_x1.sld: 7 of 8 frames moved by a non-multiple of 4 against the game's file: (-51,-32)x2, (-51,-40)x1, (-50,-39)x1
+  - ... and 76 more
+- 42 on  `local/[sempire] No more plants v2 - from 2553_No more plants`: sprites 52, smx 52
+- 43 on  `local/[sempire] berries dark 50 210`: sprites 24, anchor off the 4-px grid 12, in side folders (not read) 12
+  - side folder resources/_common/drs/graphics/old: 12 sprites
+  - n_forage_bush_33_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-101,-149)x2, (-103,-149)x1, (-103,-151)x1
+  - n_forage_bush_66_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-101,-149)x2, (-103,-149)x1, (-103,-151)x1
+  - n_forage_bush_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-103,-151)x2, (-103,-149)x1, (-101,-151)x1
+  - n_forage_fruit_33_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-103,-147)x2, (-103,-149)x1, (-101,-145)x1
+  - n_forage_fruit_66_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-103,-147)x1, (-101,-149)x1, (-103,-143)x1
+  - n_forage_fruit_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-101,-141)x1, (-101,-143)x1, (-101,-137)x1
+  - n_forage_papaya_33_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-103,-131)x1, (-101,-123)x1, (-101,-131)x1
+  - n_forage_papaya_66_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-103,-131)x1, (-103,-121)x1, (-101,-131)x1
+  - n_forage_papaya_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-101,-131)x2, (-103,-121)x1, (-103,-119)x1
+  - n_forage_pineapple_33_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-103,-147)x1, (-101,-151)x1, (-103,-141)x1
+  - n_forage_pineapple_66_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-103,-149)x1, (-101,-151)x1, (-103,-147)x1
+  - n_forage_pineapple_x2.sld: 4 of 4 frames moved by a non-multiple of 4 against the game's file: (-103,-133)x2, (-101,-143)x1, (-101,-141)x1
+- 44 on  `local/[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border`: sprites 20, on the grid 16, anchor off the 4-px grid 4
+  - a_fish_perch_x1.sld: 91 of 91 frames moved by a non-multiple of 4 against the game's file: (-104,-174)x48, (0,-30)x43
+  - a_fish_perch_x2.sld: 91 of 91 frames moved by a non-multiple of 4 against the game's file: (-208,-355)x48, (0,-55)x43
+  - a_fish_whale_x1.sld: 241 of 241 frames moved by a non-multiple of 4 against the game's file: (0,1)x171, (-8,-71)x70
+  - a_fish_whale_x2.sld: 241 of 241 frames moved by a non-multiple of 4 against the game's file: (0,2)x171, (-16,-146)x70
+- 46 on  `local/[sempire] Laser Beam Arrows v2`: sprites 34, smx 28, anchor off the 4-px grid 6
+  - p_spear_small_fire_x1.sld: 297 of 320 frames moved by a non-multiple of 4 against the game's file: (-40,-34)x9, (-37,-37)x8, (-32,-43)x6
+  - p_spear_small_fire_x2.sld: 310 of 320 frames moved by a non-multiple of 4 against the game's file: (-65,-87)x6, (-74,-89)x5, (-74,-74)x4
+  - p_spear_small_shadow_x1.sld: 308 of 320 frames moved by a non-multiple of 4 against the game's file: (-30,-47)x10, (-37,-43)x7, (-45,-40)x7
+  - p_spear_small_shadow_x2.sld: 297 of 320 frames moved by a non-multiple of 4 against the game's file: (-92,-96)x4, (-63,-89)x4, (-67,-87)x4
+  - p_spear_small_x1.sld: 297 of 320 frames moved by a non-multiple of 4 against the game's file: (-40,-34)x9, (-37,-37)x8, (-32,-43)x6
+  - p_spear_small_x2.sld: 310 of 320 frames moved by a non-multiple of 4 against the game's file: (-65,-87)x6, (-74,-89)x5, (-74,-74)x4
+- 47 on  `local/[sempire] photon-laser v3 aligned`: no sprites
+- 48 on  `local/[sempire]Lightning Conversion plus fx v2`: no sprites
+- 49 on  `local/[sempire] relic glow sun light v3 fast beam`: no sprites
+- 55 on  `local/[sempire] 14329_Clear Villager Creation Sound v2`: no sprites
+- 60 on  `local/[sempire] 2397_Original Sounds v2`: no sprites
+- 62 off `local/[sempire] dat mod`: no sprites
+- 64 on  `local/[sempire] map 21749_Simplified Minimap Colors`: no sprites
+- 65 on  `local/[sempire] 14940_GABES Vibrant Color Palette`: no sprites
+- 66 on  `local/[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia`: no sprites
+- 67 on  `local/[sempire] animal icons v2`: sprites 250, on the grid 189, frame count +-1 10, anchor off the 4-px grid 59, new file (no game file) 2
+  - a_herd_sheep_deathA_x1.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x481
+  - a_herd_sheep_decayA_x1.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x481
+  - a_herd_sheep_idleA_x1.sld: 960 of 960 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x960
+  - a_herd_sheep_walkA_x1.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-50,-50)x481
+  - a_hunt_chicken_A_death_x2.sld: 721 of 721 frames moved by a non-multiple of 4 against the game's file: (-49,-37)x54, (-61,-67)x52, (-49,-43)x51
+  - a_hunt_chicken_A_decay_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-61,-79)x53, (-61,-73)x47, (-61,-67)x41
+  - a_hunt_chicken_A_idleA_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-43,77)x235, (-55,75)x202, (-49,75)x120
+  - a_hunt_chicken_A_idleB_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-49,75)x173, (-55,77)x151, (-55,75)x139
+  - a_hunt_chicken_A_idleC_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-55,75)x212, (-49,75)x163, (-43,77)x152
+  - a_hunt_chicken_A_run_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-43,77)x117, (-43,75)x105, (-49,77)x80
+  - a_hunt_chicken_A_walk_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-43,77)x84, (-55,75)x84, (-49,77)x67
+  - a_hunt_chicken_B_death_x2.sld: 721 of 721 frames moved by a non-multiple of 4 against the game's file: (-49,-37)x54, (-61,-67)x52, (-49,-43)x51
+  - a_hunt_chicken_B_decay_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-61,-79)x53, (-61,-73)x47, (-61,-67)x41
+  - a_hunt_chicken_B_idleA_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-43,77)x235, (-55,75)x202, (-49,75)x120
+  - a_hunt_chicken_B_idleB_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-49,75)x173, (-55,77)x151, (-55,75)x139
+  - a_hunt_chicken_B_idleC_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-55,75)x212, (-49,75)x163, (-43,77)x152
+  - a_hunt_chicken_B_run_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-43,77)x117, (-43,75)x105, (-49,77)x80
+  - a_hunt_chicken_B_walk_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-43,77)x84, (-55,75)x84, (-49,77)x67
+  - a_hunt_chicken_C_death_x2.sld: 721 of 721 frames moved by a non-multiple of 4 against the game's file: (-49,-37)x54, (-61,-67)x52, (-49,-43)x51
+  - a_hunt_chicken_C_decay_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-61,-79)x53, (-61,-73)x47, (-61,-67)x41
+  - a_hunt_chicken_C_idleA_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-43,77)x235, (-55,75)x202, (-49,75)x120
+  - a_hunt_chicken_C_idleB_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-49,75)x173, (-55,77)x151, (-55,75)x139
+  - a_hunt_chicken_C_idleC_x2.sld: 961 of 961 frames moved by a non-multiple of 4 against the game's file: (-55,75)x212, (-49,75)x163, (-43,77)x152
+  - a_hunt_chicken_C_run_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-43,77)x117, (-43,75)x105, (-49,77)x80
+  - a_hunt_chicken_C_walk_x2.sld: 481 of 481 frames moved by a non-multiple of 4 against the game's file: (-43,77)x84, (-55,75)x84, (-49,77)x67
+  - ... and 34 more
+- 69 on  `local/[sempire] priests with relic sunbeam v3`: sprites 95, on the grid 95, frame count +-1 1
+
+## 4. Particle files of the [sempire] mods
+- `local/[sempire] photon-laser v3 aligned` smoke_trail_gunpowder.json: names 1 textures, all there
+- `local/[sempire]Lightning Conversion plus fx v2` unit_conversion_large.json: names 1 textures, all there
+- `local/[sempire]Lightning Conversion plus fx v2` unit_conversion_medium.json: names 1 textures, all there
+- `local/[sempire]Lightning Conversion plus fx v2` unit_conversion_small.json: names 1 textures, all there
+- `local/[sempire]Lightning Conversion plus fx v2` conversion_2_3_shrink.json: names 1 textures, all there; an atlas description with 210 frame names (90 of them named '... — kopia.png')
+- `local/[sempire] relic glow sun light v3 fast beam` relic_glow.json: names 1 textures, all there
+- `local/[sempire] relic glow sun light v3 fast beam` relic_sunlight.json: names 1 textures, all there; an atlas description with 150 frame names
+
+## 5. info.json
+- 8 `local/[sempire] short tooltips v2`: the build's texts hold a " - the game cut its description there
+- 20 `local/[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed`: the build's texts hold a " - the game cut its description there
+- 21 `local/[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed`: the build's texts hold a " - the game cut its description there
+- 22 `local/[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed`: the build's texts hold a " - the game cut its description there
+- 23 `local/[sempire] official 21735_[WomensHistory] Gbeto to Princess Yodit - fixed`: the build's texts hold a " - the game cut its description there
+- 39 `local/[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls`: the build's texts hold a " - the game cut its description there
+- 41 `local/[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow`: the build's texts hold a " - the game cut its description there
+- 42 `local/[sempire] No more plants v2 - from 2553_No more plants`: the build's texts hold a " - the game cut its description there
+- 44 `local/[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border`: the build's texts hold a " - the game cut its description there
+- 67 `local/[sempire] animal icons v2`: info.json does not parse (Expecting ',' delimiter: line 11 column 77 (char 1116)) - the game wrote a " inside a text without escaping it
+- 69 `local/[sempire] priests with relic sunbeam v3`: info.json does not parse (Expecting ',' delimiter: line 1 column 52 (char 51)) - the game wrote a " inside a text without escaping it
+- (every other info.json parses)
+
+## 6. Newest files of the game's install
+- 2026-12-03 00:13 client.dat
+- 2026-12-03 00:10 bsmunin_00001
+- 2026-12-02 21:38 AoE2DE_s.exe
+- 2026-11-27 21:41 resources\_common\wpfg\WPFUI\Paris\Campaign\Resources\ParisModelDefinitions.xaml
+- 2026-11-27 21:41 resources\_common\wpfg\WPFUI\Paris\Campaign\Resources\Images\Tupi_Map_Sprite3.png
+- 2026-11-27 21:41 resources\_common\wpfg\WPFUI\Paris\Campaign\Resources\Images\Muisca_Map_Sprite4.png
+- newest data file (resources, widgetui, wwise): 2026-11-27 21:41 resources\_common\wpfg\WPFUI\Paris\Campaign\Resources\ParisModelDefinitions.xaml
+
+## 7. Installed copies against the builds in output/ (mod_map.py's comparison)
+- not installed: `animal_mod/[sempire] animal icons`
+- `[sempire] animal icons v2`: **differs from the build**: 1 files differ, 0 missing in the game, 251 the same
+    differs: `info.json (title)`
+- not installed: `animals2/[sempire] official 96732_[DressToImpress] Golden Sheep - with icon`
+- `[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border`: **the same as the build** (22 files)
+- `[sempire] Building Foundation Label (with Player Colors) regenerated`: **the same as the build** (23 files)
+- `[sempire] icon highlighter - herd animals`: **the same as the build** (12 files)
+- `[sempire] icon highlighter - monks and priests`: **the same as the build** (27 files)
+- `[sempire] icon highlighter - villagers and trade`: **the same as the build** (38 files)
+- `[sempire] Laser Beam Arrows v2`: **the same as the build** (36 files)
+- `[sempire] Mr. Bean Loading Screen v2`: **the same as the build** (4 files)
+- `[sempire] No more plants v2 - from 2553_No more plants`: **the same as the build** (54 files)
+- `[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed`: **the same as the build** (12 files)
+- `[sempire] official 21735_[WomensHistory] Gbeto to Princess Yodit - fixed`: **the same as the build** (26 files)
+- `[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed`: **the same as the build** (12 files)
+- `[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed`: **the same as the build** (40 files)
+- `[sempire] 14940_GABES Vibrant Color Palette v2`: **the same as the build** (11 files)
+- `[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia v2`: **the same as the build** (76 files)
+- `[sempire] map 21749_Simplified Minimap Colors v2`: **the same as the build** (4 files)
+- `[sempire] [KoBHV] Mouse Cursor Set v2 - from 17305_[KoBHV] Mouse Cursor Set`: **the same as the build** (62 files)
+- `[sempire] Control Group Numbers v2 - from 3526_Improved Control Group Numbers`: **the same as the build** (4 files)
+- `[sempire] Tooltip Background faint - from 15311_Tooltip Background Remover`: **the same as the build** (10 files)
+- `[sempire] sld 55841_Anne_HK - New Palisade Wall (with Player Color) No Flags version`: **the same as the build** (6 files)
+    8 more files in the game folder only, e.g. `resources/_common/drs/graphics/old-sld/b_dark_wall_palisade_flag_x1.sld`
+- not installed: `particle_mods/[sempire] photon-laser v2`
+- `[sempire] photon-laser v3 aligned`: **the same as the build** (2 files)
+- not installed: `particle_mods/[sempire] relic glow sun light v2`
+- not installed: `particle_mods/[sempire] relic glow sun light v3`
+- `[sempire] relic glow sun light v3 fast beam`: **the same as the build** (4 files)
+- `[sempire]Lightning Conversion plus fx v2`: **the same as the build** (7 files)
+- not installed: `priest_sunbeam_mod/[sempire] priests with relic sunbeam`
+- not installed: `priest_sunbeam_mod/[sempire] priests with relic sunbeam v2`
+- `[sempire] priests with relic sunbeam v3`: **differs from the build**: 1 files differ, 0 missing in the game, 96 the same
+    differs: `info.json (title)`
+- not installed: `short_walls/mod/[sempire] Short Walls (proper SLD) - from 604137_[RoomOnFire] - Short Walls`
+- `[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls`: **the same as the build** (262 files)
+- `[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow`: **the same as the build** (112 files)
+- `[sempire] 14329_Clear Villager Creation Sound v2`: **the same as the build** (3 files)
+- `[sempire] 2397_Original Sounds v2`: **the same as the build** (827 files)
+- `[sempire] short tooltips v2`: **the same as the build** (2 files)
+- not installed: `ui/[sempire] ui 100-40 bottom - cropped -mix - 4k v2`
+- `[sempire] ui 100-40 bottom - cropped -mix - 4k v3`: **the same as the build** (257 files)
+- not installed: `units/mod/[sempire] units as heroes`
+- not installed: `units-mods/1_earlier_attacks/[sempire] units as heroes earlier attacks`
+- `[sempire] units as heroes resynced`: **the same as the build** (153 files)
+- `[sempire] sld 94070_Villager Event - Boar Banquet`: **the same as the build** (14 files)
+- `[sempire] sld 94071_Villager Event - Boxer Villagers`: **the same as the build** (6 files)
+- `[sempire] sld 94072_Villager Event - Herdable Stew`: **the same as the build** (70 files)
+- `[sempire] jarl mameluke_range and mule cart` (from mameluke, mule_cart): **the same as the build** (19 SLD files)
+- `[sempire] manadala mango` (from mango): **the same as the build** (3 SLD files)
+    8 more files in its graphics folder are not built here (older work), e.g. `blue_u_sie_mangonel_idleA_x2.smx`
+- `[sempire] town center farms` (from town_center, tc-dark-versions/10_tc-dark-ranges-quarters-astra3): **the same as the build** (54 SLD files)
+- `[sempire] town center farms - mill` (from mill, mill_other): **the same as the build** (44 SLD files)
+- `[sempire] berries dark 50 210` (from berries): **the same as the build** (12 SLD files)
+

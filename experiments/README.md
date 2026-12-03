@@ -170,3 +170,29 @@ program copy and `venv/` afterwards.
 | `disasm_at.py VA[:before:after] ...` | Disassembles the function holding an address (from `.pdata`), lines around it |
 | `callers.py TARGET_VA [lines_before]` | Every direct call to a function, with the instructions before it |
 | `uses_bb8.py` | The function that loads `groupnum` keeps the picture at `[object + 0xbb8]`; this lists every function reading that field, those that divide by 10 (two-digit numbers) first |
+
+## 2026-12-03_mod_audit
+
+A read-only check of every mod in the game's mods folder, written for the
+audit in `../MODS_AUDIT.md`. Unlike the others it runs **on this PC**: the
+game and the installed mods are not on super, and it reads only file headers
+(1-2 minutes). It writes nothing but its report.
+
+```powershell
+cd new_mandala\mandala
+.venv\Scripts\python.exe ..\experiments\2026-12-03_mod_audit\audit_installed.py > ..\experiments\2026-12-03_mod_audit\report.txt
+```
+
+`report.txt` beside it is the run of 2026-12-03. It covers: mod-status.json
+entries without a folder and loose items in the mods folder; for every mod,
+which files replace a game file, are new, or sit in side folders the game
+never reads, and which files a mod loses to another one higher in the list;
+every SLD of a `[sempire]` mod walked to its last byte, its frame count
+against the game's own file and the data file, frames wider than 4096 px, and
+whether its anchor moved by a multiple of 4 px against the game's file (if
+not, the 4x4 blocks were cut anew - expected for scaled sprites and for
+pictures that come from another file, a blur bug otherwise); particle
+textures; info.json files the game has broken; the newest file of the game's
+install; and every build in `output/` against its installed copy, with
+`mandala/scripts/mod_map.py`'s own comparison (imported, so `output/MODS.md`
+is not rewritten).
