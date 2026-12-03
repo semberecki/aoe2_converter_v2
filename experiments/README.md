@@ -206,6 +206,29 @@ v3 against panels made from the game's own art; writes
 (on super: how much of the cart monk's crook the v3 sun covers, and the sun
 moved up; pictures in `output/priest_sunbeam_mod/cart_monk_crook_preview*.png`).
 
+## 2026-12-03_tc_ring_quarters
+
+Versions 11 to 14 of the Dark Age town center's range rings
+(`output/tc-dark-versions`, see `TC_DARK_VERSIONS.md` there): in 11 the left
+half of the rings split like the right one, its upper quarter put into
+`main`; in 12 the same `main`, and the parts overlapping as far as they can;
+in 13 each part a quarter and 45 degrees more at either end, cut to fit, so
+that the parts overlap around the places they meet; in 14 the same with
+`front` moved to the middle of the bottom. The build is
+`mandala/scripts/town_center_ring_halves.py`.
+
+| Script | Where | What it answers |
+|--------|-------|-----------------|
+| `tc_annexes.py [dat]` | this PC (reads the game's `empires2_x2_p1.dat`) | Where the game puts the four parts: the town center itself shows `back`, `main`/`center`/`front` are annexes 96 px above, 48 px below and 96 px below it (x2), and each part's graphic draws its sprite moved back by as much, so all four share one anchor but are dropped by where they stand |
+| `check_ring_parts.py ROOT [11\|12\|13\|14]` | super (needs version 10's SLD files, and those of the version compared with: 11 for 12, 13 for 14, in `output/tc-dark-versions` in the mirror) | Version 11 to 14 against whole rings and earlier versions: frame widths within 4092, each part holding exactly its share of the rings (disjoint in 11, overlapping in 12; in 13 and 14 all of its arc between the columns it is cut at, which are printed) and together exactly the three rings, `main` holding version 10's `main` unchanged, the dotted ring cut in gaps, the files that should equal an earlier version's byte for byte. Writes `out/parts.png` (the rings coloured by part, white where two hold them); delete `out/` afterwards |
+| `preview_parts.py VERSION_FOLDER OUT_FOLDER [MAP]` | this PC or super (four SLD files, some seconds) | Pictures of a version's four sprites, each alone and all together, on one canvas around their shared anchor, a quarter of the size, with each sprite's frame outlined, and `sheet.png` with all of them (first the `parts.png` of `check_ring_parts.py`, if given as a third argument). The `preview` folders of versions 11 to 14 in `output/tc-dark-versions` were made so, on super |
+
+```bash
+ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../experiments/2026-12-03_tc_ring_quarters/check_ring_parts.py ~/intel/aoe2-mods-ai 14'
+```
+
+Runs of 2026-12-03: versions 11 to 14, no problem.
+
 ## 2026-12-03_animal_icons_check
 
 Checks of the animals' icons (`mandala/scripts/unit_icons.py`, the stand-ins of

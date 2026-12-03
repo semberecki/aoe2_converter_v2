@@ -40,6 +40,7 @@ from .tiles import TILE_HEIGHT, TILE_WIDTH
 
 STROKE_WIDTH = 3.0      # thickness of the ring, in pixels
 STROKE_MARGIN = 4       # room the canvas keeps beyond the ring for the stroke
+ARC_MARGIN = 2          # room it keeps beyond the outermost pixels of an arc
 
 
 def _round(value: float) -> int:
@@ -114,6 +115,19 @@ def ring_pixels(tiles: float, width: float = STROKE_WIDTH, footprint: float = 1,
     return pixels
 
 
+@lru_cache(maxsize=16)
+def ring_points(tiles: float, width: float = STROKE_WIDTH, footprint: float = 1,
+                dash: float = 0) -> Tuple[np.ndarray, np.ndarray]:
+    """The pixels of the ring as (rows, columns), counted from the anchor: row 0 and
+    column 0 are the pixels right below and right of it, -1 those above and left."""
+    reach_x, reach_y = ring_reach(tiles, width, footprint)
+    rows, columns = np.nonzero(ring_pixels(tiles, width, footprint, dash))
+    rows, columns = rows - reach_y, columns - reach_x
+    rows.setflags(write=False)
+    columns.setflags(write=False)
+    return rows, columns
+
+
 @dataclass(frozen=True)
 class RangeRing:
     """Frame operation: draw the range ring, growing the canvas to hold it.
@@ -135,6 +149,21 @@ class RangeRing:
                same place.
     dash       a dashed line: the length of a dash, and of a gap, in tiles
                on the ground; 0 for a solid line
+    columns    (first, end): only the columns from ``first`` up to (not
+               including) ``end``, counted from the anchor's column (negative:
+               to its left); None at either end for no limit. A part still too
+               wide for its sprite is cut once more this way, anywhere along
+               its width, and the canvas grows sideways only as far as those
+               columns. See :meth:`free_column` for where to cut a dashed ring.
+    arc        (from, to) in degrees: only the part of the ring between these
+               two directions, seen from the anchor on the ground: 0 is the
+               right end of the ring on screen, 90 its top, 180 the left end,
+               270 the bottom. The arc runs from ``from`` to ``to`` in that
+               order, and ``to`` may lie past 360: (225, 405) is the lower
+               right quarter with 45 degrees more at either end. Equal angles
+               are equal lengths of a circle on the ground. Parts that share
+               out a ring this way may overlap. The canvas grows only as far
+               as the arc reaches.
     """
     tiles: float
     darkness: int = 255
@@ -142,6 +171,8 @@ class RangeRing:
     footprint: float = 1
     side: Optional[str] = None
     dash: float = 0
+    columns: Optional[Tuple[Optional[int], Optional[int]]] = None
+    arc: Optional[Tuple[float, float]] = None
 
     def __post_init__(self) -> None:
         if self.tiles <= 0:
@@ -158,21 +189,94 @@ class RangeRing:
                 or {"upper", "lower"} <= set(words) or (self.side is not None and not words)):
             raise ValueError(f"the side of a ring is left, right, upper or lower, or a quarter "
                              f"such as 'lower-right', not '{self.side}'")
+        if self.columns is not None:
+            first, end = self.columns if len(self.columns) == 2 else (None, None)
+            if first is None and end is None:
+                raise ValueError(f"columns are (first, end), at least one of them a number, "
+                                 f"not {self.columns}")
+            if first is not None and end is not None and first >= end:
+                raise ValueError(f"the columns from {first} up to {end} hold nothing")
+        if self.arc is not None:
+            if len(self.arc) != 2 or not 0 < self.arc[1] - self.arc[0] <= 360:
+                raise ValueError(f"an arc is (from, to) in degrees, to up to 360 more than from, "
+                                 f"not {self.arc}")
         shadow_colour(self.darkness)            # rejects a darkness out of range
 
-    def __call__(self, frame: Frame) -> Frame:
+    def points(self) -> Tuple[np.ndarray, np.ndarray]:
+        """The pixels of this part of the ring: (rows, columns), counted from the anchor."""
+        rows, columns = ring_points(self.tiles, self.width, self.footprint, self.dash)
+        words = self.side.split("-") if self.side else []
+        keep = np.ones(rows.shape, bool)
+        if "left" in words:
+            keep &= columns < 0
+        if "right" in words:
+            keep &= columns >= 0
+        if "upper" in words:
+            keep &= rows < 0
+        if "lower" in words:
+            keep &= rows >= 0
+        if self.arc is not None:
+            # the direction of each pixel's middle, with the screen's flattening taken out;
+            # no pixel's middle lies on a quarter's edge, so two arcs that meet share none
+            direction = np.degrees(np.arctan2(-(rows + 0.5) / TILE_HEIGHT,
+                                              (columns + 0.5) / TILE_WIDTH))
+            keep &= (direction - self.arc[0]) % 360.0 < self.arc[1] - self.arc[0]
+        first, end = self.columns or (None, None)
+        if first is not None:
+            keep &= columns >= first
+        if end is not None:
+            keep &= columns < end
+        return rows[keep], columns[keep]
+
+    def reach(self) -> Tuple[int, int, int, int]:
+        """How far the part reaches from the anchor: left, up, right, down, in pixels.
+
+        A reach is negative where the part begins that far beyond the anchor on
+        the other side (``columns``, or an arc that lies to one side of it).
+        """
         reach_x, reach_y = ring_reach(self.tiles, self.width, self.footprint)
         words = self.side.split("-") if self.side else []
         left = 0 if "right" in words else reach_x
         right = 0 if "left" in words else reach_x
+        first, end = self.columns or (None, None)
+        if first is not None:
+            left = min(left, -first)
+        if end is not None:
+            right = min(right, end)
         top = 0 if "lower" in words else reach_y
         bottom = 0 if "upper" in words else reach_y
+        if self.arc is not None:
+            rows, columns = self.points()
+            if rows.size:               # as far as the arc's pixels and a little beyond
+                left = min(left, ARC_MARGIN - int(columns.min()))
+                right = min(right, int(columns.max()) + 1 + ARC_MARGIN)
+                top = min(top, ARC_MARGIN - int(rows.min()))
+                bottom = min(bottom, int(rows.max()) + 1 + ARC_MARGIN)
+        return left, top, right, bottom
+
+    def free_column(self, start: int, stop: int) -> Optional[int]:
+        """The first column from ``start`` towards ``stop`` (not included), counted from the
+        anchor's column (negative: to its left), in which this part of the ring has no pixel;
+        None where every one of them has some.
+
+        Cut there with ``columns``, a dashed ring is cut through a gap, so that no
+        dash is shared out between two sprites. A solid ring has no such column
+        where it runs.
+        """
+        taken = set(np.unique(self.points()[1]).tolist())
+        for column in range(start, stop, 1 if stop >= start else -1):
+            if column not in taken:
+                return column
+        return None
+
+    def __call__(self, frame: Frame) -> Frame:
+        rows, columns = self.points()
+        if not rows.size:
+            return frame                        # nothing of the ring lies in this part
+        left, top, right, bottom = self.reach()
         frame = frame.with_room(left=left, top=top, right=right, bottom=bottom)
-        ring = ring_pixels(self.tiles, self.width, self.footprint, self.dash)
-        ring = ring[reach_y - top:reach_y + bottom, reach_x - left:reach_x + right]
         x, y = frame.anchor
-        around_anchor = (slice(y - top, y + bottom), slice(x - left, x + right))
         image, mask = frame.image.copy(), frame.mask.copy()
-        image[around_anchor][ring] = shadow_colour(self.darkness)
-        mask[around_anchor][ring] = MASK_SHADOW
+        image[y + rows, x + columns] = shadow_colour(self.darkness)
+        mask[y + rows, x + columns] = MASK_SHADOW
         return frame.drawn(image, mask)

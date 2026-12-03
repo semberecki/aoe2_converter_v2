@@ -249,6 +249,115 @@ class RangeRingTests(unittest.TestCase):
                 self.assertFalse((part & ~ring_pixels(3)).any())
         np.testing.assert_array_equal(whole, ring_pixels(3))
 
+    def test_a_quarter_cut_at_a_column_is_shared_out_without_loss(self):
+        reach_x, reach_y = ring_reach(7)
+        for dash in (0, 0.5):
+            quarter = np.zeros((2 * reach_y, 2 * reach_x), bool)
+            quarter[:reach_y, :reach_x] = ring_pixels(7, dash=dash)[:reach_y, :reach_x]
+            pieces = []
+            for columns in ((None, -600), (-600, None)):
+                with self.subTest(dash=dash, columns=columns):
+                    result = RangeRing(7, side="upper-left", dash=dash,
+                                       columns=columns)(empty(8, 8, (4, 4)))
+                    x, y = result.anchor
+                    rows, cols = np.nonzero(is_colour(result.mask, MASK_SHADOW))
+                    piece = np.zeros_like(quarter)
+                    piece[rows - y + reach_y, cols - x + reach_x] = True
+                    pieces.append(piece)
+                    self.assertEqual(result.width - x, 4)        # no room on the right
+                    if columns[0] is None:
+                        self.assertTrue((cols - x < -600).all())
+                        self.assertEqual(x, 4 + 1048)           # 1046 more, in whole blocks
+                    else:
+                        self.assertTrue((cols - x >= -600).all())
+                        self.assertEqual(x, 600)                # room up to the cut, no more
+            self.assertFalse((pieces[0] & pieces[1]).any())
+            np.testing.assert_array_equal(pieces[0] | pieces[1], quarter)
+
+    def test_a_dashed_ring_is_cut_in_a_gap(self):
+        reach_x, reach_y = ring_reach(7)
+        upper = ring_pixels(7, dash=0.5)[:reach_y]
+        column = RangeRing(7, side="upper-left", dash=0.5).free_column(-700, 0)
+        self.assertTrue(-700 <= column < 0)
+        self.assertFalse(upper[:, reach_x + column].any())
+        self.assertTrue(all(upper[:, reach_x + c].any() for c in range(-700, column)))
+        # searching the other way round, towards the left
+        back = RangeRing(7, side="upper-left", dash=0.5).free_column(-300, -1000)
+        self.assertTrue(-1000 < back <= -300 and not upper[:, reach_x + back].any())
+        # a solid ring has no gap where it runs; beyond the part every column is free
+        solid = RangeRing(7, side="upper-left")
+        self.assertIsNone(solid.free_column(-1000, 0))
+        self.assertEqual(solid.free_column(-1060, 0), -1060)
+        self.assertEqual(solid.free_column(5, 10), 5)
+        self.assertEqual(RangeRing(7, side="upper-left", columns=(-500, None))
+                         .free_column(-700, 0), -700)
+
+    def test_a_quarter_of_a_turn_is_a_quarter_of_the_ring(self):
+        arcs = {"upper-right": (0, 90), "upper-left": (90, 180), "lower-left": (180, 270),
+                "lower-right": (270, 360)}
+        for tiles, footprint in ((7, 1), (3, 0)):
+            for side, arc in arcs.items():
+                with self.subTest(tiles=tiles, footprint=footprint, side=side):
+                    by_side = RangeRing(tiles, footprint=footprint, side=side)(empty(8, 8, (4, 4)))
+                    by_arc = RangeRing(tiles, footprint=footprint, arc=arc)(empty(8, 8, (4, 4)))
+                    rows, columns = np.nonzero(is_colour(by_side.mask, MASK_SHADOW))
+                    same = np.nonzero(is_colour(by_arc.mask, MASK_SHADOW))
+                    np.testing.assert_array_equal(same[0] - by_arc.anchor[1], rows - by_side.anchor[1])
+                    np.testing.assert_array_equal(same[1] - by_arc.anchor[0],
+                                                  columns - by_side.anchor[0])
+
+    def test_arcs_that_meet_share_out_the_ring_and_longer_ones_overlap(self):
+        reach_x, reach_y = ring_reach(7)
+
+        def part(arc, dash=0.0):
+            result = RangeRing(7, dash=dash, arc=arc)(empty(8, 8, (4, 4)))
+            rows, columns = np.nonzero(is_colour(result.mask, MASK_SHADOW))
+            pixels = np.zeros((2 * reach_y, 2 * reach_x), bool)
+            pixels[rows - result.anchor[1] + reach_y, columns - result.anchor[0] + reach_x] = True
+            return pixels
+
+        for dash in (0.0, 0.5):
+            whole = ring_pixels(7, dash=dash)
+            one, other = part((-45, 135), dash), part((135, 315), dash)
+            self.assertFalse((one & other).any())
+            np.testing.assert_array_equal(one | other, whole)
+            # through 360: the lower right quarter and 45 degrees more at either end
+            np.testing.assert_array_equal(part((225, 405), dash),
+                                          part((225, 360), dash) | part((0, 45), dash))
+        # four half turns, each a quarter with 45 degrees more at either end: every pixel twice
+        held = sum(part(arc).astype(int) for arc in ((-45, 135), (45, 225), (135, 315), (225, 405)))
+        np.testing.assert_array_equal(held, 2 * ring_pixels(7))
+        np.testing.assert_array_equal(part((0, 360)), ring_pixels(7))
+
+    def test_the_canvas_grows_only_as_far_as_an_arc_reaches(self):
+        reach_x, reach_y = ring_reach(7)
+        result = RangeRing(7, arc=(-45, 45))(empty(8, 8, (4, 4)))       # around the right end
+        rows, columns = np.nonzero(is_colour(result.mask, MASK_SHADOW))
+        x, y = result.anchor
+        self.assertEqual(x, 4)                                          # nothing added on the left
+        self.assertGreater(columns.min() - x, reach_x // 2)
+        self.assertEqual(result.width - x, reach_x)
+        self.assertLess(result.height, 2 * reach_y - 200)               # far less than the ring's
+        self.assertTrue(2 <= rows.min() <= 5)       # two pixels kept above it, and up to a block
+        self.assertEqual(result.height - 1 - rows.max(), 2)             # two below
+        # cut by columns as well: the arc over the top, as far as 100 pixels to either side
+        top = RangeRing(7, arc=(45, 135), columns=(-100, 100))(empty(8, 8, (4, 4)))
+        rows, columns = np.nonzero(is_colour(top.mask, MASK_SHADOW))
+        self.assertEqual((columns.min() - top.anchor[0], columns.max() - top.anchor[0]), (-100, 99))
+        self.assertTrue((rows < top.anchor[1]).all())
+        self.assertIsNone(RangeRing(7, arc=(45, 135)).free_column(-100, 100))
+        self.assertEqual(RangeRing(7, arc=(-45, 45)).free_column(10, 0), 10)
+        for bad in ((10, 10), (20, 10), (0, 400), (1,)):
+            with self.subTest(arc=bad), self.assertRaises(ValueError):
+                RangeRing(7, arc=bad)
+
+    def test_columns_that_hold_nothing_of_the_part_leave_the_frame_alone(self):
+        frame = empty(8, 8, (4, 4))
+        self.assertIs(RangeRing(3, side="left", columns=(10, None))(frame), frame)
+        for bad in ((5, 5), (6, 2), (None, None), (1,)):
+            with self.subTest(columns=bad), self.assertRaises(ValueError):
+                RangeRing(3, columns=bad)
+
     def test_ring_is_a_black_shadow_and_the_rest_is_empty(self):
         frame = sprite()
         result = RangeRing(7)(frame)

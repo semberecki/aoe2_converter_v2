@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town center rings: which sprite holds what</title>
+<!--
+A drawing board for scripts/town_center_ring_halves.py (angles here run like a clock, from
+the top; the settings it gives are in the script's own angles): choose the arc of the
+rings each of the town center's four sprites gets, see what that makes, and copy
+the settings into the script. Open the file in a browser; it needs nothing else.
+
+It works with the middle line of every ring, not with pixels, and it does not
+look for gaps of a dotted ring to cut in: its columns and frame sizes are within
+a few pixels of what the script makes. The script is what counts.
+-->
+<style>
+:root { color-scheme: light; --bg: #ffffff; --panel: #f3f2ee; --line: #d6d5cf; --text: #0b0b0b;
+        --muted: #5f5e58; --main: #d63a25; --center: #1e9a34; --front: #1f6fe0; --back: #c98f00; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 12px; padding: 12px; }
+@media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; } }
+canvas { width: 100%; background: #eef1e6; border: 1px solid var(--line); border-radius: 6px; display: block; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+h1 { font-size: 16px; margin: 0 0 6px; } h2 { font-size: 13px; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+.sprite { border-left: 4px solid; padding: 2px 0 6px 8px; margin-bottom: 8px; }
+.sprite .name { font-weight: 600; } .sprite small { color: var(--muted); }
+.row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.row label { width: 34px; color: var(--muted); } .row input[type=range] { flex: 1; min-width: 0; }
+.row button { padding: 0 7px; } .row input[type=number] { width: 58px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; }
+.info { color: var(--muted); font-size: 12px; margin-top: 3px; } .bad { color: #c62828; font-weight: 600; } .good { color: #1b7f2e; }
+button, select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; cursor: pointer; font: inherit; }
+button:hover { border-color: var(--muted); }
+pre { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 6px 0; font: 12px/1.4 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+.legend span { display: inline-block; margin-right: 10px; } .sw { width: 10px; height: 10px; display: inline-block; margin-right: 4px; border-radius: 2px; }
+p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <canvas id="view" width="1900" height="980"></canvas>
+    <div class="panel" style="margin-top:10px">
+      <div class="legend">
+        <span><i class="sw" style="background:var(--main)"></i>main</span>
+        <span><i class="sw" style="background:var(--center)"></i>center</span>
+        <span><i class="sw" style="background:var(--front)"></i>front</span>
+        <span><i class="sw" style="background:var(--back)"></i>back</span>
+        <span><i class="sw" style="background:#111"></i>two or more sprites</span>
+        <span><i class="sw" style="background:#e000b8"></i>no sprite: missing</span>
+        <span><i class="sw" style="background:#b9b8b0"></i>only in sprites switched off</span>
+      </div>
+      <p id="summary"></p>
+      <p class="info">Angles run like a clock: 0 is the top of a ring, 90 its right end, 180 the bottom, 270 the left end. A
+        range runs clockwise from "from" to "to"; when "to" is not past "from" it runs on through the top (315 to 45 is the
+        top with 45 degrees to either side), and the same number twice is the whole ring. Each sprite is cut to the width it has room for (4092 px), as the script does. Boxes are the sprites'
+        frames. Numbers are within a few pixels of what the script makes.</p>
+      <p class="info">The game drops a sprite by where it stands: when the town center scrolls out at the <b>top</b>, main goes
+        first, then back, center, and front last; at the <b>bottom</b> the other way round. Untick "drawn" to see what is left
+        when a sprite is gone; "only" draws one sprite alone, with nothing else of the rings, and all four again when pressed once more. "Rest of the rings" switches the grey and magenta pieces on and off.</p>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h1>Town center rings</h1>
+      <div class="row"><label style="width:auto">Rings (tiles)</label><input id="rings" type="text" value="18, 22, 28" style="flex:1;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:2px 6px"></div>
+      <div class="row" style="flex-wrap:wrap"><span style="color:var(--muted)">Start from</span>
+        <button data-preset="11">11 quarters</button><button data-preset="12">12 halves</button>
+        <button data-preset="13">13 joins</button><button data-preset="14">14 bottom</button>
+        <button data-preset="fill">all that fits</button></div>
+      <div class="row"><label style="width:auto"><input id="boxes" type="checkbox" checked> frames</label>
+        <label style="width:auto;margin-left:10px" title="Also draw, in grey and magenta, what no drawn sprite holds"><input id="rest" type="checkbox" checked> rest of the rings</label></div>
+      <div class="row"><label style="width:auto">Step</label>
+        <select id="step"><option>1</option><option>5</option><option selected>10</option><option>15</option><option>45</option><option>90</option></select>
+        <span style="color:var(--muted)">degrees a click or a slider notch</span></div>
+      <div class="row">
+        <label style="width:auto">What is cut off goes to</label>
+        <select id="overflow"><option value="">nowhere</option><option>main</option><option>center</option><option>front</option><option>back</option></select></div>
+    </div>
+    <div class="panel" id="sprites"></div>
+    <div class="panel">
+      <h2>For scripts/town_center_ring_halves.py</h2>
+      <pre id="out"></pre>
+      <button id="copy">Copy</button> <span class="info" id="copied"></span>
+      <p class="info">Paste over PARTS and OVERFLOW in the script's settings, give OUTPUT a new folder, and run it. The numbers
+        here are the script's: it counts from the right end of a ring and anticlockwise, so they differ from the ones above.</p>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+const TILE_WIDTH = 192, WIDEST = 4092, BLOCK = 4, STROKE = 3, STROKE_MARGIN = 4, ARC_MARGIN = 2, STEP = 0.05;
+const NAMES = ["main", "back", "center", "front"];
+const COLOUR = { main: "#d63a25", center: "#1e9a34", front: "#1f6fe0", back: "#c98f00" };
+const STANDS = { main: "96 px above the town center", back: "on the town center", center: "48 px below", front: "96 px below" };
+// what a sprite's frame holds before any ring: main its building and farms, the others nothing
+const START = { main: { left: 867, right: 867, top: 437, bottom: 435 }, back: { left: 0, right: 4, top: 0, bottom: 4 },
+                center: { left: 0, right: 4, top: 0, bottom: 4 }, front: { left: 0, right: 4, top: 0, bottom: 4 } };
+const PRESETS = {
+  "11": { main: [90, 180], back: [0, 90], center: [180, 270], front: [270, 360], overflow: "center" },
+  "12": { main: [90, 180], back: [-90, 90], center: [90, 270], front: [-90, 90], overflow: "" },
+  "13": { main: [45, 225], back: [-45, 135], center: [135, 315], front: [225, 405], overflow: "" },
+  "14": { main: [45, 225], back: [-90, 135], center: [135, 315], front: [180, 360], overflow: "" },
+  "fill": { main: [0, 360], back: [-90, 90], center: [90, 270], front: [180, 360], overflow: "" },
+};
+const state = { parts: {}, on: {}, drawn: {}, overflow: "", rest: true };
+// On this page angles run like a clock: 0 is the top of a ring, 90 its right end, 180 the bottom,
+// 270 the left end. The script counts from the right end and the other way round (0 right, 90
+// top, 180 left, 270 bottom), so an arc is turned over for it, and back for the presets.
+// Both ends are kept from 0 to 360; an arc whose "to" is not past its "from" runs on through the
+// top (315 to 45), and from and to alike mean the whole ring.
+const turned = arc => {
+  const start = arc[0] % 360, end = arc[1] > start ? arc[1] : arc[1] + 360;     // 360 is the top, as 0 is
+  let from = 90 - end, to = 90 - start;
+  while (from <= -180) { from += 360; to += 360; }       // the same arc, written from -179 to 180 on
+  while (from > 180) { from -= 360; to -= 360; }
+  return [from, to];
+};
+
+const byBlocks = p => Math.ceil(Math.max(0, p) / BLOCK) * BLOCK;
+const blocksWithin = p => Math.floor(Math.max(0, p) / BLOCK) * BLOCK;
+function ring(tiles) {
+  const a = TILE_WIDTH * tiles / Math.SQRT2;
+  return { tiles, a, b: a / 2, reachX: Math.floor(a + 0.5) + STROKE_MARGIN, reachY: Math.floor(a / 2 + 0.5) + STROKE_MARGIN };
+}
+const inArc = (deg, arc) => (((deg - arc[0]) % 360) + 360) % 360 < arc[1] - arc[0];
+
+// how far an arc of a ring reaches from the anchor: left, top, right, bottom (as RangeRing.reach)
+function reach(r, arc) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (let d = arc[0]; d <= arc[1] + 1e-9; d += STEP) {
+    const t = d * Math.PI / 180, x = r.a * Math.cos(t), y = -r.b * Math.sin(t);
+    minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+  }
+  const h = STROKE / 2;
+  return { left: Math.min(r.reachX, ARC_MARGIN - Math.floor(minX - h)), right: Math.min(r.reachX, Math.floor(maxX + h) + 1 + ARC_MARGIN),
+           top: Math.min(r.reachY, ARC_MARGIN - Math.floor(minY - h)), bottom: Math.min(r.reachY, Math.floor(maxY + h) + 1 + ARC_MARGIN) };
+}
+// how far a sprite may reach to the left and right within WIDEST (as room() in the script)
+function room(needLeft, needRight, left, right) {
+  const fullLeft = left + byBlocks(needLeft - left), fullRight = Math.max(right, needRight);
+  if (fullLeft + fullRight <= WIDEST) return [fullLeft, fullRight];
+  if (needLeft === needRight) {
+    const middle = left + blocksWithin(WIDEST / 2 - left);
+    if (WIDEST - middle >= right) return [middle, WIDEST - middle];
+  }
+  if (needLeft >= needRight) {
+    if (fullLeft + right <= WIDEST) return [fullLeft, WIDEST - fullLeft];
+    return [left + blocksWithin(WIDEST - right - left), right];
+  }
+  if (left + fullRight <= WIDEST) return [left + blocksWithin(WIDEST - fullRight - left), fullRight];
+  return [left, WIDEST - left];
+}
+
+function work() {
+  const rings = document.getElementById("rings").value.split(/[ ,;]+/).map(Number).filter(t => t > 0).map(ring);
+  const sprites = {};
+  for (const name of NAMES) {
+    const s = sprites[name] = { name, pieces: [], cut: [] };
+    if (!state.on[name] || !rings.length) continue;
+    const arc = turned(state.parts[name]), reaches = rings.map(r => reach(r, arc));
+    const [L, R] = room(Math.max(...reaches.map(x => x.left)), Math.max(...reaches.map(x => x.right)), START[name].left, START[name].right);
+    s.room = [L, R];
+    rings.forEach((r, i) => {
+      const first = reaches[i].left > L ? -L : null, end = reaches[i].right > R ? R : null;
+      s.pieces.push({ ring: r, arc, first, end });
+      if (first !== null || end !== null) s.cut.push({ ring: r, arc, first, end });
+    });
+  }
+  const over = state.overflow && sprites[state.overflow];
+  if (over) for (const name of NAMES) if (name !== state.overflow) for (const c of sprites[name].cut) {
+    if (c.first !== null) over.pieces.push({ ring: c.ring, arc: c.arc, first: null, end: c.first });
+    if (c.end !== null) over.pieces.push({ ring: c.ring, arc: c.arc, first: c.end, end: null });
+  }
+  // every ring step by step: which sprites hold it there
+  const samples = rings.map(r => {
+    const list = [];
+    for (let clock = 0; clock < 360; clock += STEP) {       // round the ring as the page counts
+      const d = 90 - clock, t = d * Math.PI / 180, x = r.a * Math.cos(t), y = -r.b * Math.sin(t), holders = [];
+      for (const name of NAMES) if (sprites[name].pieces.some(p => p.ring === r && inArc(d, p.arc)
+          && (p.first === null || x >= p.first) && (p.end === null || x < p.end))) holders.push(name);
+      list.push({ d: clock, x, y, holders });
+    }
+    return { ring: r, list };
+  });
+  for (const name of NAMES) {      // the frame each sprite ends up with
+    const s = sprites[name], box = Object.assign({}, START[name]);
+    let any = false;
+    for (const { list } of samples) for (const p of list) if (p.holders.includes(name)) {
+      any = true;
+      box.left = Math.max(box.left, ARC_MARGIN - Math.floor(p.x - STROKE / 2)); box.right = Math.max(box.right, Math.floor(p.x + STROKE / 2) + 1 + ARC_MARGIN);
+      box.top = Math.max(box.top, ARC_MARGIN - Math.floor(p.y - STROKE / 2)); box.bottom = Math.max(box.bottom, Math.floor(p.y + STROKE / 2) + 1 + ARC_MARGIN);
+    }
+    if (s.room && any) { box.left = Math.min(box.left, Math.max(s.room[0], START[name].left)); box.right = Math.min(box.right, Math.max(s.room[1], START[name].right)); }
+    box.left = START[name].left + byBlocks(box.left - START[name].left); box.top = START[name].top + byBlocks(box.top - START[name].top);
+    s.box = box; s.width = Math.ceil((box.left + box.right) / BLOCK) * BLOCK; s.height = Math.ceil((box.top + box.bottom) / BLOCK) * BLOCK; s.any = any;
+  }
+  return { rings, sprites, samples };
+}
+
+function ranges(list, test) {       // "147-212" for the stretches of a ring where test holds
+  const found = []; let from = null;
+  list.forEach((p, i) => {
+    if (test(p)) { if (from === null) from = p.d; }
+    else if (from !== null) { found.push([from, list[i - 1].d]); from = null; }
+  });
+  if (from !== null) found.push([from, 360]);
+  return found.map(([a, b]) => `${Math.round(a)}-${Math.round(b)}`).join(", ");
+}
+
+function draw() {
+  const { rings, sprites, samples } = work();
+  const canvas = document.getElementById("view"), g = canvas.getContext("2d");
+  const widest = Math.max(3900, ...rings.map(r => r.reachX)), scale = canvas.width / (2 * widest + 120);
+  canvas.height = Math.round((widest + 120) * scale);
+  const cx = canvas.width / 2, cy = canvas.height / 2, X = x => cx + x * scale, Y = y => cy + y * scale;
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  // the building's tiles and its eight farms, for scale
+  g.strokeStyle = "#9aa58a"; g.lineWidth = 1;
+  const diamond = (se, sw, size) => { const px = (a, b) => [X((a - b) * 96), Y((a + b) * 48)], h = size / 2;
+    g.beginPath(); [[se - h, sw - h], [se + h, sw - h], [se + h, sw + h], [se - h, sw + h]].forEach(([a, b], i) => { const [x, y] = px(a, b); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.stroke(); };
+  [[3.5, -0.5], [3.5, 2.5], [0.5, 3.5], [-2.5, 3.5], [-3.5, 0.5], [-3.5, -2.5], [-0.5, -3.5], [2.5, -3.5]].forEach(([a, b]) => diamond(a, b, 3));
+  g.fillStyle = "#b4bea6"; g.beginPath(); [[-2, -2], [2, -2], [2, 2], [-2, 2]].forEach(([a, b], i) => { const x = X((a - b) * 96), y = Y((a + b) * 48); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.fill();
+  // the rings
+  g.lineWidth = 2.2; g.lineCap = "butt";
+  let missing = [], total = 0, twice = 0;
+  for (const { ring: r, list } of samples) {
+    const gone = ranges(list, p => !p.holders.length);
+    if (gone) missing.push(`${r.tiles} tile ring at ${gone} degrees`);
+    list.forEach((p, i) => {
+      const q = list[(i + 1) % list.length], shown = p.holders.filter(n => state.drawn[n]);
+      total++; if (p.holders.length > 1) twice++;
+      if (!shown.length && !state.rest) return;         // nothing but the sprites that are drawn
+      g.strokeStyle = !p.holders.length ? "#e000b8" : !shown.length ? "#b9b8b0" : shown.length > 1 ? "#111111" : COLOUR[shown[0]];
+      g.beginPath(); g.moveTo(X(p.x), Y(p.y)); g.lineTo(X(q.x), Y(q.y)); g.stroke();
+    });
+  }
+  if (document.getElementById("boxes").checked) for (const name of NAMES) {
+    const s = sprites[name]; if (!s.any || !state.drawn[name]) continue;
+    g.strokeStyle = COLOUR[name]; g.globalAlpha = 0.55; g.lineWidth = 1; g.setLineDash([6, 4]);
+    g.strokeRect(X(-s.box.left), Y(-s.box.top), (s.box.left + s.box.right) * scale, (s.box.top + s.box.bottom) * scale);
+    g.setLineDash([]); g.globalAlpha = 1;
+  }
+  g.strokeStyle = "#111"; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - 8, cy); g.lineTo(cx + 8, cy); g.moveTo(cx, cy - 8); g.lineTo(cx, cy + 8); g.stroke();
+  // the words
+  let wide = [];
+  for (const name of NAMES) {
+    const s = sprites[name], info = document.getElementById("info-" + name);
+    if (!state.on[name]) { info.textContent = "holds no rings"; continue; }
+    const cuts = [];
+    if (s.cut.some(c => c.first !== null)) cuts.push(`from column ${-s.room[0]}`);
+    if (s.cut.some(c => c.end !== null)) cuts.push(`up to column ${s.room[1]}`);
+    const tooWide = s.width > WIDEST; if (tooWide) wide.push(name);
+    info.innerHTML = `frame <span class="${tooWide ? "bad" : "good"}">${s.width} x ${s.height}</span>` +
+      (tooWide ? " - too wide: no shadow in the game" : "") + (cuts.length ? `; cut ${cuts.join(", ")}` : "; not cut");
+  }
+  const sum = document.getElementById("summary");
+  sum.innerHTML = (missing.length ? `<span class="bad">Missing: ${missing.join("; ")}.</span> ` : `<span class="good">Every ring is whole.</span> `) +
+    (wide.length ? `<span class="bad">Too wide: ${wide.join(", ")}.</span> ` : "") +
+    `${total ? Math.round(100 * twice / total) : 0}% of the rings is in more than one sprite.`;
+  const file = n => n === "main" ? "MAIN_NAME" : `"b_dark_town_center_age1_${n}_x2"`;
+  document.getElementById("out").textContent = "PARTS = {\n" + NAMES.map(n =>
+    `    ${file(n)}: ${state.on[n] ? `(${turned(state.parts[n])[0]}, ${turned(state.parts[n])[1]})` : "None"},`).join("\n") +
+    `\n}\nOVERFLOW = ${state.overflow ? (state.overflow === "main" ? "MAIN_NAME" : file(state.overflow)) : "None"}`;
+}
+
+function build() {
+  const host = document.getElementById("sprites");
+  host.innerHTML = "<h2>Each sprite's part of every ring, in degrees</h2>" + NAMES.map(n => `
+    <div class="sprite" style="border-color:${COLOUR[n]}">
+      <span class="name">${n}</span> <small>stands ${STANDS[n]}</small>
+      <span style="float:right"><label><input type="checkbox" id="on-${n}"> rings</label>
+        <label style="margin-left:6px"><input type="checkbox" id="drawn-${n}"> drawn</label>
+        <button id="only-${n}" style="margin-left:6px;padding:0 6px" title="Draw this sprite alone; press again to draw all four">only</button></span>
+      <div class="row"><label>from</label><button id="fd-${n}" title="one step less">-</button><input type="range" id="fs-${n}" min="0" max="360" step="10"><button id="fu-${n}" title="one step more">+</button><input type="number" id="fn-${n}" step="10"></div>
+      <div class="row"><label>to</label><button id="td-${n}" title="one step less">-</button><input type="range" id="ts-${n}" min="0" max="360" step="10"><button id="tu-${n}" title="one step more">+</button><input type="number" id="tn-${n}" step="10"></div>
+      <div class="info" id="info-${n}"></div>
+    </div>`).join("");
+  for (const n of NAMES) {
+    const round = (value, keep360) => { const v = ((value % 360) + 360) % 360; return v === 0 && keep360 && value > 0 ? 360 : v; };
+    const set = (from, to) => { state.parts[n] = [round(from, true), round(to, true)]; show(n); draw(); };
+    for (const id of ["fs", "fn"]) document.getElementById(`${id}-${n}`).addEventListener("input", e => set(Number(e.target.value), state.parts[n][1]));
+    for (const id of ["ts", "tn"]) document.getElementById(`${id}-${n}`).addEventListener("input", e => set(state.parts[n][0], Number(e.target.value)));
+    const step = () => Number(document.getElementById("step").value);
+    // the buttons move one end by a step, onto the step's grid; "from" keeps "to" where it is
+    const onto = (value, way) => way > 0 ? Math.floor(value / step() + 1e-9) * step() + step() : Math.ceil(value / step() - 1e-9) * step() - step();
+    for (const [id, way] of [["fd", -1], ["fu", 1]]) document.getElementById(`${id}-${n}`).addEventListener("click", () => set(onto(state.parts[n][0], way), state.parts[n][1]));
+    for (const [id, way] of [["td", -1], ["tu", 1]]) document.getElementById(`${id}-${n}`).addEventListener("click", () => set(state.parts[n][0], onto(state.parts[n][1], way)));
+    document.getElementById(`on-${n}`).addEventListener("change", e => { state.on[n] = e.target.checked; draw(); });
+    document.getElementById(`drawn-${n}`).addEventListener("change", e => { state.drawn[n] = e.target.checked; draw(); });
+    document.getElementById(`only-${n}`).addEventListener("click", () => {
+      const alone = NAMES.every(m => state.drawn[m] === (m === n));       // already alone: all four again
+      for (const m of NAMES) { state.drawn[m] = alone || m === n; document.getElementById(`drawn-${m}`).checked = state.drawn[m]; }
+      state.rest = alone; document.getElementById("rest").checked = alone;      // alone means alone: no grey rest
+      draw();
+    });
+  }
+}
+function show(n) {
+  const [from, to] = state.parts[n];
+  document.getElementById(`fs-${n}`).value = from; document.getElementById(`ts-${n}`).value = to;
+  for (const [id, v] of [["fn", from], ["tn", to]]) { const el = document.getElementById(`${id}-${n}`); if (document.activeElement !== el) el.value = v; }
+  document.getElementById(`on-${n}`).checked = state.on[n]; document.getElementById(`drawn-${n}`).checked = state.drawn[n];
+}
+function preset(key) {
+  const p = PRESETS[key];
+  for (const n of NAMES) {
+    let [from, to] = [90 - p[n][1], 90 - p[n][0]];       // the presets are written as the script has them
+    from = ((from % 360) + 360) % 360; to = ((to % 360) + 360) % 360;
+    state.parts[n] = [from, to === 0 && from !== 0 ? 360 : to]; state.on[n] = true; state.drawn[n] = true; show(n);
+  }
+  state.overflow = p.overflow; document.getElementById("overflow").value = p.overflow; draw();
+}
+build();
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => preset(b.dataset.preset)));
+document.getElementById("rings").addEventListener("input", draw);
+document.getElementById("boxes").addEventListener("change", draw);
+function steps() {
+  const step = document.getElementById("step").value;
+  for (const n of NAMES) for (const id of ["fs", "fn", "ts", "tn"]) document.getElementById(`${id}-${n}`).step = step;
+  for (const n of NAMES) show(n);
+}
+document.getElementById("step").addEventListener("change", steps);
+document.getElementById("rest").addEventListener("change", e => { state.rest = e.target.checked; draw(); });
+document.getElementById("overflow").addEventListener("change", e => { state.overflow = e.target.value; draw(); });
+document.getElementById("copy").addEventListener("click", () => navigator.clipboard.writeText(document.getElementById("out").textContent)
+  .then(() => { document.getElementById("copied").textContent = "copied"; setTimeout(() => document.getElementById("copied").textContent = "", 1500); }));
+preset("14");
+</script>
+</body>
+</html>
