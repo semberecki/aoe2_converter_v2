@@ -66,6 +66,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
+from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 SOURCE = PROJECT.parent / "input_data" / "mods_for_inverstigation8_other2"
@@ -115,12 +117,18 @@ SHADE_TARGETS = [(0, 0, 0), (32, 32, 32), (64, 64, 64), (128, 128, 128), (191, 1
                  (254, 254, 254), (128, 96, 64)]
 
 MINIMAP = SOURCE / "[sempire] map 21749_Simplified Minimap Colors"
-MINIMAP_V2 = "[sempire] map 21749_Simplified Minimap Colors v2"
+MINIMAP_MOD = "[sempire] map 21749_Simplified Minimap Colors v3"
 DRIFT = 4                      # palette.json: up to this many levels off the game's is the game's own drift
 # palette indices that keep the game's colour, not the mod's: the water (1 deep, 3 medium, 4 azure, 19 shallow and
 # all other water). The mod's lighter water left the blue player's light blue dots nearly invisible on it.
 MINIMAP_GAME = (1, 3, 4, 19)
-MINIMAP_CHANGES = {}           # palette index -> (r, g, b), on top of the mod's own
+MINIMAP_CHANGES = {            # palette index -> (r, g, b), on top of the mod's own
+    # the player colours' own entries (the game's palette: 242 pure blue, 129 grey 67; the dat's player
+    # colours point at them) in the colours of UIColors' MiniMap below, not the old mod's dark blue
+    # (0, 8, 230) and light grey (189, 189, 189) - v3, 2026-12-03, after the audit
+    242: (60, 120, 255),        # = UIColors Blue.MiniMap (the user's light blue of 2026-11-11)
+    129: (30, 30, 30),          # = UI_CHANGES Grey.MiniMap (charcoal)
+}
 UI_CHANGES = {                 # (colour table, key) -> (r, g, b, a)
     ("Grey", "MiniMap"): (30, 30, 30, 255),       # charcoal like GABES's units; light grey looked like relics
     ("Blue", "Icons"): (0, 51, 255, 255),         # GABES's unit colours (spritecolors.json TeamColors)
@@ -149,14 +157,16 @@ INFO = {
                        "them too; unused files left out.",
         "thumbnail": "thumbnail.jpg",
     },
-    MINIMAP_V2: {
+    MINIMAP_MOD: {
         "Author": "Unpublished",
         "Description": "The minimap in few colours - all land one brown, forests dark green, farms olive, gold "
                        "mines darker gold - with player colours to suit vibrant player colours (Simplified Minimap "
                        "Colors, 21749). v2 (" + DATE + "): the minimap palette is the game's current one with only "
                        "this mod's changes; water in the game's darker blues, so blue units show on it; the grey "
                        "player charcoal on the minimap, like its units, not like relics; the blue, yellow and purple "
-                       "interface icons in the units' colours; old copies left out.",
+                       "interface icons in the units' colours; old copies left out. v3 (2026-12-03): the blue and "
+                       "grey players' own minimap palette entries in the same light blue and charcoal (the old "
+                       "mod's dark blue and light grey had stayed there).",
         "thumbnail": "thumbnail.jpg",
     },
 }
@@ -191,7 +201,7 @@ def new_mod(name: str, source: Path) -> Path:
     folder.mkdir(parents=True)
     info = INFO[name]
     content = {"Author": info["Author"], "CacheStatus": 0, "Description": info["Description"], "Title": name}
-    (folder / "info.json").write_text(json.dumps(content, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    modinfo.write(folder / "info.json", content, compact=True)
     shutil.copy2(source / info["thumbnail"], folder / info["thumbnail"])
     return folder
 
@@ -341,7 +351,7 @@ def gabes_v2():
 # ---------------------------------------------------------------- minimap
 
 def minimap_v2():
-    folder = new_mod(MINIMAP_V2, MINIMAP)
+    folder = new_mod(MINIMAP_MOD, MINIMAP)
     out = folder / WIDGETUI
     out.mkdir(parents=True)
     game = json.loads((GAME / WIDGETUI / "palette.json").read_text(encoding="utf-8-sig"))
@@ -363,7 +373,7 @@ def minimap_v2():
             raise ValueError(f"UIColors.json: {table}.{key} not found once")
     json.loads(ui_text)
     (out / "UIColors.json").write_text(ui_text, encoding="utf-8")
-    print(f"{MINIMAP_V2}: palette.json = the game's with {kept} of the mod's changes (not {MINIMAP_GAME}) and "
+    print(f"{MINIMAP_MOD}: palette.json = the game's with {kept} of the mod's changes (not {MINIMAP_GAME}) and "
           f"{len(MINIMAP_CHANGES)} more; "
           f"UIColors.json with {len(UI_CHANGES)} changes")
 

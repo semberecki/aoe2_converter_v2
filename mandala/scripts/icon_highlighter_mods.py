@@ -51,6 +51,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
 from mandala import dds                     # noqa: E402
+from mandala import modinfo  # noqa: E402
 from mandala import highlight as hl         # noqa: E402
 
 # ---------------------------------------------------------------- settings
@@ -275,8 +276,7 @@ def main():
         for number, data in icons.items():
             (target / ICONS / f"{number:03d}_50730.dds").write_bytes(data)
         info = {"Author": "Unpublished", "CacheStatus": 0, "Description": mod["description"], "Title": name}
-        (target / "info.json").write_text(json.dumps(info, separators=(",", ":"), ensure_ascii=False),
-                                          encoding="utf-8")
+        modinfo.write(target / "info.json", info, compact=True)
         thumbnail(icons, mod["thumbnail"]).save(target / "thumbnail.png")
         contents_sheet(name, mod["icons"], icons).save(OUTPUT / f"{name}.png")
         new = sum(1 for _, source, *_ in mod["icons"] if not isinstance(source, str))

@@ -48,6 +48,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
 from mandala import sld  # noqa: E402
+from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 SUBSCRIBED = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods\subscribed")
@@ -118,10 +119,16 @@ def collect():
     from mandala import genie
     (INPUT / "mods").mkdir(parents=True, exist_ok=True)
     for fix in FIXES:
-        target = INPUT / "mods" / fix.folder
+        source, target = SUBSCRIBED / fix.folder, INPUT / "mods" / fix.folder
+        if not source.is_dir():
+            # the four were unsubscribed after the fix (2026-12-03): keep the copy taken earlier
+            if not target.is_dir():
+                raise SystemExit(f"{fix.folder}: neither in {SUBSCRIBED} nor in {INPUT / 'mods'}")
+            print(f"{fix.folder}: no longer subscribed, the copy in {INPUT / 'mods'} is kept")
+            continue
         if target.exists():
             shutil.rmtree(target)
-        shutil.copytree(SUBSCRIBED / fix.folder, target)
+        shutil.copytree(source, target)
     data = genie.load(GAME / "dat" / "empires2_x2_p1.dat")
     units = sorted({re.sub(r"_[a-z]+[A-Z]_x[12]$", "", p.stem)
                     for fix in FIXES for p in (INPUT / "mods" / fix.folder / GRAPHICS).glob("*.sld")})
@@ -161,7 +168,7 @@ def build(fix):
                     f"Official), fixed for today's game ({DATE}): {fix.what}. Everything else is "
                     f"the official mod's, file for file. Turn the official one off when using this "
                     f"one: both replace the same files.")
-    (mod / "info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+    modinfo.write(mod / "info.json", info)
     return mod
 
 

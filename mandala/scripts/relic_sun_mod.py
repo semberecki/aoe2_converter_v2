@@ -68,6 +68,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
 from mandala import dds        # noqa: E402
+from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\particles")
@@ -331,7 +332,7 @@ def write_mod(mod, frames, anchor, fps):
     settings = dict(RELIC_GLOW, ImageCount=len(frames), Duration=round(len(frames) / fps, 6))
     (target / PARTICLES / "relic_glow.json").write_bytes(particle_text(settings).encode("utf-8"))
     info = {"Author": "Unpublished", "CacheStatus": 0, "Description": mod["description"], "Title": mod["name"]}
-    (target / "info.json").write_text(json.dumps(info, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    modinfo.write(target / "info.json", info, compact=True)
     return target, (left, top, right, bottom)
 
 

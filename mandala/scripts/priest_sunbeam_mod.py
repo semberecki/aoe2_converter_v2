@@ -65,6 +65,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from mandala import run, sld
+from mandala import modinfo  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import animal_previews  # noqa: E402 - how a frame looks on grass
@@ -250,9 +251,8 @@ def main(output=OUTPUT):
         shutil.copy2(path, graphics / name)
     print(f"{len(others)} files of output/priests, {len(made)} carriers' with the sun")
     thumbnail(graphics).save(mod / "thumbnail.png")
-    (mod / "info.json").write_text(json.dumps({
-        "Author": AUTHOR, "CacheStatus": 0, "Description": DESCRIPTION, "Title": MOD_NAME},
-        indent=1), encoding="utf-8")
+    modinfo.write(mod / "info.json", {
+        "Author": AUTHOR, "CacheStatus": 0, "Description": DESCRIPTION, "Title": MOD_NAME})
     overview([graphics / name for name in made]).save(output / "carriers.png")
     files = list(graphics.glob("*.sld"))
     print(f"{mod}: {len(files)} files, {sum(p.stat().st_size for p in files) / 2**20:.0f} MB")

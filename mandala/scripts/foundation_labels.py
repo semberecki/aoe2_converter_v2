@@ -45,6 +45,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
 from mandala import Labels, find_label, run, sld         # noqa: E402
+from mandala import modinfo  # noqa: E402
 from mandala.frame import MASK_EMPTY, MASK_NORMAL, MASK_PLAYER, MASK_SHADOW  # noqa: E402
 
 # ---------------------------------------------------------------- settings
@@ -141,9 +142,9 @@ def make_mod(output=OUTPUT):
         if (INPUT / "old" / "mod" / extra).is_file():
             shutil.copy2(INPUT / "old" / "mod" / extra, mod / extra)
     if not (mod / "info.json").is_file():
-        (mod / "info.json").write_text(json.dumps({"Author": "Anne HK", "CacheStatus": 0,
+        modinfo.write(mod / "info.json", {"Author": "Anne HK", "CacheStatus": 0,
                                                    "Description": "No Description",
-                                                   "Title": MOD_NAME}))
+                                                   "Title": MOD_NAME})
     print(f"mod: {mod}")
 
 

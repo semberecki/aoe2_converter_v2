@@ -46,6 +46,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mandala import modinfo  # noqa: E402
 
 from other_mods_review import (CURSOR_SET, CURSORS, GAME, GAP, GRAPHICS, GRASS, LISTBOXES, MODS,  # noqa: E402
                                NINE, NUMBERS, bigger, cursor_cell, digits_mod, font, palette, put,
@@ -90,7 +92,7 @@ DESCRIPTIONS = {
 
 def write_info(folder, title):
     info = {"Author": "Unpublished", "CacheStatus": 0, "Description": DESCRIPTIONS[title], "Title": title}
-    (folder / "info.json").write_text(json.dumps(info, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    modinfo.write(folder / "info.json", info, compact=True)
 
 
 def fresh(title):

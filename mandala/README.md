@@ -1376,7 +1376,7 @@ which go back out uncompressed under `rgba_header`.
 ## Lowered walls (RoomOnFire's Short Walls)
 
 "604137_[RoomOnFire] - Short Walls" (a copy in
-`input_data/mods_for_inverstigation2`) lowers the stone and fortified walls of
+`input_data/mods_for_inverstigation2-walls`) lowers the stone and fortified walls of
 the 13 regular architecture styles: 260 SLD files, x1 and x2 - the wall, its
 construction (20 frames) and its three damage stages (5 frames each). In every
 column of a frame the wall above a band of plain wall moves down and the foot

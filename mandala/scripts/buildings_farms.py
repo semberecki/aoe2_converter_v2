@@ -32,8 +32,12 @@ OUTPUT = PROJECT.parent / "output"
 
 GROUPS = [
     # (folder in SOURCE and in OUTPUT, which of its .sld files, the farms' layout)
-    # town centers of ages 2 to 4: the part that is always drawn
+    # town centers of ages 2 to 4: the part that is always drawn (names are matched without
+    # regard to capitals: the Puru's Castle Age one is b_puru_town_center_age3_Main_x2)
     ("town_center", r"b_\w+_town_center_age[234]_main_x2", TOWN_CENTER),
+    # the Dark Age town center of the Chronicles civs and the Puru, by name: the other dark age
+    # one (b_dark_...) is the custom town center of town_center_ring_halves.py
+    ("town_center", r"b_archaic_town_center_age1_main_x2", TOWN_CENTER),
     # mills of all ages (not their rubble, destruction or foundation)
     ("mill", r"b_\w+_mill_age\d_x2", MILL),
     # the buildings that stand in for a mill: the folwark and the settlement
@@ -52,9 +56,10 @@ WORKERS = None          # processes to share the frames out between: None = one 
 
 
 def sources(folder, pattern):
-    """The .sld files of a folder whose names fit the pattern, in the order of their names."""
+    """The .sld files of a folder whose names fit the pattern (capitals or not), in the order of
+    their names."""
     return sorted(path for path in (SOURCE / folder).glob("*.sld")
-                  if re.fullmatch(pattern, path.stem))
+                  if re.fullmatch(pattern, path.stem, re.IGNORECASE))
 
 
 def main(groups=GROUPS, output=OUTPUT):

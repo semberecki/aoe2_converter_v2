@@ -37,6 +37,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from mandala import sld
+from mandala import modinfo  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import animal_previews  # noqa: E402 - how a frame looks on grass
@@ -171,9 +172,8 @@ def main(output=OUTPUT):
         print(f"in place of {place}: {len(names)} files ({source}{len(with_icon)} of "
               f"output/animals2/{ours.name}), {replaced} of them in place of the above")
     thumbnail(graphics).save(mod / "thumbnail.png")
-    (mod / "info.json").write_text(json.dumps({
-        "Author": AUTHOR, "CacheStatus": 0, "Description": DESCRIPTION, "Title": MOD_NAME},
-        indent=1), encoding="utf-8")
+    modinfo.write(mod / "info.json", {
+        "Author": AUTHOR, "CacheStatus": 0, "Description": DESCRIPTION, "Title": MOD_NAME})
     files = list(graphics.glob("*.sld"))
     print(f"{mod}: {len(files)} files, {sum(p.stat().st_size for p in files) / 2**20:.0f} MB")
 

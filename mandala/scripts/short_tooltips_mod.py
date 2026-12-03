@@ -22,10 +22,13 @@ Written to OUTPUT/NAME with an info.json; English only (the English file is
 also the game's fallback for every other language).
 """
 import json
+import sys
 import re
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
+from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 GAME_STRINGS = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE"
@@ -107,8 +110,7 @@ def main():
     lines += ['%d "%s"' % (key, new) for key, _, new in sorted(rows)]
     target.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))     # LF, no BOM, as the game's files
     info = {"Author": "Unpublished", "CacheStatus": 0, "Description": DESCRIPTION, "Title": NAME}
-    (folder / "info.json").write_text(json.dumps(info, ensure_ascii=False, separators=(",", ":")),
-                                      encoding="utf-8")
+    modinfo.write(folder / "info.json", info, compact=True)
 
     for key, old, new in rows:
         note = "  (already short in the game's file)" if old == new else ""

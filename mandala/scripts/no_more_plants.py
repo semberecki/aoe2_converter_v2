@@ -34,6 +34,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
 from mandala import sld  # noqa: E402
+from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
@@ -83,7 +84,7 @@ def main():
                   f"{target.stat().st_size:,} bytes")
     info = json.loads((ORIGINAL / "info.json").read_text(encoding="utf-8"))
     info.update(Description=DESCRIPTION, Title=MOD_NAME)
-    (mod / "info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+    modinfo.write(mod / "info.json", info)
     print(f"mod: {mod} ({len(list(graphics.iterdir()))} files)")
 
 

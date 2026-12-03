@@ -21,6 +21,7 @@ and its info.json with the new title and a description of the change; a
 picture of the game's, the old and the new one in OUTPUT/previews.
 """
 import json
+import sys
 import shutil
 from pathlib import Path
 
@@ -28,6 +29,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
+from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 SOURCE = PROJECT.parent / "input_data" / "mods_for_inverstigation7_menus" / "37430_Mr. Bean Loading Screen"
@@ -130,8 +133,7 @@ def build():
     info = json.loads((SOURCE / "info.json").read_text(encoding="utf-8"))
     info["Title"] = NAME
     info["Description"] = DESCRIPTION
-    (target / "info.json").write_text(json.dumps(info, separators=(",", ":"), ensure_ascii=False),
-                                      encoding="utf-8")
+    modinfo.write(target / "info.json", info, compact=True)
     return target, report
 
 

@@ -46,6 +46,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
 from mandala import each, evenly, sld, synced           # noqa: E402
+from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
@@ -292,7 +293,11 @@ CONVERSIONS: List[Conversion] = [
                }),
     Conversion("janissary-royal_janissary", "u_arc_janissary", "u_arc_royaljanissary",
                "[sempire] royal janissary as janniarsy - my", {
-                   "attackA": ("attackA", synced(30, 30, 5, 12)),
+                   # frame for frame, as the earlier mod: the royal janissary aims, shoots and
+                   # reloads on the same frames as the janissary (silhouettes within 1-3 frames).
+                   # synced(30, 30, 5, 12) (2026-12-01) went by his graphic's sound on 5, which is
+                   # not his shot, and showed him about 7 frames late (audit, 2026-12-03)
+                   "attackA": ("attackA", SAME_30),
                    "deathA": ("deathA", SAME_45),
                    "decayA": ("decayA", SAME_30),
                    "idleA": ("idleA", SAME_60),
@@ -541,7 +546,7 @@ def make_mod(conversions=CONVERSIONS, log=print, results: Optional[Path] = None,
     info = {"Author": "Unpublished", "CacheStatus": 0,
             "Description": "Units shown as heroes: " + ", ".join(c.name for c in conversions),
             "Title": title}
-    (mod / "info.json").write_text(json.dumps(info))
+    modinfo.write(mod / "info.json", info)
     log(f"{count} SLD files and {sum(len(c.portraits) for c in conversions)} portraits -> {mod}")
     return mod
 

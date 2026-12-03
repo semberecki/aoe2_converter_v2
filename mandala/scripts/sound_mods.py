@@ -65,6 +65,7 @@ from typing import Dict, Set, Tuple
 import numpy as np
 
 from mandala import genie
+from mandala import modinfo  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -144,7 +145,7 @@ def _new_folder(name: str) -> Path:
 
 def _write_info(source: Path, folder: Path, title: str, info: Dict[str, str]):
     content = {"Author": info["Author"], "CacheStatus": 0, "Description": info["Description"], "Title": title}
-    (folder / "info.json").write_text(json.dumps(content, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    modinfo.write(folder / "info.json", content, compact=True)
     shutil.copy2(source / "thumbnail.jpg", folder / "thumbnail.jpg")
 
 

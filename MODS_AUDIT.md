@@ -1141,3 +1141,93 @@ From the user's instructions in earlier sessions:
 - In Git Bash on this PC heredocs halve backslashes: write files that hold
   Windows paths with an editor tool.
 - The foundation mod's castle banner shows a real person: never share it.
+
+---
+
+## 11. Follow-up, 2026-12-03 (after the audit)
+
+Done in the scripts and in `output/`; **nothing copied into the game yet**.
+
+- **info.json:** new `mandala/modinfo.py` (`write()`, tests in
+  `tests/test_modinfo.py`): every script that writes an `info.json` (20 of
+  them) now goes through it, and quoted words get typographic quotes
+  (“...”), so the game's rewrite stays valid JSON. The 16 built `info.json`
+  that held a `"` were rewritten the same way in `output/` (texts otherwise
+  unchanged). To install: the 11 of them that belong to installed mods.
+- **Unsafe reruns fixed:** `short_walls.py` reads
+  `input_data/mods_for_inverstigation2-walls` and stops if it finds no SLD
+  (it finds 260); `official_mods_fixed.py collect` keeps the copies in
+  `input_data/official_skins/mods` when the mods are no longer subscribed
+  (they are not) instead of deleting them.
+- **Puru town centers:** `buildings_farms.py` matches names without regard
+  to capitals and adds `b_archaic_town_center_age1_main_x2` (the Dark Age
+  town center of the Puru and the five Chronicles civs). Built on super:
+  `output/town_center/b_puru_town_center_age3_Main_x2.sld` and
+  `b_archaic_town_center_age1_main_x2.sld`; checked against the game's files:
+  building, player colour and damage unchanged, on the 4-px grid, only the
+  farm lines added.
+- **Mill damage masks, which files:** `experiments/2026-12-03_mod_audit/damage_masks.py`
+  (run on super) -> `damage_masks.txt`: 30 of the 96 farm buildings differ:
+  27 mills (afri age2, asia 2/3, ceas 2/3, dark age1, east 2/3, greek age3,
+  indi 2/3, medi 2/3, meso 2/3, orie 2/3, persian 2/3, puru 2/3, seas age2,
+  slav 2/3, thracian age2, west 2/3), both Slavic folwarks, and the mill
+  foundation (there the difference is Anne's sign, by design). Up to 57/255,
+  in at most 0.6% of a file's damage pixels; all 52 town centers, the
+  settlements, the granary and the other 10 mills are exact. Not fixed yet
+  (needs the converter fix of section 6 and a rebuild of the 29 files).
+- **Macedonian and Thracian panels:** confirmed: in ui v3 their
+  command panels, selection panel and map panel are pixel copies of the
+  Greek ones; the game's differ (30,000-198,000 pixels each). Not fixed yet.
+- **Minimap v3:** `other2_mods.py` sets palette entries 242 (blue player) and
+  129 (grey player) to the UIColors values (60,120,255) and (30,30,30) - the
+  game's palette has the eight player colours at 36, 84, 129, 241, 242, 243,
+  251, 252. Built on super: `output/other2_mods/[sempire] map 21749_Simplified
+  Minimap Colors v3`; it differs from v2 only in those two entries and its
+  description. To install in place of v2.
+- **Janissary:** the 1-frame fix of `f2591df` is fine; the problem is the
+  resync itself (`bd54487`): his attack list `synced(30, 30, 5, 12)` puts the
+  hero's frames about 7 frames behind, where the earlier `SAME_30` matched
+  within 1-3 frames (silhouette check). Kotyan and Girgen were resynced from
+  hand-tuned 2022 lists although the game had not changed for them (the
+  2022 data had the same offsets); whether that looks better can only be
+  judged in the game. Not changed yet.
+- **Janissary, fixed (2026-12-03, later):** `unit_conversions.py` gives his
+  attack `SAME_30` again (frame for frame, as the earlier mod); rebuilt on
+  super. The new `u_arc_janissary_attackA_x2.sld` equals the earlier-attacks
+  version byte for byte; his other four files are unchanged. Both mod
+  folders in `output/` were put together again; against the installed copy
+  only this one file differs. Kotyan and Girgen left as they are.
+- **Previews:** `output/ui/macedonian_thracian_panels_preview.png` (v3 now =
+  Greek art, against the game's own Macedonian and Thracian art at 128/255,
+  cut like the others, minimap marks kept) and
+  `output/priest_sunbeam_mod/cart_monk_crook_preview.png` / `..._30px.png`:
+  the v3 sun's border covers the top of the cart monk's crook in every frame
+  (up to about 280 pixels of it); 20 px higher still covers 27-41, 30 px
+  higher 0-18. Nothing built from them yet.
+- **Mill damage masks, fixed (2026-12-03, later):** the smx-converter
+  (`smxconv/sld.py`: `_same_damage`, `_encode_damage`; test
+  `test_damage_block_drawn_past_the_picture_is_kept`, 64 tests pass) now
+  judges a stored damage block only where the picture is drawn. The mills
+  and folwarks were rebuilt on super with it (`buildings_farms.py`,
+  `mill_foundation.py`): all 43 now have the game's damage layer exactly
+  (`damage_masks_after_fix.txt`); the 29 affected files and the foundation
+  changed, the other 14 came out byte for byte as before. In `output/`; the
+  installed mill mod differs in those 30 files until it is copied in.
+- **Cart monk's sun:** the user does not mind the crook touching the sun
+  (2026-12-03): no change.
+- **Installed (2026-12-03, at the user's "copy now the fixed mods"):** with
+  the game closed, 48 files copied into `mods\local` (11 `info.json`, the 2
+  Puru town centers, the janissary's attack, 30 mill files, and Minimap v3 as
+  a new folder), each checked by SHA-1; the replaced files were backed up in
+  the session's scratchpad. `audit_installed.py` afterwards: all 40 installed
+  `[sempire]` mods equal their builds, every `info.json` parses.
+  `mod-status.json` was not changed: Minimap v3 is not in the list yet (the
+  game adds it at the end), so v2 (18) and v1 (64) still win over it until
+  they are switched off.
+- **Old versions removed by the user (2026-12-03):** Minimap v2 and the local
+  v1s of Minimap, GABES and the grid are gone from `mods\local` (their builds
+  and inputs stay in `output/` and `input_data/`); their entries 18, 64, 65,
+  66 are still in `mod-status.json` until the game drops them. Minimap v3 has
+  no other mod carrying its files, so it takes effect once the game adds it.
+  The subscribed Clear Villager Creation Sound (63) is still on and adds
+  nothing (its v2 is 55).

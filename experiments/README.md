@@ -196,3 +196,12 @@ textures; info.json files the game has broken; the newest file of the game's
 install; and every build in `output/` against its installed copy, with
 `mandala/scripts/mod_map.py`'s own comparison (imported, so `output/MODS.md`
 is not rewritten).
+
+Added the same day, after the audit: `damage_masks.py` (on super: which built
+farm buildings have a damage layer that differs from the game's; its run is
+`damage_masks.txt`: 29 mills and folwarks plus the mill foundation's sign),
+`preview_own_panels.py` (on this PC: the Macedonian and Thracian panels of ui
+v3 against panels made from the game's own art; writes
+`output/ui/macedonian_thracian_panels_preview.png`) and `preview_cart_monk.py`
+(on super: how much of the cart monk's crook the v3 sun covers, and the sun
+moved up; pictures in `output/priest_sunbeam_mod/cart_monk_crook_preview*.png`).

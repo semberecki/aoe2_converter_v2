@@ -71,11 +71,12 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
 from mandala import rowmap, sld        # noqa: E402
+from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
 ORIGINAL = "604137_[RoomOnFire] - Short Walls"     # the mod rebuilt: its folder, 604137 its number
-INPUT_MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation2" / ORIGINAL
+INPUT_MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation2-walls" / ORIGINAL
 INPUT = PROJECT.parent / "input_data" / "short_walls"
 OUTPUT = PROJECT.parent / "output" / "short_walls"
 
@@ -156,8 +157,12 @@ GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 
 
 def mod_files():
-    """The names of the mod's SLD files."""
-    return sorted(path.name for path in (INPUT_MOD / GRAPHICS).glob("*.sld"))
+    """The names of the mod's SLD files (stops if the mod's copy is not there: a run on an empty
+    list would crash, and the `mod` step would replace the built mod with an empty one)."""
+    names = sorted(path.name for path in (INPUT_MOD / GRAPHICS).glob("*.sld"))
+    if not names:
+        raise SystemExit(f"no SLD files in {INPUT_MOD / GRAPHICS}: is INPUT_MOD right?")
+    return names
 
 
 def collect():
@@ -309,7 +314,7 @@ def make_mod(variant="blocks", output=OUTPUT):
         shutil.copy2(files / name, mod / GRAPHICS / name)
     info = {"Author": AUTHOR, "CacheStatus": 0, "Description": settings["description"],
             "Title": settings["name"]}
-    (mod / "info.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
+    modinfo.write(mod / "info.json", info)
     if (INPUT_MOD / "thumbnail.jpg").is_file():
         shutil.copy2(INPUT_MOD / "thumbnail.jpg", mod / "thumbnail.jpg")
     print(f"mod: {mod}")

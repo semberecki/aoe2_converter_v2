@@ -63,6 +63,7 @@ sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from mandala import EachFrame, Moved, Scale, ShadowStrength, TileShadow, run, sld  # noqa: E402
+from mandala import modinfo  # noqa: E402
 from mandala.frame import MASK_NORMAL, MASK_PLAYER                                # noqa: E402
 
 # ---------------------------------------------------------------- settings
@@ -301,11 +302,11 @@ def make_mod(output=OUTPUT):
         for name in stumps(size):           # her own files: empty, and known to work in the game
             shutil.copy2(INPUT / "old" / name, graphics / name)
     shutil.copy2(INPUT / "old" / "mod" / "thumbnail.jpg", mod / "thumbnail.jpg")
-    (mod / "info.json").write_text(json.dumps({
+    modinfo.write(mod / "info.json", {
         "Author": "Anne HK; rebuilt by [sempire]",
         "CacheStatus": 0,
         "Description": DESCRIPTION,
-        "Title": MOD_NAME}, indent=1), encoding="utf-8")
+        "Title": MOD_NAME})
     print(f"mod: {mod} ({len(list(graphics.iterdir()))} files)")
 
 

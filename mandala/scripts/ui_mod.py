@@ -106,6 +106,7 @@ sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from mandala import widgetui                 # noqa: E402
+from mandala import modinfo  # noqa: E402
 from map_panel_ring import move_ring         # noqa: E402
 from panel_transparency import see_through  # noqa: E402
 
@@ -321,7 +322,7 @@ def main():
 
     info = json.loads((INPUT / "info.json").read_text(encoding="utf-8"))
     info.update(Title=TITLE, Description=DESCRIPTION)
-    (out / "info.json").write_text(json.dumps(info, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    modinfo.write(out / "info.json", info, compact=True)
     print(f"{len(kept)} files kept, {len(left_out)} left out")
 
     pairs, uncut = [], {}

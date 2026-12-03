@@ -51,6 +51,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
 from mandala import dds        # noqa: E402
+from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INPUT = PROJECT.parent / "input_data" / "mods_for_inverstigation"
@@ -199,8 +200,7 @@ def build(mod):
     info = json.loads((source / "info.json").read_text(encoding="utf-8"))
     info["Title"] = mod["name"]
     info["Description"] = mod["description"]
-    (target / "info.json").write_text(json.dumps(info, separators=(",", ":"), ensure_ascii=False),
-                                      encoding="utf-8")
+    modinfo.write(target / "info.json", info, compact=True)
     for name, settings in mod["particles"].items():
         (target / PARTICLES / f"{name}.json").write_bytes(particle_text(settings).encode("utf-8"))
     if mod["atlases"]:

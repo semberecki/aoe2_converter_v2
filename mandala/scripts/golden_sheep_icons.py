@@ -25,6 +25,7 @@ import time
 from pathlib import Path
 
 from mandala import run
+from mandala import modinfo  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import unit_icons  # noqa: E402 - the icon, and how it is placed
@@ -85,11 +86,11 @@ def make_mod(output=OUTPUT):
             raise SystemExit(f"{result} is missing: run the script without 'mod' first")
         shutil.copy2(result, graphics / result.name)
     shutil.copy2(OFFICIAL / "thumbnail.jpg", mod / "thumbnail.jpg")
-    (mod / "info.json").write_text(json.dumps({
+    modinfo.write(mod / "info.json", {
         "Author": "AoE Official; icon by [sempire]",
         "CacheStatus": 0,
         "Description": DESCRIPTION,
-        "Title": MOD_NAME}, indent=1), encoding="utf-8")
+        "Title": MOD_NAME})
     print(f"mod: {mod}\n  {len(official)} files of the official mod, {len(ANIMATIONS)} of them "
           f"with the icon")
 

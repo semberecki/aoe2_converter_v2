@@ -267,7 +267,8 @@ def pick_frames(source: PathLike, target: PathLike, frames: Sequence[int],
     are taken over byte for byte, nothing is packed a second time. Only its
     canvas is cut down to what is drawn in it, along the grid of those blocks.
     ``Picked.packed_anew`` counts the blocks for which that was not possible -
-    none, for the game's files.
+    none, for the game's files (since the converter's fix of 2026-12-03 also
+    for the mills whose damage blocks reach past the building).
     """
     source, target, frames = Path(source), Path(target), list(frames)
     if target.suffix.lower() != ".sld":

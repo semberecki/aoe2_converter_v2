@@ -35,6 +35,7 @@ sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from mandala import sld  # noqa: E402
+from mandala import modinfo  # noqa: E402
 import official_mods_review as review  # noqa: E402
 
 # ---------------------------------------------------------------- settings
@@ -127,7 +128,7 @@ def build():
     shutil.copy2(SOURCE / "thumbnail.jpg", folder / "thumbnail.jpg")
     info = json.loads((SOURCE / "info.json").read_text(encoding="utf-8"))
     info.update({"Title": TITLE, "Description": DESCRIPTION, "CacheStatus": 0})
-    (folder / "info.json").write_text(json.dumps(info, separators=(",", ":")), encoding="utf-8")
+    modinfo.write(folder / "info.json", info, compact=True)
     return graphics
 
 
