@@ -96,9 +96,10 @@ events after that update are still SMX.
 | `2023_07_Star_Age` | [Star Age](https://www.ageofempires.com/news/star_age_event-aoe-ii-de/) | 26 Jul - 7 Aug 2023 | 4 | 4 |
 | `2023_09_Return_of_Rome` | [Return of Rome](https://www.ageofempires.com/news/journey-back-with-the-return-of-rome-event/) | 6 - 20 Sep 2023 | 3 | 4 |
 | `2023_10_The_Mountain_Royals` | [The Mountain Royals (an expansion's release, not an event: its menu)](https://www.ageofempires.com/news/new-dlc-available-now-the-mountain-royals/) | 31 Oct 2023 | 1 | 0 |
+| `2025_05_The_Three_Kingdoms` | [The Three Kingdoms (an expansion's release: its menu)](https://www.ageofempires.com/news/new-dlc-available-now-the-three-kingdoms/) | 6 May 2025 | 1 | 0 |
 | `2026_02_The_Last_Chieftains` | [The Last Chieftains (an expansion's release: its menu)](https://www.ageofempires.com/news/new-dlc-available-now-the-last-chieftains/) | 17 Feb 2026 | 1 | 1 |
 | `2026_09_The_Viking_Sagas` | [The Viking Sagas (an expansion's release: its menu music)](https://www.ageofempires.com/news/the-viking-sagas-available-now-for-age-of-empires-ii-definitive-edition/) | 22 Sep 2026 | 1 | 0 |
-| 40 folders | | | 120 | 136 |
+| 41 folders | | | 121 | 136 |
 
 ## Mods whose author is not their folder's
 
@@ -129,7 +130,7 @@ By `info.json`; worth a look when sorting further.
 * **Star Age** has a third water mod, `Slava7263`'s 182852 "[Star Age] Dark
   Water" (its folder is named `..._modified`), beside the official one and
   Zetnus's copy.
-* The three last folders are not events but releases of expansions, kept for
+* The four last folders are not events but releases of expansions, kept for
   their menus; their month is the release's.
 * Not here, because they were never published as mods: the Spring event's
   saturated player colours and the Mongol event's yurt houses (both only
@@ -604,6 +605,12 @@ Each mod with its author, as its `info.json` says, and its files by kind
 
 - **official**
   - `206924_[TheMountainRoyals] Main Menu` - AoE Official; dds 2, jpg 1
+- **zetnus**: empty
+
+### `2025_05_The_Three_Kingdoms`
+
+- **official**
+  - `329183_[ThreeKingdoms] Main Menu` - AoE Official; dds 2, jpg 1
 - **zetnus**: empty
 
 ### `2026_02_The_Last_Chieftains`

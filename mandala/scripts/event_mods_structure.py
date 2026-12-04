@@ -67,6 +67,7 @@ EVENTS = {
     "2023_07_Star_Age": ("Star Age", "26 Jul - 7 Aug 2023", "star_age_event-aoe-ii-de"),
     "2023_09_Return_of_Rome": ("Return of Rome", "6 - 20 Sep 2023", "journey-back-with-the-return-of-rome-event"),
     "2023_10_The_Mountain_Royals": ("The Mountain Royals (an expansion's release, not an event: its menu)", "31 Oct 2023", "new-dlc-available-now-the-mountain-royals"),
+    "2025_05_The_Three_Kingdoms": ("The Three Kingdoms (an expansion's release: its menu)", "6 May 2025", "new-dlc-available-now-the-three-kingdoms"),
     "2026_02_The_Last_Chieftains": ("The Last Chieftains (an expansion's release: its menu)", "17 Feb 2026", "new-dlc-available-now-the-last-chieftains"),
     "2026_09_The_Viking_Sagas": ("The Viking Sagas (an expansion's release: its menu music)", "22 Sep 2026", "the-viking-sagas-available-now-for-age-of-empires-ii-definitive-edition"),
 }
@@ -151,7 +152,7 @@ CASES = r"""## Special cases
 * **Star Age** has a third water mod, `Slava7263`'s 182852 "[Star Age] Dark
   Water" (its folder is named `..._modified`), beside the official one and
   Zetnus's copy.
-* The three last folders are not events but releases of expansions, kept for
+* The four last folders are not events but releases of expansions, kept for
   their menus; their month is the release's.
 * Not here, because they were never published as mods: the Spring event's
   saturated player colours and the Mongol event's yurt houses (both only
