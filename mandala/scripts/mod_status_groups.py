@@ -4,8 +4,11 @@ r"""Mod list in groups: the game's mod-status.json sorted by what each mod chang
 
 Reads a copy of the game's mod list (SOURCE) and writes the same list in the
 order of GROUPS to OUTPUT, priorities renumbered 1, 2, 3 ... Nothing else
-changes: same entries, same fields, same on/off, the game's compact format.
-Copy the result over the game's mods\mod-status.json with the game closed.
+changes: same entries, same fields, the game's compact format, and the same
+on/off but for the mods named in SWITCH_OFF, which are written switched off.
+Copy the game's current mods\mod-status.json to SOURCE before a run (the
+copy there goes stale: the game rewrites its list whenever mods change), and
+the result over the game's file with the game closed.
 
 Where two mods carry the same file, the one nearer priority 1 wins. Before
 writing, the script reads every listed mod's files from MODS (read only) and
@@ -18,6 +21,13 @@ v1s, still switched on, sit in the last group, where they win nothing.
 
 A mod the game lists but GROUPS does not name stops the script: put it in a
 group first (the game adds new mods at the bottom of mod-status.json).
+
+GROUPS as of 2026-12-04: the v1 mods and the official mods the user has
+unsubscribed from are gone from the list (Paprika Gunpowder, the official
+Calculating Research FX and Confetti FX, the first Minimap, GABES and Grid
+mods); in their places stand the v3 of the interface, the minimap, the laser
+arrows, the priests' sunbeam and the animal icons, and the v2 of the two
+official particle mods.
 """
 import json
 import os
@@ -35,7 +45,7 @@ NOT_GAME_FILES = {"info.json", "thumbnail.jpg", "thumbnail.png"}
 # Mods by folder name (the Path after "local//" or "subscribed//"), top first.
 GROUPS = [
     ("Interface: HUD, icons, cursors, tooltips", [
-        "[sempire] ui 100-40 bottom - cropped -mix - 4k v2",
+        "[sempire] ui 100-40 bottom - cropped -mix - 4k v3",
         "[sempire] icon highlighter - villagers and trade",
         "[sempire] icon highlighter - monks and priests",
         "[sempire] icon highlighter - herd animals",
@@ -49,13 +59,12 @@ GROUPS = [
     ("Menus and loading screen", [
         "2416_No Intro",
         "15618_Zetnus No Embers",
-        "[sempire] Fixed Anniversary 2021 Main Menu night",
         "[sempire] Mr. Bean Loading Screen v2",
     ]),
     ("Terrain, player colours, minimap", [
         "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia v2",
         "[sempire] 14940_GABES Vibrant Color Palette v2",
-        "[sempire] map 21749_Simplified Minimap Colors v2",
+        "[sempire] map 21749_Simplified Minimap Colors v3",
     ]),
     ("Units and animals", [
         "[sempire] units as heroes resynced",  # above the festive spearman: its pikeman wins
@@ -67,13 +76,13 @@ GROUPS = [
         "94223_[SunFestival] Elite Eagle Warrior Incan Halberd",
         "57504_[India] Battle Elephant Death Machines",
         "127197_[UpsideDown] PetardBarrel",
-        "[sempire] priests with relic sunbeam",
+        "[sempire] priests with relic sunbeam v3",
         "[sempire] jarl mameluke_range and mule cart",
         "[sempire] manadala mango",
         "[sempire] sld 94071_Villager Event - Boxer Villagers",
         "[sempire] sld 94070_Villager Event - Boar Banquet",
         "[sempire] sld 94072_Villager Event - Herdable Stew",  # above animal icons: its llama death wins
-        "[sempire] animal icons",
+        "[sempire] animal icons v3",
     ]),
     ("Buildings and walls", [
         "[sempire] town center farms",
@@ -91,15 +100,14 @@ GROUPS = [
     ]),
     ("Projectiles and effects", [
         "14786_[GreatestTech] Larger Onager Projectiles",
-        "[sempire] Laser Beam Arrows v2",
+        "[sempire] Laser Beam Arrows v3",
         "[sempire] photon-laser v3 aligned",
         "[sempire]Lightning Conversion plus fx v2",
         "[sempire] relic glow sun light v3 fast beam",
-        "125105_[SpicyExpeditions] Paprika Gunpowder",
         "57501_[India] Unit Fire Footstep Particles",
         "48132_[Dec2021] Unit Upgrade Sunshine Particles",
-        "15544_[Mayhem] Calculating Research FX",
-        "19319_[Anniversary2020] Research Complete Confetti FX",
+        "[sempire] official 15544_[Mayhem] Calculating Research FX v2",
+        "[sempire] official 19319_[Anniversary2020] Research Complete Confetti FX v2",
     ]),
     ("Sounds: single sounds above the full pack", [  # each of them wins over Original Sounds v2
         "[sempire] 14329_Clear Villager Creation Sound v2",
@@ -111,14 +119,20 @@ GROUPS = [
     ]),
     ("Switched off, or replaced by a v2 above", [
         "2548_Original Music",
-        "47104_Fixed Anniversary 2021 Main Menu",
         "[sempire] dat mod",
         "14329_Clear Villager Creation Sound",
-        "[sempire] map 21749_Simplified Minimap Colors",
-        "[sempire] 14940_GABES Vibrant Color Palette",
-        "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia",
+    ]),
+    ("Event main menus, switched off (the user, 2026-12-04: at the bottom and disabled)", [
+        "[sempire] Fixed Anniversary 2021 Main Menu night",
+        "47104_Fixed Anniversary 2021 Main Menu",
     ]),
 ]
+
+# Mods written as switched off whatever the list says (folder names, as in GROUPS).
+SWITCH_OFF = {
+    "[sempire] Fixed Anniversary 2021 Main Menu night",
+    "47104_Fixed Anniversary 2021 Main Menu",
+}
 
 
 def dump(status):
@@ -175,12 +189,19 @@ def main():
         first = priority + 1
         for name in names:
             priority += 1
-            new.append(dict(by_folder[name], Priority=priority))
+            entry = dict(by_folder[name], Priority=priority)
+            if name in SWITCH_OFF:
+                entry["Enabled"] = False
+            new.append(entry)
         print(f"{first:3d}-{priority:3d}  {title}")
 
+    unknown = SWITCH_OFF - set(by_folder)
+    if unknown:
+        raise SystemExit(f"SWITCH_OFF names mods that are not in the list: {sorted(unknown)}")
     files = {m["Path"]: game_files(m) for m in old}
     before, after = winners(old, files), winners(new, files)
-    changed = Counter((before[f], after[f]) for f in before if before[f] != after[f])
+    nobody = "(no mod: the game's own file)"
+    changed = Counter((before[f], after.get(f, nobody)) for f in before if before[f] != after.get(f, nobody))
     print(f"{len(before)} game files replaced by mods; the winner changes for {sum(changed.values())}:")
     for (was, now), count in sorted(changed.items()):
         print(f"  {count:4d}  {was}  ->  {now}")

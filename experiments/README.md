@@ -283,4 +283,6 @@ ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../ex
 ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../experiments/2026-12-04_event_mods_smx_sld/sheet.py a_hunt_boar_deathA_x2 --range 0:30:5'
 ```
 
-The pictures fetched to the PC are in `output/event_mods_smx_sld/`.
+The pictures fetched to the PC are in `output/event_mods_smx_sld/`. What is in
+`input_data/event_mods`, folder by folder, is written down in
+`../EVENT_MODS.md` (by `mandala/scripts/event_mods_structure.py`).
