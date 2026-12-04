@@ -19,7 +19,7 @@ much (a delta of "itself" at y +48 for main, -24 for center, -48 for front,
 in x1 pixels; 360 at +50 in main is another graphic), so all four sprites
 are drawn at the town center's place, with one anchor - they line up only
 so. The annex's own place counts for when the game drops a part: tried in
-the game (versions 5 to 7 in output/5_buildings_walls/town_center_dark), front stays longest
+the game (versions 5 to 7 in output/town_center_dark), front stays longest
 when the town center scrolls out at the top, then center, then back; by
 these numbers main leaves first.
 """

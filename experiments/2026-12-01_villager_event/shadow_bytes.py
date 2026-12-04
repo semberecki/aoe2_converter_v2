@@ -9,7 +9,7 @@ import numpy as np
 import smxconv
 from smxconv import smx as S
 
-SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/game/villager_event"
 H = SRC / "[sempire] sld 94072_Villager Event - Herdable Stew/resources/_common/drs/graphics"
 smx_path = H / "smx/a_herd_cow_brown_deathA_x2.smx"
 game_path = SRC / "game/a_herd_cow_brown_deathA_x2.sld"

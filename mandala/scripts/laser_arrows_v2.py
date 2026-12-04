@@ -1,7 +1,7 @@
 r"""Laser Beam Arrows v2: the 2021 event mod, with the projectiles added to the game since.
 
 The official mod "Feb2021 - Laser Beam Arrows" (Zetnus, 16 SMX files in
-input\7_effects\laser_arrows\zetnus_mods) turns arrows and spears
+input\mods_official\2021_02_Feb2021_Comp-Stomp-Extravaganza\zetnus) turns arrows and spears
 into laser beams. Two units came later and still shoot wooden ones under it:
 the Blackwood Archer and its elite (p_arrow_bwa*, 2026) and the War Chariot
 (p_spear_small*). This script writes the mod anew with them:
@@ -39,8 +39,8 @@ from mandala import modinfo  # noqa: E402
 import official_mods_review as review  # noqa: E402
 
 # ---------------------------------------------------------------- settings
-SOURCE = review.MODS / review.LASER
-OUTPUT = PROJECT.parent / "output" / "7_effects" / "laser_arrows"
+SOURCE = review.MODS[review.LASER]
+OUTPUT = PROJECT.parent / "output" / "laser_arrows"
 NAME = "[sempire] Laser Beam Arrows v2"
 TITLE = NAME
 DESCRIPTION = ("Laser beam arrows from the February 2021 event. v2 (2026-12-02): the Blackwood "

@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 ROOT = Path.home() / "intel/aoe2-mods-ai/new_mandala/input"
 GAME = ROOT / "grid_review/game/2x"
-ORIG = ROOT / "3_terrain/grid_colours_minimap/mods/map-grid/resources/17205_0xDB Ten Five One Grid/resources/_common/terrain/textures/2x"
+ORIG = ROOT / "mods_others/17205_0xDB Ten Five One Grid/resources/_common/terrain/textures/2x"
 def load(p):
     im = Image.open(p); im.load(); return np.asarray(im.convert("RGB")).astype(np.float64)
 for name in ["g_grs", "g_gr3", "g_des", "g_rck", "g_wt2", "g_sno", "g_sha", "g_fm1", "g_for", "g_pal"]:

@@ -10,7 +10,7 @@ and selection panels are exactly the game's at 128/255):
   128/255 (`see_through`), the extended and selection panel cut as `ui_mod.CUT`;
 - map-panel = v3's (the Greek one with the minimap ring and cross), every pixel
   that is plain Greek art at 128/255 there replaced by the culture's art at 128/255.
-Writes output/1_interface/ui_mod/macedonian_thracian_panels_preview.png (before = v3, after = the
+Writes output/ui_mod/macedonian_thracian_panels_preview.png (before = v3, after = the
 proposal) and nothing else.
 """
 import sys

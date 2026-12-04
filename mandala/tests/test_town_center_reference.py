@@ -1,6 +1,6 @@
 """The farms around the dark age town center against the output of the old tool.
 
-Needs ``input/5_buildings_walls/town_center_dark`` next to the project folder; skipped without it.
+Needs ``input/game/town_center_dark`` next to the project folder; skipped without it.
 ``...-astra`` is the source project the old tool worked on, ``...-farms`` what
 it made of it, and ``...-astra2`` the same town center with its final damage
 masks, as an SLX project and as an SLD.
@@ -31,7 +31,7 @@ from mandala import FarmOutlines, run, sld, slx
 from mandala.compare import differing, on_common_canvas
 from mandala.frame import MASK_NORMAL, MASK_PLAYER, MASK_SHADOW
 
-DATA = Path(__file__).resolve().parents[2] / "input" / "5_buildings_walls" / "town_center_dark"
+DATA = Path(__file__).resolve().parents[2] / "input" / "game" / "town_center_dark"
 NAME = "b_dark_town_center_age1_main_x2"
 ORG = DATA / f"{NAME}-astra" / f"{NAME}.slx"
 OLD = DATA / f"{NAME}-farms" / f"{NAME}.slx"

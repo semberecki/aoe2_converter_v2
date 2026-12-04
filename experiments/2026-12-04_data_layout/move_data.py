@@ -23,6 +23,9 @@ Later the same day input_data itself was renamed to input (the user: "rename
 the dir just input instead of input_data"): RENAMED, the last step of --go and
 the last line of data/moves.tsv, so --undo takes that back first. The table
 below names the folders as they were when it ran.
+
+The groups did not last: see flatten_data.py for the third step, which has to
+be undone before this one.
 """
 import os
 import sys

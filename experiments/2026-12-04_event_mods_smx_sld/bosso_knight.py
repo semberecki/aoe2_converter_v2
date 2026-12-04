@@ -30,7 +30,7 @@ from mandala import genie  # noqa: E402
 from compare import frame_pair  # noqa: E402
 
 GAME = HERE / "data" / "game"
-MOD = (ROOT / "input" / "9_event_mods" / "events" / "2021_07_Lords_of_the_West" / "zetnus"
+MOD = (ROOT / "input" / "mods_official" / "2021_07_Lords_of_the_West" / "zetnus"
        / "40344_2021 LotW - Roger Bosso Knight" / "resources" / "_common" / "drs" / "graphics")
 dat = genie.load(GAME / "empires2_x2_p1.dat")
 

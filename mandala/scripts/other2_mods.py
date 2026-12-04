@@ -5,7 +5,7 @@ r"""Three installed mods brought up to today's game: the terrain grid, GABES's p
 
 `collect` copies the game's files these mods need into GAME, so that they can be
 built where the game is not installed. The sources are the copies of the
-installed mods in SOURCE (input\3_terrain\grid_colours_minimap\mods, see
+installed mods in MINE and OTHERS (input\mods_mine, input\mods_others; see
 scripts\other2_mods_review.py for what was measured there). Everything goes to
 OUTPUT, one folder per mod named as its title, and pictures to OUTPUT/previews.
 
@@ -70,15 +70,16 @@ sys.path.insert(0, str(PROJECT))
 from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "3_terrain" / "grid_colours_minimap" / "mods"
+MINE = PROJECT.parent / "input" / "mods_mine"         # the user's mods, as they were installed
+OTHERS = PROJECT.parent / "input" / "mods_others"     # the mods they were put together from
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE")
-GAME = PROJECT.parent / "input" / "3_terrain" / "grid_colours_minimap" / "game"     # what `collect` copies
-OUTPUT = PROJECT.parent / "output" / "3_terrain" / "grid_colours_minimap"
+GAME = PROJECT.parent / "input" / "game" / "grid_colours_minimap"     # what `collect` copies
+OUTPUT = PROJECT.parent / "output" / "grid_colours_minimap"
 DATE = "2026-12-02"
 
-GRID = SOURCE / "map-grid" / "my-mod" / "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia"
-GRID_PLAIN = SOURCE / "map-grid" / "resources" / "17205_0xDB Ten Five One Grid"
-GRID_DARK = SOURCE / "map-grid" / "resources" / "17248_0xDB Ten Five One Grid - Dark Snow And Ice (addonpatch)"
+GRID = MINE / "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia"
+GRID_PLAIN = OTHERS / "17205_0xDB Ten Five One Grid"
+GRID_DARK = OTHERS / "17248_0xDB Ten Five One Grid - Dark Snow And Ice (addonpatch)"
 GRID_V2 = "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia v2"
 # texture -> the mod's texture it becomes a copy of. Already so in the mod (the user's "green Arabia"):
 # g_des, g_pal, g_qs <- g_gr6; g_ds3, g_ds4, g_bc3 <- g_gr3; g_ds2 <- g_r01.
@@ -109,14 +110,14 @@ LINE_ALPHA = 0.25
 LINE_WIDTHS = (16, 8, 4)       # pixels on a 2048 texture: every 10, every 5, every tile
 CHECKED = ("g_grs", "g_des", "g_wt2")   # the author's lines compared with ours on these
 
-GABES = SOURCE / "[sempire] 14940_GABES Vibrant Color Palette"
+GABES = MINE / "[sempire] 14940_GABES Vibrant Color Palette"
 GABES_V2 = "[sempire] 14940_GABES Vibrant Color Palette v2"
 # palette file colour -> the player whose colour spritecolors.json gives
 PLAYER_OF = {"blue": 1, "red": 2, "green": 3, "yellow": 4, "teal": 5, "purple": 6, "grey": 7, "orange": 8}
 SHADE_TARGETS = [(0, 0, 0), (32, 32, 32), (64, 64, 64), (128, 128, 128), (191, 191, 191), (223, 223, 223),
                  (254, 254, 254), (128, 96, 64)]
 
-MINIMAP = SOURCE / "[sempire] map 21749_Simplified Minimap Colors"
+MINIMAP = MINE / "[sempire] map 21749_Simplified Minimap Colors"
 MINIMAP_MOD = "[sempire] map 21749_Simplified Minimap Colors v3"
 DRIFT = 4                      # palette.json: up to this many levels off the game's is the game's own drift
 # palette indices that keep the game's colour, not the mod's: the water (1 deep, 3 medium, 4 azure, 19 shallow and

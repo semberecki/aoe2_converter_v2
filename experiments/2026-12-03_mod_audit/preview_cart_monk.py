@@ -2,7 +2,7 @@ r"""Preview: does the v3 sun cover the cart monk's crook, and how would it look 
 
     .venv/bin/python ../experiments/2026-12-03_mod_audit/preview_cart_monk.py <base dir> <v3 dir> <out.png> [lift]
 
-<base dir> holds the 2022 cart monk files without the sun (input/4_units_animals/priests/carry_2022),
+<base dir> holds the 2022 cart monk files without the sun (input/game/priests/carry_2022),
 <v3 dir> the same files of "[sempire] priests with relic sunbeam v3". For every
 frame the sun's pixels are where v3 differs from the base (both put on their
 anchors); "covered" counts the monk's own pixels under them. The picture shows,

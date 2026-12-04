@@ -15,9 +15,9 @@ Run it with the project's Python, from any folder:
     .venv\Scripts\python.exe scripts\mill_foundation.py collect       copy the inputs first
     .venv\Scripts\python.exe scripts\mill_foundation.py picture       only draw the picture again
 
-`collect` copies Anne's SMX into input/5_buildings_walls/foundations/old/anne_orgs (the
+`collect` copies Anne's SMX into input/game/foundations/old/anne_orgs (the
 place of her other foundations) and the old mod's foundation, for comparing,
-into input/5_buildings_walls/building_farms/mill/old. The game's file is input/5_buildings_walls/building_farms/mill's own.
+into input/game/building_farms/mill/old. The game's file is input/game/building_farms/mill's own.
 
 A run writes into OUTPUT, beside the mills:
 
@@ -48,10 +48,10 @@ OLD = (MODS / "local" / "[sempire] town center farms - mill"
        / "resources" / "_common" / "drs" / "graphics" / "old_sld" / "b_misc_foundation_mill_x2.sld")
 
 NAME = "b_misc_foundation_mill_x2"
-SOURCE = PROJECT.parent / "input" / "5_buildings_walls" / "building_farms" / "mill" / f"{NAME}.sld"                # the game's
-SIGN = PROJECT.parent / "input" / "5_buildings_walls" / "foundations" / "old" / "anne_orgs" / f"{NAME}.smx"
-OLD_RESULT = PROJECT.parent / "input" / "5_buildings_walls" / "building_farms" / "mill" / "old" / f"{NAME}.sld"     # the old mod's
-OUTPUT = PROJECT.parent / "output" / "5_buildings_walls" / "building_farms" / "mill"
+SOURCE = PROJECT.parent / "input" / "game" / "building_farms" / "mill" / f"{NAME}.sld"                # the game's
+SIGN = PROJECT.parent / "input" / "game" / "foundations" / "old" / "anne_orgs" / f"{NAME}.smx"
+OLD_RESULT = PROJECT.parent / "input" / "game" / "building_farms" / "mill" / "old" / f"{NAME}.sld"     # the old mod's
+OUTPUT = PROJECT.parent / "output" / "building_farms" / "mill"
 
 DARKNESS = 255          # how dark the farms' lines are, 0-255 (255 = black), as the mills'
 WIDTH = 6               # thickness of the lines in pixels, as the mills'

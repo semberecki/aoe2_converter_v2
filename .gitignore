@@ -39,6 +39,7 @@ Desktop.ini
 .DS_Store
 
 # The data layout move (experiments/2026-12-04_data_layout): the hash lists of
-# every file (30 MB each); the log of the moves, data/moves.tsv, is kept
+# every file (30 MB each); the logs of the moves, data/moves*.tsv, are kept
 /experiments/2026-12-04_data_layout/data/*
 !/experiments/2026-12-04_data_layout/data/moves.tsv
+!/experiments/2026-12-04_data_layout/data/moves_flat.tsv

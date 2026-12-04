@@ -1,6 +1,6 @@
 """The official event mods' files that are not sprites, against the game's own files.
 
-For every file of input/9_event_mods/events/<event>/official that is not .sld/.smx
+For every file of input/mods_official/<event>/official that is not .sld/.smx
 (particle effects, textures, sounds, lighting, AI, texts) it looks for the
 file of the same path in the game's folder and says:
 
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MODS = HERE.parents[1] / "input" / "9_event_mods" / "events"
+MODS = HERE.parents[1] / "input" / "mods_official"
 GAME = Path("C:/Program Files (x86)/Steam/steamapps/common/AoE2DE")
 SKIP = {"info.json", "thumbnail.jpg", "thumbnail.png"}
 

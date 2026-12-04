@@ -33,7 +33,7 @@ def main():
     for rays, rim in ((205, 2), (205, 3), (215, 2), (195, 2)):
         p = r.picture(rgb, op, r.HALO_SHARE * r.glow_and_beam(op, r.TALL), r.HALO, rim=rim, tall=r.TALL, rays=rays)
         tiles.append(tile(p, f"15 rays {rays} rim {rim}"))
-    movie = Image.open(ROOT / "input/4_units_animals/priests/carry_2022/AoE2DE_s_yL8Tb12RUt.gif")
+    movie = Image.open(ROOT / "input/game/priests/carry_2022/AoE2DE_s_yL8Tb12RUt.gif")
     movie.seek(0)
     # the relic's sun, brought to sprite pixels (the movie shows them 1.483 times as large) and
     # then to the icons' size (they draw the mod's frame 1.1 times as large as the game does)

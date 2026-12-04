@@ -25,8 +25,8 @@ from mandala import PlayerRing, run
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "4_units_animals" / "animals" / "game"      # the game's .sld files
-OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "animals" / "chickens"
+SOURCE = PROJECT.parent / "input" / "game" / "animals"      # the game's .sld files
+OUTPUT = PROJECT.parent / "output" / "animals" / "chickens"
 
 COLOURS = [
     "black",

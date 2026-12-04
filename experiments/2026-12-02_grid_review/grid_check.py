@@ -10,10 +10,9 @@ from PIL import Image
 
 ROOT = Path.home() / "intel/aoe2-mods-ai/new_mandala/input"
 GAME = ROOT / "grid_review/game/2x"
-BASE = ROOT / "3_terrain/grid_colours_minimap/mods/map-grid"
-ORIG = BASE / "resources/17205_0xDB Ten Five One Grid/resources/_common/terrain/textures/2x"
-ADD = BASE / "resources/17248_0xDB Ten Five One Grid - Dark Snow And Ice (addonpatch)/resources/_common/terrain/textures/2x"
-MINE = BASE / "my-mod/[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia/resources/_common/terrain/textures/2x"
+ORIG = ROOT / "mods_others/17205_0xDB Ten Five One Grid/resources/_common/terrain/textures/2x"
+ADD = ROOT / "mods_others/17248_0xDB Ten Five One Grid - Dark Snow And Ice (addonpatch)/resources/_common/terrain/textures/2x"
+MINE = ROOT / "mods_mine/[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia/resources/_common/terrain/textures/2x"
 OUT = Path.home() / "intel/aoe2-mods-ai/new_mandala/experiments/2026-12-02_grid_review"
 
 

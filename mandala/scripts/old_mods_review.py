@@ -1,6 +1,6 @@
 r"""Side by side: seven old visual mods and the game's own sprites they replace.
 
-The folder input\6_trees_plants_fish\old_visual_mods holds seven mods
+The folder input\mods_others holds seven mods
 from the game's mods\subscribed (2020-2022, SMX files): DauT Castle,
 Clickable Felled Trees, Anne HK's New Dock for Fish Boom, her Selected Small
 Trees with Grid Shadow and Bold Fish Border, No more plants and No Stumps.
@@ -34,9 +34,9 @@ from mandala import sld  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
-MODS = PROJECT.parent / "input" / "6_trees_plants_fish" / "old_visual_mods"
-GAME = MODS / "game"            # what `collect` copies (beside the mods, as in villager_event)
-OUTPUT = PROJECT.parent / "output" / "6_trees_plants_fish" / "old_visual_mods"
+MODS = PROJECT.parent / "input" / "mods_others"
+GAME = PROJECT.parent / "input" / "game" / "old_visual_mods"      # what `collect` copies
+OUTPUT = PROJECT.parent / "output" / "old_visual_mods"
 
 COLLECT = ("*_dock_age?_x2.sld", "n_tree_*_x2.sld", "n_plant_*_x2.sld", "a_fish_*_x2.sld",
            "b_misc_foundation_castle_x2.sld", "s_aura_quest_indicator_lavender_x2.sld")

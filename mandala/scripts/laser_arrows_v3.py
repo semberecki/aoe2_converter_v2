@@ -2,7 +2,7 @@ r"""Laser Beam Arrows v3: v2 rebuilt on the official SLD release of the mod.
 
 v2 (laser_arrows_v2.py) was built on Zetnus's copy of the 2021 event mod, 16
 SMX files. The official mod itself, "[Feb2021] Laser Beam Arrows" by AoE
-Official (16 SLD files, in input\9_event_mods\earlier_copies\official_mods\shanavii), has the same
+Official (16 SLD files, in input\mods_official\2021_02_Feb2021_Comp-Stomp-Extravaganza\official), has the same
 pictures in the game's present format - but for one file: its p_spear
 (x1 and x2) is a grey beam in the player's colour that flies the same arc
 whichever way it is shot, 40 % longer than the spear. So v3 takes:
@@ -39,10 +39,9 @@ import official_mods_review as review  # noqa: E402
 import laser_arrows_v2 as v2  # noqa: E402
 
 # ---------------------------------------------------------------- settings
-OFFICIAL = (PROJECT.parent / "input" / "9_event_mods" / "earlier_copies" / "official_mods" / "shanavii"
-            / "21037_[Feb2021] Laser Beam Arrows")
-SMX = review.MODS / review.LASER            # Zetnus's copy, for the spear
-OUTPUT = PROJECT.parent / "output" / "7_effects" / "laser_arrows"
+OFFICIAL = (PROJECT.parent / "input" / "mods_official" / "2021_02_Feb2021_Comp-Stomp-Extravaganza" / "official" / "21037_[Feb2021] Laser Beam Arrows")
+SMX = review.MODS[review.LASER]             # Zetnus's copy, for the spear
+OUTPUT = PROJECT.parent / "output" / "laser_arrows"
 NAME = "[sempire] Laser Beam Arrows v3"
 TITLE = NAME
 DESCRIPTION = ("Laser beam arrows from the February 2021 event, on the official SLD files. "

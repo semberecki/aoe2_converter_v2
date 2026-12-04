@@ -52,7 +52,7 @@ Settings as in v2 (the game's own relic_glow ones): StartMode Fade, SortBias
     .venv/bin/python scripts/relic_sun_mod.py                    (anywhere, e.g. on super)
 
 `collect` copies the game's relic glow (particle and atlas) into
-input/7_effects/particle_mods/relic_sun/game. The build writes the mods into output/7_effects/particle_mods
+input/game/particle_mods/relic_sun. The build writes the mods into output/particle_mods
 and pictures to compare them with v2 into PREVIEWS.
 """
 import json
@@ -72,13 +72,13 @@ from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\particles")
-GAME = PROJECT.parent / "input" / "7_effects" / "particle_mods" / "relic_sun" / "game"   # the game's relic glow, as `collect` copies it
+GAME = PROJECT.parent / "input" / "game" / "particle_mods" / "relic_sun"   # the game's relic glow, as `collect` copies it
 OFFICIAL = PROJECT.parent / "dds" / "dds-original-mods" / "94225_[SunFestival] Relic Sun Marker"
-OUTPUT = PROJECT.parent / "output" / "7_effects" / "particle_mods"
+OUTPUT = PROJECT.parent / "output" / "particle_mods"
 V2 = OUTPUT / "[sempire] relic glow sun light v2"            # compared with in the previews
 PREVIEWS = OUTPUT / "relic glow v3 previews"
 # a patch of grass from the user's movie of the relic, for the previews (left, top, right, bottom)
-MOVIE = PROJECT.parent / "input" / "4_units_animals" / "priests" / "carry_2022" / "AoE2DE_s_yL8Tb12RUt.gif"
+MOVIE = PROJECT.parent / "input" / "game" / "priests" / "carry_2022" / "AoE2DE_s_yL8Tb12RUt.gif"
 GRASS = (1150, 700, 1350, 960)
 FOG = 0.45                       # how dark the previews' fog of war is
 

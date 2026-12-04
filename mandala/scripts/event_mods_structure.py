@@ -1,4 +1,4 @@
-r"""EVENT_MODS.md: what is in input\9_event_mods\events, written from the folder itself.
+r"""EVENT_MODS.md: what is in input\mods_official, written from the folder itself.
 
 The input folder is not kept in git (game assets), so this file is the record of
 how the event mods are sorted: every event's folder, the mods in it by side
@@ -22,7 +22,7 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-MODS = PROJECT.parent / "input" / "9_event_mods" / "events"
+MODS = PROJECT.parent / "input" / "mods_official"
 OUTPUT = PROJECT.parent / "EVENT_MODS.md"
 NEWS = "https://www.ageofempires.com/news/"
 NOT_MOD_FILES = {"info.json", "thumbnail.jpg", "thumbnail.png"}
@@ -72,7 +72,7 @@ EVENTS = {
     "2026_09_The_Viking_Sagas": ("The Viking Sagas (an expansion's release: its menu music)", "22 Sep 2026", "the-viking-sagas-available-now-for-age-of-empires-ii-definitive-edition"),
 }
 
-HEAD = r"""# Event mods: what is in `input\9_event_mods\events`
+HEAD = r"""# Event mods: what is in `input\mods_official`
 
 Written by `mandala/scripts/event_mods_structure.py` from the folder as it
 is; run it again after changing the folder. `input` is not in git, so
@@ -88,7 +88,7 @@ name "in case you missed it", with the event's main menu as a mod of its own.
 ## The layout
 
 ```
-input\9_event_mods\events\
+input\mods_official\
   <year>_<month>_<Event_Name>\        the month the event began; words joined by _
     official\<mod folders>             mods whose info.json says "AoE Official"
     zetnus\<mod folders>               Zetnus's copies
@@ -107,7 +107,7 @@ input\9_event_mods\events\
 
 ## Where the mods came from (2026-12-04)
 
-* `official`: the 84 mods of `input\9_event_mods\earlier_copies\official_mods` (collected earlier,
+* `official`: the 84 mods of `input\duplicates\earlier_copies\official_mods` (collected earlier,
   partly from another player), and those the user subscribed to that day in
   the game. Where both had a mod, the files were the same.
 * `zetnus`: the mods by Zetnus in the game's `mods\subscribed`, downloaded

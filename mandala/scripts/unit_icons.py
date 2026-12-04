@@ -19,7 +19,7 @@ not want. Every group has a name, a folder of the game's SLD files, the files
 in it that get an icon, the icon, and what else is done to them first.
 
 For every group this is written to its results folder (FOLDERS: the priests' to
-output/4_units_animals/priests/icons, the animals' to .../animals/icons):
+output/priests/icons, the animals' to .../animals/icons):
 
     <name>.sld      the file for the game
     <name>/         the frames with the icon, as an SLX project
@@ -65,13 +65,13 @@ import chicken_rings  # noqa: E402 - the herded chickens' ring, as that script d
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "4_units_animals"
-OUTPUT = PROJECT.parent / "output" / "4_units_animals"
+SOURCE = PROJECT.parent / "input" / "game"
+OUTPUT = PROJECT.parent / "output"
 # a group's folder: where its .sld files lie under SOURCE, where its results go under OUTPUT
 FOLDERS = {
-    "priests": ("priests/game", "priests/icons"),
+    "priests": ("priests", "priests/icons"),
     "priests_carry": ("priests/carry_2022", "priests/carry_2022"),
-    "animals": ("animals/game", "animals/icons"),
+    "animals": ("animals", "animals/icons"),
 }
 ICONS = PROJECT / "icons"
 

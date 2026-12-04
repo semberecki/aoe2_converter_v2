@@ -2,7 +2,7 @@ r"""Four official event mods, fixed for today's game.
 
 The developers made these mods ("AoE Official", subscribed in the game) as SLD
 files in 2022-2024 and have not changed them since; the game has. Checked
-against it on 2026-12-02 (output/4_units_animals/official_skins/review):
+against it on 2026-12-02 (output/official_skins/review):
 
 * Colorful Siege Ram (52155): a standing siege ram is now one frame a
   direction; the mod still has an idle of 60 frames a direction, so the game
@@ -29,10 +29,11 @@ which official mod each comes from: "[sempire] official <its folder> - fixed".
 
 Run it with the project's Python, from any folder:
 
-    .venv\Scripts\python.exe scripts\official_mods_fixed.py collect   the mods and the game's frame counts
+    .venv\Scripts\python.exe scripts\official_mods_fixed.py collect   the game's frame counts
     .venv\Scripts\python.exe scripts\official_mods_fixed.py           the fixed mods, checked
 
-`collect` copies the four subscribed mods into INPUT/mods and writes
+The four official mods are read from the event mods' folder (OFFICIAL:
+input/mods_official/<event>/official/<mod>). `collect` writes
 INPUT/frames.json: how many frames the game's data gives every graphic of
 these units (frames a direction times directions). A run writes the mod
 folders into OUTPUT and checks every file in them against frames.json.
@@ -51,10 +52,10 @@ from mandala import sld  # noqa: E402
 from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
-SUBSCRIBED = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods\subscribed")
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common")
-INPUT = PROJECT.parent / "input" / "4_units_animals" / "official_skins"
-OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "official_skins" / "fixed"
+OFFICIAL = PROJECT.parent / "input" / "mods_official"      # the event mods: <event>/official/<mod>
+INPUT = PROJECT.parent / "input" / "game" / "official_skins"
+OUTPUT = PROJECT.parent / "output" / "official_skins" / "fixed"
 SIZES = ("x1", "x2")
 DIRECTIONS = 16
 DATE = "2026-12-02"
@@ -80,33 +81,43 @@ def each_twice(per):
 
 @dataclass(frozen=True)
 class Fix:
-    folder: str                                 # the subscribed mod's folder
+    folder: str                                 # the official mod's folder
     what: str                                   # what was fixed, for info.json
     picks: dict = field(default_factory=dict)   # file -> (file of the mod, frames of it, in order)
     copies: dict = field(default_factory=dict)  # file -> file of the mod, copied whole
+    event: str = ""                             # the event's folder in OFFICIAL the mod lies in
 
 
 FIXES = (
     Fix("52155_[Carnival2022] Colorful Siege Ram",
         "a standing siege ram faces the way it is turned again (the game now draws it one frame a "
         "direction: the mod's idle had 60 a direction, so a standing ram always faced one way)",
-        picks={"u_sie_siege_ram_idleA": ("u_sie_siege_ram_idleA", first_of_each_direction(60))}),
+        picks={"u_sie_siege_ram_idleA": ("u_sie_siege_ram_idleA", first_of_each_direction(60))},
+        event="2022_02_Venetian_Ball"),
     Fix("14787_[AoE25] Golden Bombard Cannons",
         "the wreck fades in the right direction again (the game now has 20 frames a direction for it, "
         "the mod 30: now 20 of its 30, evenly spread)",
-        picks={"u_sie_bombard_cannon_decayA": ("u_sie_bombard_cannon_decayA", evenly(30, 20))}),
+        picks={"u_sie_bombard_cannon_decayA": ("u_sie_bombard_cannon_decayA", evenly(30, 20))},
+        event="2020_04_Greatest_Medieval_Technologies"),
     Fix("21735_[WomensHistory] Gbeto to Princess Yodit",
         "the Elite Gbeto is Princess Yodit too (it has graphics of its own now, with the same frames "
         "and timing as the Gbeto's)",
         copies={f"u_inf_gbeto_elite_{a}": f"u_inf_gbeto_{a}"
-                for a in ("attackA", "deathA", "decayA", "idleA", "idleB", "walkA")}),
+                for a in ("attackA", "deathA", "decayA", "idleA", "idleB", "walkA")},
+        event="2021_03_Mar2021_Women_of_History"),
     Fix("52159_[Carnival2022] Festive Spearman Line",
         "the units stay festive in their other idle animations too (the game now breaks the idle "
         "with idleB and idleC: the festive idle shown there, at its own speed)",
         picks={f"u_inf_{unit}_idleC": (f"u_inf_{unit}_idleA", each_twice(60))
                for unit in ("spearman", "pikeman", "halberdier")},
-        copies={"u_inf_pikeman_idleB": "u_inf_pikeman_idleA"}),
+        copies={"u_inf_pikeman_idleB": "u_inf_pikeman_idleA"},
+        event="2022_02_Venetian_Ball"),
 )
+
+
+def source_of(fix):
+    """The official mod's folder among the event mods."""
+    return OFFICIAL / fix.event / "official" / fix.folder
 
 
 def name_of(fix):
@@ -114,24 +125,16 @@ def name_of(fix):
 
 
 def collect():
-    """Copy the four subscribed mods into INPUT/mods and the game's frame counts into frames.json."""
+    """Write the game's frame counts into frames.json. (Until 2026-12-04 it also copied the
+    four mods from the game's subscribed folder; they are read from OFFICIAL now.)"""
     sys.path.insert(0, str(PROJECT))
     from mandala import genie
-    (INPUT / "mods").mkdir(parents=True, exist_ok=True)
     for fix in FIXES:
-        source, target = SUBSCRIBED / fix.folder, INPUT / "mods" / fix.folder
-        if not source.is_dir():
-            # the four were unsubscribed after the fix (2026-12-03): keep the copy taken earlier
-            if not target.is_dir():
-                raise SystemExit(f"{fix.folder}: neither in {SUBSCRIBED} nor in {INPUT / 'mods'}")
-            print(f"{fix.folder}: no longer subscribed, the copy in {INPUT / 'mods'} is kept")
-            continue
-        if target.exists():
-            shutil.rmtree(target)
-        shutil.copytree(source, target)
+        if not source_of(fix).is_dir():
+            raise SystemExit(f"{fix.folder}: not in {source_of(fix).parent}")
     data = genie.load(GAME / "dat" / "empires2_x2_p1.dat")
     units = sorted({re.sub(r"_[a-z]+[A-Z]_x[12]$", "", p.stem)
-                    for fix in FIXES for p in (INPUT / "mods" / fix.folder / GRAPHICS).glob("*.sld")})
+                    for fix in FIXES for p in (source_of(fix) / GRAPHICS).glob("*.sld")})
     frames = {}
     for path in sorted((GAME / "drs" / "graphics").glob("*_x1.sld")):
         if any(path.stem.startswith(unit + "_") for unit in units):
@@ -139,12 +142,12 @@ def collect():
             if counts:
                 frames[path.stem[:-3]] = sorted(counts)
     (INPUT / "frames.json").write_text(json.dumps(frames, indent=1), encoding="utf-8")
-    print(f"{len(FIXES)} mods copied into {INPUT / 'mods'}; frame counts of {len(frames)} graphics")
+    print(f"{len(FIXES)} mods in {OFFICIAL}; frame counts of {len(frames)} graphics")
 
 
 def build(fix):
     """One fixed mod: the official one copied, then its frames picked and files added."""
-    source = INPUT / "mods" / fix.folder
+    source = source_of(fix)
     mod = OUTPUT / name_of(fix)
     if mod.exists():
         shutil.rmtree(mod)

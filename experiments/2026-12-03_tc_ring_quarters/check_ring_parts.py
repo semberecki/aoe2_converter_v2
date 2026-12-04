@@ -3,7 +3,7 @@
     .venv/bin/python ../experiments/2026-12-03_tc_ring_quarters/check_ring_parts.py ~/intel/aoe2-mods-ai 13
 
 The second argument is the version, 11 to 15 (11 when left out). Needs the SLD
-files of output/5_buildings_walls/town_center_dark/10_tc-dark-ranges-quarters-astra3, of the
+files of output/town_center_dark/10_tc-dark-ranges-quarters-astra3, of the
 version, and of the one it is compared with (SAME_AS: 11 for 12, 13 for 14),
 in the mirror. Checks that
 
@@ -38,7 +38,7 @@ from mandala import sld                                         # noqa: E402
 from mandala.frame import MASK_EMPTY, MASK_SHADOW               # noqa: E402
 from mandala.range_ring import ring_pixels, ring_reach          # noqa: E402
 
-VERSIONS = ROOT / "new_mandala" / "output" / "5_buildings_walls" / "town_center_dark"
+VERSIONS = ROOT / "new_mandala" / "output" / "town_center_dark"
 FOLDERS = {"10": VERSIONS / "10_tc-dark-ranges-quarters-astra3",
            "11": VERSIONS / "11_tc-dark-ranges-upper-left-in-main",
            "12": VERSIONS / "12_tc-dark-ranges-overlap",

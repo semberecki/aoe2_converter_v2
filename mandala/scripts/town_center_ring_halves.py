@@ -103,8 +103,8 @@ from mandala.frame import MAGENTA, MASK_EMPTY, SLD_BLOCK, Frame
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "5_buildings_walls" / "town_center_dark"
-OUTPUT = PROJECT.parent / "output" / "5_buildings_walls" / "town_center_dark" / "15_tc-dark-ranges-all-that-fits"
+SOURCE = PROJECT.parent / "input" / "game" / "town_center_dark"
+OUTPUT = PROJECT.parent / "output" / "town_center_dark" / "15_tc-dark-ranges-all-that-fits"
 
 MAIN = "b_dark_town_center_age1_main_x2-astra3/b_dark_town_center_age1_main_x2.sld"
 MAIN_NAME = "b_dark_town_center_age1_main_x2"

@@ -6,7 +6,7 @@ r"""The relic glow mod's sun above every monk who carries a relic, as a mod for 
                                             files have "orie" in their names (the Saracens',
                                             Persians' and Turks' monk), with previews
 
-Run it after unit_icons.py (its output/4_units_animals/priests/icons is copied into the mod), best on super.
+Run it after unit_icons.py (its output/priests/icons is copied into the mod), best on super.
 
 The sun is proposition 5 of relic_icon_propositions.py, which the user tried in the
 game on the western monk's relic cart and chose (2026-12-02: "create me a mod for all
@@ -43,7 +43,7 @@ Written to OUTPUT:
     work/<file>.sld, work/<file>/, work/org/<file>/
                                 each carrier with the sun, and its SLX projects
     MOD_NAME/                   the mod, a folder that goes as it is into the game's mods\local:
-        resources/_common/drs/graphics/     the SLD files: every file of output/4_units_animals/priests/icons
+        resources/_common/drs/graphics/     the SLD files: every file of output/priests/icons
                                             (unit_icons.py: folded hands above the monks,
                                             priests, priestess and warrior priest), the
                                             carriers' with this sun in place of today's
@@ -51,8 +51,8 @@ Written to OUTPUT:
     carriers.png                every carrier's file, the first frame of a direction, at
                                 the usual zoom (half size)
 
-The carriers are those of unit_icons.py's groups "relics" (input/4_units_animals/priests/game) and
-"priests-carry" (input/4_units_animals/priests/carry_2022): the western monk carries his relic on the
+The carriers are those of unit_icons.py's groups "relics" (input/game/priests) and
+"priests-carry" (input/game/priests/carry_2022): the western monk carries his relic on the
 2022 cart, as in the user's "[sempire] new priest_mod".
 """
 import json
@@ -75,8 +75,8 @@ import unit_icons  # noqa: E402 - which files are the carriers'
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-PRIESTS = PROJECT.parent / "output" / "4_units_animals" / "priests" / "icons"         # what unit_icons.py wrote
-OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "priests" / "priest_sunbeam_mod"
+PRIESTS = PROJECT.parent / "output" / "priests" / "icons"         # what unit_icons.py wrote
+OUTPUT = PROJECT.parent / "output" / "priests" / "priest_sunbeam_mod"
 MOD_NAME = "[sempire] priests with relic sunbeam v3"     # v2: the sun less wobbly (SMOOTH);
                                                         # v3: a round border (RIM, ROUND)
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
@@ -243,13 +243,13 @@ def main(output=OUTPUT):
     priests = sorted(PRIESTS.glob("*.sld"))
     unknown = sorted(set(made) - {path.name for path in priests})
     if unknown:
-        raise SystemExit(f"carriers' files that output/4_units_animals/priests/icons does not have: {unknown}")
+        raise SystemExit(f"carriers' files that output/priests/icons does not have: {unknown}")
     others = [path for path in priests if path.name not in made]
     for path in others:
         shutil.copy2(path, graphics / path.name)
     for name, path in made.items():
         shutil.copy2(path, graphics / name)
-    print(f"{len(others)} files of output/4_units_animals/priests/icons, {len(made)} carriers' with the sun")
+    print(f"{len(others)} files of output/priests/icons, {len(made)} carriers' with the sun")
     thumbnail(graphics).save(mod / "thumbnail.png")
     modinfo.write(mod / "info.json", {
         "Author": AUTHOR, "CacheStatus": 0, "Description": DESCRIPTION, "Title": MOD_NAME})

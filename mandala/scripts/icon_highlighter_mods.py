@@ -55,9 +55,9 @@ from mandala import modinfo  # noqa: E402
 from mandala import highlight as hl         # noqa: E402
 
 # ---------------------------------------------------------------- settings
-INPUT = PROJECT.parent / "input" / "1_interface" / "icon_highlighter"
+INPUT = PROJECT.parent / "input" / "mods_others"
 GAME_ICONS = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\widgetui\textures\ingame\units")
-OUTPUT = PROJECT.parent / "output" / "1_interface" / "icon_highlighter"
+OUTPUT = PROJECT.parent / "output" / "icon_highlighter"
 ICONS = Path("widgetui/textures/ingame/units")
 
 PASATHO = "182390_Unit Icon Highlighter"

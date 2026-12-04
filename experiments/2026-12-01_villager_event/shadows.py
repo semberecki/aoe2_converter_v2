@@ -8,8 +8,8 @@ import numpy as np
 from PIL import Image
 import smxconv
 
-SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
-OUT = ROOT / "new_mandala/output/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/game/villager_event"
+OUT = ROOT / "new_mandala/output/villager_event"
 GR = "resources/_common/drs/graphics"
 B = "[sempire] sld 94071_Villager Event - Boxer Villagers"
 name = "u_vil_male_villager_attackA_x2"

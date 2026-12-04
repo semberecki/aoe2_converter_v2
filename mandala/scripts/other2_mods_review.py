@@ -1,7 +1,7 @@
 r"""Review of four installed mods: player colours, minimap colours, terrain grid, civ emblems.
 
-The folder input\3_terrain\grid_colours_minimap\mods holds copies of four
-enabled mods (identical to the installed ones on 2026-12-02):
+Copies of four enabled mods (identical to the installed ones on 2026-12-02),
+the user's own in input\mods_mine, the others' in input\mods_others:
 
 - [sempire] 14940_GABES Vibrant Color Palette: the units' player colours
   (resources/_common/palettes/spritecolors.json);
@@ -9,7 +9,7 @@ enabled mods (identical to the installed ones on 2026-12-02):
   colours (widgetui/UIColors.json) and the minimap's 256 colours
   (widgetui/palette.json);
 - [sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia
-  (in map-grid/my-mod, its sources in map-grid/resources): terrain textures
+  (its sources are 17205, 17248 and 1238 in mods_others): terrain textures
   with grid lines every 1, 5 and 10 tiles;
 - 3259_Better Civ Emblems (79 emblems, current; nothing measured here).
 
@@ -41,11 +41,11 @@ from mandala import genie  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE")
-MODS = PROJECT.parent / "input" / "3_terrain" / "grid_colours_minimap" / "mods"
+MODS = PROJECT.parent / "input" / "mods_mine"
 GABES = MODS / "[sempire] 14940_GABES Vibrant Color Palette"
 MINIMAP = MODS / "[sempire] map 21749_Simplified Minimap Colors"
-GRID = MODS / "map-grid" / "my-mod" / "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia"
-OUTPUT = PROJECT.parent / "output" / "3_terrain" / "grid_colours_minimap" / "review"
+GRID = MODS / "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia"
+OUTPUT = PROJECT.parent / "output" / "grid_colours_minimap" / "review"
 
 # player number, UIColors table, legacy palette (palettes.conf: 55-62, used by SMX/SLP sprites)
 PLAYERS = [(1, "Blue", "blue"), (2, "Red", "red"), (3, "Green", "green"), (4, "Yellow", "yellow"),

@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "new_mandala/mandala"))
 import numpy as np
 import smxconv
 
-SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/game/villager_event"
 GR = "resources/_common/drs/graphics"
 OFF_STEW = SRC / "60286_[Villager] Herdable Stew" / GR
 OFF_BANQ = SRC / "60287_[Villager] Boar Banquet" / GR

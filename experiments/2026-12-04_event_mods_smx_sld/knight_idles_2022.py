@@ -3,7 +3,7 @@
 The user had the game's SMX files of July 2022 for the knight and the hero
 Roger Bosso (u_cav_knight_*.smx and u_cav_hero_roger_bosso_*.smx, 26 files,
 140 MB; put in a folder "bosso" for this check and not kept afterwards - the
-result is written down in input/9_event_mods/events/2021_07_Lords_of_the_West/
+result is written down in input/mods_official/2021_07_Lords_of_the_West/
 about_roger_bosso.txt and in the README here). This compares the shapes of their idle animations with each other
 and with today's SLD files (data/game), frame by frame on the anchor, to see
 whether the game renamed the knight's idles since.

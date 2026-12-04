@@ -4,13 +4,13 @@ Today's relic_icon_propositions.py makes the 1 December build. The 30 November b
 came from an earlier state of the script that was never committed; it differs from
 today's in a single pixel of the icon's picture 7 of 60 (icon/07.png, x 93, y 49 of the
 cut picture): player blue there, gold now. This builds 5 with today's code and that one
-pixel put back, into build_30nov/ (not into output/4_units_animals/priests/relic_icons).
+pixel put back, into build_30nov/ (not into output/priests/relic_icons).
 
 Runs on super, from the project's environment:
     cd ~/intel/aoe2-mods-ai/new_mandala/mandala
     .venv/bin/python ../experiments/2026-12-03_sunbeam5_rebuild/recreate_30_november.py
-Needs input/4_units_animals/priests/carry_2022/*.sld and
-input/7_effects/particle_mods/old_mods/[sempire] relic glow sun light, as rebuild_and_compare.py.
+Needs input/game/priests/carry_2022/*.sld and
+input/mods_mine/[sempire] relic glow sun light, as rebuild_and_compare.py.
 """
 import hashlib
 import sys

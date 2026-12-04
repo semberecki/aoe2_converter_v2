@@ -1,7 +1,7 @@
 r"""Three official event mods of 2021 next to what the game has today.
 
-The folder input\7_effects\laser_arrows\zetnus_mods holds copies of
-three mods by Zetnus (the game's own team) from the game's mods\subscribed:
+Three mods by Zetnus (the game's own team), in the event mods' folder
+(input\mods_official\<event>\zetnus), as the game downloads them:
 
 * 21548 Feb2021 - Laser Beam Arrows: 16 SMX files, arrows and spears (with
   their fire, shadow and decay files, x1 and x2) drawn as laser beams;
@@ -41,9 +41,9 @@ from mandala import sld  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
-MODS = PROJECT.parent / "input" / "7_effects" / "laser_arrows" / "zetnus_mods"
-GAME = PROJECT.parent / "input" / "7_effects" / "laser_arrows" / "game"   # what `collect` copies
-OUTPUT = PROJECT.parent / "output" / "7_effects" / "laser_arrows" / "review"
+EVENTS = PROJECT.parent / "input" / "mods_official"       # <event>/zetnus/<mod>: Zetnus's copies
+GAME = PROJECT.parent / "input" / "game" / "laser_arrows"   # what `collect` copies
+OUTPUT = PROJECT.parent / "output" / "laser_arrows" / "review"
 
 COLLECT = ("p_arrow*.sld", "p_spear*.sld")
 GRASS = (92, 122, 60)
@@ -57,12 +57,16 @@ HEADER = 44             # the narrowest column (before SCALE), so that its heade
 LASER = "21548_Feb2021 - Laser Beam Arrows"
 AGE1 = "27921_Apr2021 - Age 1 DE Military Unit Creation SFX"
 AGE3 = "27925_Apr2021 - Age 3 DE Shipment Available Age Up SFX"
+# where each lies among the event mods
+MODS = {LASER: EVENTS / "2021_02_Feb2021_Comp-Stomp-Extravaganza" / "zetnus" / LASER,
+        AGE1: EVENTS / "2021_05_Apr2021_Celebrating_the_Ages" / "zetnus" / AGE1,
+        AGE3: EVENTS / "2021_05_Apr2021_Celebrating_the_Ages" / "zetnus" / AGE3}
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 SOUNDS = Path("resources") / "_common" / "drs" / "sounds"
 
 
 def mod_file(name):
-    path = MODS / LASER / GRAPHICS / f"{name}.smx"
+    path = MODS[LASER] / GRAPHICS / f"{name}.smx"
     return path if path.is_file() else None
 
 
@@ -265,7 +269,7 @@ def sounds():
     folder.mkdir(parents=True, exist_ok=True)
     seen, facts = {}, []
     for mod in (AGE1, AGE3):
-        for path in sorted((MODS / mod / SOUNDS).glob("*.wem")):
+        for path in sorted((MODS[mod] / SOUNDS).glob("*.wem")):
             data, chunks = wem_chunks(path)
             start, size = chunks["fmt "]
             tag, channels, rate = struct.unpack_from("<HHI", data, start)

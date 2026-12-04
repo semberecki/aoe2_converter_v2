@@ -68,10 +68,9 @@ from mandala.frame import MASK_NORMAL, MASK_PLAYER                              
 
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
-OLD_MOD = PROJECT.parent / "input" / "6_trees_plants_fish" / "old_visual_mods" / \
-    "22781_Anne_HK - Selected Small Trees with Grid Shadow"
-INPUT = PROJECT.parent / "input" / "6_trees_plants_fish" / "small_trees"
-OUTPUT = PROJECT.parent / "output" / "6_trees_plants_fish" / "small_trees"
+OLD_MOD = PROJECT.parent / "input" / "mods_others" / "22781_Anne_HK - Selected Small Trees with Grid Shadow"
+INPUT = PROJECT.parent / "input" / "game" / "small_trees"
+OUTPUT = PROJECT.parent / "output" / "small_trees"
 MOD_NAME = "[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow"
 DESCRIPTION = (
     "Every tree drawn small, standing on its own darkened tile, so woodlines, gaps and single "

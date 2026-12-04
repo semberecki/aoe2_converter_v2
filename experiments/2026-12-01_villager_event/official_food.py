@@ -18,9 +18,9 @@ import smxconv
 from mandala import genie
 from boxer_official import together
 
-SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/game/villager_event"
 GR = "resources/_common/drs/graphics"
-OUT = ROOT / "new_mandala/output/4_units_animals/villager_event"
+OUT = ROOT / "new_mandala/output/villager_event"
 OFFICIAL = {"stew": SRC / "60286_[Villager] Herdable Stew" / GR, "banquet": SRC / "60287_[Villager] Boar Banquet" / GR}
 MINE = {"stew": OUT / "[sempire] sld 94072_Villager Event - Herdable Stew" / GR,
         "banquet": OUT / "[sempire] sld 94070_Villager Event - Boar Banquet" / GR}

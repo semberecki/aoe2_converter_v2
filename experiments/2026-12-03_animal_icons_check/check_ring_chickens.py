@@ -1,6 +1,6 @@
-"""Herded chickens with ring and icon (output/4_units_animals/animals/icons) against ring alone (output/4_units_animals/animals/chickens).
+"""Herded chickens with ring and icon (output/animals/icons) against ring alone (output/animals/chickens).
 
-Run on super from the mandala folder, after chicken_rings.py wrote output/4_units_animals/animals/chickens:
+Run on super from the mandala folder, after chicken_rings.py wrote output/animals/chickens:
     .venv/bin/python ../experiments/2026-12-03_animal_icons_check/check_ring_chickens.py
 Away from the icon (its box and 4 pixels around, for SLD blocks), every pixel must be the same.
 """

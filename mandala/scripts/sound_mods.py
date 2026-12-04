@@ -3,7 +3,7 @@ r"""Two old sound mods brought up to today's game: Original Sounds (2397) and Cl
     .venv\Scripts\python.exe scripts\sound_mods.py collect     (on the PC with the game)
     .venv/bin/python scripts/sound_mods.py                     (anywhere, e.g. on super)
 
-`collect` copies the game's data file and dat/sounds.json into SOURCE/game, so
+`collect` copies the game's data file and dat/sounds.json into GAME, so
 that the mods can be built and checked where the game is not installed.
 
 How a mod replaces a sound today: since update 141935 (April 2025) the game
@@ -70,10 +70,11 @@ from mandala import modinfo  # noqa: E402
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "8_sounds" / "sound_mods"
+SOURCE = PROJECT.parent / "input" / "mods_others"     # the source mods, as downloaded
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\dat")
-GAME = SOURCE / "game"      # the game's data file and sounds.json, as `collect` copies them
-OUTPUT = PROJECT.parent / "output" / "8_sounds" / "sound_mods"
+GAME = PROJECT.parent / "input" / "game" / "sound_mods"   # the game's data file and sounds.json,
+                                                        # as `collect` copies them
+OUTPUT = PROJECT.parent / "output" / "sound_mods"
 SOUNDS = "2397_Original Sounds"                       # the source mods, in SOURCE
 VILLAGER = "14329_Clear Villager Creation Sound"
 SOUNDS_V2 = "[sempire] 2397_Original Sounds v2"       # the mods written, in OUTPUT

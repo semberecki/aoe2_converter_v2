@@ -43,7 +43,7 @@ from read_frame_lists import DIRECTIONS, pictures                   # noqa: E402
 import unit_conversions                                             # noqa: E402
 
 # ---------------------------------------------------------------- settings
-BASE = PROJECT.parent / "output" / "4_units_animals" / "units_as_heroes" / "cav_compare"
+BASE = PROJECT.parent / "output" / "units_as_heroes" / "cav_compare"
 OLD = BASE / "cav-old"
 NEW = BASE / "cav-new"
 OUTPUT = BASE / "idle_compare"

@@ -8,8 +8,8 @@ ROOT = Path.home() / "intel/aoe2-mods-ai/new_mandala"
 sys.path.insert(0, str(ROOT / "mandala"))
 from mandala import sld  # noqa: E402
 
-OUT = ROOT / "output/4_units_animals/priests/relic_icons"
-INPUT = ROOT / "input/4_units_animals/priests/carry_2022"
+OUT = ROOT / "output/priests/relic_icons"
+INPUT = ROOT / "input/game/priests/carry_2022"
 CENTRE = 190
 FOLDERS = ["6_sunbeam-slow", "7_sunbeam-slow-walking-still", "10_relic-sunbeam",
            "11_relic-player-sunbeam", "12_wide-player-sunbeam"]

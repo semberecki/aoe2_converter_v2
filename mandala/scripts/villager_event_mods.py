@@ -4,13 +4,14 @@ r"""The Villager Event mods (Herdable Stew, Boar Banquet, Boxer Villagers) on th
     .venv/bin/python scripts/villager_event_mods.py                     (anywhere, e.g. on super)
 
 `collect` copies the game's files the mods stand in for, and its data file,
-into input/4_units_animals/villager_event/game, so that the mods can be built where the game is not
+into input/game/villager_event, so that the mods can be built where the game is not
 installed.
 
 The three mods of the 2022 villager event exist as official SLD mods by AoE
 Official (60286 Herdable Stew, 60287 Boar Banquet, 60285 Boxer Villagers, in
-input/4_units_animals/villager_event); Zetnus' SMX versions and the SLD files made from them in
-2024 lie beside them. What each mod changes, found by comparing its frames
+input/mods_official/2022_05_Villager_Vacation/official); Zetnus' SMX versions are
+beside them in .../zetnus, the SLD files made from them in 2024 in
+input/mods_mine. What each mod changes, found by comparing its frames
 with the game's:
 
 * Herdable Stew: a herdable's death is the game's own, except that the last
@@ -41,8 +42,8 @@ the herdables argali, capybara, the three chickens and the white llama; the
 tapir and the javelina get the platter. Every file keeps the game's number of
 frames, checked against its data file.
 
-Written to OUTPUT, one folder per mod, named as Zetnus' folders in
-input/4_units_animals/villager_event, each with the official mod's info.json and thumbnail and its
+Written to OUTPUT, one folder per mod, named as the 2024 folders in
+input/mods_mine, each with the official mod's info.json and thumbnail and its
 SLD files in resources/_common/drs/graphics.
 """
 import shutil
@@ -58,13 +59,15 @@ from mandala import genie, sld, workers
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "4_units_animals" / "villager_event"
+# the official mods, among the event mods
+SOURCE = PROJECT.parent / "input" / "mods_official" / "2022_05_Villager_Vacation" / "official"
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common")
-GAME = SOURCE / "game"      # the game's files that are needed, as `collect` copies them
+# the game's files that are needed, as `collect` copies them
+GAME = PROJECT.parent / "input" / "game" / "villager_event"
 # the game's data: how many frames a direction each animation has (checked against the files;
 # without it the files' own count is taken)
 DATA = GAME / "empires2_x2_p1.dat"
-OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "villager_event"
+OUTPUT = PROJECT.parent / "output" / "villager_event"
 # the mods to write (folder names) and the official mods, in SOURCE, they are made from
 STEW = "[sempire] sld 94072_Villager Event - Herdable Stew"
 BANQUET = "[sempire] sld 94070_Villager Event - Boar Banquet"
@@ -80,12 +83,12 @@ HERDABLES = ["argali", "buffalo", "capybara", "chicken_black", "chicken_brown", 
 # with the pot as the last frame of every direction, so that both mods can be on together
 # (the stew above the icons in the mod list); {} for the stew on the game's animals only.
 # (herdable, resolution): the death file whose frames come before the pot
-SPECIAL = PROJECT.parent / "input" / "4_units_animals" / "animals" / "official_mods" / "96732_[DressToImpress] Golden Sheep"
+SPECIAL = PROJECT.parent / "input" / "mods_official" / "2022_08_Dress_to_Impress" / "official" / "96732_[DressToImpress] Golden Sheep"
 STAND_INS = {
     ("sheep", "x1"): SPECIAL / "resources" / "_common" / "drs" / "graphics" / "a_herd_sheep_deathA_x1.sld",
     ("sheep", "x2"): SPECIAL / "resources" / "_common" / "drs" / "graphics" / "a_herd_sheep_deathA_x2.sld",
     # Alfred the alpaca, given the llama's frames by stand_in_animals.py (x2 only, as in the icons mod)
-    ("llama", "x2"): PROJECT.parent / "output" / "4_units_animals" / "animals" / "stand_ins" / "alfred" / "a_herd_llama_deathA_x2.sld",
+    ("llama", "x2"): PROJECT.parent / "output" / "animals" / "stand_ins" / "alfred" / "a_herd_llama_deathA_x2.sld",
 }
 # the hunted animals (a_hunt_<name>_...) that get the boar's platter
 ROASTED = ["boar", "tapir", "javelina"]

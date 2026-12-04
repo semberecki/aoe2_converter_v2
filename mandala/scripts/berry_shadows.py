@@ -31,7 +31,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 # ---------------------------------------------------------------- settings
 SOURCE = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE"
               r"\resources\_common\drs\graphics")       # the game's .sld files
-OUTPUT = PROJECT.parent / "output" / "6_trees_plants_fish" / "berries"
+OUTPUT = PROJECT.parent / "output" / "berries"
 
 KINDS = [
     "bush",             # the berry bush
