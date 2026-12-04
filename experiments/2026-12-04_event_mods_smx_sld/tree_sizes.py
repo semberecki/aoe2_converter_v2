@@ -17,7 +17,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT.parent / "smx-converter"))
 import smxconv  # noqa: E402
 
-W = ROOT / "input_data" / "event_mods" / "2019_12_Winter_Celebration"
+W = ROOT / "input_data" / "9_event_mods" / "events" / "2019_12_Winter_Celebration"
 G = Path("resources") / "_common" / "drs" / "graphics"
 COPY = W / "DayCrayfish9977" / "3522_Winter Celebration Mod - modified" / G
 OFFICIAL = W / "official" / "2245_2019 Winter Celebration Mod" / G

@@ -18,7 +18,8 @@ or open it in the editor and press Run. Put a # in front of the groups you do
 not want. Every group has a name, a folder of the game's SLD files, the files
 in it that get an icon, the icon, and what else is done to them first.
 
-For every group this is written to OUTPUT/<group's folder>:
+For every group this is written to its results folder (FOLDERS: the priests' to
+output/4_units_animals/priests/icons, the animals' to .../animals/icons):
 
     <name>.sld      the file for the game
     <name>/         the frames with the icon, as an SLX project
@@ -64,8 +65,14 @@ import chicken_rings  # noqa: E402 - the herded chickens' ring, as that script d
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data"
-OUTPUT = PROJECT.parent / "output"
+SOURCE = PROJECT.parent / "input_data" / "4_units_animals"
+OUTPUT = PROJECT.parent / "output" / "4_units_animals"
+# a group's folder: where its .sld files lie under SOURCE, where its results go under OUTPUT
+FOLDERS = {
+    "priests": ("priests/game", "priests/icons"),
+    "priests_carry": ("priests/carry_2022", "priests/carry_2022"),
+    "animals": ("animals/game", "animals/icons"),
+}
 ICONS = PROJECT / "icons"
 
 
@@ -83,7 +90,7 @@ class Above:
 @dataclass(frozen=True)
 class Group:
     name: str                       # to run it alone: unit_icons.py <name>
-    folder: str                     # in SOURCE and in OUTPUT
+    folder: str                     # one of FOLDERS: where its files lie and its results go
     pattern: str                    # which of the folder's .sld files
     icon: Union[Icon, Above, None]  # None: no icon, only what `before` does
     before: Tuple = ()              # operations done to every frame before the icon is drawn
@@ -216,9 +223,18 @@ ANIMATION = re.compile(r"(\w+?)_(idle|attack|run|walk|task|carryidle|carrywalk|d
 
 
 def sources(folder, pattern):
-    """The .sld files of a folder whose names fit the pattern, in the order of their names."""
-    return sorted(path for path in (SOURCE / folder).glob("*.sld")
+    """The .sld files of a folder (a name of FOLDERS) whose names fit the pattern, in the order of
+    their names."""
+    return sorted(path for path in (SOURCE / FOLDERS[folder][0]).glob("*.sld")
                   if re.fullmatch(pattern, path.stem))
+
+
+def results(source, output=OUTPUT):
+    """Where a source file's results go: the results folder of the FOLDERS entry it lies in."""
+    for lies_in, goes_to in FOLDERS.values():
+        if source.parent == SOURCE / lies_in:
+            return output / goes_to
+    raise ValueError(f"{source}: not in a folder of FOLDERS")
 
 
 def animal(path):
@@ -297,7 +313,7 @@ def main(groups=GROUPS, output=OUTPUT):
     frames = 0
     for job in jobs:
         # SLD -> SLX, the operations on every frame, SLX -> SLD
-        result = run(job.source, output / job.source.parent.name, list(job.operations),
+        result = run(job.source, results(job.source, output), list(job.operations),
                      to_sld=True, overwrite=OVERWRITE, png=PNG, log=print, workers=WORKERS)
         where = f"icon's top edge {job.icon.top} pixels above the anchor" if job.icon else "no icon"
         print(f"  -> {result.sld}  ({where})")

@@ -76,9 +76,9 @@ from mandala import modinfo  # noqa: E402
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
 ORIGINAL = "604137_[RoomOnFire] - Short Walls"     # the mod rebuilt: its folder, 604137 its number
-INPUT_MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation2-walls" / ORIGINAL
-INPUT = PROJECT.parent / "input_data" / "short_walls"
-OUTPUT = PROJECT.parent / "output" / "short_walls"
+INPUT_MOD = PROJECT.parent / "input_data" / "5_buildings_walls" / "short_walls" / "mods" / ORIGINAL
+INPUT = PROJECT.parent / "input_data" / "5_buildings_walls" / "short_walls"
+OUTPUT = PROJECT.parent / "output" / "5_buildings_walls" / "short_walls"
 
 # the new mod: its folder and its title in the game's list of mods
 MOD_NAME = f"[sempire] Short Walls (proper SLD) - from {ORIGINAL}"

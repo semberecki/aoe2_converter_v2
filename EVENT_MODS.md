@@ -1,4 +1,4 @@
-# Event mods: what is in `input_data\event_mods`
+# Event mods: what is in `input_data\9_event_mods\events`
 
 Written by `mandala/scripts/event_mods_structure.py` from the folder as it
 is; run it again after changing the folder. `input_data` is not in git, so
@@ -14,7 +14,7 @@ name "in case you missed it", with the event's main menu as a mod of its own.
 ## The layout
 
 ```
-input_data\event_mods\
+input_data\9_event_mods\events\
   <year>_<month>_<Event_Name>\        the month the event began; words joined by _
     official\<mod folders>             mods whose info.json says "AoE Official"
     zetnus\<mod folders>               Zetnus's copies
@@ -33,7 +33,7 @@ input_data\event_mods\
 
 ## Where the mods came from (2026-12-04)
 
-* `official`: the 84 mods of `input_data\official_mods` (collected earlier,
+* `official`: the 84 mods of `input_data\9_event_mods\earlier_copies\official_mods` (collected earlier,
   partly from another player), and those the user subscribed to that day in
   the game. Where both had a mod, the files were the same.
 * `zetnus`: the mods by Zetnus in the game's `mods\subscribed`, downloaded
@@ -356,6 +356,7 @@ Each mod with its author, as its `info.json` says, and its files by kind
   - `40341_2021 LotW - Coustillier Town Center Decoration` - Zetnus; smx 2
   - `40342_2021 LotW - Sand Donjons on Beach Terrain` - Zetnus; dds 1
   - `40344_2021 LotW - Roger Bosso Knight` - Zetnus; smx 12
+- note: `about_roger_bosso.txt`
 
 ### `2021_08_Jungle_Summer_Vacation`
 

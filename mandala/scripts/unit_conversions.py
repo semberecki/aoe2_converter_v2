@@ -14,7 +14,7 @@ animation has 30, 45 or 60, so each gets a list that says which of its frames
 is shown when, written for one direction as in mandala.retime. The lists are
 those of the earlier mods ("[sempire] ..." in the game's mods\local), whose
 frame orders were made by hand in SLX Studio; scripts/read_frame_lists.py read
-them off their files (output/units/frame_lists.json). The attacks are the
+them off their files (output/4_units_animals/units_as_heroes/conversions/frame_lists.json). The attacks are the
 exception where the game data now times them otherwise: there the list puts the
 hero's blow or shot on the unit's frame (synced, numbers from
 scripts/units_mods.py), and EARLIER_ATTACKS keeps the earlier mods' lists.
@@ -51,9 +51,9 @@ from mandala import modinfo  # noqa: E402
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
 OLD_MODS = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods\local")
-INPUT = PROJECT.parent / "input_data" / "units"
-OUTPUT = PROJECT.parent / "output" / "units"
-PORTRAITS = PROJECT.parent / "input_data" / "portraits"
+INPUT = PROJECT.parent / "input_data" / "4_units_animals" / "units_as_heroes" / "units"
+OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "units_as_heroes" / "conversions"
+PORTRAITS = PROJECT.parent / "input_data" / "4_units_animals" / "units_as_heroes" / "portraits"
 MOD_NAME = "[sempire] units as heroes"
 OVERWRITE = True        # replace what an earlier run left in OUTPUT; False stops instead
 WORKERS = None          # processes, one animation each: None = one a core (up to 32), 1 = none
@@ -83,7 +83,7 @@ SAME_30, SAME_45, SAME_60 = each(1, 30), each(1, 45), each(1, 60)     # the hero
 # unit's) - his blow or shot shown on the unit's frame of it, the frames before
 # and after spread evenly. The moments are those of the game data of 2026-12-01
 # (VER 8.9): the frame a shooter lets go its projectile, for the others the frame
-# the attack plays its sound on (output/units-mods/UNITS_MODS.md).
+# the attack plays its sound on (output/4_units_animals/units_as_heroes/mods/UNITS_MODS.md).
 
 CONVERSIONS: List[Conversion] = [
     Conversion("scout-guiscard", "u_cav_scout", "u_cav_hero_robert_guiscard",

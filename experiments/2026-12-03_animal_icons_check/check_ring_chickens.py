@@ -1,6 +1,6 @@
-"""Herded chickens with ring and icon (output/animals) against ring alone (output/chickens).
+"""Herded chickens with ring and icon (output/4_units_animals/animals/icons) against ring alone (output/4_units_animals/animals/chickens).
 
-Run on super from the mandala folder, after chicken_rings.py wrote output/chickens:
+Run on super from the mandala folder, after chicken_rings.py wrote output/4_units_animals/animals/chickens:
     .venv/bin/python ../experiments/2026-12-03_animal_icons_check/check_ring_chickens.py
 Away from the icon (its box and 4 pixels around, for SLD blocks), every pixel must be the same.
 """
@@ -51,7 +51,8 @@ def check(job):
 def main():
     import unit_icons as u
     jobs, _ = u.plan(u.chosen(["herd-chickens"]))
-    work = [(u.OUTPUT / "chickens" / job.source.name, u.OUTPUT / "animals" / job.source.name,
+    work = [(u.OUTPUT / "animals" / "chickens" / job.source.name,
+             u.results(job.source) / job.source.name,
              job.icon) for job in jobs]
     with ProcessPoolExecutor(9) as pool:
         for name, said in pool.map(check, work):

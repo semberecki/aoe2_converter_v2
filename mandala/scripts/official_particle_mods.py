@@ -1,7 +1,7 @@
 r"""Two official particle mods brought up to date with the game (2026-12-04).
 
 INPUT holds the event mods by "AoE Official" as downloaded
-(input_data\event_mods\<event>\official\<mod>). Two of them replace particle
+(input_data\9_event_mods\events\<event>\official\<mod>). Two of them replace particle
 files whose own versions in the game have gained settings since the mods
 were made (2020); a mod's file replaces the game's as a whole, so the mod's
 effect goes without them:
@@ -54,8 +54,8 @@ from mandala import modinfo                      # noqa: E402
 from particle_mods import particle_text          # noqa: E402
 
 # ---------------------------------------------------------------- settings
-INPUT = PROJECT.parent / "input_data" / "event_mods"
-OUTPUT = PROJECT.parent / "output" / "particle_mods"
+INPUT = PROJECT.parent / "input_data" / "9_event_mods" / "events"
+OUTPUT = PROJECT.parent / "output" / "7_effects" / "particle_mods"
 PARTICLES = Path("resources/_common/particles")
 
 GLOW = {"StartMode": "Fade", "SortBias": 100, "Timer": "Real"}     # as the game's building_researching_glow_*

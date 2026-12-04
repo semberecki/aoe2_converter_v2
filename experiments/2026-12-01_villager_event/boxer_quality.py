@@ -15,12 +15,12 @@ import numpy as np
 import smxconv
 from previews import sheet, frames
 
-SRC = ROOT / "new_mandala/input_data/stew"
+SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
 GR = "resources/_common/drs/graphics"
-OUT = ROOT / "new_mandala/output/villager_event/previews"
+OUT = ROOT / "new_mandala/output/4_units_animals/villager_event/previews"
 FOLDERS = {
     "official": SRC / "60285_[Villager] Boxer Villagers" / GR,
-    "my rebuild": ROOT / "new_mandala/output/villager_event/[sempire] sld 94071_Villager Event - Boxer Villagers" / GR,
+    "my rebuild": ROOT / "new_mandala/output/4_units_animals/villager_event/[sempire] sld 94071_Villager Event - Boxer Villagers" / GR,
     "2024 sld": SRC / "[sempire] sld 94071_Villager Event - Boxer Villagers" / GR,
     "game attack": SRC / "game",
 }

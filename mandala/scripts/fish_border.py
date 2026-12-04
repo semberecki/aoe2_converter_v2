@@ -58,10 +58,10 @@ from mandala.label import _grown, _solid, _window         # noqa: E402
 
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
-OLD_MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation3_anne_visual" / \
+OLD_MOD = PROJECT.parent / "input_data" / "6_trees_plants_fish" / "old_visual_mods" / \
     "72359_Anne_HK - Bold Fish Border"
-INPUT = PROJECT.parent / "input_data" / "fish_border"
-OUTPUT = PROJECT.parent / "output" / "fish_border"
+INPUT = PROJECT.parent / "input_data" / "6_trees_plants_fish" / "fish_border"
+OUTPUT = PROJECT.parent / "output" / "6_trees_plants_fish" / "fish_border"
 MOD_NAME = "[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border"
 DESCRIPTION = (
     "A bold ring around every fish, so fish, shore fish and whales stand out on the water: "

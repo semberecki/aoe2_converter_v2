@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT.parent / "smx-converter"))
 import smxconv
-MODS = ROOT / "input_data" / "event_mods"
+MODS = ROOT / "input_data" / "9_event_mods" / "events"
 GAME = HERE / "data" / "game"
 stem, event = sys.argv[1].lower(), sys.argv[2]
 step = int(sys.argv[3]) if len(sys.argv) > 3 else 1

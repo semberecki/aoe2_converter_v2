@@ -7,7 +7,7 @@ from PIL import Image
 
 ROOT = Path.home() / "intel/aoe2-mods-ai/new_mandala/input_data"
 GAME = ROOT / "grid_review/game/2x"
-ORIG = ROOT / "mods_for_inverstigation8_other2/map-grid/resources/17205_0xDB Ten Five One Grid/resources/_common/terrain/textures/2x"
+ORIG = ROOT / "3_terrain/grid_colours_minimap/mods/map-grid/resources/17205_0xDB Ten Five One Grid/resources/_common/terrain/textures/2x"
 
 
 def load(p):

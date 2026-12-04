@@ -1,16 +1,16 @@
 """Proposition 5 (the sunbeam) rebuilt with today's code, against its two earlier builds.
 
-Two builds of output/relic_icons/5_sunbeam/u_monk_west_carry{idle,walk}A_x2.sld exist:
+Two builds of output/4_units_animals/priests/relic_icons/5_sunbeam/u_monk_west_carry{idle,walk}A_x2.sld exist:
 30 November (on the PC) and 1 December (on super). They differ in a few pixels.
 This builds 5 again with today's relic_icon_propositions.py into build/ (not into
-output/relic_icons), then says for each pair which frames differ and where,
+output/4_units_animals/priests/relic_icons), then says for each pair which frames differ and where,
 and draws the first differing spot of each file, enlarged, in all three.
 
 Runs on super, from the project's environment:
     cd ~/intel/aoe2-mods-ai/new_mandala/mandala
     .venv/bin/python ../experiments/2026-12-03_sunbeam5_rebuild/rebuild_and_compare.py
-Needs: input_data/priests_carry/*.sld, input_data/mods_for_inverstigation/[sempire] relic
-glow sun light, the PC's build in pc_2026-11-30/ and super's in output/relic_icons/5_sunbeam.
+Needs: input_data/4_units_animals/priests/carry_2022/*.sld, input_data/7_effects/particle_mods/old_mods/[sempire] relic
+glow sun light, the PC's build in pc_2026-11-30/ and super's in output/4_units_animals/priests/relic_icons/5_sunbeam.
 """
 import hashlib
 import sys
@@ -31,7 +31,7 @@ NAMES = ["u_monk_west_carryidleA_x2.sld", "u_monk_west_carrywalkA_x2.sld"]
 VERSIONS = {
     "rebuild today": HERE / "build" / "5_sunbeam",
     "PC 30 Nov": HERE / "pc_2026-11-30",
-    "super 1 Dec": MIRROR / "output" / "relic_icons" / "5_sunbeam",
+    "super 1 Dec": MIRROR / "output" / "4_units_animals" / "priests" / "relic_icons" / "5_sunbeam",
 }
 ZOOM = 6
 

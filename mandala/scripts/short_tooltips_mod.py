@@ -34,7 +34,7 @@ from mandala import modinfo  # noqa: E402
 GAME_STRINGS = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE"
                     r"\resources\en\strings\key-value\key-value-strings-utf8.txt")
 STRINGS_FILE = Path("resources") / "en" / "strings" / "key-value" / "key-value-modded-strings-utf8.txt"
-OUTPUT = PROJECT.parent / "output" / "strings_mod"
+OUTPUT = PROJECT.parent / "output" / "1_interface" / "short_tooltips"
 NAME = "[sempire] short tooltips v2"        # the folder and the title in the game
 
 TITLE = object()                            # keep only the first line (the bold title)

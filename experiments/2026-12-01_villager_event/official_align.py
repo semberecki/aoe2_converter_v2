@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "new_mandala/experiments/2026-12-01_villager_event
 import smxconv
 from official_map import overlap
 
-SRC = ROOT / "new_mandala/input_data/stew"
+SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
 GR = "resources/_common/drs/graphics"
 OFF_STEW = SRC / "60286_[Villager] Herdable Stew" / GR
 OFF_BANQ = SRC / "60287_[Villager] Boar Banquet" / GR

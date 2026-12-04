@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT.parent / "smx-converter"))
 import smxconv
-MODS = ROOT / "input_data" / "event_mods"
+MODS = ROOT / "input_data" / "9_event_mods" / "events"
 GAME = HERE / "data" / "game"
 
 def nframes(p):

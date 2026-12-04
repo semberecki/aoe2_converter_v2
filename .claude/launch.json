@@ -4,7 +4,7 @@
     {
       "name": "cav-idle-compare",
       "runtimeExecutable": "mandala/.venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "output/cav_compare/idle_compare"],
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "output/4_units_animals/units_as_heroes/cav_compare/idle_compare"],
       "port": 8765
     },
     {

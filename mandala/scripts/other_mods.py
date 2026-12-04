@@ -54,7 +54,7 @@ from other_mods_review import (CURSOR_SET, CURSORS, GAME, GAP, GRAPHICS, GRASS, 
                                read_cur, to_image)
 
 # ---------------------------------------------------------------- settings
-OUTPUT = Path(__file__).resolve().parents[2] / "output" / "other_mods"
+OUTPUT = Path(__file__).resolve().parents[2] / "output" / "1_interface" / "small_ui_mods"
 BOX_ALPHA = 10          # out of 255: the tooltip box's fill (the game: 217) - the user's choice
 EDGE_ALPHA = 32         # out of 255: its gold edge (the game: 255)
 NUMBERS_MOD = "[sempire] Control Group Numbers v2 - from 3526_Improved Control Group Numbers"

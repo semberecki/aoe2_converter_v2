@@ -14,13 +14,13 @@ import numpy as np
 import smxconv
 from mandala import genie
 
-SRC = ROOT / "new_mandala/input_data/stew"
+SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
 GR = "resources/_common/drs/graphics"
 OFFICIAL = SRC / "60285_[Villager] Boxer Villagers" / GR
 SOURCES = {
     "game attack": SRC / "game",
     "2024 sld": SRC / "[sempire] sld 94071_Villager Event - Boxer Villagers" / GR,
-    "my rebuild": ROOT / "new_mandala/output/villager_event/[sempire] sld 94071_Villager Event - Boxer Villagers" / GR,
+    "my rebuild": ROOT / "new_mandala/output/4_units_animals/villager_event/[sempire] sld 94071_Villager Event - Boxer Villagers" / GR,
 }
 SMX = SRC / "[sempire] sld 94071_Villager Event - Boxer Villagers" / GR / "smx"
 NAMES = ["u_vil_male_villager_attackA", "u_vil_female_villager_attackA"]

@@ -1,6 +1,6 @@
 """Official SLD event mods against the older SMX copies, frame by frame.
 
-input_data/event_mods/<event>/official holds the game team's event mods and
+input_data/9_event_mods/events/<event>/official holds the game team's event mods and
 <event>/zetnus (or another author's folder) the copies made at the time of
 each event. For 2020-2022 the copies are SMX and the official mods SLD.
 This script pairs the mods of the two sides by their file names and, for
@@ -27,7 +27,7 @@ file, with flags). Flags:
 
 Run on super, from new_mandala/mandala:
     .venv/bin/python ../experiments/2026-12-04_event_mods_smx_sld/compare.py [workers]
-It needs input_data/event_mods, smx-converter and data/game (the game's files
+It needs input_data/9_event_mods/events, smx-converter and data/game (the game's files
 named in game_wanted.txt, copied from the PC).
 """
 import json
@@ -44,7 +44,7 @@ sys.path.insert(0, str(ROOT.parent / "smx-converter"))
 
 import smxconv  # noqa: E402
 
-MODS = ROOT / "input_data" / "event_mods"
+MODS = ROOT / "input_data" / "9_event_mods" / "events"
 GAME = HERE / "data" / "game"
 SPRITES = (".smx", ".sld")
 

@@ -54,8 +54,8 @@ from mandala import dds        # noqa: E402
 from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
-INPUT = PROJECT.parent / "input_data" / "mods_for_inverstigation"
-OUTPUT = PROJECT.parent / "output" / "particle_mods"
+INPUT = PROJECT.parent / "input_data" / "7_effects" / "particle_mods" / "old_mods"
+OUTPUT = PROJECT.parent / "output" / "7_effects" / "particle_mods"
 PARTICLES = Path("resources/_common/particles")
 ATLASES = PARTICLES / "textures/atlases"
 

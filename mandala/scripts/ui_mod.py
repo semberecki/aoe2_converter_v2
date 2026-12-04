@@ -93,6 +93,7 @@ panels of each culture in CUT put together as the layouts place them on a
 file not taken, by folder). A folder already there is replaced.
 """
 import json
+import os
 import re
 import shutil
 import sys
@@ -111,9 +112,9 @@ from map_panel_ring import move_ring         # noqa: E402
 from panel_transparency import see_through  # noqa: E402
 
 # ---------------------------------------------------------------- settings
-INPUT = PROJECT.parent / "input_data" / "ui" / "[sempire] ui 100-40 bottom - cropped -mix - 4k"
+INPUT = PROJECT.parent / "input_data" / "1_interface" / "ui_mod" / "[sempire] ui 100-40 bottom - cropped -mix - 4k"
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\widgetui")
-OUTPUT = PROJECT.parent / "output" / "ui"
+OUTPUT = PROJECT.parent / "output" / "1_interface" / "ui_mod"
 NAME = "[sempire] ui 100-40 bottom - cropped -mix - 4k v3"     # the folder
 TITLE = "[sempire] ui 100-40 bottom - cropped -mix 4k v3"      # the name in the game's mod list
 DESCRIPTION = ("Transparent panels, menu at the bottom, small civ button for the tech tree. "
@@ -127,7 +128,7 @@ DESCRIPTION = ("Transparent panels, menu at the bottom, small civ button for the
 
 PANELS = Path("widgetui/textures/ingame/panels")
 EMBLEM_DIR = Path("widgetui/textures/ingame/emblems")
-MAP_PANELS = PROJECT.parent / "input_data" / "ui" / "map_panels_orbit"   # map-panel_<CULTURE>.png
+MAP_PANELS = PROJECT.parent / "input_data" / "1_interface" / "ui_mod" / "map_panels_orbit"   # map-panel_<CULTURE>.png
 RING_SHIFT = (5, -1)    # px right and down: the ring onto the crossing of the lines
 OLD_MAP_PANELS = Path("widgetui/old/map-panels-before-orbit")             # <CULTURE>/map-panel.png
 CUT = {                 # culture -> the first row of single-selection-panel.png kept, where its pillars start
@@ -202,6 +203,18 @@ def is_read_by_game(rel: Path, textures: set, game: Path) -> bool:
     if rel.suffix.lower() == ".json" and len(rel.parts) == 1:
         return (game / rel).exists()
     return rel.as_posix().lower() in textures
+
+
+def files_under(folder: Path) -> list:
+    """Every file under a folder, as paths relative to it, sorted. Some of the old mod's
+    backups (widgetui/old/25_backup) lie deeper than the 260 characters Windows opens
+    without its long-path prefix: Path.rglob passes them over without a word, this does not."""
+    start = str(folder.resolve())
+    walked = "\\\\?\\" + start if os.name == "nt" else start
+    found = []
+    for here, _, names in os.walk(walked):
+        found += [Path(os.path.join(here, name)).relative_to(walked) for name in names]
+    return sorted(found)
 
 
 def read_layout(path: Path) -> str:
@@ -308,10 +321,8 @@ def main():
 
     textures = game_texture_paths(GAME)
     kept, left_out = [], []
-    for f in sorted((INPUT / "widgetui").rglob("*")):
-        if not f.is_file():
-            continue
-        rel = f.relative_to(INPUT / "widgetui")
+    for rel in files_under(INPUT / "widgetui"):
+        f = INPUT / "widgetui" / rel
         if is_read_by_game(rel, textures, GAME):
             target = out / "widgetui" / rel
             target.parent.mkdir(parents=True, exist_ok=True)

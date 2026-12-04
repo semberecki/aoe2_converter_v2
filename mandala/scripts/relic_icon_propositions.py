@@ -58,12 +58,12 @@ import relic_goldwork  # noqa: E402 - artwork for the miniature reliquary and ga
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-MOD = PROJECT.parent / "input_data" / "mods_for_inverstigation" / "[sempire] relic glow sun light"
+MOD = PROJECT.parent / "input_data" / "7_effects" / "particle_mods" / "old_mods" / "[sempire] relic glow sun light"
 OFFICIAL = PROJECT.parent / "dds" / "dds-original-mods" / "94225_[SunFestival] Relic Sun Marker"
 OFFICIAL_CUT = (100, 72)    # where the relic glow mod's frames lie in the official mod's (2026-12-02)
-UNITS = PROJECT.parent / "input_data" / "priests_carry"         # the test files get the icons
-OUTPUT = PROJECT.parent / "output" / "relic_icons"
-TODAY = PROJECT.parent / "output" / "priests_carry"             # the same files with today's sun
+UNITS = PROJECT.parent / "input_data" / "4_units_animals" / "priests" / "carry_2022"         # the test files get the icons
+OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "priests" / "relic_icons"
+TODAY = PROJECT.parent / "output" / "4_units_animals" / "priests" / "carry_2022"             # the same files with today's sun
 
 CENTRE = 190            # the sun's middle this many pixels above the anchor: where today's sun's is
 SCALE = 1.1             # the mod's sun drawn this much larger: its rays 81 pixels across, its glow 161
@@ -78,7 +78,7 @@ RIM = 3                 # pixels of player's colour around the sun, on every pro
                         # whose monk carries the relic, as the rim of today's icon does
 TALL = 1.228            # 14, 15: the game draws the mod's sun over a relic this much taller than wide:
                         # its ray tips lie on an ellipse of 108 x 132 px in the user's movie
-                        # (input_data/priests_carry/AoE2DE_s_yL8Tb12RUt.gif, 2026-12-02); 1-13 are round
+                        # (input_data/4_units_animals/priests/carry_2022/AoE2DE_s_yL8Tb12RUt.gif, 2026-12-02); 1-13 are round
 LIFT = 9                # 14, 15: pixels the taller sun is moved up, so that its lowest point stays where
                         # 13's is, at the tip of the monk's crook
 RAYS = 205              # 15: beyond the sun's round middle only the rays, this bright, are solid; the

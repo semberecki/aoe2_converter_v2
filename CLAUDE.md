@@ -1,5 +1,26 @@
 # new_mandala
 
+## Where the data is
+
+`input_data` and `output` (neither in git) are both `<group>/<topic>`, and a
+topic has the same name on both sides: `input_data/4_units_animals/mangonel`
+is what `output/4_units_animals/mangonel` was made from. The groups are those
+of the game's mod list (`0_mod_list`, `1_interface`, `2_menus`, `3_terrain`,
+`4_units_animals`, `5_buildings_walls`, `6_trees_plants_fish`, `7_effects`,
+`8_sounds`, `9_event_mods`). `DATA.md` lists every topic with its scripts and
+mods (`mandala/scripts/data_map.py` writes it; run it after adding a topic).
+New work goes into a topic of one of the groups, not into a new folder at the
+top.
+
+Windows long paths are off on this PC and the project folder's own path is 50
+characters long: a file whose full path passes 259 characters is skipped
+without a word by `Path.rglob` and cannot be opened in Explorer. Keep group
+and topic names short (that is why it is `3_terrain`), and walk old mod
+folders with the `\\?\` prefix, as `ui_mod.py` does.
+
+The layout was made on 2026-12-04 from 46 + 49 folders named as they arrived;
+`experiments/2026-12-04_data_layout` has the table of moves and the tools.
+
 ## super: the compute server for conversions
 
 **super** is the user's name for their LAN server: "run it on super" means
@@ -51,7 +72,7 @@ cd /c/Users/Piotr/workspace/aoe2-mods-ai && tar -cf - --exclude=.venv --exclude=
 ```
 
 From PowerShell use `scp -r` instead: its pipeline is not binary-safe. New
-input goes the same way (`new_mandala/input_data/<unit>`); so do the game
+input goes the same way (`new_mandala/input_data/<group>/<topic>`); so do the game
 files a script reads from the game folder on this PC, as the game is not
 installed on super. Scripts written or changed on super come back to this PC
 the same way, the other direction.
@@ -60,7 +81,7 @@ Run a script and fetch the result:
 
 ```bash
 ssh piotr@192.168.2.212 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python scripts/mangonel_range.py'
-scp 'piotr@192.168.2.212:intel/aoe2-mods-ai/new_mandala/output/mango/*.sld' output/mango/
+scp 'piotr@192.168.2.212:intel/aoe2-mods-ai/new_mandala/output/4_units_animals/mangonel/*.sld' output/4_units_animals/mangonel/
 ```
 
 Measured 2026-11-29 on the mangonel's walk, 960 frames, on super: one process
@@ -75,22 +96,22 @@ The same day, the town center with its farms and three range rings
 1.2 GB on super, 10.6 s on the PC. The SLD is byte-identical; the PNG pictures
 hold the same pixels but are packed differently by the two Pillow versions, so
 compare those with `python -m mandala compare`, not by checksum. A whole output
-folder comes back with `scp -r super:intel/aoe2-mods-ai/new_mandala/output/<folder> output/`.
+folder comes back with `scp -r super:intel/aoe2-mods-ai/new_mandala/output/<group>/<topic> output/<group>/`.
 
 The same day, icons above units (`scripts/unit_icons.py`): the 108 animations
-of `input_data/priests` and `input_data/animals`, 82,901 frames, in 2.3 minutes
+of `input_data/4_units_animals/priests/game` and `input_data/4_units_animals/animals/game`, 82,901 frames, in 2.3 minutes
 on super. Its output there is 332,000 files, nearly all of them the pictures of
 the SLX projects, so only the SLD files were fetched (662 MB, a few seconds):
-`scp 'super:intel/aoe2-mods-ai/new_mandala/output/priests/*.sld' output/priests/`,
-and the same for `animals`. The SLX projects were deleted on 2026-12-03 (the
+`scp 'super:intel/aoe2-mods-ai/new_mandala/output/4_units_animals/priests/icons/*.sld' output/4_units_animals/priests/icons/`,
+and the same for `4_units_animals/animals/icons`. The SLX projects were deleted on 2026-12-03 (the
 user does not need them; a rerun makes them again).
 
 On 2026-11-30 the other animals got icons too (157 animations, 117,252
-frames, 2.7 minutes on super). The whole `output/animals` - SLD files and SLX
+frames, 2.7 minutes on super). The whole `output/4_units_animals/animals/icons` - SLD files and SLX
 projects, 513,000 files, 5.7 GB - was then copied to this PC with
-`ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/output && tar -cf - animals' | tar -xf -`
-(run from `output/`): 6.5 minutes. For files that many, a tar pipe beats `scp -r`.
-(The PC's `output/animals` holds only the SLD files now; the SLX projects are
+`ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/output/4_units_animals/animals && tar -cf - icons' | tar -xf -`
+(run from `output/4_units_animals/animals/`): 6.5 minutes. For files that many, a tar pipe beats `scp -r`.
+(The PC's `output/4_units_animals/animals/icons` holds only the SLD files now; the SLX projects are
 gone from both machines.)
 
 When checking for a running job over ssh, do not wait on `pgrep -f <name>`:

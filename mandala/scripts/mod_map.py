@@ -1,9 +1,9 @@
-r"""Which game mod each mod built here is: output/MODS.md.
+r"""Which game mod each mod built here is: output/0_mod_list/mod_map/MODS.md.
 
     .venv\Scripts\python.exe scripts\mod_map.py
 
 Reads only: output/, the game's mods folder and the git history. Writes one
-file, output/MODS.md, with, for every mod of the [sempire] set:
+file, output/0_mod_list/mod_map/MODS.md, with, for every mod of the [sempire] set:
 
 * where it is in the game (mods\local\<folder>), its place in the mod list
   (priority 1 wins) and whether it is on;
@@ -31,40 +31,47 @@ REPO = PROJECT.parent
 # ---------------------------------------------------------------- settings
 MODS = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods")
 OUTPUT = PROJECT.parent / "output"
-TARGET = OUTPUT / "MODS.md"
+TARGET = OUTPUT / "0_mod_list" / "mod_map" / "MODS.md"
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 
-# the scripts behind each folder of output/ that holds mods (in mandala/scripts)
+# the scripts behind each folder of output/ that holds mods (in mandala/scripts): by the start
+# of the mod's path under output/, <group>/<topic> or deeper; the longest that fits is taken
 SCRIPTS = {
-    "ui": ["ui_mod.py", "map_panel_ring.py"],
-    "icon_highlighter_mods": ["icon_highlighter_mods.py"],
-    "other_mods": ["other_mods.py", "other_mods_review.py"],
-    "strings_mod": ["short_tooltips_mod.py"],
-    "menu_mods": ["loading_screen_mod.py"],
-    "other2_mods": ["other2_mods.py", "other2_mods_review.py"],
-    "units": ["unit_conversions.py", "read_frame_lists.py", "check_unit_conversions.py"],
-    "units-mods": ["unit_conversions.py", "units_mods.py", "idle_survey.py", "read_frame_lists.py",
-                   "check_unit_conversions.py"],
-    "official_mods_fixed": ["official_mods_fixed.py"],
-    "priest_sunbeam_mod": ["priest_sunbeam_mod.py", "relic_icon_propositions.py"],
-    "villager_event": ["villager_event_mods.py"],
-    "animal_mod": ["animal_mod.py", "unit_icons.py", "stand_in_animals.py", "golden_sheep_icons.py",
-                   "chicken_rings.py"],
-    "animals2": ["golden_sheep_icons.py"],
-    "foundations": ["foundation_labels.py"],
-    "palisade": ["palisade_wall.py"],
-    "short_walls": ["short_walls.py"],
-    "small_trees": ["small_trees.py"],
-    "no_more_plants": ["no_more_plants.py"],
-    "fish_border": ["fish_border.py"],
-    "laser_beam_arrows": ["laser_arrows_v2.py"],
-    "particle_mods": ["particle_mods.py"],
-    "sound_mods": ["sound_mods.py"],
+    "1_interface/ui_mod": ["ui_mod.py", "map_panel_ring.py"],
+    "1_interface/icon_highlighter": ["icon_highlighter_mods.py"],
+    "1_interface/small_ui_mods": ["other_mods.py", "other_mods_review.py"],
+    "1_interface/short_tooltips": ["short_tooltips_mod.py"],
+    "2_menus/loading_screen": ["loading_screen_mod.py"],
+    "3_terrain/grid_colours_minimap": ["other2_mods.py", "other2_mods_review.py"],
+    "4_units_animals/units_as_heroes/conversions": ["unit_conversions.py", "read_frame_lists.py",
+                                                    "check_unit_conversions.py"],
+    "4_units_animals/units_as_heroes/mods": ["unit_conversions.py", "units_mods.py", "idle_survey.py",
+                                             "read_frame_lists.py", "check_unit_conversions.py"],
+    "4_units_animals/official_skins/fixed": ["official_mods_fixed.py"],
+    "4_units_animals/priests/priest_sunbeam_mod": ["priest_sunbeam_mod.py", "relic_icon_propositions.py"],
+    "4_units_animals/villager_event": ["villager_event_mods.py"],
+    "4_units_animals/animals/mod": ["animal_mod.py", "unit_icons.py", "stand_in_animals.py",
+                                    "golden_sheep_icons.py", "chicken_rings.py"],
+    "4_units_animals/animals/stand_ins": ["golden_sheep_icons.py"],
+    "5_buildings_walls/foundations": ["foundation_labels.py"],
+    "5_buildings_walls/palisade": ["palisade_wall.py"],
+    "5_buildings_walls/short_walls": ["short_walls.py"],
+    "6_trees_plants_fish/small_trees": ["small_trees.py"],
+    "6_trees_plants_fish/no_more_plants": ["no_more_plants.py"],
+    "6_trees_plants_fish/fish_border": ["fish_border.py"],
+    "7_effects/laser_arrows": ["laser_arrows_v2.py"],
+    "7_effects/particle_mods": ["particle_mods.py"],
+    "8_sounds/sound_mods": ["sound_mods.py"],
 }
 # a mod whose scripts are not its folder's (by its folder name)
 SCRIPTS_OF_MOD = {
     "[sempire] relic glow sun light v3": ["relic_sun_mod.py"],
     "[sempire] relic glow sun light v3 fast beam": ["relic_sun_mod.py"],
+    "[sempire] Laser Beam Arrows v3": ["laser_arrows_v3.py"],
+    "[sempire] Laser Beam Arrows v3 official spear": ["laser_arrows_v3.py"],
+    "[sempire] official 15544_[Mayhem] Calculating Research FX v2": ["official_particle_mods.py"],
+    "[sempire] official 19319_[Anniversary2020] Research Complete Confetti FX v2":
+        ["official_particle_mods.py"],
 }
 # where several mods share a script: only its commits whose subject has one of these words
 # (all of them if none has)
@@ -95,23 +102,27 @@ KEYWORDS = {
 # (game folder, [(output folder, script)], what it is)
 LOOSE = [
     ("[sempire] jarl mameluke_range and mule cart",
-     [("mameluke", "mameluke_heroes.py"), ("mule_cart", "mule_cart_smaller.py")],
+     [("4_units_animals/mameluke", "mameluke_heroes.py"),
+      ("4_units_animals/mule_cart", "mule_cart_smaller.py")],
      "The Mameluke shown as the old Jarl and the Elite Mameluke as Shah Ismail, both with a range "
      "ring; the mule cart at three quarters of its size. The folder also holds older work of the "
      "same mod (side folders the game does not read)."),
-    ("[sempire] manadala mango", [("mango", "mangonel_range.py")],
+    ("[sempire] manadala mango", [("4_units_animals/mangonel", "mangonel_range.py")],
      "The mangonel with its range ring of 7 tiles (idle, walk, attack). The folder also holds "
      "older _old.sld and SMX files the game does not use."),
     ("[sempire] town center farms",
-     [("town_center", "buildings_farms.py"),
-      ("tc-dark-versions/10_tc-dark-ranges-quarters-astra3", "town_center_ring_halves.py")],
+     [("5_buildings_walls/building_farms/town_center", "buildings_farms.py"),
+      ("5_buildings_walls/town_center_dark/15_tc-dark-ranges-all-that-fits",
+       "town_center_ring_halves.py")],
      "The outlines of the eight farms around every town center; the dark town center with its "
-     "range rings in quarters (version 10 in output/tc-dark-versions)."),
+     "range rings, every sprite holding all that fits its width (version 15 in "
+     "output/5_buildings_walls/town_center_dark, installed 2026-12-03; version 10 before)."),
     ("[sempire] town center farms - mill",
-     [("mill", "mill_foundation.py"), ("mill_other", "buildings_farms.py")],
+     [("5_buildings_walls/building_farms/mill", "mill_foundation.py"),
+      ("5_buildings_walls/building_farms/mill_other", "buildings_farms.py")],
      "The farm outlines around every mill, folwark, settlement and granary; the mill's "
      "foundation with Anne HK's sign."),
-    ("[sempire] berries dark 50 210", [("berries", "berry_shadows.py")],
+    ("[sempire] berries dark 50 210", [("6_trees_plants_fish/berries", "berry_shadows.py")],
      "Berry bushes at half their size on a dark tile."),
 ]
 # built mods that are not meant to be in the game: what replaced them
@@ -265,8 +276,9 @@ def main():
                          if "org" not in p.relative_to(OUTPUT).parts and p.parent.parent != OUTPUT})
     not_installed = []
     for mod in built_mods:
-        top = mod.relative_to(OUTPUT).parts[0]
-        scripts = SCRIPTS_OF_MOD.get(mod.name, SCRIPTS.get(top, []))
+        where = mod.relative_to(OUTPUT).as_posix()
+        fits = [folder for folder in SCRIPTS if where.startswith(folder + "/")]
+        scripts = SCRIPTS_OF_MOD.get(mod.name, SCRIPTS[max(fits, key=len)] if fits else [])
         info = read_info(mod / "info.json")
         if not (MODS / "local" / mod.name).is_dir():
             not_installed.append((mod, scripts, info))

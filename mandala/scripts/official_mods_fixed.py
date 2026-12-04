@@ -2,7 +2,7 @@ r"""Four official event mods, fixed for today's game.
 
 The developers made these mods ("AoE Official", subscribed in the game) as SLD
 files in 2022-2024 and have not changed them since; the game has. Checked
-against it on 2026-12-02 (output/official_skins_review):
+against it on 2026-12-02 (output/4_units_animals/official_skins/review):
 
 * Colorful Siege Ram (52155): a standing siege ram is now one frame a
   direction; the mod still has an idle of 60 frames a direction, so the game
@@ -53,8 +53,8 @@ from mandala import modinfo  # noqa: E402
 # ---------------------------------------------------------------- settings
 SUBSCRIBED = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods\subscribed")
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common")
-INPUT = PROJECT.parent / "input_data" / "official_skins"
-OUTPUT = PROJECT.parent / "output" / "official_mods_fixed"
+INPUT = PROJECT.parent / "input_data" / "4_units_animals" / "official_skins"
+OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "official_skins" / "fixed"
 SIZES = ("x1", "x2")
 DIRECTIONS = 16
 DATE = "2026-12-02"
