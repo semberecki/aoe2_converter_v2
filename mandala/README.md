@@ -1733,6 +1733,26 @@ from (`output/official_mods_review`: the mod's files against the game's, and
 the two sound mods of the same events taken out as `.ogg`). Not yet tried in
 the game (2026-12-02).
 
+### v3: on the official SLD files
+
+The official mod itself, "[Feb2021] Laser Beam Arrows" by AoE Official (16 SLD
+files, `input_data/official_mods/shanavii/21037_...`), holds the same pictures
+as Zetnus's SMX copy, packed anew (edges differ by a pixel, colours by the
+SLD's packing) - but for `p_spear_x1/x2.sld`: a grey beam in the player's
+colour, 40 % longer than the spear, that flies the same arc in all 32
+directions. `scripts/laser_arrows_v3.py` writes
+`output/laser_beam_arrows/[sempire] Laser Beam Arrows v3`, 34 SLD files: 14
+official files byte for byte, `p_spear` from Zetnus's SMX written as SLD, the
+Blackwood Archer's as copies of the official arrow files, the War Chariot's
+shrunk as in v2 (the spear from the SMX, fire and shadow from the official
+files). `check_v3.png` shows v3, the official files, v2 and the game's. In
+`mods\local` and on since 2026-12-04 (checked there the same day: the spear
+turns with the game's, within 0.2 degrees, and is not in the player's
+colour); how it looks in the game has not been reported.
+
+The two sound mods there (22306, 22307) hold the same `.wem` files, byte for
+byte, as Zetnus's copies (27921, 27925).
+
 ## The loading screen (Mr. Bean Loading Screen)
 
 While a game loads, the game shows `wpfg/resources/loading_slash.png` - or,
