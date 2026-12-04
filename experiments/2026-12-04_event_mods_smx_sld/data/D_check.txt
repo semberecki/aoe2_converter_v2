@@ -1,0 +1,616 @@
+u_inf_eliteeaglewarrior_attackA_x1  (_2022_07_Sun_Festival)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.996 colour 13.3 low-overlap frames []
+  sld~game overlap 0.914 colour 21.1 low-overlap frames 0 []
+  smx~game overlap 0.912 colour 20.3
+  player pixels sld 101956 game 91024 | frames with damage layer sld 481 game 0
+u_inf_eliteeaglewarrior_attackA_x2  (_2022_07_Sun_Festival)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.999 colour 11.6 low-overlap frames []
+  sld~game overlap 0.907 colour 23.1 low-overlap frames 0 []
+  smx~game overlap 0.906 colour 21.6
+  player pixels sld 315474 game 282744 | frames with damage layer sld 481 game 0
+u_inf_eliteeaglewarrior_deathA_x1  (_2022_07_Sun_Festival)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.997 colour 13.8 low-overlap frames []
+  sld~game overlap 0.917 colour 16.6 low-overlap frames 0 []
+  smx~game overlap 0.915 colour 22.1
+  player pixels sld 156482 game 143205 | frames with damage layer sld 721 game 0
+u_inf_eliteeaglewarrior_deathA_x2  (_2022_07_Sun_Festival)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 12.2 low-overlap frames []
+  sld~game overlap 0.912 colour 18.3 low-overlap frames 0 []
+  smx~game overlap 0.911 colour 22.6
+  player pixels sld 483187 game 437904 | frames with damage layer sld 721 game 0
+u_inf_eliteeaglewarrior_decayA_x1  (_2022_07_Sun_Festival)
+  frames smx 481 sld 481 game 481
+  empty frames: smx [28, 29, 58, 59, 88, 89, 119, 148, 149, 178, 179, 209] sld [28, 29, 58, 59, 88, 89, 118, 119, 148, 149, 178, 179] game [28, 29, 58, 59, 88, 89, 118, 119, 148, 149, 178, 179]
+  smx~sld  overlap 0.954 colour 12.7 low-overlap frames [118, 208, 237, 267, 297, 358, 448]
+  sld~game overlap 0.917 colour 12.5 low-overlap frames 0 []
+  smx~game overlap 0.873 colour 18.9
+  player pixels sld 61354 game 55518 | frames with damage layer sld 448 game 0
+u_inf_eliteeaglewarrior_decayA_x2  (_2022_07_Sun_Festival)
+  frames smx 481 sld 481 game 481
+  empty frames: smx [29, 59, 89, 119, 149, 179, 209, 239, 269, 299, 329, 359] sld [29, 59, 89, 119, 149, 179, 209, 238, 239, 269, 299, 329] game [29, 59, 89, 119, 149, 179, 209, 238, 239, 269, 299, 329]
+  smx~sld  overlap 0.973 colour 12.0 low-overlap frames [118, 238, 448, 478]
+  sld~game overlap 0.912 colour 14.0 low-overlap frames 0 []
+  smx~game overlap 0.886 colour 19.4
+  player pixels sld 189836 game 168255 | frames with damage layer sld 463 game 0
+u_inf_eliteeaglewarrior_idleA_x1  (_2022_07_Sun_Festival)
+  frames smx 961 sld 961 game 961
+  smx~sld  overlap 0.996 colour 13.2 low-overlap frames []
+  sld~game overlap 0.913 colour 20.4 low-overlap frames 0 []
+  smx~game overlap 0.910 colour 19.8
+  player pixels sld 198963 game 174200 | frames with damage layer sld 961 game 0
+u_inf_eliteeaglewarrior_idleA_x2  (_2022_07_Sun_Festival)
+  frames smx 961 sld 961 game 961
+  smx~sld  overlap 0.999 colour 11.6 low-overlap frames []
+  sld~game overlap 0.906 colour 22.5 low-overlap frames 0 []
+  smx~game overlap 0.905 colour 21.0
+  player pixels sld 613734 game 540673 | frames with damage layer sld 961 game 0
+u_inf_eliteeaglewarrior_walkA_x1  (_2022_07_Sun_Festival)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.996 colour 12.7 low-overlap frames []
+  sld~game overlap 0.906 colour 22.0 low-overlap frames 0 []
+  smx~game overlap 0.903 colour 21.4
+  player pixels sld 104541 game 93227 | frames with damage layer sld 481 game 0
+u_inf_eliteeaglewarrior_walkA_x2  (_2022_07_Sun_Festival)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.999 colour 11.3 low-overlap frames []
+  sld~game overlap 0.899 colour 24.3 low-overlap frames 0 []
+  smx~game overlap 0.898 colour 23.0
+  player pixels sld 324746 game 288686 | frames with damage layer sld 481 game 0
+a_herd_sheep_deathA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.989 colour 11.1 low-overlap frames []
+  sld~game overlap 0.994 colour 55.0 low-overlap frames 0 []
+  smx~game overlap 0.984 colour 54.1
+  player pixels sld 24816 game 24821 | frames with damage layer sld 481 game 0
+a_herd_sheep_deathA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.997 colour 9.7 low-overlap frames []
+  sld~game overlap 0.992 colour 57.7 low-overlap frames 0 []
+  smx~game overlap 0.989 colour 57.3
+  player pixels sld 82412 game 82406 | frames with damage layer sld 481 game 0
+a_herd_sheep_decayA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.978 colour 13.0 low-overlap frames []
+  sld~game overlap 0.992 colour 51.3 low-overlap frames 0 []
+  smx~game overlap 0.971 colour 49.4
+  player pixels sld 13091 game 13092 | frames with damage layer sld 481 game 0
+a_herd_sheep_decayA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.994 colour 11.5 low-overlap frames []
+  sld~game overlap 0.989 colour 54.2 low-overlap frames 0 []
+  smx~game overlap 0.982 colour 53.3
+  player pixels sld 42829 game 42844 | frames with damage layer sld 481 game 0
+a_herd_sheep_idleA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 961 sld 961 game 960
+  smx~sld  overlap 0.981 colour 10.1 low-overlap frames []
+  sld~game overlap 0.993 colour 59.0 low-overlap frames 0 []
+  smx~game overlap 0.976 colour 58.3
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 52312 game 52389 | frames with damage layer sld 961 game 0
+a_herd_sheep_idleA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 961 sld 961 game 960
+  smx~sld  overlap 0.995 colour 8.7 low-overlap frames []
+  sld~game overlap 0.992 colour 61.4 low-overlap frames 0 []
+  smx~game overlap 0.988 colour 60.9
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 174353 game 173988 | frames with damage layer sld 961 game 0
+a_herd_sheep_idleB_x1  (_2022_08_Dress_to_Impress)
+  frames smx 961 sld 961 game -
+  smx~sld  overlap 0.981 colour 10.2 low-overlap frames []
+a_herd_sheep_idleB_x2  (_2022_08_Dress_to_Impress)
+  frames smx 961 sld 961 game -
+  smx~sld  overlap 0.995 colour 8.7 low-overlap frames []
+a_herd_sheep_walkA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.988 colour 10.3 low-overlap frames []
+  sld~game overlap 0.995 colour 58.3 low-overlap frames 0 []
+  smx~game overlap 0.982 colour 57.5
+  player pixels sld 27701 game 27712 | frames with damage layer sld 481 game 0
+a_herd_sheep_walkA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.997 colour 8.8 low-overlap frames []
+  sld~game overlap 0.992 colour 60.5 low-overlap frames 0 []
+  smx~game overlap 0.989 colour 60.0
+  player pixels sld 93618 game 93493 | frames with damage layer sld 481 game 0
+u_inf_manatarms_attackA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.993 colour 10.9 low-overlap frames []
+  sld~game overlap 0.849 colour 23.8 low-overlap frames 0 []
+  smx~game overlap 0.846 colour 22.9
+  player pixels sld 72035 game 50300 | frames with damage layer sld 481 game 0
+u_inf_manatarms_attackA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 9.9 low-overlap frames []
+  sld~game overlap 0.849 colour 25.8 low-overlap frames 0 []
+  smx~game overlap 0.848 colour 26.5
+  player pixels sld 224976 game 160523 | frames with damage layer sld 481 game 0
+u_inf_manatarms_deathA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.995 colour 12.1 low-overlap frames []
+  sld~game overlap 0.828 colour 24.5 low-overlap frames 0 []
+  smx~game overlap 0.826 colour 23.7
+  player pixels sld 74434 game 54035 | frames with damage layer sld 481 game 0
+u_inf_manatarms_deathA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 10.7 low-overlap frames []
+  sld~game overlap 0.826 colour 27.9 low-overlap frames 0 []
+  smx~game overlap 0.825 colour 27.0
+  player pixels sld 229448 game 170803 | frames with damage layer sld 481 game 0
+u_inf_manatarms_decayA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.981 colour 12.9 low-overlap frames []
+  sld~game overlap 0.638 colour 21.1 low-overlap frames 101 [24, 25, 26, 27, 28, 29, 53, 54, 55, 56, 57, 58, 59, 83, 84]
+  smx~game overlap 0.637 colour 22.6
+  player pixels sld 34640 game 22093 | frames with damage layer sld 481 game 0
+u_inf_manatarms_decayA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.995 colour 11.9 low-overlap frames []
+  sld~game overlap 0.638 colour 25.0 low-overlap frames 101 [23, 24, 25, 26, 27, 28, 29, 53, 54, 55, 56, 57, 58, 59, 83]
+  smx~game overlap 0.638 colour 26.2
+  player pixels sld 104921 game 68787 | frames with damage layer sld 481 game 0
+u_inf_manatarms_idleA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.992 colour 10.7 low-overlap frames []
+  sld~game overlap 0.841 colour 24.3 low-overlap frames 0 []
+  smx~game overlap 0.841 colour 23.4
+  player pixels sld 71961 game 49486 | frames with damage layer sld 481 game 0
+u_inf_manatarms_idleA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.997 colour 9.7 low-overlap frames []
+  sld~game overlap 0.843 colour 26.5 low-overlap frames 0 []
+  smx~game overlap 0.843 colour 27.1
+  player pixels sld 227277 game 160715 | frames with damage layer sld 481 game 0
+u_inf_manatarms_walkA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.991 colour 10.7 low-overlap frames []
+  sld~game overlap 0.841 colour 22.6 low-overlap frames 0 []
+  smx~game overlap 0.837 colour 21.6
+  player pixels sld 69435 game 49066 | frames with damage layer sld 481 game 0
+u_inf_manatarms_walkA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.997 colour 9.7 low-overlap frames []
+  sld~game overlap 0.839 colour 23.7 low-overlap frames 0 []
+  smx~game overlap 0.838 colour 24.5
+  player pixels sld 217021 game 157172 | frames with damage layer sld 481 game 0
+u_cav_paladin_attackA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.997 colour 10.8 low-overlap frames []
+  sld~game overlap 0.795 colour 57.9 low-overlap frames 0 []
+  smx~game overlap 0.795 colour 57.9
+  player pixels sld 118905 game 302500 | frames with damage layer sld 481 game 0
+  sld~game crusader_knight frames 481 overlap 1.000 colour 0.0 low []
+u_cav_paladin_attackA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.999 colour 8.8 low-overlap frames []
+  sld~game overlap 0.793 colour 64.4 low-overlap frames 0 []
+  smx~game overlap 0.793 colour 64.6
+  player pixels sld 377057 game 985661 | frames with damage layer sld 481 game 0
+  sld~game crusader_knight frames 481 overlap 1.000 colour 0.0 low []
+u_cav_paladin_deathA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.994 colour 10.8 low-overlap frames [625, 626]
+  sld~game overlap 0.782 colour 64.9 low-overlap frames 5 [625, 626, 627, 628, 629]
+  smx~game overlap 0.785 colour 64.9
+  player pixels sld 191424 game 441905 | frames with damage layer sld 721 game 0
+  sld~game crusader_knight frames 721 overlap 1.000 colour 0.0 low []
+u_cav_paladin_deathA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 8.9 low-overlap frames []
+  sld~game overlap 0.783 colour 71.9 low-overlap frames 0 []
+  smx~game overlap 0.783 colour 72.0
+  player pixels sld 617886 game 1443403 | frames with damage layer sld 721 game 0
+  sld~game crusader_knight frames 721 overlap 1.000 colour 0.0 low []
+u_cav_paladin_decayA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.995 colour 11.9 low-overlap frames []
+  sld~game overlap 0.699 colour 66.8 low-overlap frames 106 [24, 25, 26, 27, 28, 29, 54, 55, 56, 57, 58, 59, 84, 85, 86]
+  smx~game overlap 0.699 colour 66.5
+  player pixels sld 113990 game 177507 | frames with damage layer sld 481 game 0
+  sld~game crusader_knight frames 481 overlap 1.000 colour 0.0 low []
+u_cav_paladin_decayA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 10.4 low-overlap frames []
+  sld~game overlap 0.698 colour 74.7 low-overlap frames 106 [24, 25, 26, 27, 28, 29, 54, 55, 56, 57, 58, 59, 84, 85, 86]
+  smx~game overlap 0.698 colour 74.7
+  player pixels sld 376299 game 575730 | frames with damage layer sld 481 game 0
+  sld~game crusader_knight frames 481 overlap 1.000 colour 0.0 low []
+u_cav_paladin_idleA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.996 colour 10.8 low-overlap frames []
+  sld~game overlap 0.823 colour 56.7 low-overlap frames 0 []
+  smx~game overlap 0.822 colour 56.7
+  player pixels sld 172587 game 453550 | frames with damage layer sld 721 game 0
+  sld~game crusader_knight frames 721 overlap 1.000 colour 0.0 low []
+u_cav_paladin_idleA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 8.9 low-overlap frames []
+  sld~game overlap 0.821 colour 63.3 low-overlap frames 0 []
+  smx~game overlap 0.821 colour 63.5
+  player pixels sld 547235 game 1479222 | frames with damage layer sld 721 game 0
+  sld~game crusader_knight frames 721 overlap 1.000 colour 0.0 low []
+u_cav_paladin_idleB_x1  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.998 colour 10.9 low-overlap frames []
+  sld~game overlap 0.812 colour 58.3 low-overlap frames 0 []
+  smx~game overlap 0.811 colour 58.2
+  player pixels sld 171431 game 462125 | frames with damage layer sld 721 game 0
+  sld~game crusader_knight frames 721 overlap 1.000 colour 0.0 low []
+u_cav_paladin_idleB_x2  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 8.9 low-overlap frames []
+  sld~game overlap 0.809 colour 64.9 low-overlap frames 0 []
+  smx~game overlap 0.809 colour 65.1
+  player pixels sld 544190 game 1509545 | frames with damage layer sld 721 game 0
+  sld~game crusader_knight frames 721 overlap 1.000 colour 0.0 low []
+u_cav_paladin_walkA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 10.8 low-overlap frames []
+  sld~game overlap 0.815 colour 58.9 low-overlap frames 0 []
+  smx~game overlap 0.814 colour 58.8
+  player pixels sld 116603 game 301081 | frames with damage layer sld 481 game 0
+  sld~game crusader_knight frames 481 overlap 1.000 colour 0.0 low []
+u_cav_paladin_walkA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.999 colour 8.9 low-overlap frames []
+  sld~game overlap 0.811 colour 65.6 low-overlap frames 0 []
+  smx~game overlap 0.811 colour 65.8
+  player pixels sld 369457 game 978700 | frames with damage layer sld 481 game 0
+  sld~game crusader_knight frames 481 overlap 1.000 colour 0.0 low []
+u_cav_knight_attackA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.994 colour 8.7 low-overlap frames []
+  sld~game overlap 0.989 colour 33.3 low-overlap frames 0 []
+  smx~game overlap 0.988 colour 32.4
+  player pixels sld 90363 game 90408 | frames with damage layer sld 481 game 0
+u_cav_knight_attackA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 7.4 low-overlap frames []
+  sld~game overlap 0.991 colour 33.9 low-overlap frames 0 []
+  smx~game overlap 0.991 colour 33.0
+  player pixels sld 281795 game 281825 | frames with damage layer sld 481 game 0
+u_cav_knight_deathA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.998 colour 9.7 low-overlap frames []
+  sld~game overlap 1.000 colour 25.5 low-overlap frames 0 []
+  smx~game overlap 0.998 colour 28.6
+  player pixels sld 123065 game 123063 | frames with damage layer sld 721 game 0
+u_cav_knight_deathA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 8.0 low-overlap frames []
+  sld~game overlap 1.000 colour 26.2 low-overlap frames 0 []
+  smx~game overlap 0.999 colour 28.6
+  player pixels sld 382295 game 382349 | frames with damage layer sld 721 game 0
+u_cav_knight_decayA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.995 colour 11.1 low-overlap frames []
+  sld~game overlap 1.000 colour 24.0 low-overlap frames 0 []
+  smx~game overlap 0.995 colour 28.6
+  player pixels sld 61998 game 62001 | frames with damage layer sld 481 game 0
+u_cav_knight_decayA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 9.2 low-overlap frames []
+  sld~game overlap 1.000 colour 25.7 low-overlap frames 0 []
+  smx~game overlap 0.998 colour 29.1
+  player pixels sld 193772 game 193797 | frames with damage layer sld 481 game 0
+u_cav_knight_idleA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.996 colour 8.6 low-overlap frames []
+  sld~game overlap 0.695 colour 54.3 low-overlap frames 89 [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  smx~game overlap 0.694 colour 54.0
+  player pixels sld 129902 game 130763 | frames with damage layer sld 721 game 0
+u_cav_knight_idleA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 7.4 low-overlap frames []
+  sld~game overlap 0.692 colour 59.4 low-overlap frames 90 [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  smx~game overlap 0.692 colour 59.3
+  player pixels sld 403667 game 404571 | frames with damage layer sld 721 game 0
+u_cav_knight_idleC_x1  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.997 colour 8.8 low-overlap frames []
+  sld~game overlap 0.695 colour 54.0 low-overlap frames 87 [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  smx~game overlap 0.693 colour 53.7
+  player pixels sld 130690 game 129781 | frames with damage layer sld 721 game 0
+u_cav_knight_idleC_x2  (_2022_08_Dress_to_Impress)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 7.5 low-overlap frames []
+  sld~game overlap 0.691 colour 59.3 low-overlap frames 89 [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  smx~game overlap 0.691 colour 59.2
+  player pixels sld 404267 game 403734 | frames with damage layer sld 721 game 0
+u_cav_knight_walkA_x1  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.997 colour 8.6 low-overlap frames []
+  sld~game overlap 0.757 colour 52.4 low-overlap frames 0 []
+  smx~game overlap 0.755 colour 52.5
+  player pixels sld 100319 game 90633 | frames with damage layer sld 481 game 0
+u_cav_knight_walkA_x2  (_2022_08_Dress_to_Impress)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.999 colour 7.2 low-overlap frames []
+  sld~game overlap 0.753 colour 58.2 low-overlap frames 0 []
+  smx~game overlap 0.753 colour 58.3
+  player pixels sld 316740 game 282353 | frames with damage layer sld 481 game 0
+s_town_center_extra_x1  (_2022_09_Penguin_Party)
+  frames smx 1 sld 1 game -
+  smx~sld  overlap 0.997 colour 11.0 low-overlap frames []
+s_town_center_extra_x2  (_2022_09_Penguin_Party)
+  frames smx 1 sld 1 game -
+  smx~sld  overlap 0.999 colour 9.5 low-overlap frames []
+u_inf_eaglewarrior_attackA_x1  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 480
+  smx~sld  overlap 0.995 colour 14.6 low-overlap frames []
+  sld~game overlap 0.938 colour 30.0 low-overlap frames 0 []
+  smx~game overlap 0.935 colour 29.4
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 94723 game 78963 | frames with damage layer sld 481 game 0
+u_inf_eaglewarrior_attackA_x2  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 480
+  smx~sld  overlap 0.998 colour 12.8 low-overlap frames []
+  sld~game overlap 0.940 colour 32.5 low-overlap frames 0 []
+  smx~game overlap 0.938 colour 31.5
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 287552 game 245468 | frames with damage layer sld 481 game 0
+u_inf_eaglewarrior_deathA_x1  (_2022_09_Penguin_Party)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.996 colour 15.4 low-overlap frames []
+  sld~game overlap 0.888 colour 26.9 low-overlap frames 0 []
+  smx~game overlap 0.885 colour 30.8
+  player pixels sld 147173 game 124886 | frames with damage layer sld 721 game 0
+u_inf_eaglewarrior_deathA_x2  (_2022_09_Penguin_Party)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 13.6 low-overlap frames []
+  sld~game overlap 0.887 colour 31.0 low-overlap frames 0 []
+  smx~game overlap 0.887 colour 34.3
+  player pixels sld 442040 game 380908 | frames with damage layer sld 721 game 0
+u_inf_eaglewarrior_decayA_x1  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.987 colour 15.8 low-overlap frames []
+  sld~game overlap 0.976 colour 13.5 low-overlap frames 0 []
+  smx~game overlap 0.963 colour 20.5
+  player pixels sld 56281 game 48831 | frames with damage layer sld 481 game 0
+u_inf_eaglewarrior_decayA_x2  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.996 colour 14.0 low-overlap frames []
+  sld~game overlap 0.981 colour 15.8 low-overlap frames 0 []
+  smx~game overlap 0.977 colour 20.6
+  player pixels sld 168175 game 147268 | frames with damage layer sld 481 game 0
+u_inf_eaglewarrior_idleA_x1  (_2022_09_Penguin_Party)
+  frames smx 961 sld 961 game 961
+  smx~sld  overlap 0.995 colour 14.7 low-overlap frames []
+  sld~game overlap 0.960 colour 26.1 low-overlap frames 0 []
+  smx~game overlap 0.956 colour 25.5
+  player pixels sld 180611 game 145401 | frames with damage layer sld 961 game 0
+u_inf_eaglewarrior_idleA_x2  (_2022_09_Penguin_Party)
+  frames smx 961 sld 961 game 961
+  smx~sld  overlap 0.998 colour 13.0 low-overlap frames []
+  sld~game overlap 0.964 colour 28.1 low-overlap frames 0 []
+  smx~game overlap 0.962 colour 27.0
+  player pixels sld 547916 game 453213 | frames with damage layer sld 961 game 0
+u_inf_eaglewarrior_walkA_x1  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.994 colour 14.7 low-overlap frames []
+  sld~game overlap 0.885 colour 32.8 low-overlap frames 0 []
+  smx~game overlap 0.882 colour 32.4
+  player pixels sld 102188 game 81926 | frames with damage layer sld 481 game 0
+u_inf_eaglewarrior_walkA_x2  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 12.9 low-overlap frames []
+  sld~game overlap 0.885 colour 35.7 low-overlap frames 0 []
+  smx~game overlap 0.884 colour 35.0
+  player pixels sld 312265 game 255063 | frames with damage layer sld 481 game 0
+u_cav_knight_attackA_x1  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.997 colour 56.8 low-overlap frames []
+  sld~game overlap 0.446 colour 57.2 low-overlap frames 363 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.445 colour 86.5
+  player pixels sld 69070 game 90408 | frames with damage layer sld 0 game 0
+u_cav_knight_attackA_x2  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.999 colour 56.5 low-overlap frames []
+  sld~game overlap 0.443 colour 62.4 low-overlap frames 370 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.443 colour 90.3
+  player pixels sld 227864 game 281825 | frames with damage layer sld 0 game 0
+u_cav_knight_deathA_x1  (_2022_09_Penguin_Party)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.998 colour 62.9 low-overlap frames []
+  sld~game overlap 0.312 colour 70.0 low-overlap frames 678 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.312 colour 82.0
+  player pixels sld 99596 game 123063 | frames with damage layer sld 0 game 0
+u_cav_knight_deathA_x2  (_2022_09_Penguin_Party)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 62.6 low-overlap frames []
+  sld~game overlap 0.311 colour 75.0 low-overlap frames 677 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.311 colour 85.6
+  player pixels sld 326015 game 382349 | frames with damage layer sld 0 game 0
+u_cav_knight_decayA_x1  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.994 colour 90.4 low-overlap frames []
+  sld~game overlap 0.123 colour 63.3 low-overlap frames 481 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.123 colour 58.1
+  player pixels sld 19607 game 62001 | frames with damage layer sld 0 game 0
+u_cav_knight_decayA_x2  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 90.8 low-overlap frames []
+  sld~game overlap 0.123 colour 68.3 low-overlap frames 481 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.123 colour 60.7
+  player pixels sld 62524 game 193797 | frames with damage layer sld 0 game 0
+u_cav_knight_idleA_x1  (_2022_09_Penguin_Party)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.996 colour 56.9 low-overlap frames []
+  sld~game overlap 0.482 colour 55.9 low-overlap frames 464 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.482 colour 85.9
+  player pixels sld 109130 game 130763 | frames with damage layer sld 0 game 0
+u_cav_knight_idleA_x2  (_2022_09_Penguin_Party)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 56.9 low-overlap frames []
+  sld~game overlap 0.478 colour 61.3 low-overlap frames 468 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.478 colour 89.7
+  player pixels sld 361947 game 404571 | frames with damage layer sld 0 game 0
+u_cav_knight_idleC_x1  (_2022_09_Penguin_Party)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.996 colour 56.9 low-overlap frames []
+  sld~game overlap 0.489 colour 57.1 low-overlap frames 488 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.488 colour 88.8
+  player pixels sld 109130 game 129781 | frames with damage layer sld 0 game 0
+u_cav_knight_idleC_x2  (_2022_09_Penguin_Party)
+  frames smx 721 sld 721 game 721
+  smx~sld  overlap 0.999 colour 56.9 low-overlap frames []
+  sld~game overlap 0.486 colour 62.4 low-overlap frames 496 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.485 colour 92.6
+  player pixels sld 361947 game 403734 | frames with damage layer sld 0 game 0
+u_cav_knight_walkA_x1  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.997 colour 60.5 low-overlap frames []
+  sld~game overlap 0.440 colour 56.5 low-overlap frames 363 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.440 colour 91.7
+  player pixels sld 67054 game 90633 | frames with damage layer sld 0 game 0
+u_cav_knight_walkA_x2  (_2022_09_Penguin_Party)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.999 colour 60.2 low-overlap frames []
+  sld~game overlap 0.437 colour 62.0 low-overlap frames 367 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  smx~game overlap 0.436 colour 95.5
+  player pixels sld 221102 game 282353 | frames with damage layer sld 0 game 0
+s_town_center_extra_x1  (_2022_10_AoE25_25th_Anniversary)
+  frames smx 1 sld 1 game -
+  smx~sld  overlap 0.998 colour 9.4 low-overlap frames []
+s_town_center_extra_x2  (_2022_10_AoE25_25th_Anniversary)
+  frames smx 1 sld 1 game -
+  smx~sld  overlap 1.000 colour 8.6 low-overlap frames []
+u_sie_bombard_cannon_attackA_x1  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 961 sld 961 game 960
+  smx~sld  overlap 0.993 colour 11.3 low-overlap frames []
+  sld~game overlap 0.999 colour 28.6 low-overlap frames 0 []
+  smx~game overlap 0.992 colour 31.4
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 169456 game 169231 | frames with damage layer sld 0 game 0
+u_sie_bombard_cannon_attackA_x2  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 961 sld 961 game 960
+  smx~sld  overlap 0.998 colour 9.7 low-overlap frames []
+  sld~game overlap 0.999 colour 31.1 low-overlap frames 0 []
+  smx~game overlap 0.997 colour 33.5
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 551894 game 551466 | frames with damage layer sld 0 game 0
+u_sie_bombard_cannon_deathA_x1  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 960 sld 960 game 960
+  smx~sld  overlap 0.996 colour 10.1 low-overlap frames []
+  sld~game overlap 0.726 colour 45.3 low-overlap frames 0 []
+  smx~game overlap 0.725 colour 47.0
+  player pixels sld 153922 game 149711 | frames with damage layer sld 0 game 0
+u_sie_bombard_cannon_deathA_x2  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 960 sld 960 game 960
+  smx~sld  overlap 0.999 colour 8.8 low-overlap frames []
+  sld~game overlap 0.718 colour 49.0 low-overlap frames 0 []
+  smx~game overlap 0.718 colour 50.9
+  player pixels sld 492958 game 481802 | frames with damage layer sld 0 game 0
+u_sie_bombard_cannon_decayA_x1  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 480 sld 480 game 320
+  empty frames: smx [59, 89, 299] sld [58, 59, 89, 119, 148, 149, 178, 179, 209, 239, 299, 329] game []
+  smx~sld  overlap 0.903 colour 12.5 low-overlap frames [58, 119, 148, 149, 175, 176, 178, 179, 209, 238, 239, 328, 329, 359, 385]
+  sld~game overlap 0.086 colour 49.9 low-overlap frames 314 [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  smx~game overlap 0.086 colour 50.4
+  player pixels sld 43397 game 26659 | frames with damage layer sld 0 game 0
+u_sie_bombard_cannon_decayA_x2  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 480 sld 480 game 320
+  smx~sld  overlap 0.969 colour 11.9 low-overlap frames [389]
+  sld~game overlap 0.086 colour 59.1 low-overlap frames 315 [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  smx~game overlap 0.086 colour 58.9
+  player pixels sld 136920 game 84321 | frames with damage layer sld 0 game 0
+u_sie_bombard_cannon_idleA_x1  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 961 sld 961 game 960
+  smx~sld  overlap 0.991 colour 11.2 low-overlap frames []
+  sld~game overlap 0.999 colour 28.3 low-overlap frames 0 []
+  smx~game overlap 0.990 colour 31.1
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 168670 game 168492 | frames with damage layer sld 0 game 0
+u_sie_bombard_cannon_idleA_x2  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 961 sld 961 game 960
+  smx~sld  overlap 0.998 colour 9.7 low-overlap frames []
+  sld~game overlap 0.999 colour 30.9 low-overlap frames 0 []
+  smx~game overlap 0.997 colour 33.2
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 549216 game 548588 | frames with damage layer sld 0 game 0
+u_sie_bombard_cannon_walkA_x1  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 481 sld 481 game 480
+  smx~sld  overlap 0.989 colour 11.4 low-overlap frames []
+  sld~game overlap 0.999 colour 28.5 low-overlap frames 0 []
+  smx~game overlap 0.989 colour 31.4
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 85499 game 85296 | frames with damage layer sld 0 game 0
+u_sie_bombard_cannon_walkA_x2  (_2020_04_Greatest_Medieval_Technologies)
+  frames smx 481 sld 481 game 480
+  smx~sld  overlap 0.994 colour 9.7 low-overlap frames []
+  sld~game overlap 0.999 colour 31.0 low-overlap frames 0 []
+  smx~game overlap 0.994 colour 33.4
+  sld one frame longer than game: parts ways at frame None
+  player pixels sld 280197 game 279321 | frames with damage layer sld 0 game 0
+u_arc_handcannoneer_attackA_x1  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.993 colour 10.0 low-overlap frames []
+  sld~game overlap 0.719 colour 54.2 low-overlap frames 0 []
+  smx~game overlap 0.718 colour 53.7
+  player pixels sld 107154 game 57602 | frames with damage layer sld 481 game 0
+u_arc_handcannoneer_attackA_x2  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 8.4 low-overlap frames []
+  sld~game overlap 0.716 colour 60.2 low-overlap frames 0 []
+  smx~game overlap 0.716 colour 60.1
+  player pixels sld 361831 game 172125 | frames with damage layer sld 481 game 0
+u_arc_handcannoneer_deathA_x1  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.994 colour 10.7 low-overlap frames []
+  sld~game overlap 0.703 colour 57.7 low-overlap frames 0 []
+  smx~game overlap 0.701 colour 57.1
+  player pixels sld 101424 game 63374 | frames with damage layer sld 481 game 0
+u_arc_handcannoneer_deathA_x2  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.998 colour 8.9 low-overlap frames []
+  sld~game overlap 0.698 colour 64.0 low-overlap frames 0 []
+  smx~game overlap 0.698 colour 64.0
+  player pixels sld 341798 game 188836 | frames with damage layer sld 481 game 0
+u_arc_handcannoneer_decayA_x1  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.968 colour 10.5 low-overlap frames []
+  sld~game overlap 0.523 colour 47.8 low-overlap frames 140 [22, 23, 24, 25, 26, 27, 28, 29, 52, 53, 54, 55, 56, 57, 58]
+  smx~game overlap 0.519 colour 47.2
+  player pixels sld 61265 game 43771 | frames with damage layer sld 481 game 0
+u_arc_handcannoneer_decayA_x2  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.990 colour 9.2 low-overlap frames []
+  sld~game overlap 0.508 colour 54.2 low-overlap frames 145 [21, 22, 23, 24, 25, 26, 27, 28, 29, 52, 53, 54, 55, 56, 57]
+  smx~game overlap 0.507 colour 54.2
+  player pixels sld 207224 game 130102 | frames with damage layer sld 481 game 0
+u_arc_handcannoneer_idleA_x1  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 961 sld 961 game 961
+  smx~sld  overlap 0.993 colour 10.2 low-overlap frames []
+  sld~game overlap 0.677 colour 54.8 low-overlap frames 0 []
+  smx~game overlap 0.675 colour 54.3
+  player pixels sld 221845 game 119003 | frames with damage layer sld 961 game 0
+u_arc_handcannoneer_idleA_x2  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 961 sld 961 game 961
+  smx~sld  overlap 0.998 colour 8.5 low-overlap frames []
+  sld~game overlap 0.671 colour 60.7 low-overlap frames 0 []
+  smx~game overlap 0.670 colour 60.7
+  player pixels sld 749984 game 357311 | frames with damage layer sld 961 game 0
+u_arc_handcannoneer_walkA_x1  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.994 colour 10.0 low-overlap frames []
+  sld~game overlap 0.718 colour 53.3 low-overlap frames 0 []
+  smx~game overlap 0.717 colour 52.7
+  player pixels sld 106624 game 57413 | frames with damage layer sld 481 game 0
+u_arc_handcannoneer_walkA_x2  (_2020_10_Age_of_Empires_III_DE_Launch)
+  frames smx 481 sld 481 game 481
+  smx~sld  overlap 0.999 colour 8.4 low-overlap frames []
+  sld~game overlap 0.714 colour 59.2 low-overlap frames 0 []
+  smx~game overlap 0.714 colour 59.1
+  player pixels sld 359859 game 170710 | frames with damage layer sld 481 game 0
+sheep official idleA~idleB x1: overlap 0.992 colour 3.2 low 0
+sheep game idleA ~ official idleA: overlap 0.993 colour 59.0; split None
+sheep game idleA ~ official idleB: overlap 0.988 colour 59.0; split None
+knight game frames idleA 721 idleB 721 idleC 721
+knight game idleB~idleA: overlap 0.649 colour 50.6
+knight game idleB~idleC: overlap 0.674 colour 48.8
+knight game idleA~idleC: overlap 0.695 colour 46.8
+knight official 96735 idleA~idleC: overlap 0.695 colour 37.2
+knight official 96742 idleA~idleC: overlap 1.000 colour 0.0

@@ -1,0 +1,949 @@
+
+## 2019_12_Winter_Celebration | 2245_2019 Winter Celebration Mod
+   n_forage_bush_33_x1.sld                        frames     4 | data file: ForageBush 33 1x7                            | game file     4 | like the game 0.54 | LAYOUT
+   n_forage_bush_33_x2.sld                        frames     4 | data file: ForageBush 33 1x7                            | game file     4 | like the game 0.53 | LAYOUT
+   n_forage_bush_66_x1.sld                        frames     4 | data file: ForageBush 66 1x7                            | game file     4 | like the game 0.46 | LAYOUT
+   n_forage_bush_66_x2.sld                        frames     4 | data file: ForageBush 66 1x7                            | game file     4 | like the game 0.45 | LAYOUT
+   n_forage_bush_x1.sld                           frames     4 | data file: ForageBush 1x4                               | game file     4 | like the game 0.61 | ok
+   n_forage_bush_x2.sld                           frames     4 | data file: ForageBush 1x4                               | game file     4 | like the game 0.60 | ok
+   n_forage_fruit_33_x1.sld                       frames     4 | data file: ForageFruit 33 1x7                           | game file     4 | like the game 0.43 | LAYOUT
+   n_forage_fruit_33_x2.sld                       frames     4 | data file: ForageFruit 33 1x7                           | game file     4 | like the game 0.42 | LAYOUT
+   n_forage_fruit_66_x1.sld                       frames     4 | data file: ForageFruit 66 1x7                           | game file     4 | like the game 0.35 | LAYOUT
+   n_forage_fruit_66_x2.sld                       frames     4 | data file: ForageFruit 66 1x7                           | game file     4 | like the game 0.34 | LAYOUT
+   n_forage_fruit_x1.sld                          frames     4 | data file: ForageFruit 1x4                              | game file     4 | like the game 0.45 | ok
+   n_forage_fruit_x2.sld                          frames     4 | data file: ForageFruit 1x4                              | game file     4 | like the game 0.45 | ok
+   n_tree_acacia_x1.sld                           frames    30 | data file: Tree Acacia 1x30                             | game file    30 | like the game 1.00 | ok
+   n_tree_acacia_x2.sld                           frames    30 | data file: Tree Acacia 1x30                             | game file    30 | like the game 1.00 | ok
+   n_tree_autumn_oak_x1.sld                       frames    42 | data file: Tree Oak Autumn 1x42                         | game file    42 | like the game 1.00 | ok
+   n_tree_autumn_oak_x2.sld                       frames    42 | data file: Tree Oak Autumn 1x42                         | game file    42 | like the game 1.00 | ok
+   n_tree_bamboo_x1.sld                           frames    12 | data file: Tree Bamboo 1x12                             | game file    12 | like the game 1.00 | ok
+   n_tree_bamboo_x2.sld                           frames    12 | data file: Tree Bamboo 1x12                             | game file    12 | like the game 1.00 | ok
+   n_tree_baobab_x1.sld                           frames    45 | data file: Tree Baobab 1x45                             | game file    45 | like the game 1.00 | ok
+   n_tree_baobab_x2.sld                           frames    45 | data file: Tree Baobab 1x45                             | game file    45 | like the game 1.00 | ok
+   n_tree_bush_a_x1.sld                           frames     6 | data file: Tree Bush 1x6                                | game file     6 | like the game 1.00 | ok
+   n_tree_bush_a_x2.sld                           frames     6 | data file: Tree Bush 1x6                                | game file     6 | like the game 1.00 | ok
+   n_tree_bush_b_x1.sld                           frames    54 | data file: Tree Bush 2 1x54                             | game file    54 | like the game 1.00 | ok
+   n_tree_bush_b_x2.sld                           frames    54 | data file: Tree Bush 2 1x54                             | game file    54 | like the game 1.00 | ok
+   n_tree_bush_c_x1.sld                           frames    27 | data file: Tree Bush 3 1x27                             | game file    27 | like the game 1.00 | ok
+   n_tree_bush_c_x2.sld                           frames    27 | data file: Tree Bush 3 1x27                             | game file    27 | like the game 1.00 | ok
+   n_tree_cypress_x1.sld                          frames    12 | data file: Cypress Tree 1x12                            | game file    12 | like the game 1.00 | ok
+   n_tree_cypress_x2.sld                          frames    12 | data file: Cypress Tree 1x12                            | game file    12 | like the game 1.00 | ok
+   n_tree_dead_x1.sld                             frames    21 | data file: Tree Dead 1x21                               | game file    21 | like the game 1.00 | ok
+   n_tree_dead_x2.sld                             frames    21 | data file: Tree Dead 1x21                               | game file    21 | like the game 1.00 | ok
+   n_tree_dragon_x1.sld                           frames    36 | data file: Tree Dragon 1x36                             | game file    36 | like the game 1.00 | ok
+   n_tree_dragon_x2.sld                           frames    36 | data file: Tree Dragon 1x36                             | game file    36 | like the game 1.00 | ok
+   n_tree_italian_pine_x1.sld                     frames    24 | data file: Italian Pine Tree 1x24                       | game file    24 | like the game 1.00 | ok
+   n_tree_italian_pine_x2.sld                     frames    24 | data file: Italian Pine Tree 1x24                       | game file    24 | like the game 1.00 | ok
+   n_tree_jungle_x1.sld                           frames    39 | data file: Tree Jungle 1x39                             | game file    39 | like the game 1.00 | ok
+   n_tree_jungle_x2.sld                           frames    39 | data file: Tree Jungle 1x39                             | game file    39 | like the game 1.00 | ok
+   n_tree_mangrove_x1.sld                         frames    36 | data file: Tree Mangrove 1x36                           | game file    36 | like the game 1.00 | ok
+   n_tree_mangrove_x2.sld                         frames    36 | data file: Tree Mangrove 1x36                           | game file    36 | like the game 1.00 | ok
+   n_tree_oak_x1.sld                              frames    42 | data file: Tree Oak 1x42                                | game file    42 | like the game 1.00 | ok
+   n_tree_oak_x2.sld                              frames    42 | data file: Tree Oak 1x42                                | game file    42 | like the game 1.00 | ok
+   n_tree_olive_x1.sld                            frames    24 | data file: Olive Tree 1x24                              | game file    24 | like the game 1.00 | ok
+   n_tree_olive_x2.sld                            frames    24 | data file: Olive Tree 1x24                              | game file    24 | like the game 1.00 | ok
+   n_tree_palm_x1.sld                             frames    39 | data file: Tree Palm 1x39                               | game file    39 | like the game 1.00 | ok
+   n_tree_palm_x2.sld                             frames    39 | data file: Tree Palm 1x39                               | game file    39 | like the game 1.00 | ok
+   n_tree_pine_x1.sld                             frames    27 | data file: Tree Pine 1x27                               | game file    27 | like the game 1.00 | ok
+   n_tree_pine_x2.sld                             frames    27 | data file: Tree Pine 1x27                               | game file    27 | like the game 1.00 | ok
+   n_tree_rainforest_x1.sld                       frames    69 | data file: Tree Rainforest 1x69                         | game file    69 | like the game 1.00 | ok
+   n_tree_rainforest_x2.sld                       frames    69 | data file: Tree Rainforest 1x69                         | game file    69 | like the game 1.00 | ok
+   n_tree_reeds_x1.sld                            frames    12 | data file: Tree Reeds 1x12                              | game file    12 | like the game 1.00 | ok
+   n_tree_reeds_x2.sld                            frames    12 | data file: Tree Reeds 1x12                              | game file    12 | like the game 1.00 | ok
+   n_tree_scenario_a_x1.sld                       frames     3 | data file: Tree A 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_a_x2.sld                       frames     3 | data file: Tree A 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_b_x1.sld                       frames     3 | data file: Tree B 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_b_x2.sld                       frames     3 | data file: Tree B 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_c_x1.sld                       frames     3 | data file: Tree C 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_c_x2.sld                       frames     3 | data file: Tree C 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_d_x1.sld                       frames     3 | data file: Tree D 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_d_x2.sld                       frames     3 | data file: Tree D 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_e_x1.sld                       frames     3 | data file: Tree E 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_e_x2.sld                       frames     3 | data file: Tree E 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_f_x1.sld                       frames     3 | data file: Tree F 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_f_x2.sld                       frames     3 | data file: Tree F 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_g_x1.sld                       frames     3 | data file: Tree G 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_g_x2.sld                       frames     3 | data file: Tree G 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_h_x1.sld                       frames     3 | data file: Tree H 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_h_x2.sld                       frames     3 | data file: Tree H 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_i_x1.sld                       frames     3 | data file: Tree I 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_i_x2.sld                       frames     3 | data file: Tree I 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_j_x1.sld                       frames     3 | data file: Tree J 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_j_x2.sld                       frames     3 | data file: Tree J 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_k_x1.sld                       frames     3 | data file: Tree K 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_k_x2.sld                       frames     3 | data file: Tree K 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_l_x1.sld                       frames     3 | data file: Tree L 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_scenario_l_x2.sld                       frames     3 | data file: Tree L 1x3                                   | game file     3 | like the game 1.00 | ok
+   n_tree_snow_autumn_oak_x1.sld                  frames    42 | data file: Tree Oak Snow 1x42                           | game file    42 | like the game 1.00 | ok
+   n_tree_snow_autumn_oak_x2.sld                  frames    42 | data file: Tree Oak Snow 1x42                           | game file    42 | like the game 1.00 | ok
+   n_tree_snow_pine_x1.sld                        frames    27 | data file: Tree Snow Pine 1x27                          | game file    27 | like the game 1.00 | ok
+   n_tree_snow_pine_x2.sld                        frames    27 | data file: Tree Snow Pine 1x27                          | game file    27 | like the game 1.00 | ok
+   n_tree_stump_baobab_x1.sld                     frames    15 | data file: Tree Stump (Baobab) 1x15                     | game file    15 | like the game 1.00 | ok
+   n_tree_stump_baobab_x2.sld                     frames    15 | data file: Tree Stump (Baobab) 1x15                     | game file    15 | like the game 1.00 | ok
+   p_arrow_decay_x1.sld                           frames   352 | data file: Projectile Arrow (Decay) 11x32; Projectile A | game file   352 | like the game 0.40 | ok
+   p_arrow_decay_x2.sld                           frames   352 | data file: Projectile Arrow (Decay) 11x32; Projectile A | game file   352 | like the game 0.38 | ok
+   p_arrow_x1.sld                                 frames   352 | data file: Projectile Arrow 11x32; Projectile Tower Arr | game file   352 | like the game 0.50 | ok
+   p_arrow_x2.sld                                 frames   352 | data file: Projectile Arrow 11x32; Projectile Tower Arr | game file   352 | like the game 0.47 | ok
+   p_ball_x1.sld                                  frames    30 | data file: Projectile Ball 30x1; Projectile Tower Ball  | game file    30 | like the game 1.00 | ok
+   p_ball_x2.sld                                  frames    30 | data file: Projectile Ball 30x1; Projectile Tower Ball  | game file    30 | like the game 1.00 | ok
+   p_mangonel_fire_x1.sld                         frames    30 | data file: Projectile Mangonel Ground (Fire) 30x1; Proj | game file    30 | like the game 0.43 | ok
+   p_mangonel_fire_x2.sld                         frames    30 | data file: Projectile Mangonel Ground (Fire) 30x1; Proj | game file    30 | like the game 0.43 | ok
+   p_mangonel_shadow_x1.sld                       frames    30 | data file: Projectile Mangonel Ground (Shadow) 30x1; Pr | game file    30 | like the game 1.00 | ok
+   p_mangonel_shadow_x2.sld                       frames    30 | data file: Projectile Mangonel Ground (Shadow) 30x1; Pr | game file    30 | like the game 1.00 | ok
+   p_mangonel_x1.sld                              frames    30 | data file: Projectile Mangonel Ground (Default) 30x1; P | game file    30 | like the game 0.43 | ok
+   p_mangonel_x2.sld                              frames    30 | data file: Projectile Mangonel Ground (Default) 30x1; P | game file    30 | like the game 0.43 | ok
+   p_rock_fire_x1.sld                             frames    30 | data file: Projectile Rock (Fire) 30x1; Projectile Levi | game file    30 | like the game 0.31 | ok
+   p_rock_fire_x2.sld                             frames    30 | data file: Projectile Rock (Fire) 30x1; Projectile Levi | game file    30 | like the game 0.34 | ok
+   p_rock_x1.sld                                  frames    30 | data file: Projectile Rock 30x1                         | game file    30 | like the game 0.31 | ok
+   p_rock_x2.sld                                  frames    30 | data file: Projectile Rock 30x1                         | game file    30 | like the game 0.34 | ok
+   p_spear_decay_x1.sld                           frames   320 | data file: Projectile Spear (Decay) 10x32               | game file   320 | like the game 0.42 | ok
+   p_spear_decay_x2.sld                           frames   320 | data file: Projectile Spear (Decay) 10x32               | game file   320 | like the game 0.44 | ok
+   p_spear_icicle_decay_x1.sld                    frames   320 | data file: -                                            | game file     - | like the game - | NOT_IN_DAT NO_GAME
+   p_spear_icicle_decay_x2.sld                    frames   320 | data file: -                                            | game file     - | like the game - | NOT_IN_DAT NO_GAME
+   p_spear_icicle_x1.sld                          frames   320 | data file: -                                            | game file     - | like the game - | NOT_IN_DAT NO_GAME
+   p_spear_icicle_x2.sld                          frames   320 | data file: -                                            | game file     - | like the game - | NOT_IN_DAT NO_GAME
+   p_spear_x1.sld                                 frames   320 | data file: Projectile Spear 10x32                       | game file   320 | like the game 0.67 | ok
+   p_spear_x2.sld                                 frames   320 | data file: Projectile Spear 10x32                       | game file   320 | like the game 0.68 | ok
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   not replaced, but used by the game: n_tree_bush_d (Tree Bush 4), n_tree_stump_bamboo (Tree Stump (Bamboo)), n_tree_stump_generic (Tree Stump (Generic))
+
+## 2020_01_Lunar_New_Year | 3104_[LNY2020] Mandarin Resources
+   n_forage_bush_33_x1.smx                        frames     4 | data file: ForageBush 33 1x7                            | game file     4 | like the game 0.44 | LAYOUT
+   n_forage_bush_33_x2.smx                        frames     4 | data file: ForageBush 33 1x7                            | game file     4 | like the game 0.42 | LAYOUT
+   n_forage_bush_66_x1.smx                        frames     4 | data file: ForageBush 66 1x7                            | game file     4 | like the game 0.48 | LAYOUT
+   n_forage_bush_66_x2.smx                        frames     4 | data file: ForageBush 66 1x7                            | game file     4 | like the game 0.46 | LAYOUT
+   n_forage_bush_x1.smx                           frames     4 | data file: ForageBush 1x4                               | game file     4 | like the game 0.58 | ok
+   n_forage_bush_x2.smx                           frames     4 | data file: ForageBush 1x4                               | game file     4 | like the game 0.57 | ok
+   n_forage_fruit_33_x1.smx                       frames     4 | data file: ForageFruit 33 1x7                           | game file     4 | like the game 0.86 | LAYOUT
+   n_forage_fruit_33_x2.smx                       frames     4 | data file: ForageFruit 33 1x7                           | game file     4 | like the game 0.84 | LAYOUT
+   n_forage_fruit_66_x1.smx                       frames     4 | data file: ForageFruit 66 1x7                           | game file     4 | like the game 0.88 | LAYOUT
+   n_forage_fruit_66_x2.smx                       frames     4 | data file: ForageFruit 66 1x7                           | game file     4 | like the game 0.86 | LAYOUT
+   n_forage_fruit_x1.smx                          frames     4 | data file: ForageFruit 1x4                              | game file     4 | like the game 0.84 | ok
+   n_forage_fruit_x2.smx                          frames     4 | data file: ForageFruit 1x4                              | game file     4 | like the game 0.83 | ok
+
+## 2020_01_Lunar_New_Year | 3105_[LNY2020] Town Center Decorations
+   s_town_center_extra_x1.smx                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.smx                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2020_02_Age_of_Empires_DE_Anniversary | 3632_[AoE25] Scout
+   u_cav_scout_attackA_x1.smx                     frames   480 | data file: ScoutCavalry (Attack) 30x16                  | game file   481 | like the game 0.62 | ok
+   u_cav_scout_attackA_x2.smx                     frames   480 | data file: ScoutCavalry (Attack) 30x16                  | game file   481 | like the game 0.61 | ok
+   u_cav_scout_deathA_x1.smx                      frames   720 | data file: ScoutCavalry (Death) 45x16                   | game file   721 | like the game 0.27 | ok
+   u_cav_scout_deathA_x2.smx                      frames   720 | data file: ScoutCavalry (Death) 45x16                   | game file   721 | like the game 0.27 | ok
+   u_cav_scout_decayA_x1.smx                      frames   481 | data file: ScoutCavalry (Decay) 30x16                   | game file   481 | like the game 0.02 | ok
+   u_cav_scout_decayA_x2.smx                      frames   481 | data file: ScoutCavalry (Decay) 30x16                   | game file   481 | like the game 0.02 | ok
+   u_cav_scout_idleA_x1.smx                       frames   960 | data file: ScoutCavalry (Idle) 60x16                    | game file   961 | like the game 0.66 | ok
+   u_cav_scout_idleA_x2.smx                       frames   960 | data file: ScoutCavalry (Idle) 60x16                    | game file   961 | like the game 0.65 | ok
+   u_cav_scout_idleB_x1.smx                       frames   960 | data file: ScoutCavalry (IdleB) 60x16; Antiquity Scout  | game file   961 | like the game 0.57 | ok
+   u_cav_scout_idleB_x2.smx                       frames   960 | data file: ScoutCavalry (IdleB) 60x16; Antiquity Scout  | game file   961 | like the game 0.56 | ok
+   u_cav_scout_walkA_x1.smx                       frames   480 | data file: ScoutCavalry (Walk) 30x16                    | game file   481 | like the game 0.62 | ok
+   u_cav_scout_walkA_x2.smx                       frames   480 | data file: ScoutCavalry (Walk) 30x16                    | game file   481 | like the game 0.61 | ok
+
+## 2020_02_Age_of_Empires_DE_Anniversary | 3633_[AOEDE] Legionary Champions
+   u_inf_champion_attackA_x1.smx                  frames   721 | data file: Champion (Attack) 45x16                      | game file   720 | like the game 0.47 | ok
+   u_inf_champion_attackA_x2.smx                  frames   721 | data file: Champion (Attack) 45x16                      | game file   720 | like the game 0.47 | ok
+   u_inf_champion_deathA_x1.smx                   frames   480 | data file: Champion (Death) 30x16                       | game file   480 | like the game 0.28 | ok
+   u_inf_champion_deathA_x2.smx                   frames   480 | data file: Champion (Death) 30x16                       | game file   480 | like the game 0.28 | ok
+   u_inf_champion_decayA_x1.smx                   frames   480 | data file: Champion (Decay) 30x16                       | game file   480 | like the game 0.03 | ok
+   u_inf_champion_decayA_x2.smx                   frames   480 | data file: Champion (Decay) 30x16                       | game file   480 | like the game 0.03 | ok
+   u_inf_champion_idleA_x1.smx                    frames   961 | data file: Champion (Idle) 60x16                        | game file   960 | like the game 0.55 | ok
+   u_inf_champion_idleA_x2.smx                    frames   961 | data file: Champion (Idle) 60x16                        | game file   960 | like the game 0.54 | ok
+   u_inf_champion_walkA_x1.smx                    frames   481 | data file: Champion (Walk) 30x16                        | game file   480 | like the game 0.56 | ok
+   u_inf_champion_walkA_x2.smx                    frames   481 | data file: Champion (Walk) 30x16                        | game file   480 | like the game 0.56 | ok
+
+## 2020_02_Age_of_Empires_DE_Anniversary | 3634_[AOEDE] Priests
+   u_monk_meso_attackA_x1.smx                     frames   721 | data file: Monk MESO (Heal) 45x16                       | game file   721 | like the game 0.51 | ok
+   u_monk_meso_attackA_x2.smx                     frames   721 | data file: Monk MESO (Heal) 45x16                       | game file   721 | like the game 0.50 | ok
+   u_monk_meso_carryidleA_x1.smx                  frames   961 | data file: Monk MESO (Carryidle) 60x16                  | game file   961 | like the game 0.78 | ok
+   u_monk_meso_carryidleA_x2.smx                  frames   961 | data file: Monk MESO (Carryidle) 60x16                  | game file   961 | like the game 0.78 | ok
+   u_monk_meso_carrywalkA_x1.smx                  frames   961 | data file: Monk MESO (Carrywalk) 60x16                  | game file   961 | like the game 0.72 | ok
+   u_monk_meso_carrywalkA_x2.smx                  frames   961 | data file: Monk MESO (Carrywalk) 60x16                  | game file   961 | like the game 0.72 | ok
+   u_monk_meso_deathA_x1.smx                      frames   721 | data file: Monk MESO (Death) 45x16                      | game file   721 | like the game 0.50 | ok
+   u_monk_meso_deathA_x2.smx                      frames   721 | data file: Monk MESO (Death) 45x16                      | game file   721 | like the game 0.50 | ok
+   u_monk_meso_decayA_x1.smx                      frames   481 | data file: Monk MESO (Decay) 30x16                      | game file   481 | like the game 0.56 | ok
+   u_monk_meso_decayA_x2.smx                      frames   481 | data file: Monk MESO (Decay) 30x16                      | game file   481 | like the game 0.56 | ok
+   u_monk_meso_idleA_x1.smx                       frames   961 | data file: Monk MESO (Idle) 60x16                       | game file   961 | like the game 0.59 | ok
+   u_monk_meso_idleA_x2.smx                       frames   961 | data file: Monk MESO (Idle) 60x16                       | game file   961 | like the game 0.59 | ok
+   u_monk_meso_walkA_x1.smx                       frames   481 | data file: Monk MESO (Walk) 30x16                       | game file   481 | like the game 0.59 | ok
+   u_monk_meso_walkA_x2.smx                       frames   481 | data file: Monk MESO (Walk) 30x16                       | game file   481 | like the game 0.59 | ok
+   u_monk_west_attackA_x1.smx                     frames   721 | data file: Monk WEST (Attack) 45x16; Monk WEST (Heal) 4 | game file   721 | like the game 0.56 | ok
+   u_monk_west_attackA_x2.smx                     frames   721 | data file: Monk WEST (Attack) 45x16; Monk WEST (Heal) 4 | game file   721 | like the game 0.55 | ok
+   u_monk_west_carryidleA_x1.smx                  frames   961 | data file: Monk WEST (Carryidle) 60x16                  | game file   961 | like the game 0.78 | ok
+   u_monk_west_carryidleA_x2.smx                  frames   961 | data file: Monk WEST (Carryidle) 60x16                  | game file   961 | like the game 0.78 | ok
+   u_monk_west_carrywalkA_x1.smx                  frames   961 | data file: Monk WEST (Carrywalk) 60x16                  | game file   961 | like the game 0.80 | ok
+   u_monk_west_carrywalkA_x2.smx                  frames   961 | data file: Monk WEST (Carrywalk) 60x16                  | game file   961 | like the game 0.79 | ok
+   u_monk_west_deathA_x1.smx                      frames   721 | data file: Monk WEST (Death) 45x16                      | game file   721 | like the game 0.53 | ok
+   u_monk_west_deathA_x2.smx                      frames   721 | data file: Monk WEST (Death) 45x16                      | game file   721 | like the game 0.52 | ok
+   u_monk_west_decayA_x1.smx                      frames   481 | data file: Monk WEST (Decay) 30x16                      | game file   481 | like the game 0.57 | ok
+   u_monk_west_decayA_x2.smx                      frames   481 | data file: Monk WEST (Decay) 30x16                      | game file   481 | like the game 0.55 | ok
+   u_monk_west_idleA_x1.smx                       frames   961 | data file: Monk WEST (Idle) 60x16                       | game file   961 | like the game 0.60 | ok
+   u_monk_west_idleA_x2.smx                       frames   961 | data file: Monk WEST (Idle) 60x16                       | game file   961 | like the game 0.59 | ok
+   u_monk_west_walkA_x1.smx                       frames   481 | data file: Monk WEST (Walk) 30x16                       | game file   481 | like the game 0.66 | ok
+   u_monk_west_walkA_x2.smx                       frames   481 | data file: Monk WEST (Walk) 30x16                       | game file   481 | like the game 0.65 | ok
+   not replaced, but used by the game: u_monk_meso_attackB (Monk MESO (Attack)), u_monk_west_attackB (Monk WEST (AttackB))
+
+## 2020_03_Spring_Celebration | 3900_[Spring] Berry Bushes
+   n_forage_bush_33_x1.sld                        frames     4 | data file: ForageBush 33 1x7                            | game file     4 | like the game 1.00 | LAYOUT
+   n_forage_bush_33_x2.sld                        frames     4 | data file: ForageBush 33 1x7                            | game file     4 | like the game 1.00 | LAYOUT
+   n_forage_bush_66_x1.sld                        frames     4 | data file: ForageBush 66 1x7                            | game file     4 | like the game 1.00 | LAYOUT
+   n_forage_bush_66_x2.sld                        frames     4 | data file: ForageBush 66 1x7                            | game file     4 | like the game 1.00 | LAYOUT
+   n_forage_bush_x1.sld                           frames     4 | data file: ForageBush 1x4                               | game file     4 | like the game 1.00 | ok
+   n_forage_bush_x2.sld                           frames     4 | data file: ForageBush 1x4                               | game file     4 | like the game 1.00 | ok
+   n_forage_fruit_33_x1.sld                       frames     4 | data file: ForageFruit 33 1x7                           | game file     4 | like the game 1.00 | LAYOUT
+   n_forage_fruit_33_x2.sld                       frames     4 | data file: ForageFruit 33 1x7                           | game file     4 | like the game 1.00 | LAYOUT
+   n_forage_fruit_66_x1.sld                       frames     4 | data file: ForageFruit 66 1x7                           | game file     4 | like the game 1.00 | LAYOUT
+   n_forage_fruit_66_x2.sld                       frames     4 | data file: ForageFruit 66 1x7                           | game file     4 | like the game 1.00 | LAYOUT
+   n_forage_fruit_x1.sld                          frames     4 | data file: ForageFruit 1x4                              | game file     4 | like the game 1.00 | ok
+   n_forage_fruit_x2.sld                          frames     4 | data file: ForageFruit 1x4                              | game file     4 | like the game 1.00 | ok
+
+## 2020_03_Spring_Celebration | 3902_[Spring] Flower Arrows
+   p_arrow_decay_x1.sld                           frames   352 | data file: Projectile Arrow (Decay) 11x32; Projectile A | game file   352 | like the game 0.07 | ok
+   p_arrow_decay_x2.sld                           frames   352 | data file: Projectile Arrow (Decay) 11x32; Projectile A | game file   352 | like the game 0.08 | ok
+   p_arrow_shadow_x1.sld                          frames   352 | data file: Projectile Arrow (Shadow) 11x32              | game file   352 | like the game 1.00 | ok
+   p_arrow_shadow_x2.sld                          frames   352 | data file: Projectile Arrow (Shadow) 11x32              | game file   352 | like the game 1.00 | ok
+   p_arrow_x1.sld                                 frames   352 | data file: Projectile Arrow 11x32; Projectile Tower Arr | game file   352 | like the game 0.26 | ok
+   p_arrow_x2.sld                                 frames   352 | data file: Projectile Arrow 11x32; Projectile Tower Arr | game file   352 | like the game 0.27 | ok
+   p_spear_decay_x1.sld                           frames   320 | data file: Projectile Spear (Decay) 10x32               | game file   320 | like the game 0.06 | ok
+   p_spear_decay_x2.sld                           frames   320 | data file: Projectile Spear (Decay) 10x32               | game file   320 | like the game 0.06 | ok
+   p_spear_shadow_x1.sld                          frames   320 | data file: Projectile Spear (Shadow) 10x32              | game file   320 | like the game 1.00 | ok
+   p_spear_shadow_x2.sld                          frames   320 | data file: Projectile Spear (Shadow) 10x32              | game file   320 | like the game 1.00 | ok
+   p_spear_x1.sld                                 frames   320 | data file: Projectile Spear 10x32                       | game file   320 | like the game 0.26 | ok
+   p_spear_x2.sld                                 frames   320 | data file: Projectile Spear 10x32                       | game file   320 | like the game 0.29 | ok
+
+## 2020_03_Spring_Celebration | 3904_[Spring] Town Center
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2020_04_Greatest_Medieval_Technologies | 14786_[GreatestTech] Larger Onager Projectiles
+   p_mangonel_fire_x1.sld                         frames    30 | data file: Projectile Mangonel Ground (Fire) 30x1; Proj | game file    30 | like the game 0.39 | ok
+   p_mangonel_fire_x2.sld                         frames    30 | data file: Projectile Mangonel Ground (Fire) 30x1; Proj | game file    30 | like the game 0.42 | ok
+   p_mangonel_shadow_x1.sld                       frames    30 | data file: Projectile Mangonel Ground (Shadow) 30x1; Pr | game file    30 | like the game 1.00 | ok
+   p_mangonel_shadow_x2.sld                       frames    30 | data file: Projectile Mangonel Ground (Shadow) 30x1; Pr | game file    30 | like the game 1.00 | ok
+   p_mangonel_x1.sld                              frames    30 | data file: Projectile Mangonel Ground (Default) 30x1; P | game file    30 | like the game 0.39 | ok
+   p_mangonel_x2.sld                              frames    30 | data file: Projectile Mangonel Ground (Default) 30x1; P | game file    30 | like the game 0.42 | ok
+
+## 2020_04_Greatest_Medieval_Technologies | 14787_[AoE25] Golden Bombard Cannons
+   u_sie_bombard_cannon_attackA_x1.sld            frames   961 | data file: BombardCannon (Attack) 60x16                 | game file   960 | like the game 1.00 | ok
+   u_sie_bombard_cannon_attackA_x2.sld            frames   961 | data file: BombardCannon (Attack) 60x16                 | game file   960 | like the game 1.00 | ok
+   u_sie_bombard_cannon_deathA_x1.sld             frames   960 | data file: BombardCannon (Death) 60x16                  | game file   960 | like the game 0.76 | ok
+   u_sie_bombard_cannon_deathA_x2.sld             frames   960 | data file: BombardCannon (Death) 60x16                  | game file   960 | like the game 0.76 | ok
+   u_sie_bombard_cannon_decayA_x1.sld             frames   480 | data file: BombardCannon (Decay) 20x16                  | game file   320 | like the game 0.10 | LAYOUT
+   u_sie_bombard_cannon_decayA_x2.sld             frames   480 | data file: BombardCannon (Decay) 20x16                  | game file   320 | like the game 0.10 | LAYOUT
+   u_sie_bombard_cannon_idleA_x1.sld              frames   961 | data file: BombardCannon (Idle) 60x16                   | game file   960 | like the game 1.00 | ok
+   u_sie_bombard_cannon_idleA_x2.sld              frames   961 | data file: BombardCannon (Idle) 60x16                   | game file   960 | like the game 1.00 | ok
+   u_sie_bombard_cannon_walkA_x1.sld              frames   481 | data file: BombardCannon (Walk) 30x16                   | game file   480 | like the game 1.00 | ok
+   u_sie_bombard_cannon_walkA_x2.sld              frames   481 | data file: BombardCannon (Walk) 30x16                   | game file   480 | like the game 1.00 | ok
+
+## 2020_05_Mayhem | 15542_[Mayhem] Town Center Trophies Decoration
+   s_town_center_trophy_bronze_x1.sld             frames     1 | data file: TC Trophy Bronze 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_trophy_bronze_x2.sld             frames     1 | data file: TC Trophy Bronze 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_trophy_gold_x1.sld               frames     1 | data file: TC Trophy Gold 1x1                           | game file     - | like the game - | NO_GAME
+   s_town_center_trophy_gold_x2.sld               frames     1 | data file: TC Trophy Gold 1x1                           | game file     - | like the game - | NO_GAME
+   s_town_center_trophy_platinum_x1.sld           frames     1 | data file: TC Trophy Platinum 1x1                       | game file     - | like the game - | NO_GAME
+   s_town_center_trophy_platinum_x2.sld           frames     1 | data file: TC Trophy Platinum 1x1                       | game file     - | like the game - | NO_GAME
+   s_town_center_trophy_silver_x1.sld             frames     1 | data file: TC Trophy Silver 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_trophy_silver_x2.sld             frames     1 | data file: TC Trophy Silver 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2020_07_Mongolian_Civ_Celebration | 16458_[Mongols] Town Center Statue
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2020_08_Summer_World_Tour | 17069_[Summer] Town Center Beach Scene
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2020_08_Summer_World_Tour | 17071_[Summer] Beach Ball Projectiles
+   p_rock_fire_x1.sld                             frames    30 | data file: Projectile Rock (Fire) 30x1; Projectile Levi | game file    30 | like the game 0.57 | ok
+   p_rock_fire_x2.sld                             frames    30 | data file: Projectile Rock (Fire) 30x1; Projectile Levi | game file    30 | like the game 0.61 | ok
+   p_rock_shadow_x1.sld                           frames    30 | data file: Projectile Rock (Shadow) 30x1                | game file    30 | like the game 1.00 | ok
+   p_rock_shadow_x2.sld                           frames    30 | data file: Projectile Rock (Shadow) 30x1                | game file    30 | like the game 1.00 | ok
+   p_rock_x1.sld                                  frames    30 | data file: Projectile Rock 30x1                         | game file    30 | like the game 0.57 | ok
+   p_rock_x2.sld                                  frames    30 | data file: Projectile Rock 30x1                         | game file    30 | like the game 0.61 | ok
+
+## 2020_09_Teutons_Civ_Celebration | 18268_[Teutons] Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2020_09_Teutons_Civ_Celebration | 18269_[Teutons] Pretzel Projectiles
+   p_mangonel_fire_x1.sld                         frames    30 | data file: Projectile Mangonel Ground (Fire) 30x1; Proj | game file    30 | like the game 0.23 | ok
+   p_mangonel_fire_x2.sld                         frames    30 | data file: Projectile Mangonel Ground (Fire) 30x1; Proj | game file    30 | like the game 0.24 | ok
+   p_mangonel_shadow_x1.sld                       frames    30 | data file: Projectile Mangonel Ground (Shadow) 30x1; Pr | game file    30 | like the game 1.00 | ok
+   p_mangonel_shadow_x2.sld                       frames    30 | data file: Projectile Mangonel Ground (Shadow) 30x1; Pr | game file    30 | like the game 1.00 | ok
+   p_mangonel_x1.sld                              frames    30 | data file: Projectile Mangonel Ground (Default) 30x1; P | game file    30 | like the game 0.23 | ok
+   p_mangonel_x2.sld                              frames    30 | data file: Projectile Mangonel Ground (Default) 30x1; P | game file    30 | like the game 0.24 | ok
+
+## 2020_10_Age_of_Empires_III_DE_Launch | 18715_[AoE25] Musketeers
+   u_arc_handcannoneer_attackA_x1.sld             frames   481 | data file: HandCannoneer (Attack) 30x16                 | game file   481 | like the game 0.72 | ok
+   u_arc_handcannoneer_attackA_x2.sld             frames   481 | data file: HandCannoneer (Attack) 30x16                 | game file   481 | like the game 0.72 | ok
+   u_arc_handcannoneer_deathA_x1.sld              frames   481 | data file: HandCannoneer (Death) 30x16                  | game file   481 | like the game 0.71 | ok
+   u_arc_handcannoneer_deathA_x2.sld              frames   481 | data file: HandCannoneer (Death) 30x16                  | game file   481 | like the game 0.70 | ok
+   u_arc_handcannoneer_decayA_x1.sld              frames   481 | data file: HandCannoneer (Decay) 30x16                  | game file   481 | like the game 0.58 | ok
+   u_arc_handcannoneer_decayA_x2.sld              frames   481 | data file: HandCannoneer (Decay) 30x16                  | game file   481 | like the game 0.56 | ok
+   u_arc_handcannoneer_idleA_x1.sld               frames   961 | data file: HandCannoneer (Idle) 60x16                   | game file   961 | like the game 0.68 | ok
+   u_arc_handcannoneer_idleA_x2.sld               frames   961 | data file: HandCannoneer (Idle) 60x16                   | game file   961 | like the game 0.67 | ok
+   u_arc_handcannoneer_walkA_x1.sld               frames   481 | data file: HandCannoneer (Walk) 30x16                   | game file   481 | like the game 0.72 | ok
+   u_arc_handcannoneer_walkA_x2.sld               frames   481 | data file: HandCannoneer (Walk) 30x16                   | game file   481 | like the game 0.71 | ok
+
+## 2020_10_Age_of_Empires_III_DE_Launch | 18716_[Age3DE] Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2020_10_Age_of_Empires_III_DE_Launch | 18717_[Age3DE] Capybara Cannonballs
+   p_ball_shadow_x1.sld                           frames    30 | data file: Projectile Ball (Shadow) 30x1                | game file    30 | like the game 1.00 | ok
+   p_ball_shadow_x2.sld                           frames    30 | data file: Projectile Ball (Shadow) 30x1                | game file    30 | like the game 1.00 | ok
+   p_ball_x1.sld                                  frames    30 | data file: Projectile Ball 30x1; Projectile Tower Ball  | game file    30 | like the game 0.58 | ok
+   p_ball_x2.sld                                  frames    30 | data file: Projectile Ball 30x1; Projectile Tower Ball  | game file    30 | like the game 0.59 | ok
+
+## 2020_11_Anniversary_Event | 19317_[Anniversary2020] Town Center Birthday Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2020_12_Winter_Festival | 19430_[Winter2020] Town Center Snowman Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2020_12_Winter_Festival | 19431_[Winter2020] Snow Man-At-Arms
+   u_inf_manatarms_attackA_x1.sld                 frames   481 | data file: ManAtArms (Attack) 30x16                     | game file   481 | like the game 0.48 | ok
+   u_inf_manatarms_attackA_x2.sld                 frames   481 | data file: ManAtArms (Attack) 30x16                     | game file   481 | like the game 0.48 | ok
+   u_inf_manatarms_deathA_x1.sld                  frames   481 | data file: ManAtArms (Death) 30x16                      | game file   481 | like the game 0.27 | ok
+   u_inf_manatarms_deathA_x2.sld                  frames   481 | data file: ManAtArms (Death) 30x16                      | game file   481 | like the game 0.27 | ok
+   u_inf_manatarms_decayA_x1.sld                  frames   481 | data file: ManAtArms (Decay) 30x16                      | game file     - | like the game - | ok
+   u_inf_manatarms_decayA_x2.sld                  frames   481 | data file: ManAtArms (Decay) 30x16                      | game file   481 | like the game 0.18 | ok
+   u_inf_manatarms_idleA_x1.sld                   frames   961 | data file: ManAtArms (Idle) 30x16                       | game file   481 | like the game 0.50 | LAYOUT
+   u_inf_manatarms_idleA_x2.sld                   frames   961 | data file: ManAtArms (Idle) 30x16                       | game file   481 | like the game 0.49 | LAYOUT
+   u_inf_manatarms_walkA_x1.sld                   frames   481 | data file: ManAtArms (Walk) 30x16                       | game file   481 | like the game 0.49 | ok
+   u_inf_manatarms_walkA_x2.sld                   frames   481 | data file: ManAtArms (Walk) 30x16                       | game file   481 | like the game 0.48 | ok
+
+## 2020_12_Winter_Festival | 19432_[Winter2020] Gold Bells Resource
+   n_mine_gold_33_x1.sld                          frames     7 | data file: GoldMine 33 1x7                              | game file     7 | like the game 0.66 | ok
+   n_mine_gold_33_x2.sld                          frames     7 | data file: GoldMine 33 1x7                              | game file     7 | like the game 0.66 | ok
+   n_mine_gold_66_x1.sld                          frames     7 | data file: GoldMine 66 1x7                              | game file     7 | like the game 0.64 | ok
+   n_mine_gold_66_x2.sld                          frames     7 | data file: GoldMine 66 1x7                              | game file     7 | like the game 0.64 | ok
+   n_mine_gold_x1.sld                             frames     7 | data file: GoldMine 1x7                                 | game file     7 | like the game 0.70 | ok
+   n_mine_gold_x2.sld                             frames     7 | data file: GoldMine 1x7                                 | game file     7 | like the game 0.70 | ok
+
+## 2021_02_Feb2021_Comp-Stomp-Extravaganza | 21037_[Feb2021] Laser Beam Arrows
+   p_arrow_decay_x1.sld                           frames   352 | data file: Projectile Arrow (Decay) 11x32; Projectile A | game file   352 | like the game 0.04 | ok
+   p_arrow_decay_x2.sld                           frames   352 | data file: Projectile Arrow (Decay) 11x32; Projectile A | game file   352 | like the game 0.05 | ok
+   p_arrow_fire_x1.sld                            frames   352 | data file: Projectile Arrow (Fire) 11x32; Projectile To | game file   352 | like the game 0.31 | ok
+   p_arrow_fire_x2.sld                            frames   352 | data file: Projectile Arrow (Fire) 11x32; Projectile To | game file   352 | like the game 0.31 | ok
+   p_arrow_shadow_x1.sld                          frames   352 | data file: Projectile Arrow (Shadow) 11x32              | game file   352 | like the game 1.00 | ok
+   p_arrow_shadow_x2.sld                          frames   352 | data file: Projectile Arrow (Shadow) 11x32              | game file   352 | like the game 1.00 | ok
+   p_arrow_x1.sld                                 frames   352 | data file: Projectile Arrow 11x32; Projectile Tower Arr | game file   352 | like the game 0.44 | ok
+   p_arrow_x2.sld                                 frames   352 | data file: Projectile Arrow 11x32; Projectile Tower Arr | game file   352 | like the game 0.45 | ok
+   p_spear_decay_x1.sld                           frames   320 | data file: Projectile Spear (Decay) 10x32               | game file   320 | like the game 0.01 | ok
+   p_spear_decay_x2.sld                           frames   320 | data file: Projectile Spear (Decay) 10x32               | game file   320 | like the game 0.01 | ok
+   p_spear_fire_x1.sld                            frames   320 | data file: Projectile Spear (Fire) 10x32                | game file   320 | like the game 0.26 | ok
+   p_spear_fire_x2.sld                            frames   320 | data file: Projectile Spear (Fire) 10x32                | game file   320 | like the game 0.26 | ok
+   p_spear_shadow_x1.sld                          frames   320 | data file: Projectile Spear (Shadow) 10x32              | game file   320 | like the game 1.00 | ok
+   p_spear_shadow_x2.sld                          frames   320 | data file: Projectile Spear (Shadow) 10x32              | game file   320 | like the game 1.00 | ok
+   p_spear_x1.sld                                 frames   320 | data file: Projectile Spear 10x32                       | game file   320 | like the game 0.07 | ok
+   p_spear_x2.sld                                 frames   320 | data file: Projectile Spear 10x32                       | game file   320 | like the game 0.07 | ok
+
+## 2021_02_Jan2021_New_Year_Celebration | 20537_[Jan2021] NYE Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2021_03_Mar2021_Women_of_History | 21735_[WomensHistory] Gbeto to Princess Yodit
+   u_inf_gbeto_attackA_x1.sld                     frames   960 | data file: Gbeto (Attack) 60x16                         | game file   961 | like the game 0.72 | ok
+   u_inf_gbeto_attackA_x2.sld                     frames   960 | data file: Gbeto (Attack) 60x16                         | game file   961 | like the game 0.71 | ok
+   u_inf_gbeto_deathA_x1.sld                      frames   960 | data file: Gbeto (Death) 60x16                          | game file   961 | like the game 0.65 | ok
+   u_inf_gbeto_deathA_x2.sld                      frames   960 | data file: Gbeto (Death) 60x16                          | game file   961 | like the game 0.64 | ok
+   u_inf_gbeto_decayA_x1.sld                      frames   960 | data file: Gbeto (Decay) 60x16                          | game file   961 | like the game 0.60 | ok
+   u_inf_gbeto_decayA_x2.sld                      frames   960 | data file: Gbeto (Decay) 60x16                          | game file   961 | like the game 0.60 | ok
+   u_inf_gbeto_idleA_x1.sld                       frames   961 | data file: Gbeto (Idle) 60x16                           | game file   961 | like the game 0.74 | ok
+   u_inf_gbeto_idleA_x2.sld                       frames   961 | data file: Gbeto (Idle) 60x16                           | game file   961 | like the game 0.73 | ok
+   u_inf_gbeto_idleB_x1.sld                       frames   961 | data file: Gbeto (IdleB) 60x16                          | game file   961 | like the game 0.69 | ok
+   u_inf_gbeto_idleB_x2.sld                       frames   961 | data file: Gbeto (IdleB) 60x16                          | game file   961 | like the game 0.69 | ok
+   u_inf_gbeto_walkA_x1.sld                       frames   960 | data file: Gbeto (Walk) 60x16                           | game file   961 | like the game 0.75 | ok
+   u_inf_gbeto_walkA_x2.sld                       frames   960 | data file: Gbeto (Walk) 60x16                           | game file   961 | like the game 0.75 | ok
+
+## 2021_03_Mar2021_Women_of_History | 21737_[WomensHistory] King to Queen
+   u_king_afri_deathA_x1.sld                      frames   961 | data file: King AFRI (Death) 45x16                      | game file   721 | like the game 0.26 | LAYOUT
+   u_king_afri_deathA_x2.sld                      frames   961 | data file: King AFRI (Death) 45x16                      | game file   721 | like the game 0.26 | LAYOUT
+   u_king_afri_decayA_x1.sld                      frames   481 | data file: King AFRI (Decay) 30x16                      | game file   481 | like the game 0.30 | ok
+   u_king_afri_decayA_x2.sld                      frames   481 | data file: King AFRI (Decay) 30x16                      | game file   481 | like the game 0.29 | ok
+   u_king_afri_idleA_x1.sld                       frames   961 | data file: King AFRI (Attack) 60x16; King AFRI (Idle) 6 | game file   961 | like the game 0.61 | ok
+   u_king_afri_idleA_x2.sld                       frames   961 | data file: King AFRI (Attack) 60x16; King AFRI (Idle) 6 | game file   961 | like the game 0.60 | ok
+   u_king_afri_walkA_x1.sld                       frames   481 | data file: King AFRI (Walk) 30x16                       | game file   481 | like the game 0.58 | ok
+   u_king_afri_walkA_x2.sld                       frames   481 | data file: King AFRI (Walk) 30x16                       | game file   481 | like the game 0.57 | ok
+   u_king_asia_deathA_x1.sld                      frames   961 | data file: King ASIA (Death) 30x16                      | game file   480 | like the game 0.38 | LAYOUT
+   u_king_asia_deathA_x2.sld                      frames   961 | data file: King ASIA (Death) 30x16                      | game file   480 | like the game 0.38 | LAYOUT
+   u_king_asia_decayA_x1.sld                      frames   481 | data file: King ASIA (Decay) 30x16                      | game file   480 | like the game 0.51 | ok
+   u_king_asia_decayA_x2.sld                      frames   481 | data file: King ASIA (Decay) 30x16                      | game file   480 | like the game 0.50 | ok
+   u_king_asia_idleA_x1.sld                       frames   961 | data file: King ASIA (Attack) 60x16; King ASIA (Idle) 6 | game file   960 | like the game 0.63 | ok
+   u_king_asia_idleA_x2.sld                       frames   961 | data file: King ASIA (Attack) 60x16; King ASIA (Idle) 6 | game file   960 | like the game 0.63 | ok
+   u_king_asia_walkA_x1.sld                       frames   481 | data file: King ASIA (Walk) 30x16                       | game file   480 | like the game 0.60 | ok
+   u_king_asia_walkA_x2.sld                       frames   481 | data file: King ASIA (Walk) 30x16                       | game file   480 | like the game 0.60 | ok
+   u_king_ceas_deathA_x1.sld                      frames   961 | data file: King CEAS (Death) 30x16                      | game file   481 | like the game 0.23 | LAYOUT
+   u_king_ceas_deathA_x2.sld                      frames   961 | data file: King CEAS (Death) 30x16                      | game file   481 | like the game 0.23 | LAYOUT
+   u_king_ceas_decayA_x1.sld                      frames   481 | data file: King CEAS (Decay) 30x16                      | game file   481 | like the game 0.01 | ok
+   u_king_ceas_decayA_x2.sld                      frames   481 | data file: King CEAS (Decay) 30x16                      | game file   481 | like the game 0.01 | ok
+   u_king_ceas_idleA_x1.sld                       frames   961 | data file: King CEAS (Attack) 60x16; King CEAS (Idle) 6 | game file   961 | like the game 0.57 | ok
+   u_king_ceas_idleA_x2.sld                       frames   961 | data file: King CEAS (Attack) 60x16; King CEAS (Idle) 6 | game file   961 | like the game 0.56 | ok
+   u_king_ceas_walkA_x1.sld                       frames   481 | data file: King CEAS (Walk) 30x16                       | game file   481 | like the game 0.54 | ok
+   u_king_ceas_walkA_x2.sld                       frames   481 | data file: King CEAS (Walk) 30x16                       | game file   481 | like the game 0.53 | ok
+   u_king_meso_deathA_x1.sld                      frames   961 | data file: King MESO (Death) 45x16                      | game file   721 | like the game 0.31 | LAYOUT
+   u_king_meso_deathA_x2.sld                      frames   961 | data file: King MESO (Death) 45x16                      | game file   721 | like the game 0.31 | LAYOUT
+   u_king_meso_decayA_x1.sld                      frames   481 | data file: King MESO (Decay) 30x16                      | game file   481 | like the game 0.40 | ok
+   u_king_meso_decayA_x2.sld                      frames   481 | data file: King MESO (Decay) 30x16                      | game file   481 | like the game 0.38 | ok
+   u_king_meso_idleA_x1.sld                       frames   961 | data file: King MESO (Attack) 60x16; King MESO (Idle) 6 | game file   960 | like the game 0.45 | ok
+   u_king_meso_idleA_x2.sld                       frames   961 | data file: King MESO (Attack) 60x16; King MESO (Idle) 6 | game file   960 | like the game 0.44 | ok
+   u_king_meso_walkA_x1.sld                       frames   481 | data file: King MESO (Walk) 30x16                       | game file   480 | like the game 0.45 | ok
+   u_king_meso_walkA_x2.sld                       frames   481 | data file: King MESO (Walk) 30x16                       | game file   480 | like the game 0.44 | ok
+   u_king_orie_deathA_x1.sld                      frames   961 | data file: King ORIE (Death) 30x16                      | game file   480 | like the game 0.28 | LAYOUT
+   u_king_orie_deathA_x2.sld                      frames   961 | data file: King ORIE (Death) 30x16                      | game file   480 | like the game 0.28 | LAYOUT
+   u_king_orie_decayA_x1.sld                      frames   481 | data file: King ORIE (Decay) 30x16                      | game file   480 | like the game 0.29 | ok
+   u_king_orie_decayA_x2.sld                      frames   481 | data file: King ORIE (Decay) 30x16                      | game file   480 | like the game 0.29 | ok
+   u_king_orie_idleA_x1.sld                       frames   961 | data file: King ORIE (Attack) 60x16; King ORIE (Idle) 6 | game file   960 | like the game 0.59 | ok
+   u_king_orie_idleA_x2.sld                       frames   961 | data file: King ORIE (Attack) 60x16; King ORIE (Idle) 6 | game file   960 | like the game 0.59 | ok
+   u_king_orie_walkA_x1.sld                       frames   481 | data file: King ORIE (Walk) 30x16                       | game file   480 | like the game 0.54 | ok
+   u_king_orie_walkA_x2.sld                       frames   481 | data file: King ORIE (Walk) 30x16                       | game file   480 | like the game 0.54 | ok
+   u_king_seas_deathA_x1.sld                      frames   961 | data file: King SEAS (Death) 30x16                      | game file   481 | like the game 0.30 | LAYOUT
+   u_king_seas_deathA_x2.sld                      frames   961 | data file: King SEAS (Death) 30x16                      | game file   481 | like the game 0.29 | LAYOUT
+   u_king_seas_decayA_x1.sld                      frames   481 | data file: King SEAS (Decay) 30x16                      | game file   481 | like the game 0.02 | ok
+   u_king_seas_decayA_x2.sld                      frames   481 | data file: King SEAS (Decay) 30x16                      | game file   481 | like the game 0.02 | ok
+   u_king_seas_idleA_x1.sld                       frames   961 | data file: King SEAS (Attack) 60x16; King SEAS (Idle) 6 | game file   961 | like the game 0.54 | ok
+   u_king_seas_idleA_x2.sld                       frames   961 | data file: King SEAS (Attack) 60x16; King SEAS (Idle) 6 | game file   961 | like the game 0.54 | ok
+   u_king_seas_idleB_x1.sld                       frames   961 | data file: King SEAS (IdleB) 60x16                      | game file   961 | like the game 0.56 | ok
+   u_king_seas_idleB_x2.sld                       frames   961 | data file: King SEAS (IdleB) 60x16                      | game file   961 | like the game 0.55 | ok
+   u_king_seas_walkA_x1.sld                       frames   481 | data file: King SEAS (Walk) 30x16                       | game file   481 | like the game 0.54 | ok
+   u_king_seas_walkA_x2.sld                       frames   481 | data file: King SEAS (Walk) 30x16                       | game file   481 | like the game 0.54 | ok
+   u_king_west_deathA_x1.sld                      frames   961 | data file: King WEST (Death) 30x16                      | game file   481 | like the game 0.32 | LAYOUT
+   u_king_west_deathA_x2.sld                      frames   961 | data file: King WEST (Death) 30x16                      | game file   481 | like the game 0.32 | LAYOUT
+   u_king_west_decayA_x1.sld                      frames   481 | data file: King WEST (Decay) 30x16                      | game file   481 | like the game 0.01 | ok
+   u_king_west_decayA_x2.sld                      frames   481 | data file: King WEST (Decay) 30x16                      | game file   481 | like the game 0.01 | ok
+   u_king_west_idleA_x1.sld                       frames   961 | data file: King WEST (Attack) 60x16; King WEST (Idle) 6 | game file   961 | like the game 0.61 | ok
+   u_king_west_idleA_x2.sld                       frames   961 | data file: King WEST (Attack) 60x16; King WEST (Idle) 6 | game file   961 | like the game 0.61 | ok
+   u_king_west_idleB_x1.sld                       frames   961 | data file: King WEST (IdleB) 60x16                      | game file   961 | like the game 0.63 | ok
+   u_king_west_idleB_x2.sld                       frames   961 | data file: King WEST (IdleB) 60x16                      | game file   961 | like the game 0.63 | ok
+   u_king_west_walkA_x1.sld                       frames   481 | data file: King WEST (Walk) 30x16                       | game file   481 | like the game 0.60 | ok
+   u_king_west_walkA_x2.sld                       frames   481 | data file: King WEST (Walk) 30x16                       | game file   481 | like the game 0.59 | ok
+
+## 2021_07_Lords_of_the_West | 28899_[LOTW] Coustillier Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2021_08_Jungle_Summer_Vacation | 28881_[Jungle2021] Replace all Birds with Macaws
+   a_bird_falcon_flyA_shadow_x1.sld               frames   960 | data file: Falcon Shadow (Fly) 60x16                    | game file   960 | like the game 1.00 | ok
+   a_bird_falcon_flyA_shadow_x2.sld               frames   960 | data file: Falcon Shadow (Fly) 60x16                    | game file   960 | like the game 1.00 | ok
+   a_bird_falcon_flyA_x1.sld                      frames   960 | data file: Falcon (Fly) 60x16                           | game file   960 | like the game 0.32 | ok
+   a_bird_falcon_flyA_x2.sld                      frames   960 | data file: Falcon (Fly) 60x16                           | game file   960 | like the game 0.31 | ok
+   a_bird_falcon_hoverA_shadow_x1.sld             frames   960 | data file: Falcon Shadow (Hover) 60x16                  | game file   960 | like the game 1.00 | ok
+   a_bird_falcon_hoverA_shadow_x2.sld             frames   960 | data file: Falcon Shadow (Hover) 60x16                  | game file   960 | like the game 1.00 | ok
+   a_bird_falcon_hoverA_x1.sld                    frames   960 | data file: Falcon (Hover) 60x16                         | game file   960 | like the game 0.41 | ok
+   a_bird_falcon_hoverA_x2.sld                    frames   960 | data file: Falcon (Hover) 60x16                         | game file   960 | like the game 0.41 | ok
+   a_bird_hawk_flyA_shadow_x1.sld                 frames   960 | data file: Hawk Shadow (Fly) 60x16; FlamingBird Shadow  | game file   960 | like the game 1.00 | ok
+   a_bird_hawk_flyA_shadow_x2.sld                 frames   960 | data file: Hawk Shadow (Fly) 60x16; FlamingBird Shadow  | game file   960 | like the game 1.00 | ok
+   a_bird_hawk_flyA_x1.sld                        frames   960 | data file: Hawk (Fly) 60x16                             | game file   960 | like the game 0.31 | ok
+   a_bird_hawk_flyA_x2.sld                        frames   960 | data file: Hawk (Fly) 60x16                             | game file   960 | like the game 0.31 | ok
+   a_bird_hawk_hoverA_shadow_x1.sld               frames   960 | data file: Hawk Shadow (Hover) 60x16; FlamingBird Shado | game file   960 | like the game 1.00 | ok
+   a_bird_hawk_hoverA_shadow_x2.sld               frames   960 | data file: Hawk Shadow (Hover) 60x16; FlamingBird Shado | game file   960 | like the game 1.00 | ok
+   a_bird_hawk_hoverA_x1.sld                      frames   960 | data file: Hawk (Hover) 60x16                           | game file   960 | like the game 0.49 | ok
+   a_bird_hawk_hoverA_x2.sld                      frames   960 | data file: Hawk (Hover) 60x16                           | game file   960 | like the game 0.49 | ok
+   a_bird_stork_flyA_shadow_x1.sld                frames   960 | data file: Stork Shadow (Fly) 60x16                     | game file   960 | like the game 1.00 | ok
+   a_bird_stork_flyA_shadow_x2.sld                frames   960 | data file: Stork Shadow (Fly) 60x16                     | game file   960 | like the game 1.00 | ok
+   a_bird_stork_flyA_x1.sld                       frames   960 | data file: Stork (Fly) 60x16                            | game file   960 | like the game 0.43 | ok
+   a_bird_stork_flyA_x2.sld                       frames   960 | data file: Stork (Fly) 60x16                            | game file   960 | like the game 0.42 | ok
+   a_bird_stork_hoverA_shadow_x1.sld              frames   960 | data file: Stork Shadow (Hover) 60x16                   | game file   960 | like the game 1.00 | ok
+   a_bird_stork_hoverA_shadow_x2.sld              frames   960 | data file: Stork Shadow (Hover) 60x16                   | game file   960 | like the game 1.00 | ok
+   a_bird_stork_hoverA_x1.sld                     frames   960 | data file: Stork (Hover) 60x16                          | game file   960 | like the game 0.46 | ok
+   a_bird_stork_hoverA_x2.sld                     frames   960 | data file: Stork (Hover) 60x16                          | game file   960 | like the game 0.45 | ok
+   a_bird_vulture_flyA_shadow_x1.sld              frames   960 | data file: Vulture Shadow (Fly) 60x16                   | game file   960 | like the game 1.00 | ok
+   a_bird_vulture_flyA_shadow_x2.sld              frames   960 | data file: Vulture Shadow (Fly) 60x16                   | game file   960 | like the game 1.00 | ok
+   a_bird_vulture_flyA_x1.sld                     frames   960 | data file: Vulture (Fly) 60x16                          | game file   960 | like the game 0.30 | ok
+   a_bird_vulture_flyA_x2.sld                     frames   960 | data file: Vulture (Fly) 60x16                          | game file   960 | like the game 0.30 | ok
+   a_bird_vulture_hoverA_shadow_x1.sld            frames   960 | data file: Vulture Shadow (Hover) 60x16                 | game file   960 | like the game 1.00 | ok
+   a_bird_vulture_hoverA_shadow_x2.sld            frames   960 | data file: Vulture Shadow (Hover) 60x16                 | game file   960 | like the game 1.00 | ok
+   a_bird_vulture_hoverA_x1.sld                   frames   960 | data file: Vulture (Hover) 60x16                        | game file   960 | like the game 0.35 | ok
+   a_bird_vulture_hoverA_x2.sld                   frames   960 | data file: Vulture (Hover) 60x16                        | game file   960 | like the game 0.35 | ok
+
+## 2021_08_Jungle_Summer_Vacation | 28884_[Jungle2021] Banana Trebuchet Projectiles
+   p_rock_fire_x1.sld                             frames    30 | data file: Projectile Rock (Fire) 30x1; Projectile Levi | game file    30 | like the game 0.27 | ok
+   p_rock_fire_x2.sld                             frames    30 | data file: Projectile Rock (Fire) 30x1; Projectile Levi | game file    30 | like the game 0.27 | ok
+   p_rock_shadow_x1.sld                           frames    30 | data file: Projectile Rock (Shadow) 30x1                | game file    30 | like the game 1.00 | ok
+   p_rock_shadow_x2.sld                           frames    30 | data file: Projectile Rock (Shadow) 30x1                | game file    30 | like the game 1.00 | ok
+   p_rock_x1.sld                                  frames    30 | data file: Projectile Rock 30x1                         | game file    30 | like the game 0.27 | ok
+   p_rock_x2.sld                                  frames    30 | data file: Projectile Rock 30x1                         | game file    30 | like the game 0.27 | ok
+
+## 2021_08_Jungle_Summer_Vacation | 28889_[Jungle2021] Amazon Arbalesters
+   u_arc_arbalest_attackA_x1.sld                  frames   721 | data file: Arbalester (Attack) 45x16                    | game file   721 | like the game 0.40 | ok
+   u_arc_arbalest_attackA_x2.sld                  frames   721 | data file: Arbalester (Attack) 45x16                    | game file   721 | like the game 0.39 | ok
+   u_arc_arbalest_deathA_x1.sld                   frames   481 | data file: Arbalester (Death) 30x16                     | game file   481 | like the game 0.25 | ok
+   u_arc_arbalest_deathA_x2.sld                   frames   481 | data file: Arbalester (Death) 30x16                     | game file   481 | like the game 0.24 | ok
+   u_arc_arbalest_decayA_x1.sld                   frames   481 | data file: Arbalester (Decay) 30x16                     | game file   481 | like the game 0.36 | ok
+   u_arc_arbalest_decayA_x2.sld                   frames   481 | data file: Arbalester (Decay) 30x16                     | game file   481 | like the game 0.34 | ok
+   u_arc_arbalest_idleA_x1.sld                    frames   961 | data file: Arbalester (Idle) 60x16                      | game file   961 | like the game 0.44 | ok
+   u_arc_arbalest_idleA_x2.sld                    frames   961 | data file: Arbalester (Idle) 60x16                      | game file   961 | like the game 0.43 | ok
+   u_arc_arbalest_walkA_x1.sld                    frames   481 | data file: Arbalester (Walk) 30x16                      | game file   481 | like the game 0.42 | ok
+   u_arc_arbalest_walkA_x2.sld                    frames   481 | data file: Arbalester (Walk) 30x16                      | game file   481 | like the game 0.41 | ok
+
+## 2021_10_Halloween_October_Event | 44563_[Halloween2021] Town Center Scarecrow
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2021_10_Halloween_October_Event | 44564_[Halloween2021] Pumpkin Knight
+   u_cav_knight_attackA_x1.sld                    frames   481 | data file: Knight (Attack) 30x16                        | game file   481 | like the game 0.97 | ok
+   u_cav_knight_attackA_x2.sld                    frames   481 | data file: Knight (Attack) 30x16                        | game file   481 | like the game 0.97 | ok
+   u_cav_knight_deathA_x1.sld                     frames   721 | data file: Knight (Death) 45x16                         | game file   721 | like the game 0.98 | ok
+   u_cav_knight_deathA_x2.sld                     frames   721 | data file: Knight (Death) 45x16                         | game file   721 | like the game 0.98 | ok
+   u_cav_knight_decayA_x1.sld                     frames   481 | data file: Knight (Decay) 30x16                         | game file   481 | like the game 0.96 | ok
+   u_cav_knight_decayA_x2.sld                     frames   481 | data file: Knight (Decay) 30x16                         | game file   481 | like the game 0.96 | ok
+   u_cav_knight_idleA_x1.sld                      frames   721 | data file: Knight (IdleA) 45x16                         | game file   721 | like the game 0.98 | ok
+   u_cav_knight_idleA_x2.sld                      frames   721 | data file: Knight (IdleA) 45x16                         | game file   721 | like the game 0.97 | ok
+   u_cav_knight_idleC_x1.sld                      frames   721 | data file: Knight (IdleC) 45x16                         | game file   721 | like the game 0.97 | ok
+   u_cav_knight_idleC_x2.sld                      frames   721 | data file: Knight (IdleC) 45x16                         | game file   721 | like the game 0.97 | ok
+   u_cav_knight_walkA_x1.sld                      frames   481 | data file: Knight (Walk) 30x16                          | game file   481 | like the game 0.98 | ok
+   u_cav_knight_walkA_x2.sld                      frames   481 | data file: Knight (Walk) 30x16                          | game file   481 | like the game 0.97 | ok
+   not replaced, but used by the game: u_cav_knight_idleB (Knight (IdleB))
+
+## 2021_12_Dec2021_Summer_Wonderland | 48130_[Dec2021] Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2021_12_Dec2021_Summer_Wonderland | 48131_[Dec2021] Pineapple Resource Bushes
+   n_forage_bush_33_x1.sld                        frames     4 | data file: ForageBush 33 1x7                            | game file     4 | like the game 0.43 | LAYOUT
+   n_forage_bush_33_x2.sld                        frames     4 | data file: ForageBush 33 1x7                            | game file     4 | like the game 0.41 | LAYOUT
+   n_forage_bush_66_x1.sld                        frames     4 | data file: ForageBush 66 1x7                            | game file     4 | like the game 0.46 | LAYOUT
+   n_forage_bush_66_x2.sld                        frames     4 | data file: ForageBush 66 1x7                            | game file     4 | like the game 0.44 | LAYOUT
+   n_forage_bush_x1.sld                           frames     4 | data file: ForageBush 1x4                               | game file     4 | like the game 0.57 | ok
+   n_forage_bush_x2.sld                           frames     4 | data file: ForageBush 1x4                               | game file     4 | like the game 0.57 | ok
+   n_forage_fruit_33_x1.sld                       frames     4 | data file: ForageFruit 33 1x7                           | game file     4 | like the game 0.41 | LAYOUT
+   n_forage_fruit_33_x2.sld                       frames     4 | data file: ForageFruit 33 1x7                           | game file     4 | like the game 0.40 | LAYOUT
+   n_forage_fruit_66_x1.sld                       frames     4 | data file: ForageFruit 66 1x7                           | game file     4 | like the game 0.49 | LAYOUT
+   n_forage_fruit_66_x2.sld                       frames     4 | data file: ForageFruit 66 1x7                           | game file     4 | like the game 0.49 | LAYOUT
+   n_forage_fruit_x1.sld                          frames     4 | data file: ForageFruit 1x4                              | game file     4 | like the game 0.62 | ok
+   n_forage_fruit_x2.sld                          frames     4 | data file: ForageFruit 1x4                              | game file     4 | like the game 0.61 | ok
+
+## 2022_01_Jolly_Co-operation | 43014_[Co-op] Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2022_02_Venetian_Ball | 52155_[Carnival2022] Colorful Siege Ram
+   u_sie_siege_ram_attackA_x1.sld                 frames   961 | data file: SiegeRam (Attack) 60x16                      | game file   960 | like the game 0.90 | ok
+   u_sie_siege_ram_attackA_x2.sld                 frames   961 | data file: SiegeRam (Attack) 60x16                      | game file   960 | like the game 0.90 | ok
+   u_sie_siege_ram_deathA_x1.sld                  frames   961 | data file: SiegeRam (Death) 60x16                       | game file   960 | like the game 0.78 | ok
+   u_sie_siege_ram_deathA_x2.sld                  frames   961 | data file: SiegeRam (Death) 60x16                       | game file   960 | like the game 0.78 | ok
+   u_sie_siege_ram_decayA_x1.sld                  frames   481 | data file: SiegeRam (Decay) 30x16                       | game file   480 | like the game 0.49 | ok
+   u_sie_siege_ram_decayA_x2.sld                  frames   481 | data file: SiegeRam (Decay) 30x16                       | game file   480 | like the game 0.49 | ok
+   u_sie_siege_ram_idleA_x1.sld                   frames   961 | data file: SiegeRam (Idle) 1x16                         | game file    16 | like the game 0.70 | LAYOUT
+   u_sie_siege_ram_idleA_x2.sld                   frames   961 | data file: SiegeRam (Idle) 1x16                         | game file    16 | like the game 0.70 | LAYOUT
+   u_sie_siege_ram_walkA_x1.sld                   frames   961 | data file: SiegeRam (Walk) 60x16                        | game file   960 | like the game 0.90 | ok
+   u_sie_siege_ram_walkA_x2.sld                   frames   961 | data file: SiegeRam (Walk) 60x16                        | game file   960 | like the game 0.90 | ok
+
+## 2022_02_Venetian_Ball | 52157_[Carnival2022] Jester Queen Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2022_02_Venetian_Ball | 52159_[Carnival2022] Festive Spearman Line
+   u_inf_halberdier_attackA_x1.sld                frames   481 | data file: Halberdier (Attack) 30x16                    | game file   481 | like the game 0.83 | ok
+   u_inf_halberdier_attackA_x2.sld                frames   481 | data file: Halberdier (Attack) 30x16                    | game file   481 | like the game 0.84 | ok
+   u_inf_halberdier_deathA_x1.sld                 frames   481 | data file: Halberdier (Death) 30x16                     | game file   481 | like the game 0.92 | ok
+   u_inf_halberdier_deathA_x2.sld                 frames   481 | data file: Halberdier (Death) 30x16                     | game file   481 | like the game 0.93 | ok
+   u_inf_halberdier_decayA_x1.sld                 frames   481 | data file: Halberdier (Decay) 30x16                     | game file   481 | like the game 0.89 | ok
+   u_inf_halberdier_decayA_x2.sld                 frames   481 | data file: Halberdier (Decay) 30x16                     | game file   481 | like the game 0.90 | ok
+   u_inf_halberdier_idleA_x1.sld                  frames   961 | data file: Halberdier (Idle) 60x16                      | game file   961 | like the game 0.90 | ok
+   u_inf_halberdier_idleA_x2.sld                  frames   961 | data file: Halberdier (Idle) 60x16                      | game file   961 | like the game 0.91 | ok
+   u_inf_halberdier_walkA_x1.sld                  frames   481 | data file: Halberdier (Walk) 30x16                      | game file   481 | like the game 0.90 | ok
+   u_inf_halberdier_walkA_x2.sld                  frames   481 | data file: Halberdier (Walk) 30x16                      | game file   481 | like the game 0.90 | ok
+   u_inf_pikeman_attackA_x1.sld                   frames   481 | data file: Pikeman (Attack) 30x16                       | game file   481 | like the game 0.60 | ok
+   u_inf_pikeman_attackA_x2.sld                   frames   481 | data file: Pikeman (Attack) 30x16                       | game file   481 | like the game 0.60 | ok
+   u_inf_pikeman_deathA_x1.sld                    frames   481 | data file: Pikeman (Death) 30x16                        | game file   481 | like the game 0.92 | ok
+   u_inf_pikeman_deathA_x2.sld                    frames   481 | data file: Pikeman (Death) 30x16                        | game file   481 | like the game 0.93 | ok
+   u_inf_pikeman_decayA_x1.sld                    frames     ? | data file: Pikeman (Decay) 30x16                        | game file   481 | like the game - | ok
+      could not read: ikeman_decayA_x1.sld: invalid layer bounds (72, 48, 152, 92) for a 150x150 frame
+   u_inf_pikeman_decayA_x2.sld                    frames   481 | data file: Pikeman (Decay) 30x16                        | game file   481 | like the game 0.88 | ok
+   u_inf_pikeman_idleA_x1.sld                     frames   961 | data file: Pikeman (Idle) 60x16                         | game file   961 | like the game 0.91 | ok
+   u_inf_pikeman_idleA_x2.sld                     frames   961 | data file: Pikeman (Idle) 60x16                         | game file   961 | like the game 0.92 | ok
+   u_inf_pikeman_walkA_x1.sld                     frames   481 | data file: Pikeman (Walk) 30x16                         | game file   481 | like the game 0.90 | ok
+   u_inf_pikeman_walkA_x2.sld                     frames   481 | data file: Pikeman (Walk) 30x16                         | game file   481 | like the game 0.91 | ok
+   u_inf_spearman_attackA_x1.sld                  frames   481 | data file: Spearman (Attack) 30x16; Spearman (Attack) 3 | game file   481 | like the game 0.72 | ok
+   u_inf_spearman_attackA_x2.sld                  frames   481 | data file: Spearman (Attack) 30x16; Spearman (Attack) 3 | game file   481 | like the game 0.72 | ok
+   u_inf_spearman_deathA_x1.sld                   frames   481 | data file: Spearman (Dying) 30x16; Spearman (Death) 30x | game file   480 | like the game 0.48 | ok
+   u_inf_spearman_deathA_x2.sld                   frames   481 | data file: Spearman (Dying) 30x16; Spearman (Death) 30x | game file   480 | like the game 0.48 | ok
+   u_inf_spearman_decayA_x1.sld                   frames   481 | data file: Spearman (Decay) 30x16; Spearman (Decay) 30x | game file   480 | like the game 0.45 | ok
+   u_inf_spearman_decayA_x2.sld                   frames   481 | data file: Spearman (Decay) 30x16; Spearman (Decay) 30x | game file   480 | like the game 0.45 | ok
+   u_inf_spearman_idleA_x1.sld                    frames   961 | data file: Spearman (Idle) 60x16; Spearman (Idle) 60x16 | game file   960 | like the game 0.46 | ok
+   u_inf_spearman_idleA_x2.sld                    frames   961 | data file: Spearman (Idle) 60x16; Spearman (Idle) 60x16 | game file   960 | like the game 0.46 | ok
+   u_inf_spearman_walkA_x1.sld                    frames   481 | data file: Spearman (Walk) 30x16; Spearman (Walk) 30x16 | game file   480 | like the game 0.47 | ok
+   u_inf_spearman_walkA_x2.sld                    frames   481 | data file: Spearman (Walk) 30x16; Spearman (Walk) 30x16 | game file   480 | like the game 0.47 | ok
+   not replaced, but used by the game: u_inf_halberdier_idleC (Halberdier (IdleC)), u_inf_pikeman_idleB (Pikeman (IdleB)), u_inf_pikeman_idleC (Pikeman (IdleC)), u_inf_spearman_idleC (Spearman (IdleC))
+
+## 2022_04_Dynasties_of_India | 57504_[India] Battle Elephant Death Machines
+   u_ele_battle_elephant_attackA_x1.sld           frames   961 | data file: BattleElephant (Attack) 60x16                | game file   961 | like the game 0.91 | ok
+   u_ele_battle_elephant_attackA_x2.sld           frames   961 | data file: BattleElephant (Attack) 60x16                | game file   961 | like the game 0.91 | ok
+   u_ele_battle_elephant_deathA_x1.sld            frames   961 | data file: BattleElephant (Death) 60x16                 | game file   960 | like the game 0.92 | ok
+   u_ele_battle_elephant_deathA_x2.sld            frames   961 | data file: BattleElephant (Death) 60x16                 | game file   960 | like the game 0.92 | ok
+   u_ele_battle_elephant_decayA_x1.sld            frames   961 | data file: BattleElephant (Decay) 60x16                 | game file   961 | like the game 0.92 | ok
+   u_ele_battle_elephant_decayA_x2.sld            frames   961 | data file: BattleElephant (Decay) 60x16                 | game file   961 | like the game 0.92 | ok
+   u_ele_battle_elephant_idleA_x1.sld             frames   961 | data file: BattleElephant (Idle) 60x16                  | game file   961 | like the game 0.91 | ok
+   u_ele_battle_elephant_idleA_x2.sld             frames   961 | data file: BattleElephant (Idle) 60x16                  | game file   961 | like the game 0.91 | ok
+   u_ele_battle_elephant_walkA_x1.sld             frames   961 | data file: BattleElephant (Walk) 60x16                  | game file   961 | like the game 0.92 | ok
+   u_ele_battle_elephant_walkA_x2.sld             frames   961 | data file: BattleElephant (Walk) 60x16                  | game file   961 | like the game 0.91 | ok
+
+## 2022_04_Dynasties_of_India | 57505_[India] Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2022_05_Villager_Vacation | 60285_[Villager] Boxer Villagers
+   u_vil_female_villager_attackA_x1.sld           frames   721 | data file: Villager Female (Attack) 45x16               | game file   721 | like the game 0.54 | ok
+   u_vil_female_villager_attackA_x2.sld           frames   721 | data file: Villager Female (Attack) 45x16               | game file   721 | like the game 0.53 | ok
+   u_vil_male_villager_attackA_x1.sld             frames   961 | data file: Villager Male (Attack) 60x16                 | game file   961 | like the game 0.46 | ok
+   u_vil_male_villager_attackA_x2.sld             frames   961 | data file: Villager Male (Attack) 60x16                 | game file   961 | like the game 0.45 | ok
+   not replaced, but used by the game: u_vil_female_villager_deathA (Villager Female (Death)), u_vil_female_villager_decayA (Villager Female (Decay)), u_vil_female_villager_idleA (Villager Female (Idle)), u_vil_female_villager_idleC (Villager Female (IdleC)), u_vil_female_villager_walkA (Villager Female (Walk)), u_vil_male_villager_deathA (Villager Male (Death)), u_vil_male_villager_decayA (Villager Male (Decay)), u_vil_male_villager_idleA (Villager Male (Idle)), u_vil_male_villager_idleC (Villager Male (IdleC)), u_vil_male_villager_walkA (Villager Male (Walk))
+
+## 2022_05_Villager_Vacation | 60286_[Villager] Herdable Stew
+   a_herd_buffalo_deathA_x1.sld                   frames   721 | data file: WaterBuffalo (Death) 45x16                   | game file   721 | like the game 0.98 | ok
+   a_herd_buffalo_deathA_x2.sld                   frames   721 | data file: WaterBuffalo (Death) 45x16                   | game file   721 | like the game 0.98 | ok
+   a_herd_buffalo_decayA_x1.sld                   frames   481 | data file: WaterBuffalo (Decay) 30x16                   | game file   481 | like the game 0.28 | ok
+   a_herd_buffalo_decayA_x2.sld                   frames   481 | data file: WaterBuffalo (Decay) 30x16                   | game file   481 | like the game 0.28 | ok
+   a_herd_cow_black_deathA_x1.sld                 frames   721 | data file: Cow Black (Death) 45x16                      | game file   721 | like the game 0.98 | ok
+   a_herd_cow_black_deathA_x2.sld                 frames   721 | data file: Cow Black (Death) 45x16                      | game file   721 | like the game 0.98 | ok
+   a_herd_cow_black_decayA_x1.sld                 frames   481 | data file: Cow Black (Decay) 30x16                      | game file   481 | like the game 0.39 | ok
+   a_herd_cow_black_decayA_x2.sld                 frames   481 | data file: Cow Black (Decay) 30x16                      | game file   481 | like the game 0.39 | ok
+   a_herd_cow_blackandwhite_deathA_x1.sld         frames   721 | data file: Cow BlackWhite (Death) 45x16                 | game file   720 | like the game 1.00 | ok
+   a_herd_cow_blackandwhite_deathA_x2.sld         frames   721 | data file: Cow BlackWhite (Death) 45x16                 | game file   720 | like the game 1.00 | ok
+   a_herd_cow_blackandwhite_decayA_x1.sld         frames   481 | data file: Cow BlackWhite (Decay) 30x16                 | game file   480 | like the game 0.39 | ok
+   a_herd_cow_blackandwhite_decayA_x2.sld         frames   481 | data file: Cow BlackWhite (Decay) 30x16                 | game file   480 | like the game 0.38 | ok
+   a_herd_cow_brown_deathA_x1.sld                 frames   721 | data file: Cow Brown (Death) 45x16                      | game file   720 | like the game 1.00 | ok
+   a_herd_cow_brown_deathA_x2.sld                 frames   721 | data file: Cow Brown (Death) 45x16                      | game file   720 | like the game 1.00 | ok
+   a_herd_cow_brown_decayA_x1.sld                 frames   481 | data file: Cow Brown (Decay) 30x16                      | game file   480 | like the game 0.39 | ok
+   a_herd_cow_brown_decayA_x2.sld                 frames   481 | data file: Cow Brown (Decay) 30x16                      | game file   480 | like the game 0.38 | ok
+   a_herd_cow_brownandwhite_deathA_x1.sld         frames   721 | data file: Cow BrownWhite (Death) 45x16                 | game file   720 | like the game 1.00 | ok
+   a_herd_cow_brownandwhite_deathA_x2.sld         frames   721 | data file: Cow BrownWhite (Death) 45x16                 | game file   720 | like the game 1.00 | ok
+   a_herd_cow_brownandwhite_decayA_x1.sld         frames   481 | data file: Cow BrownWhite (Decay) 30x16                 | game file   480 | like the game 0.39 | ok
+   a_herd_cow_brownandwhite_decayA_x2.sld         frames   481 | data file: Cow BrownWhite (Decay) 30x16                 | game file   480 | like the game 0.38 | ok
+   a_herd_goat_deathA_x1.sld                      frames   961 | data file: Goat (Death) 60x16                           | game file   961 | like the game 0.99 | ok
+   a_herd_goat_deathA_x2.sld                      frames   961 | data file: Goat (Death) 60x16                           | game file   961 | like the game 0.99 | ok
+   a_herd_goat_decayA_x1.sld                      frames   962 | data file: Goat (Decay) 60x16                           | game file   960 | like the game 0.18 | LAYOUT
+   a_herd_goat_decayA_x2.sld                      frames   962 | data file: Goat (Decay) 60x16                           | game file   960 | like the game 0.18 | LAYOUT
+   a_herd_goose_deathA_x1.sld                     frames   721 | data file: Goose (Death) 45x16                          | game file   721 | like the game 0.99 | ok
+   a_herd_goose_deathA_x2.sld                     frames   721 | data file: Goose (Death) 45x16                          | game file   721 | like the game 0.98 | ok
+   a_herd_goose_decayA_x1.sld                     frames   962 | data file: Goose (Decay) 60x16                          | game file   960 | like the game 0.14 | LAYOUT
+   a_herd_goose_decayA_x2.sld                     frames   962 | data file: Goose (Decay) 60x16                          | game file   960 | like the game 0.14 | LAYOUT
+   a_herd_llama_deathA_x1.sld                     frames   481 | data file: Llama (Death) 30x16                          | game file   480 | like the game 1.00 | ok
+   a_herd_llama_deathA_x2.sld                     frames   481 | data file: Llama (Death) 30x16                          | game file   480 | like the game 1.00 | ok
+   a_herd_llama_decayA_x1.sld                     frames   481 | data file: Llama (Decay) 30x16                          | game file   480 | like the game 0.29 | ok
+   a_herd_llama_decayA_x2.sld                     frames   481 | data file: Llama (Decay) 30x16                          | game file   480 | like the game 0.29 | ok
+   a_herd_pig_deathA_x1.sld                       frames   721 | data file: Pig (Death) 45x16                            | game file   721 | like the game 0.99 | ok
+   a_herd_pig_deathA_x2.sld                       frames   721 | data file: Pig (Death) 45x16                            | game file   721 | like the game 0.99 | ok
+   a_herd_pig_decayA_x1.sld                       frames   481 | data file: Pig (Decay) 30x16                            | game file   481 | like the game 0.31 | ok
+   a_herd_pig_decayA_x2.sld                       frames   481 | data file: Pig (Decay) 30x16                            | game file   481 | like the game 0.30 | ok
+   a_herd_sheep_deathA_x1.sld                     frames   481 | data file: Sheep (Death) 30x16                          | game file   481 | like the game 0.99 | ok
+   a_herd_sheep_deathA_x2.sld                     frames   481 | data file: Sheep (Death) 30x16                          | game file   481 | like the game 0.99 | ok
+   a_herd_sheep_decayA_x1.sld                     frames   481 | data file: Sheep (Decay) 30x16                          | game file   481 | like the game 0.25 | ok
+   a_herd_sheep_decayA_x2.sld                     frames   481 | data file: Sheep (Decay) 30x16                          | game file   481 | like the game 0.25 | ok
+   a_herd_turkey_deathA_x1.sld                    frames   721 | data file: Turkey (Death) 45x16                         | game file   721 | like the game 0.98 | ok
+   a_herd_turkey_deathA_x2.sld                    frames   721 | data file: Turkey (Death) 45x16                         | game file   721 | like the game 0.98 | ok
+   a_herd_turkey_decayA_x1.sld                    frames   721 | data file: Turkey (Decay) 45x16                         | game file   721 | like the game 0.15 | ok
+   a_herd_turkey_decayA_x2.sld                    frames   721 | data file: Turkey (Decay) 45x16                         | game file   721 | like the game 0.15 | ok
+   not replaced, but used by the game: a_herd_buffalo_idleA (WaterBuffalo (Attack)), a_herd_buffalo_walkA (WaterBuffalo (Walk)), a_herd_cow_black_idleA (Cow Black (Idle)), a_herd_cow_black_idleB (Cow Black (IdleB)), a_herd_cow_black_walkA (Cow Black (Walk)), a_herd_cow_blackandwhite_idleA (Cow BlackWhite (Idle)), a_herd_cow_blackandwhite_idleB (Cow BlackWhite (IdleB)), a_herd_cow_blackandwhite_walkA (Cow BlackWhite (Walk)), a_herd_cow_brown_idleA (Cow Brown (Idle)), a_herd_cow_brown_idleB (Cow Brown (IdleB)), a_herd_cow_brown_walkA (Cow Brown (Walk)), a_herd_cow_brownandwhite_idleA (Cow BrownWhite (Idle)), a_herd_cow_brownandwhite_idleB (Cow BrownWhite (IdleB)), a_herd_cow_brownandwhite_walkA (Cow BrownWhite (Walk)), a_herd_goat_idleA (Goat (Attack)), a_herd_goat_walkA (Goat (Walk)), a_herd_goose_idleA (Goose (Attack)), a_herd_goose_walkA (Goose (Walk)), a_herd_llama_idleA (Llama (Attack)), a_herd_llama_walkA (Llama (Walk)), a_herd_pig_idleA (Pig (Attack)), a_herd_pig_walkA (Pig (Walk)), a_herd_sheep_idleA (Sheep (Attack)), a_herd_sheep_walkA (Sheep (Walk)), a_herd_turkey_idleA (Turkey (Attack)), a_herd_turkey_walkA (Turkey (Run))
+
+## 2022_05_Villager_Vacation | 60287_[Villager] Boar Banquet
+   a_hunt_boar_deathA_x1.sld                      frames   721 | data file: Boar (Death) 45x16                           | game file   721 | like the game 0.35 | ok
+   a_hunt_boar_deathA_x2.sld                      frames   721 | data file: Boar (Death) 45x16                           | game file   721 | like the game 0.35 | ok
+   a_hunt_boar_deathB_x1.sld                      frames   721 | data file: -                                            | game file     - | like the game - | NOT_IN_DAT NO_GAME
+   a_hunt_boar_deathB_x2.sld                      frames   721 | data file: -                                            | game file     - | like the game - | NOT_IN_DAT NO_GAME
+   a_hunt_boar_decayA_x1.sld                      frames   481 | data file: Boar (Decay) 30x16                           | game file   480 | like the game 0.21 | ok
+   a_hunt_boar_decayA_x2.sld                      frames   481 | data file: Boar (Decay) 30x16                           | game file   480 | like the game 0.21 | ok
+   a_hunt_boar_decayB_x1.sld                      frames   481 | data file: -                                            | game file     - | like the game - | NOT_IN_DAT NO_GAME
+   a_hunt_boar_decayB_x2.sld                      frames   481 | data file: -                                            | game file     - | like the game - | NOT_IN_DAT NO_GAME
+   not replaced, but used by the game: a_hunt_boar_attackA (Boar (Attack)), a_hunt_boar_idleA (Boar (Idle)), a_hunt_boar_runA (Boar (Run)), a_hunt_boar_walkA (Boar (Walk))
+
+## 2022_07_Sun_Festival | 94223_[SunFestival] Elite Eagle Warrior Incan Halberd
+   u_inf_eliteeaglewarrior_attackA_x1.sld         frames   481 | data file: EliteEagleWarrior (Attack) 30x16             | game file   481 | like the game 0.92 | ok
+   u_inf_eliteeaglewarrior_attackA_x2.sld         frames   481 | data file: EliteEagleWarrior (Attack) 30x16             | game file   481 | like the game 0.91 | ok
+   u_inf_eliteeaglewarrior_deathA_x1.sld          frames   721 | data file: EliteEagleWarrior (Death) 45x16              | game file   721 | like the game 0.92 | ok
+   u_inf_eliteeaglewarrior_deathA_x2.sld          frames   721 | data file: EliteEagleWarrior (Death) 45x16              | game file   721 | like the game 0.91 | ok
+   u_inf_eliteeaglewarrior_decayA_x1.sld          frames   481 | data file: EliteEagleWarrior (Decay) 30x16              | game file   481 | like the game 0.90 | ok
+   u_inf_eliteeaglewarrior_decayA_x2.sld          frames   481 | data file: EliteEagleWarrior (Decay) 30x16              | game file   481 | like the game 0.90 | ok
+   u_inf_eliteeaglewarrior_idleA_x1.sld           frames   961 | data file: EliteEagleWarrior (Idle) 60x16               | game file   961 | like the game 0.91 | ok
+   u_inf_eliteeaglewarrior_idleA_x2.sld           frames   961 | data file: EliteEagleWarrior (Idle) 60x16               | game file   961 | like the game 0.90 | ok
+   u_inf_eliteeaglewarrior_walkA_x1.sld           frames   481 | data file: EliteEagleWarrior (Walk) 30x16               | game file   481 | like the game 0.91 | ok
+   u_inf_eliteeaglewarrior_walkA_x2.sld           frames   481 | data file: EliteEagleWarrior (Walk) 30x16               | game file   481 | like the game 0.90 | ok
+
+## 2022_08_Dress_to_Impress | 96732_[DressToImpress] Golden Sheep
+   a_herd_sheep_deathA_x1.sld                     frames   481 | data file: Sheep (Death) 30x16                          | game file   481 | like the game 0.99 | ok
+   a_herd_sheep_deathA_x2.sld                     frames   481 | data file: Sheep (Death) 30x16                          | game file   481 | like the game 0.99 | ok
+   a_herd_sheep_decayA_x1.sld                     frames   481 | data file: Sheep (Decay) 30x16                          | game file   481 | like the game 0.99 | ok
+   a_herd_sheep_decayA_x2.sld                     frames   481 | data file: Sheep (Decay) 30x16                          | game file   481 | like the game 0.99 | ok
+   a_herd_sheep_idleA_x1.sld                      frames   961 | data file: Sheep (Attack) 60x16; Sheep (Idle) 60x16     | game file   960 | like the game 0.99 | ok
+   a_herd_sheep_idleA_x2.sld                      frames   961 | data file: Sheep (Attack) 60x16; Sheep (Idle) 60x16     | game file   960 | like the game 0.99 | ok
+   a_herd_sheep_idleB_x1.sld                      frames   961 | data file: Sheep (IdleB) 60x16                          | game file     - | like the game - | NO_GAME
+   a_herd_sheep_idleB_x2.sld                      frames   961 | data file: Sheep (IdleB) 60x16                          | game file     - | like the game - | NO_GAME
+   a_herd_sheep_walkA_x1.sld                      frames   481 | data file: Sheep (Walk) 30x16                           | game file   481 | like the game 0.99 | ok
+   a_herd_sheep_walkA_x2.sld                      frames   481 | data file: Sheep (Walk) 30x16                           | game file   481 | like the game 0.99 | ok
+
+## 2022_08_Dress_to_Impress | 96733_[DressToImpress] Man-At-Arms with Xoloti Sword
+   u_inf_manatarms_attackA_x1.sld                 frames   481 | data file: ManAtArms (Attack) 30x16                     | game file   481 | like the game 0.85 | ok
+   u_inf_manatarms_attackA_x2.sld                 frames   481 | data file: ManAtArms (Attack) 30x16                     | game file   481 | like the game 0.85 | ok
+   u_inf_manatarms_deathA_x1.sld                  frames     ? | data file: ManAtArms (Death) 30x16                      | game file   481 | like the game - | ok
+      could not read: tarms_deathA_x1.sld: invalid layer bounds (64, 60, 152, 100) for a 150x150 frame
+   u_inf_manatarms_deathA_x2.sld                  frames   481 | data file: ManAtArms (Death) 30x16                      | game file   481 | like the game 0.82 | ok
+   u_inf_manatarms_decayA_x1.sld                  frames     ? | data file: ManAtArms (Decay) 30x16                      | game file     - | like the game - | ok
+      could not read: tarms_decayA_x1.sld: invalid layer bounds (64, 60, 152, 100) for a 150x150 frame
+   u_inf_manatarms_decayA_x2.sld                  frames   481 | data file: ManAtArms (Decay) 30x16                      | game file   481 | like the game 0.70 | ok
+   u_inf_manatarms_idleA_x1.sld                   frames   481 | data file: ManAtArms (Idle) 30x16                       | game file   481 | like the game 0.84 | ok
+   u_inf_manatarms_idleA_x2.sld                   frames   481 | data file: ManAtArms (Idle) 30x16                       | game file   481 | like the game 0.84 | ok
+   u_inf_manatarms_walkA_x1.sld                   frames   481 | data file: ManAtArms (Walk) 30x16                       | game file   481 | like the game 0.84 | ok
+   u_inf_manatarms_walkA_x2.sld                   frames   481 | data file: ManAtArms (Walk) 30x16                       | game file   481 | like the game 0.84 | ok
+
+## 2022_08_Dress_to_Impress | 96734_[DressToImpress] Crusader Knight replaces Paladin
+   u_cav_paladin_attackA_x1.sld                   frames   481 | data file: Paladin (Attack) 30x16                       | game file   481 | like the game 0.80 | ok
+   u_cav_paladin_attackA_x2.sld                   frames   481 | data file: Paladin (Attack) 30x16                       | game file   481 | like the game 0.79 | ok
+   u_cav_paladin_deathA_x1.sld                    frames     ? | data file: Paladin (Death) 45x16                        | game file   721 | like the game - | ok
+      could not read: aladin_deathA_x1.sld: invalid layer bounds (40, 52, 152, 96) for a 150x150 frame
+   u_cav_paladin_deathA_x2.sld                    frames   721 | data file: Paladin (Death) 45x16                        | game file   721 | like the game 0.79 | ok
+   u_cav_paladin_decayA_x1.sld                    frames     ? | data file: Paladin (Decay) 30x16                        | game file   481 | like the game - | ok
+      could not read: ladin_decayA_x1.sld: invalid layer bounds (40, 52, 152, 100) for a 150x150 frame
+   u_cav_paladin_decayA_x2.sld                    frames   481 | data file: Paladin (Decay) 30x16                        | game file   481 | like the game 0.73 | ok
+   u_cav_paladin_idleA_x1.sld                     frames   721 | data file: Paladin (Idle) 45x16                         | game file   721 | like the game 0.82 | ok
+   u_cav_paladin_idleA_x2.sld                     frames   721 | data file: Paladin (Idle) 45x16                         | game file   721 | like the game 0.82 | ok
+   u_cav_paladin_idleB_x1.sld                     frames   721 | data file: Paladin (IdleB) 45x16                        | game file   721 | like the game 0.81 | ok
+   u_cav_paladin_idleB_x2.sld                     frames   721 | data file: Paladin (IdleB) 45x16                        | game file   721 | like the game 0.81 | ok
+   u_cav_paladin_walkA_x1.sld                     frames   481 | data file: Paladin (Walk) 30x16                         | game file   481 | like the game 0.82 | ok
+   u_cav_paladin_walkA_x2.sld                     frames   481 | data file: Paladin (Walk) 30x16                         | game file   481 | like the game 0.81 | ok
+
+## 2022_08_Dress_to_Impress | 96735_[DressToImpress] Black Knight
+   u_cav_knight_attackA_x1.sld                    frames   481 | data file: Knight (Attack) 30x16                        | game file   481 | like the game 0.99 | ok
+   u_cav_knight_attackA_x2.sld                    frames   481 | data file: Knight (Attack) 30x16                        | game file   481 | like the game 0.99 | ok
+   u_cav_knight_deathA_x1.sld                     frames   721 | data file: Knight (Death) 45x16                         | game file   721 | like the game 1.00 | ok
+   u_cav_knight_deathA_x2.sld                     frames   721 | data file: Knight (Death) 45x16                         | game file   721 | like the game 1.00 | ok
+   u_cav_knight_decayA_x1.sld                     frames   481 | data file: Knight (Decay) 30x16                         | game file   481 | like the game 1.00 | ok
+   u_cav_knight_decayA_x2.sld                     frames   481 | data file: Knight (Decay) 30x16                         | game file   481 | like the game 1.00 | ok
+   u_cav_knight_idleA_x1.sld                      frames   721 | data file: Knight (IdleA) 45x16                         | game file   721 | like the game 0.71 | ok
+   u_cav_knight_idleA_x2.sld                      frames   721 | data file: Knight (IdleA) 45x16                         | game file   721 | like the game 0.70 | ok
+   u_cav_knight_idleC_x1.sld                      frames   721 | data file: Knight (IdleC) 45x16                         | game file   721 | like the game 0.71 | ok
+   u_cav_knight_idleC_x2.sld                      frames   721 | data file: Knight (IdleC) 45x16                         | game file   721 | like the game 0.70 | ok
+   u_cav_knight_walkA_x1.sld                      frames   481 | data file: Knight (Walk) 30x16                          | game file   481 | like the game 0.75 | ok
+   u_cav_knight_walkA_x2.sld                      frames   481 | data file: Knight (Walk) 30x16                          | game file   481 | like the game 0.75 | ok
+   not replaced, but used by the game: u_cav_knight_idleB (Knight (IdleB))
+
+## 2022_09_Penguin_Party | 96739_[PenguinParty] Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2022_09_Penguin_Party | 96741_[PenguinParty] Winter Eagle Warriors
+   u_inf_eaglewarrior_attackA_x1.sld              frames   481 | data file: EagleWarrior (Attack) 30x16                  | game file   480 | like the game 0.94 | ok
+   u_inf_eaglewarrior_attackA_x2.sld              frames   481 | data file: EagleWarrior (Attack) 30x16                  | game file   480 | like the game 0.94 | ok
+   u_inf_eaglewarrior_deathA_x1.sld               frames   721 | data file: EagleWarrior (Death) 45x16                   | game file   721 | like the game 0.92 | ok
+   u_inf_eaglewarrior_deathA_x2.sld               frames   721 | data file: EagleWarrior (Death) 45x16                   | game file   721 | like the game 0.92 | ok
+   u_inf_eaglewarrior_decayA_x1.sld               frames   481 | data file: EagleWarrior (Decay) 30x16                   | game file   481 | like the game 0.97 | ok
+   u_inf_eaglewarrior_decayA_x2.sld               frames   481 | data file: EagleWarrior (Decay) 30x16                   | game file   481 | like the game 0.98 | ok
+   u_inf_eaglewarrior_idleA_x1.sld                frames   961 | data file: EagleWarrior (Idle) 60x16                    | game file   961 | like the game 0.96 | ok
+   u_inf_eaglewarrior_idleA_x2.sld                frames   961 | data file: EagleWarrior (Idle) 60x16                    | game file   961 | like the game 0.96 | ok
+   u_inf_eaglewarrior_walkA_x1.sld                frames   481 | data file: EagleWarrior (Walk) 30x16                    | game file   481 | like the game 0.88 | ok
+   u_inf_eaglewarrior_walkA_x2.sld                frames   481 | data file: EagleWarrior (Walk) 30x16                    | game file   481 | like the game 0.88 | ok
+
+## 2022_09_Penguin_Party | 96742_[PenguinParty] Penguin Knights
+   u_cav_knight_attackA_x1.sld                    frames   481 | data file: Knight (Attack) 30x16                        | game file   481 | like the game 0.45 | ok
+   u_cav_knight_attackA_x2.sld                    frames   481 | data file: Knight (Attack) 30x16                        | game file   481 | like the game 0.44 | ok
+   u_cav_knight_deathA_x1.sld                     frames   721 | data file: Knight (Death) 45x16                         | game file   721 | like the game 0.33 | ok
+   u_cav_knight_deathA_x2.sld                     frames   721 | data file: Knight (Death) 45x16                         | game file   721 | like the game 0.33 | ok
+   u_cav_knight_decayA_x1.sld                     frames   481 | data file: Knight (Decay) 30x16                         | game file   481 | like the game 0.14 | ok
+   u_cav_knight_decayA_x2.sld                     frames   481 | data file: Knight (Decay) 30x16                         | game file   481 | like the game 0.14 | ok
+   u_cav_knight_idleA_x1.sld                      frames   721 | data file: Knight (IdleA) 45x16                         | game file   721 | like the game 0.48 | ok
+   u_cav_knight_idleA_x2.sld                      frames   721 | data file: Knight (IdleA) 45x16                         | game file   721 | like the game 0.48 | ok
+   u_cav_knight_idleC_x1.sld                      frames   721 | data file: Knight (IdleC) 45x16                         | game file   721 | like the game 0.49 | ok
+   u_cav_knight_idleC_x2.sld                      frames   721 | data file: Knight (IdleC) 45x16                         | game file   721 | like the game 0.49 | ok
+   u_cav_knight_walkA_x1.sld                      frames   481 | data file: Knight (Walk) 30x16                          | game file   481 | like the game 0.44 | ok
+   u_cav_knight_walkA_x2.sld                      frames   481 | data file: Knight (Walk) 30x16                          | game file   481 | like the game 0.44 | ok
+   not replaced, but used by the game: u_cav_knight_idleB (Knight (IdleB))
+
+## 2022_10_AoE25_25th_Anniversary | 110117_[AoE25] Town Center Decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2022_10_AoE25_25th_Anniversary | 14787_[AoE25] Golden Bombard Cannons
+   u_sie_bombard_cannon_attackA_x1.sld            frames   961 | data file: BombardCannon (Attack) 60x16                 | game file   960 | like the game 1.00 | ok
+   u_sie_bombard_cannon_attackA_x2.sld            frames   961 | data file: BombardCannon (Attack) 60x16                 | game file   960 | like the game 1.00 | ok
+   u_sie_bombard_cannon_deathA_x1.sld             frames   960 | data file: BombardCannon (Death) 60x16                  | game file   960 | like the game 0.76 | ok
+   u_sie_bombard_cannon_deathA_x2.sld             frames   960 | data file: BombardCannon (Death) 60x16                  | game file   960 | like the game 0.76 | ok
+   u_sie_bombard_cannon_decayA_x1.sld             frames   480 | data file: BombardCannon (Decay) 20x16                  | game file   320 | like the game 0.10 | LAYOUT
+   u_sie_bombard_cannon_decayA_x2.sld             frames   480 | data file: BombardCannon (Decay) 20x16                  | game file   320 | like the game 0.10 | LAYOUT
+   u_sie_bombard_cannon_idleA_x1.sld              frames   961 | data file: BombardCannon (Idle) 60x16                   | game file   960 | like the game 1.00 | ok
+   u_sie_bombard_cannon_idleA_x2.sld              frames   961 | data file: BombardCannon (Idle) 60x16                   | game file   960 | like the game 1.00 | ok
+   u_sie_bombard_cannon_walkA_x1.sld              frames   481 | data file: BombardCannon (Walk) 30x16                   | game file   480 | like the game 1.00 | ok
+   u_sie_bombard_cannon_walkA_x2.sld              frames   481 | data file: BombardCannon (Walk) 30x16                   | game file   480 | like the game 1.00 | ok
+
+## 2022_10_AoE25_25th_Anniversary | 18715_[AoE25] Musketeers
+   u_arc_handcannoneer_attackA_x1.sld             frames   481 | data file: HandCannoneer (Attack) 30x16                 | game file   481 | like the game 0.72 | ok
+   u_arc_handcannoneer_attackA_x2.sld             frames   481 | data file: HandCannoneer (Attack) 30x16                 | game file   481 | like the game 0.72 | ok
+   u_arc_handcannoneer_deathA_x1.sld              frames   481 | data file: HandCannoneer (Death) 30x16                  | game file   481 | like the game 0.71 | ok
+   u_arc_handcannoneer_deathA_x2.sld              frames   481 | data file: HandCannoneer (Death) 30x16                  | game file   481 | like the game 0.70 | ok
+   u_arc_handcannoneer_decayA_x1.sld              frames   481 | data file: HandCannoneer (Decay) 30x16                  | game file   481 | like the game 0.58 | ok
+   u_arc_handcannoneer_decayA_x2.sld              frames   481 | data file: HandCannoneer (Decay) 30x16                  | game file   481 | like the game 0.56 | ok
+   u_arc_handcannoneer_idleA_x1.sld               frames   961 | data file: HandCannoneer (Idle) 60x16                   | game file   961 | like the game 0.68 | ok
+   u_arc_handcannoneer_idleA_x2.sld               frames   961 | data file: HandCannoneer (Idle) 60x16                   | game file   961 | like the game 0.67 | ok
+   u_arc_handcannoneer_walkA_x1.sld               frames   481 | data file: HandCannoneer (Walk) 30x16                   | game file   481 | like the game 0.72 | ok
+   u_arc_handcannoneer_walkA_x2.sld               frames   481 | data file: HandCannoneer (Walk) 30x16                   | game file   481 | like the game 0.71 | ok
+
+## 2022_10_AoE25_25th_Anniversary | 3632_[AoE25] Scout
+   u_cav_scout_attackA_x1.smx                     frames   480 | data file: ScoutCavalry (Attack) 30x16                  | game file   481 | like the game 0.62 | ok
+   u_cav_scout_attackA_x2.smx                     frames   480 | data file: ScoutCavalry (Attack) 30x16                  | game file   481 | like the game 0.61 | ok
+   u_cav_scout_deathA_x1.smx                      frames   720 | data file: ScoutCavalry (Death) 45x16                   | game file   721 | like the game 0.27 | ok
+   u_cav_scout_deathA_x2.smx                      frames   720 | data file: ScoutCavalry (Death) 45x16                   | game file   721 | like the game 0.27 | ok
+   u_cav_scout_decayA_x1.smx                      frames   481 | data file: ScoutCavalry (Decay) 30x16                   | game file   481 | like the game 0.02 | ok
+   u_cav_scout_decayA_x2.smx                      frames   481 | data file: ScoutCavalry (Decay) 30x16                   | game file   481 | like the game 0.02 | ok
+   u_cav_scout_idleA_x1.smx                       frames   960 | data file: ScoutCavalry (Idle) 60x16                    | game file   961 | like the game 0.66 | ok
+   u_cav_scout_idleA_x2.smx                       frames   960 | data file: ScoutCavalry (Idle) 60x16                    | game file   961 | like the game 0.65 | ok
+   u_cav_scout_idleB_x1.smx                       frames   960 | data file: ScoutCavalry (IdleB) 60x16; Antiquity Scout  | game file   961 | like the game 0.57 | ok
+   u_cav_scout_idleB_x2.smx                       frames   960 | data file: ScoutCavalry (IdleB) 60x16; Antiquity Scout  | game file   961 | like the game 0.56 | ok
+   u_cav_scout_walkA_x1.smx                       frames   480 | data file: ScoutCavalry (Walk) 30x16                    | game file   481 | like the game 0.62 | ok
+   u_cav_scout_walkA_x2.smx                       frames   480 | data file: ScoutCavalry (Walk) 30x16                    | game file   481 | like the game 0.61 | ok
+
+## 2022_12_Frosty_Friends_from_the_North | 126035_[FrostyFriends] Reindeers
+   a_hunt_deer_deathA_x1.sld                      frames   721 | data file: Deer (Death) 45x16                           | game file   720 | like the game 0.98 | ok
+   a_hunt_deer_deathA_x2.sld                      frames   721 | data file: Deer (Death) 45x16                           | game file   720 | like the game 0.97 | ok
+   a_hunt_deer_decayA_x1.sld                      frames   481 | data file: Deer (Decay) 30x16                           | game file   481 | like the game 0.97 | ok
+   a_hunt_deer_decayA_x2.sld                      frames   481 | data file: Deer (Decay) 30x16                           | game file   481 | like the game 0.97 | ok
+   a_hunt_deer_idleA_x1.sld                       frames   960 | data file: Deer (Idle) 60x16                            | game file   960 | like the game 0.98 | ok
+   a_hunt_deer_idleA_x2.sld                       frames   960 | data file: Deer (Idle) 60x16                            | game file   960 | like the game 0.97 | ok
+   a_hunt_deer_idleB_x1.sld                       frames   960 | data file: Deer (Attack) 60x16; Deer (IdleB) 60x16      | game file   961 | like the game 0.97 | ok
+   a_hunt_deer_idleB_x2.sld                       frames   960 | data file: Deer (Attack) 60x16; Deer (IdleB) 60x16      | game file   961 | like the game 0.97 | ok
+   a_hunt_deer_runA_x1.sld                        frames   481 | data file: Deer (Run) 30x16                             | game file   481 | like the game 0.98 | ok
+   a_hunt_deer_runA_x2.sld                        frames   481 | data file: Deer (Run) 30x16                             | game file   481 | like the game 0.97 | ok
+   a_hunt_deer_walkA_x1.sld                       frames   481 | data file: Deer (Walk) 30x16                            | game file   480 | like the game 0.98 | ok
+   a_hunt_deer_walkA_x2.sld                       frames   481 | data file: Deer (Walk) 30x16                            | game file   480 | like the game 0.97 | ok
+
+## 2022_12_Frosty_Friends_from_the_North | 126036_[FrostyFriends] Christmas Tree Projectile
+   p_bolt_shadow_x1.sld                           frames    32 | data file: Projectile Heavy Ballista (Shadow) 1x32; Pro | game file    32 | like the game 1.00 | ok
+   p_bolt_shadow_x2.sld                           frames    32 | data file: Projectile Heavy Ballista (Shadow) 1x32; Pro | game file    32 | like the game 1.00 | ok
+   p_bolt_x1.sld                                  frames    32 | data file: Projectile Heavy Ballista 1x32; Projectile L | game file    32 | like the game 0.32 | ok
+   p_bolt_x2.sld                                  frames    32 | data file: Projectile Heavy Ballista 1x32; Projectile L | game file    32 | like the game 0.30 | ok
+
+## 2022_12_Frosty_Friends_from_the_North | 126037_[FrostyFriends] Hrimfaxi the frost-maned horse
+   u_cav_light_attackA_x1.sld                     frames   481 | data file: LightCavalry (Attack) 30x16                  | game file   481 | like the game 0.99 | ok
+   u_cav_light_attackA_x2.sld                     frames   481 | data file: LightCavalry (Attack) 30x16                  | game file   481 | like the game 1.00 | ok
+   u_cav_light_deathA_x1.sld                      frames   721 | data file: LightCavalry (Death) 45x16                   | game file   720 | like the game 1.00 | ok
+   u_cav_light_deathA_x2.sld                      frames   721 | data file: LightCavalry (Death) 45x16                   | game file   720 | like the game 1.00 | ok
+   u_cav_light_decayA_x1.sld                      frames   721 | data file: LightCavalry (Decay) 30x16                   | game file   480 | like the game 1.00 | LAYOUT
+   u_cav_light_decayA_x2.sld                      frames   721 | data file: LightCavalry (Decay) 30x16                   | game file   480 | like the game 1.00 | LAYOUT
+   u_cav_light_idleA_x1.sld                       frames   721 | data file: LightCavalry (Idle) 45x16                    | game file   720 | like the game 1.00 | ok
+   u_cav_light_idleA_x2.sld                       frames   721 | data file: LightCavalry (Idle) 45x16                    | game file   720 | like the game 1.00 | ok
+   u_cav_light_idleB_x1.sld                       frames   721 | data file: LightCavalry (IdleB) 45x16                   | game file   720 | like the game 1.00 | ok
+   u_cav_light_idleB_x2.sld                       frames   721 | data file: LightCavalry (IdleB) 45x16                   | game file   720 | like the game 1.00 | ok
+   u_cav_light_walkA_x1.sld                       frames   481 | data file: LightCavalry (Walk) 30x16                    | game file   480 | like the game 1.00 | ok
+   u_cav_light_walkA_x2.sld                       frames   481 | data file: LightCavalry (Walk) 30x16                    | game file   480 | like the game 1.00 | ok
+
+## 2023_01_Upside_Down | 127195_[UpsideDown] MonkCart
+   u_monk_west_carryidleA_x1.sld                  frames   961 | data file: Monk WEST (Carryidle) 60x16                  | game file   961 | like the game 0.35 | ok
+   u_monk_west_carryidleA_x2.sld                  frames   961 | data file: Monk WEST (Carryidle) 60x16                  | game file   961 | like the game 0.35 | ok
+   u_monk_west_carrywalkA_x1.sld                  frames   960 | data file: Monk WEST (Carrywalk) 60x16                  | game file   961 | like the game 0.34 | ok
+   u_monk_west_carrywalkA_x2.sld                  frames   960 | data file: Monk WEST (Carrywalk) 60x16                  | game file   961 | like the game 0.34 | ok
+   not replaced, but used by the game: u_monk_west_attackA (Monk WEST (Attack)), u_monk_west_attackB (Monk WEST (AttackB)), u_monk_west_deathA (Monk WEST (Death)), u_monk_west_decayA (Monk WEST (Decay)), u_monk_west_idleA (Monk WEST (Idle)), u_monk_west_walkA (Monk WEST (Walk))
+
+## 2023_01_Upside_Down | 127197_[UpsideDown] PetardBarrel
+   u_sie_petard_idleA_x1.sld                      frames   721 | data file: Petard (Idle) 45x16; Petard (Death) 45x16    | game file   720 | like the game 0.55 | ok
+   u_sie_petard_idleA_x2.sld                      frames   721 | data file: Petard (Idle) 45x16; Petard (Death) 45x16    | game file   720 | like the game 0.55 | ok
+   u_sie_petard_walkA_x1.sld                      frames   960 | data file: Petard (Walk) 60x16                          | game file   960 | like the game 0.55 | ok
+   u_sie_petard_walkA_x2.sld                      frames   960 | data file: Petard (Walk) 60x16                          | game file   960 | like the game 0.54 | ok
+
+## 2023_01_Upside_Down | 127198_[UpsideDown] ParthianTactics
+   u_cav_archer_attackA_x1.sld                    frames   721 | data file: CavalryArcher (Attack) 45x16                 | game file   720 | like the game 0.85 | ok
+   u_cav_archer_attackA_x2.sld                    frames   721 | data file: CavalryArcher (Attack) 45x16                 | game file   720 | like the game 0.85 | ok
+   u_cav_archer_deathA_x1.sld                     frames   721 | data file: CavalryArcher (Death) 45x16                  | game file   720 | like the game 0.84 | ok
+   u_cav_archer_deathA_x2.sld                     frames   721 | data file: CavalryArcher (Death) 45x16                  | game file   720 | like the game 0.84 | ok
+   u_cav_archer_decayA_x1.sld                     frames   481 | data file: CavalryArcher (Decay) 30x16                  | game file   480 | like the game 0.76 | ok
+   u_cav_archer_decayA_x2.sld                     frames   481 | data file: CavalryArcher (Decay) 30x16                  | game file   480 | like the game 0.75 | ok
+   u_cav_archer_idleA_x1.sld                      frames   721 | data file: CavalryArcher (Idle) 45x16                   | game file   720 | like the game 0.85 | ok
+   u_cav_archer_idleA_x2.sld                      frames   721 | data file: CavalryArcher (Idle) 45x16                   | game file   720 | like the game 0.85 | ok
+   u_cav_archer_idleB_x1.sld                      frames   721 | data file: CavalryArcher (IdleB) 45x16                  | game file   720 | like the game 0.87 | ok
+   u_cav_archer_idleB_x2.sld                      frames   721 | data file: CavalryArcher (IdleB) 45x16                  | game file   720 | like the game 0.86 | ok
+   u_cav_archer_walkA_x1.sld                      frames   481 | data file: CavalryArcher (Walk) 30x16                   | game file   480 | like the game 0.87 | ok
+   u_cav_archer_walkA_x2.sld                      frames   481 | data file: CavalryArcher (Walk) 30x16                   | game file   480 | like the game 0.87 | ok
+
+## 2023_03_Xbox_Celebration | 150776_[XboxCelebration] Xbox Trebuchet Projectiles
+   p_rock_fire_x1.sld                             frames    30 | data file: Projectile Rock (Fire) 30x1; Projectile Levi | game file    30 | like the game 0.49 | ok
+   p_rock_fire_x2.sld                             frames    30 | data file: Projectile Rock (Fire) 30x1; Projectile Levi | game file    30 | like the game 0.49 | ok
+   p_rock_shadow_x1.sld                           frames    30 | data file: Projectile Rock (Shadow) 30x1                | game file    30 | like the game 1.00 | ok
+   p_rock_shadow_x2.sld                           frames    30 | data file: Projectile Rock (Shadow) 30x1                | game file    30 | like the game 1.00 | ok
+   p_rock_x1.sld                                  frames    30 | data file: Projectile Rock 30x1                         | game file    30 | like the game 0.49 | ok
+   p_rock_x2.sld                                  frames    30 | data file: Projectile Rock 30x1                         | game file    30 | like the game 0.49 | ok
+
+## 2023_03_Xbox_Celebration | 150777_[XboxCelebration] Xbox Controller Relic
+   u_misc_relic_x1.sld                            frames    16 | data file: Relic (Idle) 1x16; Relic (Walk) 1x16         | game file    16 | like the game 0.58 | ok
+   u_misc_relic_x2.sld                            frames    16 | data file: Relic (Idle) 1x16; Relic (Walk) 1x16         | game file    16 | like the game 0.59 | ok
+
+## 2023_03_Xbox_Celebration | 150778_[XboxCelebration] Xbox Fridge Siege Tower
+   u_sie_siege_tower_deathA_x1.sld                frames   960 | data file: SiegeTower (Death) 60x16                     | game file   960 | like the game 0.70 | ok
+   u_sie_siege_tower_deathA_x2.sld                frames   960 | data file: SiegeTower (Death) 60x16                     | game file   960 | like the game 0.70 | ok
+   u_sie_siege_tower_decayA_x1.sld                frames   481 | data file: SiegeTower (Decay) 30x16                     | game file   480 | like the game 0.24 | ok
+   u_sie_siege_tower_decayA_x2.sld                frames   481 | data file: SiegeTower (Decay) 30x16                     | game file   480 | like the game 0.24 | ok
+   u_sie_siege_tower_idleA_x1.sld                 frames    16 | data file: SiegeTower (Idle) 1x16                       | game file    16 | like the game 0.87 | ok
+   u_sie_siege_tower_idleA_x2.sld                 frames    16 | data file: SiegeTower (Idle) 1x16                       | game file    16 | like the game 0.87 | ok
+   u_sie_siege_tower_walkA_x1.sld                 frames   961 | data file: SiegeTower (Walk) 60x16                      | game file   960 | like the game 0.86 | ok
+   u_sie_siege_tower_walkA_x2.sld                 frames   961 | data file: SiegeTower (Walk) 60x16                      | game file   960 | like the game 0.86 | ok
+   not replaced, but used by the game: u_sie_siege_tower_attackA (SiegeTower (Attack))
+
+## 2023_04_Spicy_Expeditions | 125104_[SpicyExpeditions] Colorful Shop
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2023_06_Minecraft_Legends | 170215_[MinecraftLegends] Warboars
+   a_hunt_boar_attackA_x1.sld                     frames   721 | data file: Boar (Attack) 45x16                          | game file   721 | like the game 0.48 | ok
+   a_hunt_boar_attackA_x2.sld                     frames   721 | data file: Boar (Attack) 45x16                          | game file   721 | like the game 0.48 | ok
+   a_hunt_boar_deathA_x1.sld                      frames   721 | data file: Boar (Death) 45x16                           | game file   721 | like the game 0.52 | ok
+   a_hunt_boar_deathA_x2.sld                      frames   721 | data file: Boar (Death) 45x16                           | game file   721 | like the game 0.52 | ok
+   a_hunt_boar_decayA_x1.sld                      frames   481 | data file: Boar (Decay) 30x16                           | game file   480 | like the game 0.42 | ok
+   a_hunt_boar_decayA_x2.sld                      frames   481 | data file: Boar (Decay) 30x16                           | game file   480 | like the game 0.42 | ok
+   a_hunt_boar_idleA_x1.sld                       frames   961 | data file: Boar (Idle) 60x16                            | game file   961 | like the game 0.56 | ok
+   a_hunt_boar_idleA_x2.sld                       frames   961 | data file: Boar (Idle) 60x16                            | game file   961 | like the game 0.56 | ok
+   a_hunt_boar_runA_x1.sld                        frames   481 | data file: Boar (Run) 30x16                             | game file   481 | like the game 0.57 | ok
+   a_hunt_boar_runA_x2.sld                        frames   481 | data file: Boar (Run) 30x16                             | game file   481 | like the game 0.57 | ok
+   a_hunt_boar_walkA_x1.sld                       frames   721 | data file: Boar (Walk) 45x16                            | game file   721 | like the game 0.53 | ok
+   a_hunt_boar_walkA_x2.sld                       frames   721 | data file: Boar (Walk) 45x16                            | game file   721 | like the game 0.53 | ok
+
+## 2023_06_Minecraft_Legends | 170216_[MinecraftLegends] Militia Piglins
+   u_inf_militia_attackA_x1.sld                   frames   481 | data file: Militia (Attack) 30x16                       | game file   481 | like the game 0.31 | ok
+   u_inf_militia_attackA_x2.sld                   frames   481 | data file: Militia (Attack) 30x16                       | game file   481 | like the game 0.31 | ok
+   u_inf_militia_deathA_x1.sld                    frames   481 | data file: Militia (Death) 30x16                        | game file   481 | like the game 0.22 | ok
+   u_inf_militia_deathA_x2.sld                    frames   481 | data file: Militia (Death) 30x16                        | game file   481 | like the game 0.21 | ok
+   u_inf_militia_decayA_x1.sld                    frames   481 | data file: Militia (Decay) 30x16                        | game file   481 | like the game 0.02 | ok
+   u_inf_militia_decayA_x2.sld                    frames   481 | data file: Militia (Decay) 30x16                        | game file   481 | like the game 0.02 | ok
+   u_inf_militia_idleA_x1.sld                     frames   481 | data file: Militia (Idle) 30x16                         | game file   481 | like the game 0.38 | ok
+   u_inf_militia_idleA_x2.sld                     frames   481 | data file: Militia (Idle) 30x16                         | game file   481 | like the game 0.37 | ok
+   u_inf_militia_walkA_x1.sld                     frames   481 | data file: Militia (Walk) 30x16                         | game file   481 | like the game 0.36 | ok
+   u_inf_militia_walkA_x2.sld                     frames   481 | data file: Militia (Walk) 30x16                         | game file   481 | like the game 0.36 | ok
+   not replaced, but used by the game: u_inf_militia_idleB (Militia (IdleB))
+
+## 2023_06_Minecraft_Legends | 170217_[MinecraftLegends] Creeper Petards
+   u_sie_petard_idleA_x1.sld                      frames   721 | data file: Petard (Idle) 45x16; Petard (Death) 45x16    | game file   720 | like the game 0.56 | ok
+   u_sie_petard_idleA_x2.sld                      frames   721 | data file: Petard (Idle) 45x16; Petard (Death) 45x16    | game file   720 | like the game 0.55 | ok
+   u_sie_petard_walkA_x1.sld                      frames   960 | data file: Petard (Walk) 60x16                          | game file   960 | like the game 0.46 | ok
+   u_sie_petard_walkA_x2.sld                      frames   960 | data file: Petard (Walk) 60x16                          | game file   960 | like the game 0.45 | ok
+
+## 2023_07_Star_Age | 171788_[Star Age] Champion Photon Man
+   u_inf_champion_attackA_x1.sld                  frames   721 | data file: Champion (Attack) 45x16                      | game file   720 | like the game 0.78 | ok
+   u_inf_champion_attackA_x2.sld                  frames   721 | data file: Champion (Attack) 45x16                      | game file   720 | like the game 0.79 | ok
+   u_inf_champion_deathA_x1.sld                   frames   481 | data file: Champion (Death) 30x16                       | game file   480 | like the game 0.31 | ok
+   u_inf_champion_deathA_x2.sld                   frames   481 | data file: Champion (Death) 30x16                       | game file   480 | like the game 0.31 | ok
+   u_inf_champion_decayA_x1.sld                   frames   481 | data file: Champion (Decay) 30x16                       | game file   480 | like the game 0.06 | ok
+   u_inf_champion_decayA_x2.sld                   frames   481 | data file: Champion (Decay) 30x16                       | game file   480 | like the game 0.06 | ok
+   u_inf_champion_idleA_x1.sld                    frames   961 | data file: Champion (Idle) 60x16                        | game file   960 | like the game 0.80 | ok
+   u_inf_champion_idleA_x2.sld                    frames   961 | data file: Champion (Idle) 60x16                        | game file   960 | like the game 0.82 | ok
+   u_inf_champion_walkA_x1.sld                    frames   481 | data file: Champion (Walk) 30x16                        | game file   480 | like the game 0.80 | ok
+   u_inf_champion_walkA_x2.sld                    frames   481 | data file: Champion (Walk) 30x16                        | game file   480 | like the game 0.80 | ok
+
+## 2023_07_Star_Age | 171791_[Star Age] Town Center decoration
+   s_town_center_extra_x1.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+   s_town_center_extra_x2.sld                     frames     1 | data file: TownCenter Extra 1x1                         | game file     - | like the game - | NO_GAME
+
+## 2023_09_Return_of_Rome | 167325_[Return of Rome] AOE1 Clubman
+   u_inf_militia_attackA_x1.sld                   frames   480 | data file: Militia (Attack) 30x16                       | game file   481 | like the game 0.39 | ok
+   u_inf_militia_attackA_x2.sld                   frames   480 | data file: Militia (Attack) 30x16                       | game file   481 | like the game 0.39 | ok
+   u_inf_militia_deathA_x1.sld                    frames   481 | data file: Militia (Death) 30x16                        | game file   481 | like the game 0.23 | ok
+   u_inf_militia_deathA_x2.sld                    frames   481 | data file: Militia (Death) 30x16                        | game file   481 | like the game 0.22 | ok
+   u_inf_militia_decayA_x1.sld                    frames   481 | data file: Militia (Decay) 30x16                        | game file   481 | like the game 0.02 | ok
+   u_inf_militia_decayA_x2.sld                    frames   481 | data file: Militia (Decay) 30x16                        | game file   481 | like the game 0.02 | ok
+   u_inf_militia_idleA_x1.sld                     frames   480 | data file: Militia (Idle) 30x16                         | game file   481 | like the game 0.47 | ok
+   u_inf_militia_idleA_x2.sld                     frames   480 | data file: Militia (Idle) 30x16                         | game file   481 | like the game 0.47 | ok
+   u_inf_militia_walkA_x1.sld                     frames   480 | data file: Militia (Walk) 30x16                         | game file   481 | like the game 0.55 | ok
+   u_inf_militia_walkA_x2.sld                     frames   480 | data file: Militia (Walk) 30x16                         | game file   481 | like the game 0.55 | ok
+   not replaced, but used by the game: u_inf_militia_idleB (Militia (IdleB))
+
+## 2023_09_Return_of_Rome | 167326_[Return of Rome] Stealth Archer
+   u_arc_crossbowman_idleA_x1.sld                 frames   960 | data file: Crossbowman (Idle) 60x16                     | game file   961 | like the game 0.06 | ok
+   u_arc_crossbowman_idleA_x2.sld                 frames   960 | data file: Crossbowman (Idle) 60x16                     | game file   961 | like the game 0.06 | ok
+   not replaced, but used by the game: u_arc_crossbowman_attackA (Crossbowman (Attack)), u_arc_crossbowman_deathA (Crossbowman (Death)), u_arc_crossbowman_decayA (Crossbowman (Decay)), u_arc_crossbowman_walkA (Crossbowman (Walk))

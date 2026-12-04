@@ -1294,6 +1294,22 @@ lightning up to half a second late). Tried in the game on 2026-11-30 and
 liked: the relic glow v2, the Lightning Conversion v2 and the photon-laser v3
 (installed under the old folder names, before the versions were added).
 
+Two official particle mods of 2020 got the same treatment on 2026-12-04, by
+`scripts/official_particle_mods.py`, from their copies in
+`input_data/event_mods` (the official mods count as v1):
+
+| Mod | What changed |
+|-----|--------------|
+| `[sempire] official 15544_[Mayhem] Calculating Research FX v2` | `building_researching_glow_*`: `StartMode` Fade, `SortBias` 100, `Timer` Real, as the game's own research glow |
+| `[sempire] official 19319_[Anniversary2020] Research Complete Confetti FX v2` | `upgrade_building_*`: `Timer` Real, as the game's own upgrade effect; `building_research_complete_*` as they were |
+
+Not taken, as before: `DisplayLevel` High, the start delay (`StartDelay2`
+0.2) and the game's `Alpha` values and fades, which are set for its own faint
+glow; the confetti plays to its end (`StopMode` Complete). Atlases and
+thumbnails are the official files. Both are in `mods\local` since 2026-12-04,
+not yet tried; each replaces the same files as its official mod, which has to
+be off.
+
 `mandala.dds.cut_height(data, height)` keeps the top rows of a DXT1/3/5
 texture without packing anything anew: such a texture is stored as rows of
 4 x 4 blocks from the top down.

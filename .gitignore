@@ -4,6 +4,14 @@
 # the user's old SLX projects with their BMP pictures (about 64,000 files)
 /old_mandala_models/
 
+# The event mods review (experiments/2026-12-04_event_mods_smx_sld): what its
+# scripts make again - the game's file lists, the big table, the game's files
+/experiments/2026-12-04_event_mods_smx_sld/game_listing.txt
+/experiments/2026-12-04_event_mods_smx_sld/game_wanted.txt
+/experiments/2026-12-04_event_mods_smx_sld/data/compare.json
+/experiments/2026-12-04_event_mods_smx_sld/data/game/
+/experiments/2026-12-04_event_mods_smx_sld/data/sheets/
+
 # Python
 .venv/
 venv/

@@ -251,3 +251,36 @@ ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../ex
 
 Runs of 2026-11-30 to 2026-12-03 (from `/tmp` until super was tidied): every
 group and the stand-ins after each change of the icons, no problem.
+
+## 2026-12-04_event_mods_smx_sld
+
+The official event mods (SLD, in `input_data/event_mods/<event>/official`)
+against the older copies of the same mods (SMX, in `<event>/zetnus`), and both
+against the game's files of today. The scripts read `input_data/event_mods`,
+`smx-converter` and `data/game` here; the pictures and tables they make go to
+`data/` here. Kept in git: the tables of the runs of 2026-12-04
+(`data/*.txt`). Not kept, the scripts make them again: `game_listing.txt`,
+`game_wanted.txt`, `data/compare.json`, the game's files (`data/game`,
+1.4 GB) and the pictures (`data/sheets`). On super `data/` and
+`input_data/event_mods` were deleted when the review was done (2026-12-04):
+push the mods and the game's files again before a rerun.
+
+| Script | Question | What it does |
+|--------|----------|--------------|
+| `game_files.py` (on the PC) | Which of the game's graphics do the event mods replace? | Writes `game_listing.txt` (every file of the game's graphics folder) and `game_wanted.txt` (the replaced files and the other files of the same unit: 718 files, 1.4 GB). Copy those to super: `cd <game graphics folder> && tar -cf - -T game_wanted.txt \| ssh super 'tar -xf - -C ~/intel/aoe2-mods-ai/new_mandala/experiments/2026-12-04_event_mods_smx_sld/data/game'` |
+| `compare.py [workers]` | How does each SLD file differ from its SMX twin? | Pairs the mods of the two sides by file names and compares every file both have in different formats, frame by frame: frame counts (SMX, SLD, game), overlap of the pictures on the anchor, colour, position, shadow, player colour. Writes `data/compare.json` and `data/compare.txt` (one line per file, with flags explained in the script). 566 files in 20 s on super |
+| `sheet.py STEM [--event ..] [--frames ..] [--fraction]` | What do the frames look like? | One picture: a row per file of that name in the event mods plus the game's, a column per frame, on grass, on the anchor. Goes to `data/sheets/` |
+| `bosso_knight.py` | Can the game's own Roger Bosso files replace the knight as they are? | Yes: the same frames per direction as the knight in every animation, and Zetnus's SMX (40344) is those frames one to one. The hero's idleA is the knight's idleC motion and his idleB the knight's idleA; he has nothing for the knight's idleB. Needs the hero's files and `empires2_x2_p1.dat` in `data/game` |
+| `boar_relatives.py` | Do the javelina and the tapir use the boar's death and decay graphics? | Half: each dies with its own death graphic (Javelina (Death) 11341, Tapir (Death) 13905), but all three leave the same corpse, unit 356 BOARX_D, whose graphic is Boar (Decay) 2456. So a boar mod changes their corpse, not their fall. This corrects the 2026-12-01 note above ("tapir and javelina too") |
+| `tree_sizes.py` | Winter 2019: are all of DayCrayfish's trees half size? | Yes: all 68 tree files both mods have, height 0.49-0.50 and width 0.48-0.50 of the official ones |
+| `dat_check.py [event]` | Does every official sprite file have the frame layout today's game wants, and which files of the same unit does a mod not replace? | Writes `data/dat_check.txt`. Of 782 files, 60 are flagged LAYOUT: the bugs the agents found (bombard decay, snow man-at-arms idle, queen deaths, ram idle, goat and goose decay), the forage bushes at 33% and 66% (4 frames where the data file says 7: the game's own files are the same) and Hrimfaxi's decay (721 frames, but the first 480 are laid out as the game wants: harmless). 17 s on super |
+| `nonsprite_vs_game.py` (on the PC) | Do the mods' particle, lighting, terrain, sound and menu files still fit the game's files? | Writes `data/nonsprite_vs_game.txt`. Found: Gunpowder Tracer FX is byte for byte the game's file; the Star Age water definition and the Winter 2019 lighting file are older, shorter lists than the game's (4 of 21 water types, 5 of 19 lighting types); 28 particle files lack settings the game's files have since gained |
+| `installed_mods_check.py` (on the PC; uses `nonsprite_check.py`) | Are the defects found in the event mods fixed in the mods installed in the game? | 2026-12-04: fixed in the installed ones - ram idle 16 frames, bombard decay 320, Boar Banquet falls (705 of 721 frames are the game's), stew goat and goose decay 960 frames, laser spear turns with the game's. Not fixed: the two subscribed official particle mods (Calculating Research FX, Research Complete Confetti FX) lack the game's newer settings; so do three of the user's own particle mods |
+| `A_*`, `B_*`, `C_*`, `D_*` | - | Scripts the four review agents wrote for their batches of events |
+
+```bash
+ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../experiments/2026-12-04_event_mods_smx_sld/compare.py 24'
+ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../experiments/2026-12-04_event_mods_smx_sld/sheet.py a_hunt_boar_deathA_x2 --range 0:30:5'
+```
+
+The pictures fetched to the PC are in `output/event_mods_smx_sld/`.

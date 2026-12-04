@@ -1,0 +1,570 @@
+
+## 2019_12_Winter_Celebration | 2245_2019 Winter Celebration Mod
+   resources/_common/terrain/colorcorrection_json/colorcorrection.json            5 shape difference(s)
+        /correction_types: 5 entries in the mod, 19 in the game
+        /correction_types[1]: key 'cloud_size' only in the mod's file
+        /correction_types[2]: key 'cloud_size' only in the mod's file
+        /correction_types[3]: key 'cloud_size' only in the mod's file
+        /correction_types[4]: key 'cloud_size' only in the mod's file
+   resources/_common/terrain/textures/2x/g_bc2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_bc3.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_bc4.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_bch.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_beach_wet.dds                          mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_bla.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_des.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_ds2.dds                                mod 1024x1024 DXT1 mips 11 | game 1024x1024 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_ds3.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_ds4.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_ds5.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_fc1.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_fc2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_fc3.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_fm1.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_fm2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_fo2.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_for.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_gr2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_gr3.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_gr4.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_gr5.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_gr6.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_gr7.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_gravel_default.dds                     mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_gravel_wet.dds                         mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_grs.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_ice.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_ice_2.dds                              NO_GAME  (2048x2048 DXT1 mips 12)
+   resources/_common/terrain/textures/2x/g_ice_beach.dds                          SAME as the game's
+   resources/_common/terrain/textures/2x/g_pal.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_pal1.dds                               mod 1024x1024 DXT1 mips 11 | game 1024x1024 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_qs.dds                                 mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_qs2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_r01.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_rc1.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rc2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rc3.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rck.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rd1.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rd2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rd5.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rm1.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rm2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rock_wet.dds                           mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_sh2.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_sh3.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_sha.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_snd.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_snf.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_sno.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_sr2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_underbrush_leaves.dds                  mod 1024x1024 DXT1 mips 11 | game 1024x1024 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_wt2.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_wt3.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_wt4.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_wt5.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_wt_brown.dds                           SAME as the game's
+   resources/_common/terrain/textures/2x/g_wt_green.dds                           SAME as the game's
+   resources/_common/terrain/textures/2x/g_wtr.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_fo2.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_gr4.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_mod.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_rd3.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_rd4.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_rd5.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_snd.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_sng.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_sr1.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/o_sr2.dds                                SAME as the game's
+
+## 2020_01_Lunar_New_Year | 3106_[LNY2020] Fireworks
+   resources/_common/particles/impact_dust.json                                   2 shape difference(s)
+        : key 'ImageAngles' only in the game's file
+        : key 'IsPersistent' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\impact_dust.dds
+        names in the mod's file, not in the game's: textures\atlases\fireworks.dds
+   resources/_common/particles/impact_trebuchet_fire_atlas.json                   2 shape difference(s)
+        : key 'IsFire' only in the game's file
+        : key 'IsPersistent' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\impact_trebuchet_fire_atlas.dds
+        names in the mod's file, not in the game's: textures\atlases\fireworks.dds
+   resources/_common/particles/impact_trebuchet_smoke_atlas.json                  1 shape difference(s)
+        : key 'IsPersistent' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\impact_trebuchet_smoke_atlas.dds
+        names in the mod's file, not in the game's: textures\atlases\fireworks.dds
+   resources/_common/particles/textures/atlases/fireworks.dds                     NO_GAME  (4096x4096 DXT5 mips 1)
+   resources/_common/particles/textures/atlases/fireworks.json                    NO_GAME  (61563 bytes)
+   resources/_common/particles/upgrade_building_2x2.json                          6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\upgrade_buildings.dds
+        names in the mod's file, not in the game's: textures\atlases\fireworks.dds
+   resources/_common/particles/upgrade_building_3x3.json                          6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\upgrade_buildings.dds
+        names in the mod's file, not in the game's: textures\atlases\fireworks.dds
+   resources/_common/particles/upgrade_building_4x4.json                          6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\upgrade_buildings.dds
+        names in the mod's file, not in the game's: textures\atlases\fireworks.dds
+
+## 2020_02_Age_of_Empires_DE_Anniversary | 3635_[AOEDE] Wololo Sound for Monks
+   resources/_common/drs/sounds/convert1.wem                                      NO_GAME  (14030 bytes)
+   resources/_common/drs/sounds/convert2.wem                                      NO_GAME  (14080 bytes)
+   resources/_common/drs/sounds/heal.wem                                          NO_GAME  (4227 bytes)
+
+## 2020_03_Spring_Celebration | 3901_[Spring] Floral Explosions
+   resources/_common/particles/explosion.json                                     same shape as the game's, other values
+        names in the game's file, not in the mod's: textures\atlases\impact_explosions.png
+        names in the mod's file, not in the game's: textures\atlases\explosion_flower.dds
+   resources/_common/particles/explosion_demo_ships.json                          same shape as the game's, other values
+        names in the game's file, not in the mod's: textures\atlases\explosion_demo_ships.dds
+        names in the mod's file, not in the game's: textures\atlases\explosion_flower.dds
+   resources/_common/particles/impact_petard.json                                 1 shape difference(s)
+        : key 'IsPersistent' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\impact_explosions.png
+        names in the mod's file, not in the game's: textures\atlases\explosion_flower.dds
+   resources/_common/particles/textures/atlases/explosion_flower.dds              NO_GAME  (2048x4096 DXT5 mips 1)
+   resources/_common/particles/textures/atlases/explosion_flower.json             NO_GAME  (23185 bytes)
+
+## 2020_03_Spring_Celebration | 3903_[Spring] Lush Terrains
+   resources/_common/terrain/textures/2x/g_gr2.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_grs.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_ice.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 12
+   resources/_common/terrain/textures/2x/g_ice_2.dds                              NO_GAME  (2048x2048 DXT1 mips 12)
+   resources/_common/terrain/textures/2x/g_sno.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 12
+   resources/_common/terrain/textures/2x/g_wtr.dds                                mod 2048x2048 DXT1 mips 12 | game 1024x1024 DXT1 mips 3   <-- differs
+
+## 2020_04_Greatest_Medieval_Technologies | 14788_[GreatestTech] Gunpowder Tracer FX
+   resources/_common/particles/smoke_trail_gunpowder.json                         SAME as the game's
+
+## 2020_05_Mayhem | 15543_[Mayhem] Monk Unit Conversion FX
+   resources/_common/particles/textures/atlases/unit_conversion.dds               NO_GAME  (2048x2048 DXT5 mips 1)
+   resources/_common/particles/textures/atlases/unit_conversion.json              NO_GAME  (23538 bytes)
+   resources/_common/particles/unit_conversion_large.json                         5 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\ww_particles\unit_levelup\unit_levelup.png
+        names in the mod's file, not in the game's: textures\atlases\unit_conversion.dds
+   resources/_common/particles/unit_conversion_medium.json                        5 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\ww_particles\unit_levelup\unit_levelup.png
+        names in the mod's file, not in the game's: textures\atlases\unit_conversion.dds
+   resources/_common/particles/unit_conversion_small.json                         5 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\ww_particles\unit_levelup\unit_levelup.png
+        names in the mod's file, not in the game's: textures\atlases\unit_conversion.dds
+
+## 2020_05_Mayhem | 15544_[Mayhem] Calculating Research FX
+   resources/_common/particles/building_researching_glow_2x2.json                 5 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'SortBias' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\research_formula.dds
+   resources/_common/particles/building_researching_glow_3x3.json                 5 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'SortBias' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\research_formula.dds
+   resources/_common/particles/building_researching_glow_4x4.json                 5 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'SortBias' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\research_formula.dds
+   resources/_common/particles/textures/atlases/research_formula.dds              NO_GAME  (4096x4096 DXT5 mips 1)
+   resources/_common/particles/textures/atlases/research_formula.json             NO_GAME  (30712 bytes)
+
+## 2020_08_Summer_World_Tour | 17070_[Summer] Beach Terrain
+   resources/_common/terrain/textures/2x/g_bch.dds                                mod 2048x2048 DXT1 mips 3 | game 2048x2048 DXT1 mips 3
+
+## 2020_10_Age_of_Empires_III_DE_Launch | 18714_[Age3DE] Main Menu
+   resources/_common/wpfg/resources/mainmenu/mainmenu_bg.jpg                      differs (mod 1991574 bytes, game 5543965 bytes)
+   resources/_common/wpfg/resources/news/news_splash.png                          differs (mod 664202 bytes, game 671826 bytes)
+   widgetui/textures/backgrounds/mainmenu_bg.dds                                  mod 5120x2160 DXT1 mips 0 | game 5120x2160 DXT1 mips 1   <-- differs
+
+## 2020_10_Age_of_Empires_III_DE_Launch | 18719_[Age3DE] Age 3 DE Gunpowder Sound
+   resources/_common/drs/sounds/btcan1.wem                                        NO_GAME  (25564 bytes)
+   resources/_common/drs/sounds/btcan2.wem                                        NO_GAME  (30398 bytes)
+   resources/_common/drs/sounds/btcan3.wem                                        NO_GAME  (30099 bytes)
+   resources/_common/drs/sounds/can1.wem                                          NO_GAME  (10765 bytes)
+   resources/_common/drs/sounds/can2.wem                                          NO_GAME  (8574 bytes)
+   resources/_common/drs/sounds/can3.wem                                          NO_GAME  (7967 bytes)
+   resources/_common/drs/sounds/tcan1.wem                                         NO_GAME  (25584 bytes)
+   resources/_common/drs/sounds/tcan2.wem                                         NO_GAME  (30593 bytes)
+   resources/_common/drs/sounds/tcan3.wem                                         NO_GAME  (30141 bytes)
+
+## 2020_11_Anniversary_Event | 19318_[Anniversary2020] 1 Firework Explosions
+   resources/_common/particles/explosion.json                                     1 shape difference(s)
+        : key 'DisplayInFog' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\impact_explosions.png
+        names in the mod's file, not in the game's: textures\atlases\OneYearAnniversary.dds
+   resources/_common/particles/explosion_demo_ships.json                          1 shape difference(s)
+        : key 'DisplayInFog' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\explosion_demo_ships.dds
+        names in the mod's file, not in the game's: textures\atlases\OneYearAnniversary.dds
+   resources/_common/particles/impact_petard.json                                 2 shape difference(s)
+        : key 'DisplayInFog' only in the game's file
+        : key 'IsPersistent' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\impact_explosions.png
+        names in the mod's file, not in the game's: textures\atlases\OneYearAnniversary.dds
+   resources/_common/particles/textures/atlases/OneYearAnniversary.dds            NO_GAME  (4096x4096 DXT5 mips 1)
+   resources/_common/particles/textures/atlases/OneYearAnniversary.json           NO_GAME  (27500 bytes)
+
+## 2020_11_Anniversary_Event | 19319_[Anniversary2020] Research Complete Confetti FX
+   resources/_common/particles/building_research_complete_2x2.json                6 shape difference(s)
+        : key 'AlphaEnd' only in the game's file
+        : key 'AlphaStart' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDuration' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'StopDuration' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\OneYearAnniversary.dds
+   resources/_common/particles/building_research_complete_3x3.json                6 shape difference(s)
+        : key 'AlphaEnd' only in the game's file
+        : key 'AlphaStart' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDuration' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'StopDuration' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\OneYearAnniversary.dds
+   resources/_common/particles/building_research_complete_4x4.json                6 shape difference(s)
+        : key 'AlphaEnd' only in the game's file
+        : key 'AlphaStart' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDuration' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'StopDuration' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\OneYearAnniversary.dds
+   resources/_common/particles/textures/atlases/OneYearAnniversary.dds            NO_GAME  (4096x4096 DXT5 mips 1)
+   resources/_common/particles/textures/atlases/OneYearAnniversary.json           NO_GAME  (27500 bytes)
+   resources/_common/particles/upgrade_building_2x2.json                          6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\upgrade_buildings.dds
+        names in the mod's file, not in the game's: textures\atlases\OneYearAnniversary.dds
+   resources/_common/particles/upgrade_building_3x3.json                          6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\upgrade_buildings.dds
+        names in the mod's file, not in the game's: textures\atlases\OneYearAnniversary.dds
+   resources/_common/particles/upgrade_building_4x4.json                          6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\upgrade_buildings.dds
+        names in the mod's file, not in the game's: textures\atlases\OneYearAnniversary.dds
+
+## 2021_02_Feb2021_Comp-Stomp-Extravaganza | 21036_[Feb2021] Binary Code Research FX
+   resources/_common/particles/building_researching_glow_2x2.json                 6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'SortBias' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\binary_fx.dds
+   resources/_common/particles/building_researching_glow_3x3.json                 6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'SortBias' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\binary_fx.dds
+   resources/_common/particles/building_researching_glow_4x4.json                 6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'SortBias' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\binary_fx.dds
+   resources/_common/particles/textures/atlases/binary_fx.dds                     NO_GAME  (4096x4096 DXT5 mips 13)
+   resources/_common/particles/textures/atlases/binary_fx.json                    NO_GAME  (30831 bytes)
+
+## 2021_02_Feb2021_Comp-Stomp-Extravaganza | 21038_[Feb2021] Standard AI Recognition
+   resources/_common/ai/Promisory/event.per                                       differs (mod 1953 bytes, game 39 bytes)
+
+## 2021_02_Jan2021_New_Year_Celebration | 20538_[Jan2021] NYE Age UP SFX
+   resources/_common/drs/sounds/Age_Up.wem                                        NO_GAME  (76317 bytes)
+
+## 2021_02_Jan2021_New_Year_Celebration | 20539_[Jan2021] NYE Age Up Particles
+   resources/_common/particles/building_research_complete_2x2.json                6 shape difference(s)
+        : key 'AlphaEnd' only in the game's file
+        : key 'AlphaStart' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDuration' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'StopDuration' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\new_year_2021.dds
+   resources/_common/particles/building_research_complete_3x3.json                6 shape difference(s)
+        : key 'AlphaEnd' only in the game's file
+        : key 'AlphaStart' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDuration' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'StopDuration' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\new_year_2021.dds
+   resources/_common/particles/building_research_complete_4x4.json                6 shape difference(s)
+        : key 'AlphaEnd' only in the game's file
+        : key 'AlphaStart' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDuration' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'StopDuration' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\research_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\new_year_2021.dds
+   resources/_common/particles/textures/atlases/new_year_2021.dds                 NO_GAME  (2048x2048 DXT5 mips 12)
+   resources/_common/particles/textures/atlases/new_year_2021.json                NO_GAME  (12798 bytes)
+   resources/_common/particles/upgrade_building_2x2.json                          6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\upgrade_buildings.dds
+        names in the mod's file, not in the game's: textures\atlases\new_year_2021.dds
+   resources/_common/particles/upgrade_building_3x3.json                          6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\upgrade_buildings.dds
+        names in the mod's file, not in the game's: textures\atlases\new_year_2021.dds
+   resources/_common/particles/upgrade_building_4x4.json                          6 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'StopMode' only in the mod's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\upgrade_buildings.dds
+        names in the mod's file, not in the game's: textures\atlases\new_year_2021.dds
+
+## 2021_03_Mar2021_Women_of_History | 21737_[WomensHistory] King to Queen
+   resources/_common/wpfg/Resources/Images/ingame/units/048_50730.png             NO_GAME  (90794 bytes)
+   resources/_common/wpfg/Resources/Images/ingame/units/213_50730.png             NO_GAME  (90794 bytes)
+   resources/_common/wpfg/Resources/Images/ingame/units/214_50730.png             NO_GAME  (90794 bytes)
+   resources/_common/wpfg/Resources/Images/ingame/units/215_50730.png             NO_GAME  (90794 bytes)
+   resources/_common/wpfg/Resources/Images/ingame/units/217_50730.png             NO_GAME  (90794 bytes)
+   resources/_common/wpfg/Resources/Images/ingame/units/248_50730.png             NO_GAME  (90794 bytes)
+   resources/_common/wpfg/Resources/Images/ingame/units/272_50730.png             NO_GAME  (90794 bytes)
+   resources/br/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 618 bytes, game 605 bytes)
+   resources/de/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 620 bytes, game 605 bytes)
+   resources/en/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 617 bytes, game 605 bytes)
+   resources/es/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 617 bytes, game 605 bytes)
+   resources/fr/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 617 bytes, game 605 bytes)
+   resources/hi/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 624 bytes, game 605 bytes)
+   resources/it/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 618 bytes, game 605 bytes)
+   resources/jp/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 618 bytes, game 605 bytes)
+   resources/ko/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 618 bytes, game 605 bytes)
+   resources/ms/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 622 bytes, game 605 bytes)
+   resources/mx/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 617 bytes, game 605 bytes)
+   resources/pl/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 620 bytes, game 605 bytes)
+   resources/ru/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 628 bytes, game 605 bytes)
+   resources/tr/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 620 bytes, game 605 bytes)
+   resources/tw/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 618 bytes, game 605 bytes)
+   resources/vi/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 623 bytes, game 605 bytes)
+   resources/zh/strings/key-value/key-value-modded-strings-utf8.txt               differs (mod 618 bytes, game 605 bytes)
+   widgetui/textures/ingame/units/048_50730.DDS                                   mod 256x256 RGB mips 1 | game 256x256 RGB mips 1
+   widgetui/textures/ingame/units/213_50730.DDS                                   mod 256x256 RGB mips 1 | game 256x256 RGB mips 1
+   widgetui/textures/ingame/units/214_50730.DDS                                   mod 256x256 RGB mips 1 | game 256x256 RGB mips 1
+   widgetui/textures/ingame/units/215_50730.DDS                                   mod 256x256 RGB mips 1 | game 256x256 RGB mips 1
+   widgetui/textures/ingame/units/217_50730.DDS                                   mod 256x256 RGB mips 1 | game 256x256 RGB mips 1
+   widgetui/textures/ingame/units/248_50730.DDS                                   mod 256x256 RGB mips 1 | game 256x256 RGB mips 1
+   widgetui/textures/ingame/units/272_50730.DDS                                   mod 256x256 RGB mips 1 | game 256x256 RGB mips 1
+
+## 2021_05_Apr2021_Celebrating_the_Ages | 22306_[Apr2021] Age 1 DE Military Unit Creation SFX
+   resources/_common/drs/sounds/readym_archer.wem                                 NO_GAME  (10094 bytes)
+   resources/_common/drs/sounds/readym_cavarcher.wem                              NO_GAME  (10094 bytes)
+   resources/_common/drs/sounds/readym_cavmelee.wem                               NO_GAME  (10094 bytes)
+   resources/_common/drs/sounds/readym_elephant.wem                               NO_GAME  (10094 bytes)
+   resources/_common/drs/sounds/readym_melee.wem                                  NO_GAME  (10094 bytes)
+   resources/_common/drs/sounds/readym_siege.wem                                  NO_GAME  (10094 bytes)
+   resources/_common/drs/sounds/readym_siegeman.wem                               NO_GAME  (10094 bytes)
+
+## 2021_05_Apr2021_Celebrating_the_Ages | 22307_[Apr2021] Age 3 DE Shipment Available Age Up SFX
+   resources/_common/drs/sounds/age_up.wem                                        NO_GAME  (120170 bytes)
+
+## 2021_07_Lords_of_the_West | 28901_[LOTW] Sand Donjons on Beach Terrain
+   resources/_common/terrain/textures/2x/g_bch.dds                                mod 2048x2048 DXT1 mips 3 | game 2048x2048 DXT1 mips 3
+
+## 2021_08_Jungle_Summer_Vacation | 28889_[Jungle2021] Amazon Arbalesters
+   widgetui/textures/ingame/units/090_50730.DDS                                   mod 256x256 RGB mips 1 | game 256x256 RGB mips 1
+
+## 2021_10_Halloween_October_Event | 44562_[Halloween2021] Pumpkin Patch Farm
+   resources/_common/terrain/textures/2x/g_fm1.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_rm1.dds                                mod 2048x2048 DXT1 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+
+## 2021_12_Dec2021_Summer_Wonderland | 48132_[Dec2021] Unit Upgrade Sunshine Particles
+   resources/_common/particles/textures/atlases/upgrade.dds                       mod 1024x1024 DXT5 mips 1 | game 512x512 DXT5 mips 1   <-- differs
+   resources/_common/particles/textures/atlases/upgrade.json                      1 shape difference(s)
+        /frames: 60 entries in the mod, 30 in the game
+        names in the game's file, not in the mod's: upgrade_01.png, upgrade_02.png, upgrade_03.png, upgrade_04.png, upgrade_05.png, upgrade_06.png, upgrade_07.png, upgrade_08.png, upgrade_09.png, upgrade_10.png, upgrade_11.png, upgrade_12.png, upgrade_13.png, upgrade_14.png, upgrade_15.png, upgrade_16.png, upgrade_17.png, upgrade_18.png, upgrade_19.p
+        names in the mod's file, not in the game's: upgrade_rays_01.png, upgrade_rays_02.png, upgrade_rays_03.png, upgrade_rays_04.png, upgrade_rays_05.png, upgrade_rays_06.png, upgrade_rays_07.png, upgrade_rays_08.png, upgrade_rays_09.png, upgrade_rays_10.png, upgrade_rays_11.png, upgrade_rays_12.png, upgrade_rays_13.png, upgrade_rays_14.png, upgrad
+   resources/_common/particles/upgrade.json                                       same shape as the game's, other values
+
+## 2022_04_Dynasties_of_India | 57501_[India] Unit Fire Footstep Particles
+   resources/_common/particles/snow_footsteps.json                                same shape as the game's, other values
+        names in the game's file, not in the mod's: textures\atlases\snow_footsteps.dds
+        names in the mod's file, not in the game's: textures\atlases\fire_tracks.dds
+   resources/_common/particles/snow_horsetracks.json                              same shape as the game's, other values
+        names in the game's file, not in the mod's: textures\atlases\snow_footsteps.dds
+        names in the mod's file, not in the game's: textures\atlases\fire_tracks.dds
+   resources/_common/particles/snow_wheeltracks.json                              same shape as the game's, other values
+        names in the game's file, not in the mod's: textures\atlases\snow_footsteps.dds
+        names in the mod's file, not in the game's: textures\atlases\fire_tracks.dds
+   resources/_common/particles/snow_wheeltracks_cannon.json                       same shape as the game's, other values
+        names in the game's file, not in the mod's: textures\atlases\snow_footsteps.dds
+        names in the mod's file, not in the game's: textures\atlases\fire_tracks.dds
+   resources/_common/particles/textures/atlases/fire_tracks.dds                   NO_GAME  (2048x2048 DXT5 mips 12)
+   resources/_common/particles/textures/atlases/fire_tracks.json                  NO_GAME  (479512 bytes)
+
+## 2022_07_Sun_Festival | 94222_[SunFestival] Moonlit Night Lighting
+   resources/_common/terrain/colorcorrection_json/colorcorrection.json            1 shape difference(s)
+        /correction_types: 1 entries in the mod, 19 in the game
+
+## 2022_07_Sun_Festival | 94224_[SunFestival] Scorching Sun Lighting
+   resources/_common/terrain/colorcorrection_json/colorcorrection.json            1 shape difference(s)
+        /correction_types: 1 entries in the mod, 19 in the game
+
+## 2022_07_Sun_Festival | 94225_[SunFestival] Relic Sun Marker
+   resources/_common/particles/relic_glow.json                                    5 shape difference(s)
+        : key 'DimInFog' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'SortBias' only in the game's file
+        : key 'StartMode' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\atlases\relic_glow.dds
+        names in the mod's file, not in the game's: textures\atlases\relic_sun.dds
+   resources/_common/particles/textures/atlases/relic_sun.dds                     NO_GAME  (2040x2040 DXT5 mips 1)
+   resources/_common/particles/textures/atlases/relic_sun.json                    NO_GAME  (37567 bytes)
+
+## 2023_04_Spicy_Expeditions | 125103_[SpicyExpeditions] Saffron Farms
+   resources/_common/terrain/textures/2x/g_fc1.dds                                SAME as the game's
+   resources/_common/terrain/textures/2x/g_fc2.dds                                mod 2048x2048 DXT3 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_fc3.dds                                mod 2048x2048 DXT3 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_fm1.dds                                mod 2048x2048 DXT3 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+
+## 2023_04_Spicy_Expeditions | 125105_[SpicyExpeditions] Paprika Gunpowder
+   resources/_common/particles/textures/atlases/explosion_demo_ships.dds          mod 2048x2048 DXT5 mips 1 | game 2048x2048 DXT5 mips 1
+   resources/_common/particles/textures/atlases/impact_dust.dds                   mod 2048x2048 DXT5 mips 1 | game 2048x2048 DXT5 mips 1
+   resources/_common/particles/textures/atlases/impact_explosions.png             differs (mod 7692859 bytes, game 7792247 bytes)
+   resources/_common/particles/textures/atlases/impact_petard.dds                 mod 2048x2048 DXT5 mips 1 | game 2048x2048 DXT5 mips 1
+   resources/_common/particles/textures/atlases/impact_trebuchet_fire_atlas.dds   mod 2048x2048 DXT5 mips 1 | game 2048x2048 DXT5 mips 1
+   resources/_common/particles/textures/atlases/impact_trebuchet_smoke_atlas.dds  mod 2048x2048 DXT5 mips 1 | game 2048x2048 DXT5 mips 1
+   resources/_common/particles/textures/atlases/muzzle_bombardcannon.dds          mod 2048x2048 DXT5 mips 1 | game 2048x2048 DXT5 mips 1
+   resources/_common/particles/textures/atlases/muzzle_cannongalleon.dds          mod 4096x4096 DXT5 mips 1 | game 4096x4096 DXT5 mips 1
+   resources/_common/particles/textures/atlases/muzzle_conquistador.dds           mod 1024x1024 DXT5 mips 1 | game 1024x1024 DXT5 mips 1
+   resources/_common/particles/textures/atlases/muzzle_handcannon.dds             mod 1024x1024 DXT5 mips 1 | game 1024x1024 DXT5 mips 1
+   resources/_common/particles/textures/atlases/muzzle_organgun.dds               mod 2048x2048 DXT5 mips 1 | game 2048x2048 DXT5 mips 1
+   resources/_common/particles/textures/atlases/spawn.dds                         mod 512x512 DXT5 mips 1 | game 512x512 DXT5 mips 1
+   resources/_common/particles/textures/atlases/trails.dds                        mod 512x512 DXT5 mips 1 | game 512x512 DXT5 mips 1
+
+## 2023_07_Star_Age | 171789_[Star Age] Water Replacement
+   resources/_common/terrain/textures/2x/g_wt2.dds                                mod 2048x2048 DXT5 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_wt3.dds                                mod 1024x1024 DXT5 mips 11 | game 1024x1024 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_wt4.dds                                mod 2048x2048 DXT5 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_wt5.dds                                mod 2048x2048 DXT5 mips 12 | game 2048x2048 DXT1 mips 3   <-- differs
+   resources/_common/terrain/textures/2x/g_wtr.dds                                mod 1024x1024 DXT5 mips 11 | game 1024x1024 DXT1 mips 3   <-- differs
+   resources/_common/terrain/water_json/water_def.json                            could not read as JSON (mod)
+
+## 2023_09_Return_of_Rome | 167325_[Return of Rome] AOE1 Clubman
+   widgetui/textures/ingame/units/008_50730.dds                                   mod 256x256 RGB mips 1 | game 256x256 RGB mips 1
+
+## 2023_09_Return_of_Rome | 167327_[Return of Rome] Lightning Conversion
+   resources/_common/particles/textures/atlases/lightning.dds                     NO_GAME  (2048x2048 DXT5 mips 1)
+   resources/_common/particles/textures/atlases/lightning.json                    NO_GAME  (2916 bytes)
+   resources/_common/particles/unit_conversion_large.json                         5 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\ww_particles\unit_levelup\unit_levelup.png
+        names in the mod's file, not in the game's: textures\atlases\lightning.dds
+   resources/_common/particles/unit_conversion_medium.json                        5 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\ww_particles\unit_levelup\unit_levelup.png
+        names in the mod's file, not in the game's: textures\atlases\lightning.dds
+   resources/_common/particles/unit_conversion_small.json                         5 shape difference(s)
+        : key 'Alpha' only in the game's file
+        : key 'DisplayLevel' only in the game's file
+        : key 'StartDelay' only in the game's file
+        : key 'StartDelay2' only in the game's file
+        : key 'Timer' only in the game's file
+        names in the game's file, not in the mod's: textures\ww_particles\unit_levelup\unit_levelup.png
+        names in the mod's file, not in the game's: textures\atlases\lightning.dds
+
+## 2023_10_The_Mountain_Royals | 206924_[TheMountainRoyals] Main Menu
+   resources/_common/wpfg/resources/mainmenu/mainmenu_bg.jpg                      differs (mod 4143067 bytes, game 5543965 bytes)
+   widgetui/textures/backgrounds/mainmenu_bg.dds                                  mod 5120x2160 DXT1 mips 1 | game 5120x2160 DXT1 mips 1
+   widgetui/textures-sd/backgrounds/mainmenu_bg.dds                               NO_GAME  (2560x1080 DXT1 mips 1)
+
+## 2026_02_The_Last_Chieftains | 456649_[TheLastChieftains] Main Menu
+   resources/_common/wpfg/resources/mainmenu/mainmenu_bg.jpg                      differs (mod 9191578 bytes, game 5543965 bytes)
+   widgetui/textures/backgrounds/mainmenu_bg.dds                                  mod 5120x2160 DXT1 mips 1 | game 5120x2160 DXT1 mips 1
+   widgetui/textures-sd/backgrounds/mainmenu_bg.dds                               NO_GAME  (2560x1080 DXT1 mips 1)
+
+## 2026_09_The_Viking_Sagas | 515122_[TheVikingSagas] Main Menu Music
+   resources/_common/sound/music/frontend01.wem                                   NO_GAME  (3471111 bytes)
