@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cav-idle-compare",
+      "runtimeExecutable": "mandala/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "output/cav_compare/idle_compare"],
+      "port": 8765
+    },
+    {
+      "name": "tc-ring-parts",
+      "runtimeExecutable": "mandala/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "http.server", "8766", "--bind", "127.0.0.1", "--directory", "mandala/scripts"],
+      "port": 8766
+    }
+  ]
+}
