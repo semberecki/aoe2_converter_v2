@@ -18,7 +18,7 @@ input_data\event_mods\
   <year>_<month>_<Event_Name>\        the month the event began; words joined by _
     official\<mod folders>             mods whose info.json says "AoE Official"
     zetnus\<mod folders>               Zetnus's copies
-    <another author>\<mod folders>     where a third version exists (two events)
+    <another author>\<mod folders>     a version by somebody else, under that author's name
     *.txt                              notes on that event, where it needs them
 ```
 
@@ -93,19 +93,18 @@ events after that update are still SMX.
 | `2023_03_Xbox_Celebration` | [Xbox Celebration](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-78174/) | 7 - 21 Mar 2023 | 4 | 4 |
 | `2023_04_Spicy_Expeditions` | [Spicy Expeditions](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-81058/) | 11 - 25 Apr 2023 | 4 | 4 |
 | `2023_06_Minecraft_Legends` | [Minecraft Legends](https://www.ageofempires.com/news/come-play-the-minecraft-legends-event-in-age-ii-de/) | 27 Jun - 11 Jul 2023 | 4 | 4 |
-| `2023_07_Star_Age` | [Star Age](https://www.ageofempires.com/news/star_age_event-aoe-ii-de/) | 26 Jul - 7 Aug 2023 | 4 | 5 |
+| `2023_07_Star_Age` | [Star Age](https://www.ageofempires.com/news/star_age_event-aoe-ii-de/) | 26 Jul - 7 Aug 2023 | 4 | 4 |
 | `2023_09_Return_of_Rome` | [Return of Rome](https://www.ageofempires.com/news/journey-back-with-the-return-of-rome-event/) | 6 - 20 Sep 2023 | 3 | 4 |
 | `2023_10_The_Mountain_Royals` | [The Mountain Royals (an expansion's release, not an event: its menu)](https://www.ageofempires.com/news/new-dlc-available-now-the-mountain-royals/) | 31 Oct 2023 | 1 | 0 |
 | `2026_02_The_Last_Chieftains` | [The Last Chieftains (an expansion's release: its menu)](https://www.ageofempires.com/news/new-dlc-available-now-the-last-chieftains/) | 17 Feb 2026 | 1 | 1 |
 | `2026_09_The_Viking_Sagas` | [The Viking Sagas (an expansion's release: its menu music)](https://www.ageofempires.com/news/the-viking-sagas-available-now-for-age-of-empires-ii-definitive-edition/) | 22 Sep 2026 | 1 | 0 |
-| 40 folders | | | 120 | 137 |
+| 40 folders | | | 120 | 136 |
 
 ## Mods whose author is not their folder's
 
 By `info.json`; worth a look when sorting further.
 
 - `2020_10_Age_of_Empires_III_DE_Launch\official\18714_[Age3DE] Main Menu`: author no info.json
-- `2023_07_Star_Age\zetnus\182852_[Star Age] Dark Water_modified`: author Slava7263
 
 ## Special cases
 
@@ -127,6 +126,9 @@ By `info.json`; worth a look when sorting further.
   folder is empty on purpose.
 * **Celebrating the Ages** also gave the Musketeer skin, which is 18715, in
   the AoE III launch's folder.
+* **Star Age** has a third water mod, `Slava7263`'s 182852 "[Star Age] Dark
+  Water" (its folder is named `..._modified`), beside the official one and
+  Zetnus's copy.
 * The three last folders are not events but releases of expansions, kept for
   their menus; their month is the release's.
 * Not here, because they were never published as mods: the Spring event's
@@ -579,11 +581,12 @@ Each mod with its author, as its `info.json` says, and its files by kind
   - `171789_[Star Age] Water Replacement` - AoE Official; dds 5, json 1
   - `171791_[Star Age] Town Center decoration` - AoE Official; sld 2
 - **zetnus**
-  - `182852_[Star Age] Dark Water_modified` - Slava7263; dds 8, json 1
   - `184632_Star Age Event - Main Menu` - Zetnus; dds 2, jpg 1, png 1
   - `184633_Star Age Event - Town Center decoration` - Zetnus; sld 2
   - `184634_Star Age Event - Champion Photon Man` - Zetnus; sld 10
   - `184635_Star Age Event - Water Replacement` - Zetnus; dds 5, json 1
+- **Slava7263**
+  - `182852_[Star Age] Dark Water_modified` - Slava7263; dds 8, json 1
 
 ### `2023_09_Return_of_Rome`
 

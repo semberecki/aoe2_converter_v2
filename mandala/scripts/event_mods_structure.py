@@ -91,7 +91,7 @@ input_data\event_mods\
   <year>_<month>_<Event_Name>\        the month the event began; words joined by _
     official\<mod folders>             mods whose info.json says "AoE Official"
     zetnus\<mod folders>               Zetnus's copies
-    <another author>\<mod folders>     where a third version exists (two events)
+    <another author>\<mod folders>     a version by somebody else, under that author's name
     *.txt                              notes on that event, where it needs them
 ```
 
@@ -148,6 +148,9 @@ CASES = r"""## Special cases
   folder is empty on purpose.
 * **Celebrating the Ages** also gave the Musketeer skin, which is 18715, in
   the AoE III launch's folder.
+* **Star Age** has a third water mod, `Slava7263`'s 182852 "[Star Age] Dark
+  Water" (its folder is named `..._modified`), beside the official one and
+  Zetnus's copy.
 * The three last folders are not events but releases of expansions, kept for
   their menus; their month is the release's.
 * Not here, because they were never published as mods: the Spring event's
