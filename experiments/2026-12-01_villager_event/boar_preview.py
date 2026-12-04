@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import smxconv
 
-SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
 OUT = ROOT / "new_mandala/output/4_units_animals/villager_event"
 GR = "resources/_common/drs/graphics"
 ROWS = [("rebuilt: the game's dying boar, the platter at the end",

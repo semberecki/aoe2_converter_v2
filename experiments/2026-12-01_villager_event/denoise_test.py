@@ -13,7 +13,7 @@ import numpy as np
 import smxconv
 from mandala.recolour import ColourMatch, pixel_pairs
 
-SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
 GR = "resources/_common/drs/graphics"
 STEW = SRC / "[sempire] sld 94072_Villager Event - Herdable Stew" / GR
 BOAR = SRC / "[sempire] sld 94070_Villager Event - Boar Banquet" / GR

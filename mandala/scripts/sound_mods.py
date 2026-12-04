@@ -70,7 +70,7 @@ from mandala import modinfo  # noqa: E402
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data" / "8_sounds" / "sound_mods"
+SOURCE = PROJECT.parent / "input" / "8_sounds" / "sound_mods"
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\dat")
 GAME = SOURCE / "game"      # the game's data file and sounds.json, as `collect` copies them
 OUTPUT = PROJECT.parent / "output" / "8_sounds" / "sound_mods"

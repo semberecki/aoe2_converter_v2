@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, sys.argv[1] + "/new_mandala/mandala")
 from mandala import genie
 
-data = genie.load(sys.argv[1] + "/new_mandala/input_data/4_units_animals/villager_event/game/empires2_x2_p1.dat")
+data = genie.load(sys.argv[1] + "/new_mandala/input/4_units_animals/villager_event/game/empires2_x2_p1.dat")
 ACTIONS = {3: "garrison?", 5: "gather?", 7: "COMBAT", 10: "fly", 11: "scare hunt", 12: "unload", 21: "?21",
            101: "build", 105: "heal", 106: "repair", 107: "artifact", 110: "gather", 111: "trade",
            121: "deselect", 122: "loot", 123: "housing", 132: "pickup", 149: "shear", 150: "regen"}

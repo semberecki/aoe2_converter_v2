@@ -18,7 +18,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT.parent / "smx-converter"))
 import smxconv  # noqa: E402
 
-E = ROOT / "input_data" / "9_event_mods" / "events"
+E = ROOT / "input" / "9_event_mods" / "events"
 G = HERE / "data" / "game"
 
 

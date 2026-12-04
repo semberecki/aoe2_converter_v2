@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-GAME = Path.home() / "intel/aoe2-mods-ai/new_mandala/input_data/grid_review/game/2x"
+GAME = Path.home() / "intel/aoe2-mods-ai/new_mandala/input/grid_review/game/2x"
 SWAPPED = {"g_des", "g_pal", "g_qs", "g_ds3", "g_ds4", "g_bc3", "g_ds2"}
 
 

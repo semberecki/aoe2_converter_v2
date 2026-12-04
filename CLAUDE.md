@@ -2,8 +2,8 @@
 
 ## Where the data is
 
-`input_data` and `output` (neither in git) are both `<group>/<topic>`, and a
-topic has the same name on both sides: `input_data/4_units_animals/mangonel`
+`input` and `output` (neither in git) are both `<group>/<topic>`, and a
+topic has the same name on both sides: `input/4_units_animals/mangonel`
 is what `output/4_units_animals/mangonel` was made from. The groups are those
 of the game's mod list (`0_mod_list`, `1_interface`, `2_menus`, `3_terrain`,
 `4_units_animals`, `5_buildings_walls`, `6_trees_plants_fish`, `7_effects`,
@@ -20,6 +20,8 @@ folders with the `\\?\` prefix, as `ui_mod.py` does.
 
 The layout was made on 2026-12-04 from 46 + 49 folders named as they arrived;
 `experiments/2026-12-04_data_layout` has the table of moves and the tools.
+Until that day `input` was called `input_data`: older reports and the backup
+on `K:\2026_backup` still have that name and the old folders.
 
 ## super: the compute server for conversions
 
@@ -38,7 +40,7 @@ here.
   file - try it, and fall back to the address. Never type a password; if the
   key stops working, ask the user to reinstall it.
 - **Where things are:** `~/intel/aoe2-mods-ai/` mirrors this PC's
-  `aoe2-mods-ai` folder: `new_mandala/{mandala,input_data,output}` and
+  `aoe2-mods-ai` folder: `new_mandala/{mandala,input,output}` and
   `smx-converter` next to it (found as a sibling, as here). It is a plain copy
   of the working tree, not a git clone, and does not follow local changes.
   Since it was tidied on 2026-12-03 it holds only the code (`mandala` with its
@@ -72,7 +74,7 @@ cd /c/Users/Piotr/workspace/aoe2-mods-ai && tar -cf - --exclude=.venv --exclude=
 ```
 
 From PowerShell use `scp -r` instead: its pipeline is not binary-safe. New
-input goes the same way (`new_mandala/input_data/<group>/<topic>`); so do the game
+input goes the same way (`new_mandala/input/<group>/<topic>`); so do the game
 files a script reads from the game folder on this PC, as the game is not
 installed on super. Scripts written or changed on super come back to this PC
 the same way, the other direction.
@@ -99,7 +101,7 @@ compare those with `python -m mandala compare`, not by checksum. A whole output
 folder comes back with `scp -r super:intel/aoe2-mods-ai/new_mandala/output/<group>/<topic> output/<group>/`.
 
 The same day, icons above units (`scripts/unit_icons.py`): the 108 animations
-of `input_data/4_units_animals/priests/game` and `input_data/4_units_animals/animals/game`, 82,901 frames, in 2.3 minutes
+of `input/4_units_animals/priests/game` and `input/4_units_animals/animals/game`, 82,901 frames, in 2.3 minutes
 on super. Its output there is 332,000 files, nearly all of them the pictures of
 the SLX projects, so only the SLD files were fetched (662 MB, a few seconds):
 `scp 'super:intel/aoe2-mods-ai/new_mandala/output/4_units_animals/priests/icons/*.sld' output/4_units_animals/priests/icons/`,

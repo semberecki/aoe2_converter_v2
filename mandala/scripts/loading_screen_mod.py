@@ -33,7 +33,7 @@ sys.path.insert(0, str(PROJECT))
 from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data" / "2_menus" / "loading_screen" / "37430_Mr. Bean Loading Screen"
+SOURCE = PROJECT.parent / "input" / "2_menus" / "loading_screen" / "37430_Mr. Bean Loading Screen"
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common")
 PICTURES = Path("wpfg") / "resources"
 FILES = ["loading_slash.png", "loading_slash_alt.png"]

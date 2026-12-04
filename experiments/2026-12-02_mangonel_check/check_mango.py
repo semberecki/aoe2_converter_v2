@@ -25,7 +25,7 @@ SOURCES = {
     "game": CHECK / "game",                          # copied from mods\local\[sempire] manadala mango
     "fresh": CHECK / "fresh",                        # built now
     "nov29": MIRROR / "output" / "4_units_animals" / "mangonel",            # built 29 Nov 18:41
-    "org": MIRROR / "input_data" / "4_units_animals" / "mangonel" / "org",  # the game's own mangonel
+    "org": MIRROR / "input" / "4_units_animals" / "mangonel" / "org",  # the game's own mangonel
 }
 
 

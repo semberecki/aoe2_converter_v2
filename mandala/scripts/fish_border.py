@@ -29,7 +29,7 @@ Run it with the project's Python, from any folder:
 `collect` copies into INPUT:
 
     org/        the game's fish SLD files, x1 and x2, surface and under water
-    old/        the files of Anne's mod, as input_data holds it
+    old/        the files of Anne's mod, as the input folder holds it
     old/mod/    its info.json and thumbnail.jpg
 
 A run writes into OUTPUT, at both sizes: moved/<fish>.sld (the game's file
@@ -58,9 +58,9 @@ from mandala.label import _grown, _solid, _window         # noqa: E402
 
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
-OLD_MOD = PROJECT.parent / "input_data" / "6_trees_plants_fish" / "old_visual_mods" / \
+OLD_MOD = PROJECT.parent / "input" / "6_trees_plants_fish" / "old_visual_mods" / \
     "72359_Anne_HK - Bold Fish Border"
-INPUT = PROJECT.parent / "input_data" / "6_trees_plants_fish" / "fish_border"
+INPUT = PROJECT.parent / "input" / "6_trees_plants_fish" / "fish_border"
 OUTPUT = PROJECT.parent / "output" / "6_trees_plants_fish" / "fish_border"
 MOD_NAME = "[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border"
 DESCRIPTION = (

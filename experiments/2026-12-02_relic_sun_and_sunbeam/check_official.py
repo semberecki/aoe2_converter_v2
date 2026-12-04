@@ -16,7 +16,7 @@ from check_mod import window  # noqa: E402
 OUT = ROOT / "output/4_units_animals/priests/priest_sunbeam_mod"
 SAMPLES = [("glow mod frames, beam taken out", OUT / "sample_orie"),
            ("official frames", OUT / "sample_orie_official")]
-SOURCE = ROOT / "input_data/4_units_animals/priests/game"
+SOURCE = ROOT / "input/4_units_animals/priests/game"
 BIG = (520, 700, 520, 260)
 GRASS = (92, 122, 60)
 

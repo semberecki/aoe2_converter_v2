@@ -15,7 +15,7 @@ import numpy as np
 import smxconv
 from previews import sheet, frames
 
-SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
 GR = "resources/_common/drs/graphics"
 OUT = ROOT / "new_mandala/output/4_units_animals/villager_event/previews"
 FOLDERS = {

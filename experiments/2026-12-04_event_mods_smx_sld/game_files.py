@@ -1,6 +1,6 @@
 """Which of the game's graphics the event mods replace, and their siblings.
 
-Reads input_data/9_event_mods/events (every .smx and .sld under drs/graphics) and the
+Reads input/9_event_mods/events (every .smx and .sld under drs/graphics) and the
 game's graphics folder, and writes two lists next to this script:
 
   game_listing.txt   every file of the game's graphics folder: size, name
@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-MODS = ROOT / "input_data" / "9_event_mods" / "events"
+MODS = ROOT / "input" / "9_event_mods" / "events"
 GAME = Path("C:/Program Files (x86)/Steam/steamapps/common/AoE2DE/resources/_common/drs/graphics")
 
 names = sorted(os.listdir(GAME))

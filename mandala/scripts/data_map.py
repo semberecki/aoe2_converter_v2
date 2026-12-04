@@ -1,4 +1,4 @@
-r"""DATA.md: every topic of input_data and output, side by side, with its scripts and mods.
+r"""DATA.md: every topic of input and output, side by side, with its scripts and mods.
 
     .venv\Scripts\python.exe scripts\data_map.py
 
@@ -12,7 +12,7 @@ a topic has the same name on both sides, so what a script reads and what it
 writes are found under the same two names. The groups are those of the
 game's mod list (mod_status_groups.py). For each topic the table gives:
 
-* what lies in input_data and in output: the folders of its first level,
+* what lies in input and in output: the folders of its first level,
   with the number of files and their size;
 * the scripts that name a path in it: found by importing every script and
   reading its settings (the Paths at the top), so a new script shows up by
@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # ---------------------------------------------------------------- settings
 ROOT = PROJECT.parent
-SIDES = ("input_data", "output")
+SIDES = ("input", "output")
 TARGET = ROOT / "DATA.md"
 TITLES = {                                  # the mod list's groups (mod_status_groups.py)
     "0_mod_list": "The mod list itself",
@@ -149,14 +149,14 @@ def main():
         "# The data: input and output side by side", "",
         f"Made by `mandala/scripts/data_map.py` on {datetime.now():%Y-%m-%d %H:%M}; run it again "
         "after adding a topic, a script or a mod. Neither folder is in git.", "",
-        "Both folders are `<group>/<topic>`, and a topic has the same name in `input_data` and in "
+        "Both folders are `<group>/<topic>`, and a topic has the same name in `input` and in "
         "`output`. The groups are those of the game's mod list. The inside of a topic is as its "
         "scripts made it; which built mod is installed in the game is in "
         "`output/0_mod_list/mod_map/MODS.md`.", ""]
     body = []
     for group in sorted({g for g, _ in topics}):
         body += [f"## `{group}` - {TITLES.get(group, group)}", "",
-                 "| Topic | `input_data` | `output` | Scripts | Mods built |", "|---|---|---|---|---|"]
+                 "| Topic | `input` | `output` | Scripts | Mods built |", "|---|---|---|---|---|"]
         for (g, topic), sides in sorted(topics.items()):
             if g != group:
                 continue

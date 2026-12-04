@@ -5,7 +5,7 @@ r"""The Golden Sheep mod with the herdables' icon: the mod's SLD files -> SLD fi
 
 The icon is the sheep of unit_icons.py, at the same size and height as above
 the game's own herdables (the white llama's height, measured on the game's
-files in input_data/4_units_animals/animals/game). Only the x2 files of the living sheep get it;
+files in input/4_units_animals/animals/game). Only the x2 files of the living sheep get it;
 the dying and the dead sheep and the x1 files are left as the mod has them.
 
 Written to OUTPUT:
@@ -33,7 +33,7 @@ import unit_icons  # noqa: E402 - the icon, and how it is placed
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-OFFICIAL = PROJECT.parent / "input_data" / "4_units_animals" / "animals" / "official_mods" / "96732_[DressToImpress] Golden Sheep"
+OFFICIAL = PROJECT.parent / "input" / "4_units_animals" / "animals" / "official_mods" / "96732_[DressToImpress] Golden Sheep"
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 SOURCE = OFFICIAL / GRAPHICS
 OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "animals" / "stand_ins" / "golden_sheep"

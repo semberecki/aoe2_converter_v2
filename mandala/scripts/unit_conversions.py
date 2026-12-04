@@ -51,9 +51,9 @@ from mandala import modinfo  # noqa: E402
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
 OLD_MODS = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods\local")
-INPUT = PROJECT.parent / "input_data" / "4_units_animals" / "units_as_heroes" / "units"
+INPUT = PROJECT.parent / "input" / "4_units_animals" / "units_as_heroes" / "units"
 OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "units_as_heroes" / "conversions"
-PORTRAITS = PROJECT.parent / "input_data" / "4_units_animals" / "units_as_heroes" / "portraits"
+PORTRAITS = PROJECT.parent / "input" / "4_units_animals" / "units_as_heroes" / "portraits"
 MOD_NAME = "[sempire] units as heroes"
 OVERWRITE = True        # replace what an earlier run left in OUTPUT; False stops instead
 WORKERS = None          # processes, one animation each: None = one a core (up to 32), 1 = none

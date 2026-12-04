@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-EV = HERE.parents[1] / "input_data" / "9_event_mods" / "events" / "2019_12_Winter_Celebration"
+EV = HERE.parents[1] / "input" / "9_event_mods" / "events" / "2019_12_Winter_Celebration"
 T = "resources/_common/terrain/textures/2x"
 OFF = EV / "official" / "2245_2019 Winter Celebration Mod" / T
 OTH = EV / "DayCrayfish9977" / "3522_Winter Celebration Mod - without extras" / T

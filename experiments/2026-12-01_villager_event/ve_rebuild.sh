@@ -9,4 +9,4 @@ sums > /tmp/ve_after.md5
 echo "--- output files changed:"
 diff /tmp/ve_before.md5 /tmp/ve_after.md5 | grep '^>' || echo "(none)"
 echo "--- the official mod's files:"
-(cd "$ROOT/input_data/4_units_animals/villager_event/60285_[Villager] Boxer Villagers" && find . -type f -print0 | sort -z | xargs -0 md5sum)
+(cd "$ROOT/input/4_units_animals/villager_event/60285_[Villager] Boxer Villagers" && find . -type f -print0 | sort -z | xargs -0 md5sum)

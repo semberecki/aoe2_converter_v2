@@ -51,8 +51,8 @@ Written to OUTPUT:
     carriers.png                every carrier's file, the first frame of a direction, at
                                 the usual zoom (half size)
 
-The carriers are those of unit_icons.py's groups "relics" (input_data/4_units_animals/priests/game) and
-"priests-carry" (input_data/4_units_animals/priests/carry_2022): the western monk carries his relic on the
+The carriers are those of unit_icons.py's groups "relics" (input/4_units_animals/priests/game) and
+"priests-carry" (input/4_units_animals/priests/carry_2022): the western monk carries his relic on the
 2022 cart, as in the user's "[sempire] new priest_mod".
 """
 import json

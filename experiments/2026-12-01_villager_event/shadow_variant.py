@@ -69,7 +69,7 @@ def frames_of(path):
         yield buf, shadow_at
 
 
-SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
 for smx in sorted(SRC.glob("*/resources/_common/drs/graphics/smx/*_x2.smx")):
     tally = {True: [0, 0, 0], False: [0, 0, 0]}        # exact ends, frames parsed, rows off by other than one
     total = 0

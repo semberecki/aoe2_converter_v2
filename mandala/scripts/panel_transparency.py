@@ -1,7 +1,7 @@
 r"""See-through interface panels: the game's panel pictures -> the same at half opacity.
 
-``input_data/1_interface/panels/ande-ref/ANDE`` holds the Andean panels made see-through by
-hand (in Photoshop) from the originals in ``input_data/1_interface/panels/org/ANDE``.
+``input/1_interface/panels/ande-ref/ANDE`` holds the Andean panels made see-through by
+hand (in Photoshop) from the originals in ``input/1_interface/panels/org/ANDE``.
 Every one of them got the same change, which this script applies to the other
 cultures:
 
@@ -29,8 +29,8 @@ from PIL import Image
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data" / "1_interface" / "panels" / "org"        # <CULTURE>/<file>.png
-REFERENCE = PROJECT.parent / "input_data" / "1_interface" / "panels" / "ande-ref"  # hand-made results, if any
+SOURCE = PROJECT.parent / "input" / "1_interface" / "panels" / "org"        # <CULTURE>/<file>.png
+REFERENCE = PROJECT.parent / "input" / "1_interface" / "panels" / "ande-ref"  # hand-made results, if any
 OUTPUT = PROJECT.parent / "output" / "1_interface" / "panels"
 
 CULTURES = [

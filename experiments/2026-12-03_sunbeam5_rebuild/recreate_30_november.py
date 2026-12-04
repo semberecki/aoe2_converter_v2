@@ -9,8 +9,8 @@ pixel put back, into build_30nov/ (not into output/4_units_animals/priests/relic
 Runs on super, from the project's environment:
     cd ~/intel/aoe2-mods-ai/new_mandala/mandala
     .venv/bin/python ../experiments/2026-12-03_sunbeam5_rebuild/recreate_30_november.py
-Needs input_data/4_units_animals/priests/carry_2022/*.sld and
-input_data/7_effects/particle_mods/old_mods/[sempire] relic glow sun light, as rebuild_and_compare.py.
+Needs input/4_units_animals/priests/carry_2022/*.sld and
+input/7_effects/particle_mods/old_mods/[sempire] relic glow sun light, as rebuild_and_compare.py.
 """
 import hashlib
 import sys

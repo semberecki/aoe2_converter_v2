@@ -23,7 +23,7 @@ import smxconv  # noqa: E402
 from C_analyse import box, pair  # noqa: E402
 from sheet import draw  # noqa: E402
 
-EV = ROOT / "input_data/9_event_mods/events/2022_02_Venetian_Ball"
+EV = ROOT / "input/9_event_mods/events/2022_02_Venetian_Ball"
 OFF = EV / "official/52159_[Carnival2022] Festive Spearman Line/resources/_common/drs/graphics"
 SMX = EV / "zetnus/54755_Carnival2022 - Festive Spearman Line/resources/_common/drs/graphics"
 TMP = HERE / "data/C_tmp"

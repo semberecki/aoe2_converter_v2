@@ -14,7 +14,7 @@ import numpy as np
 import smxconv
 from mandala import genie
 
-SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
 GR = "resources/_common/drs/graphics"
 OFFICIAL = SRC / "60285_[Villager] Boxer Villagers" / GR
 SOURCES = {

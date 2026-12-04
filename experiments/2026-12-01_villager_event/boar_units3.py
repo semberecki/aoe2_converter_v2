@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(sys.argv[1])
 sys.path.insert(0, str(ROOT / "new_mandala/mandala"))
 from mandala import genie
-data = genie.load(ROOT / "new_mandala/input_data/4_units_animals/villager_event/game/empires2_x2_p1.dat")
+data = genie.load(ROOT / "new_mandala/input/4_units_animals/villager_event/game/empires2_x2_p1.dat")
 names = [(m.end(2), m.group(2).decode()) for m in re.finditer(rb"\x60\x0a(..)([A-Za-z0-9_ ()]{3,30})", data, re.S)
          if struct.unpack("<H", m.group(1))[0] == len(m.group(2))]
 ends = [e for e, _n in names]

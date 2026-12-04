@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "mandala" / "scripts"
-DATA = ("input_data", "output", "dds")
+DATA = ("input", "input_data", "output", "dds")     # input_data: the folder's name until the rename
 NO_GUARD = {"map_panel_ring", "relic_goldwork"}      # they run on import
 
 

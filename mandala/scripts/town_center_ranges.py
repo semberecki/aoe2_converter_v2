@@ -33,7 +33,7 @@ from mandala import FarmOutlines, RangeRing, run
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data" / "5_buildings_walls" / "town_center_dark"      # where the town centers lie
+SOURCE = PROJECT.parent / "input" / "5_buildings_walls" / "town_center_dark"      # where the town centers lie
 OUTPUT = PROJECT.parent / "output" / "5_buildings_walls" / "town_center_dark" / "2_tc-dark-ranges"
 
 TOWN_CENTERS = [

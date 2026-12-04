@@ -10,7 +10,7 @@ from smxconv import sld as files
 
 name = sys.argv[2]                  # e.g. a_herd_buffalo_deathA_x2.sld
 out = ROOT / "new_mandala/output/4_units_animals/villager_event/[sempire] sld 94072_Villager Event - Herdable Stew/resources/_common/drs/graphics" / name
-game_path = ROOT / "new_mandala/input_data/4_units_animals/villager_event/game" / name
+game_path = ROOT / "new_mandala/input/4_units_animals/villager_event/game" / name
 game_full = smxconv.read_sprite(game_path).frames
 game_crop = files.read_sld(str(game_path), keep_raw=True, crop=True).frames
 new = smxconv.read_sprite(out).frames

@@ -38,7 +38,7 @@ grows each frame so the ring fits. The mangonel's range is 7 tiles. From the
 game's SLD to an SLD with the ring:
 
 ```powershell
-.venv\Scripts\python.exe -m mandala range ..\input_data\4_units_animals\mangonel\org\u_sie_mangonel_idleA_x2.sld -o ..\output\4_units_animals\mangonel --tiles 7 --sld
+.venv\Scripts\python.exe -m mandala range ..\input\4_units_animals\mangonel\org\u_sie_mangonel_idleA_x2.sld -o ..\output\4_units_animals\mangonel --tiles 7 --sld
 ```
 
 | Argument      | Meaning                                                              |
@@ -150,7 +150,7 @@ and grows the frame so they fit. From the town center's SLD to an SLD with the
 farms:
 
 ```powershell
-.venv\Scripts\python.exe -m mandala farms ..\input_data\5_buildings_walls\town_center_dark\b_dark_town_center_age1_main_x2-astra2\b_dark_town_center_age1_main_x2.sld -o ..\output\5_buildings_walls\town_center_dark\1_tc-dark --sld
+.venv\Scripts\python.exe -m mandala farms ..\input\5_buildings_walls\town_center_dark\b_dark_town_center_age1_main_x2-astra2\b_dark_town_center_age1_main_x2.sld -o ..\output\5_buildings_walls\town_center_dark\1_tc-dark --sld
 ```
 
 `SOURCE`, `-o`, `--sld`, `--bmp` and `--overwrite` are those of the range ring.
@@ -229,9 +229,9 @@ farm lies against each side, turning like a pinwheel, with one more beyond
 each; a folwark is the middle of a square of nine.
 
 `scripts/buildings_farms.py` runs whole folders of the game's SLD files: the
-`main` part of every town center of ages 2 to 4 (`input_data/5_buildings_walls/building_farms/town_center`),
-every mill (`input_data/5_buildings_walls/building_farms/mill`), and the folwarks, settlements and the granary
-(`input_data/5_buildings_walls/building_farms/mill_other`). Settlements are taken as folwarks, the granary as a
+`main` part of every town center of ages 2 to 4 (`input/5_buildings_walls/building_farms/town_center`),
+every mill (`input/5_buildings_walls/building_farms/mill`), and the folwarks, settlements and the granary
+(`input/5_buildings_walls/building_farms/mill_other`). Settlements are taken as folwarks, the granary as a
 mill. The results go to `output/<folder>`, named as the game's files:
 
 ```powershell
@@ -240,11 +240,11 @@ mill. The results go to `output/<folder>`, named as the game's files:
 
 The mill's foundation gets the farms too, with Anne HK's sign as on the other
 foundations (see "Labels from an old mod" below): `scripts/mill_foundation.py`
-lays her sign (from her SMX in `input_data/5_buildings_walls/foundations/old/anne_orgs`) onto
+lays her sign (from her SMX in `input/5_buildings_walls/foundations/old/anne_orgs`) onto
 the game's `b_misc_foundation_mill_x2.sld`, then draws the mill's farms. The
 result goes beside the mills, `output/5_buildings_walls/building_farms/mill/b_misc_foundation_mill_x2.sld`, with
 `output/5_buildings_walls/building_farms/mill/foundation_differences.png`: the old mod's foundation | the new |
-where they differ (`collect` copies the old one into `input_data/5_buildings_walls/building_farms/mill/old`).
+where they differ (`collect` copies the old one into `input/5_buildings_walls/building_farms/mill/old`).
 Its farm lines are pixel for pixel those around the mills; the old tool's lie
 a few pixels off and are doubled in places, as around the old mills.
 
@@ -286,7 +286,7 @@ at a glance, and grows the frame so the picture fits. Folded hands above a
 monk, from the game's SLD to an SLD with the icon:
 
 ```powershell
-.venv\Scripts\python.exe -m mandala icon ..\input_data\4_units_animals\priests\game\u_monk_west_idleA_x2.sld -o ..\output\4_units_animals\priests\icons --picture icons\folded-hands.256x247_blue.png --width 62 --sld
+.venv\Scripts\python.exe -m mandala icon ..\input\4_units_animals\priests\game\u_monk_west_idleA_x2.sld -o ..\output\4_units_animals\priests\icons --picture icons\folded-hands.256x247_blue.png --width 62 --sld
 ```
 
 `SOURCE`, `-o`, `--sld`, `--bmp`, `--name`, `--overwrite` and `--workers` are
@@ -336,9 +336,9 @@ elephant's icons all end 126 pixels above the anchor, on the game's health bar
 
 | Group (name in the script)            | Animations                    | Icon (`icons/`)                              | Drawn at  | Top edge above the anchor |
 |---------------------------------------|-------------------------------|----------------------------------------------|-----------|-----|
-| monks, priests, priestess, warrior priest (`monks`, `input_data/4_units_animals/priests/game`) | idle, attack, walk, task | `folded-hands.256x247_blue.png`   | 62 x 60   | 182 |
+| monks, priests, priestess, warrior priest (`monks`, `input/4_units_animals/priests/game`) | idle, attack, walk, task | `folded-hands.256x247_blue.png`   | 62 x 60   | 182 |
 | the same, carrying a relic (`relics`) | carryidle, carrywalk          | `0001_no_alpha3_cropped_borderize_alpha255.png` | 120 x 120 | 250 |
-| boar (`boar`, `input_data/4_units_animals/animals/game`)   | idle, attack, run, walk       | `5896_floink_contour2_0.png`                 | 65 x 65 (old tool: 84 x 84) | 186 (old tool: 182) |
+| boar (`boar`, `input/4_units_animals/animals/game`)   | idle, attack, run, walk       | `5896_floink_contour2_0.png`                 | 65 x 65 (old tool: 84 x 84) | 186 (old tool: 182) |
 | rhino (`rhino`)                       | idle, attack, run, walk       | `rhinoceros.256x168_contour1.png`            | 76 x 50   | 176 (old tool: 182) |
 | elephant (`elephant`)                 | idle, attack, run, walk       | `elephant.256x178_contour1.png`              | 80 x 56   | 182 |
 
@@ -399,7 +399,7 @@ right, `BAR_RIGHT = 32`: the javelina's and the elephant's 8 pixels, the
 rhino's 6.
 
 The elk's moose head (`large-hunt-elk.png`) and the walrus (`large-hunt-walrus.png`)
-are the user's pictures (`input_data/4_units_animals/animals/animals-new-icons`, the walrus's file there
+are the user's pictures (`input/4_units_animals/animals/animals-new-icons`, the walrus's file there
 is `walrus.png`), as they are.
 
 The javelina and the deer have the same red outline as the sheep now, about 5
@@ -518,8 +518,8 @@ with the icons of `unit_icons.py`, each into a folder of its own in
 
 | In place of                | The animal                                   | Icon | Folder |
 |----------------------------|----------------------------------------------|------|--------|
-| the deer (`a_hunt_deer_`)  | the reindeer of the "[FrostyFriends] Reindeers" mod (`input_data/4_units_animals/animals/official_mods`) | the deer's, at the zebra's height, as on all small hunt | `output/4_units_animals/animals/stand_ins/reindeer` |
-| the llama (`a_herd_llama_`, not the white one) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input_data/4_units_animals/animals/game`) | the sheep's, at the zebra's height, as on all herd animals | `output/4_units_animals/animals/stand_ins/alfred` |
+| the deer (`a_hunt_deer_`)  | the reindeer of the "[FrostyFriends] Reindeers" mod (`input/4_units_animals/animals/official_mods`) | the deer's, at the zebra's height, as on all small hunt | `output/4_units_animals/animals/stand_ins/reindeer` |
+| the llama (`a_herd_llama_`, not the white one) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input/4_units_animals/animals/game`) | the sheep's, at the zebra's height, as on all herd animals | `output/4_units_animals/animals/stand_ins/alfred` |
 
 ```powershell
 .venv\Scripts\python.exe scripts\stand_in_animals.py
@@ -544,7 +544,7 @@ so his floats a little higher above him. The 10 animations take 8 seconds on
 super.
 
 `scripts/golden_sheep_icons.py` does the same for the "[DressToImpress] Golden
-Sheep" mod (`input_data/4_units_animals/animals/official_mods`): the herdables' sheep icon, at the
+Sheep" mod (`input/4_units_animals/animals/official_mods`): the herdables' sheep icon, at the
 herdables' height, on its x2 idle and walk animations, into
 `output/4_units_animals/animals/stand_ins/golden_sheep`. Its dying and dead sheep and its x1 files are
 not made: the mod's own files serve for those. It then puts together the mod,
@@ -608,7 +608,7 @@ packed anew into the SLD, since none of their 4 x 4 blocks stays as it was.
 Buildings are not scaled.
 
 `scripts/mule_cart_smaller.py` draws the mule cart at three quarters of its
-size (`FACTOR = 0.75`): all seven files of `input_data/4_units_animals/mule_cart` - standing,
+size (`FACTOR = 0.75`): all seven files of `input/4_units_animals/mule_cart` - standing,
 walking, dying, decay, and its foundation, destruction and rubble, none of
 them with a damage mask - to `output/4_units_animals/mule_cart`, named as the game's files.
 Names of files after it run only those:
@@ -710,7 +710,7 @@ the other 71594 hold pixels that are new or changed and were packed anew (pictur
 `scripts/chicken_rings.py` gives the ring to the herded chickens as the old
 tool did (`mandala2_chicken_herd.py`, the "[sempire] chickens" mod): black,
 brown and white, standing (`idleA`, `idleB`) and walking (`walkA`), from
-`input_data/4_units_animals/animals/game` to `output/4_units_animals/animals/chickens`, named as the game's files:
+`input/4_units_animals/animals/game` to `output/4_units_animals/animals/chickens`, named as the game's files:
 
 ```powershell
 .venv\Scripts\python.exe scripts\chicken_rings.py
@@ -798,7 +798,7 @@ of `STILL` shows them.
 ```
 
 The script reads the number of frames from the game's own Mameluke file
-(`input_data/4_units_animals/mameluke/mame`, `mame_elite`) and stops when a list would give
+(`input/4_units_animals/mameluke/mame`, `mame_elite`) and stops when a list would give
 another. The results go to `output/4_units_animals/mameluke`, named as the Mameluke's files:
 `<name>.sld` for the game, `retimed/<name>.sld` the same without a ring, and
 the SLX projects of the animations with a ring. Lists, range, darkness and
@@ -852,7 +852,7 @@ game's `mods\local`.
 .venv\Scripts\python.exe scripts\unit_conversions.py
 ```
 
-`collect` copies the files it works from into `input_data/4_units_animals/units_as_heroes/units/<name>/`:
+`collect` copies the files it works from into `input/4_units_animals/units_as_heroes/units/<name>/`:
 `hero/` the hero's x2 files from the game, `game/` the unit's x2 files from
 the game (they say how many frames the game counts on), `old/` the same files
 of the earlier mod (`[sempire] ...` in `mods\local`, only read). Names of
@@ -1109,7 +1109,7 @@ which the game does not load, as in the old mod):
 .venv\Scripts\python.exe scripts\foundation_labels.py
 ```
 
-`collect` copies the inputs into `input_data/5_buildings_walls/foundations` (`org`: the game's
+`collect` copies the inputs into `input/5_buildings_walls/foundations` (`org`: the game's
 files, `old`: the old mod's, `old/anne_orgs`: Anne's SMX). The run writes
 `output/5_buildings_walls/foundations/<name>.sld`, the mod folder `output/5_buildings_walls/foundations/mod/[sempire]
 Building Foundation Label (with Player Color) - farms` and two pictures of
@@ -1167,7 +1167,7 @@ palisade 126 KB): the old ones store frames 2 to 5 as repeats of the first.
 ### The fish border (an addition in every frame of an animation)
 
 Anne HK's "Bold Fish Border" (subscribed mod 72359, SMX of 2026-03, copied into
-`input_data/6_trees_plants_fish/old_visual_mods`) draws a thick ring around
+`input/6_trees_plants_fish/old_visual_mods`) draws a thick ring around
 every fish's tiles - light blue, gold around the whale, which also gets a heap
 of treasure - into the fish's surface file (`a_fish_<fish>_x1/x2`), the layer
 the game draws over the fish under water (`..._underwater_...`). Her
@@ -1197,7 +1197,7 @@ multiple of 4).
 .venv\Scripts\python.exe scripts\fish_border.py
 ```
 
-`collect` copies the game's fish and her files into `input_data/6_trees_plants_fish/fish_border`
+`collect` copies the game's fish and her files into `input/6_trees_plants_fish/fish_border`
 (`org`, `old`, `old/mod`). A run (48 s on super, both sizes) writes
 `output/6_trees_plants_fish/fish_border/<fish>.sld`, `moved/` (perch and whale, moved), the mod
 folder `mod/[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold
@@ -1243,7 +1243,7 @@ darker, `Moved(right, down)` draws a frame elsewhere around its anchor, and
 .venv\Scripts\python.exe scripts\small_trees.py
 ```
 
-`collect` copies the game's trees and her files into `input_data/6_trees_plants_fish/small_trees`.
+`collect` copies the game's trees and her files into `input/6_trees_plants_fish/small_trees`.
 A run (46 s on super) finds the sources per size (`recipe.json`; an x1 frame
 that matches nothing takes its x2 frame's source), lines the chosen game
 frames up block for block (`picked/`), shrinks, shades, places and lays every
@@ -1269,7 +1269,7 @@ since included; anything under another name, in another folder or in a mod
 inside the mod is not loaded.
 
 `scripts/particle_mods.py` brings three old mods (copies in
-`input_data/7_effects/particle_mods/old_mods`, the same as in the game's `mods\local`
+`input/7_effects/particle_mods/old_mods`, the same as in the game's `mods\local`
 on 2026-11-30) up to date and writes them into `output/7_effects/particle_mods`, each a
 folder that goes as it is into `mods\local`. The old mods count as v1; each
 new folder and its title in the game carry its version, and its `info.json` a
@@ -1296,7 +1296,7 @@ liked: the relic glow v2, the Lightning Conversion v2 and the photon-laser v3
 
 Two official particle mods of 2020 got the same treatment on 2026-12-04, by
 `scripts/official_particle_mods.py`, from their copies in
-`input_data/9_event_mods/events` (the official mods count as v1):
+`input/9_event_mods/events` (the official mods count as v1):
 
 | Mod | What changed |
 |-----|--------------|
@@ -1337,7 +1337,7 @@ each at the game's speed, in the fog and on grass).
 .venv\Scripts\python.exe scripts\relic_sun_mod.py collect
 ```
 
-copies the game's relic glow into `input_data/7_effects/particle_mods/relic_sun/game` (on the PC);
+copies the game's relic glow into `input/7_effects/particle_mods/relic_sun/game` (on the PC);
 then the script without arguments builds, anywhere (on super 38 s, 2026-12-02).
 
 It packs its own atlas: one frame size for all (their joint box), each frame
@@ -1354,7 +1354,7 @@ in blue; fitted end values bring it below TexturePacker's (premultiplied rms
 
 The "Unit Icon Highlighter" mods (Pasatho; Guaymallen2276's animals and
 monks; HeavenlyChorus's Monks - Updated; copies in
-`input_data/1_interface/icon_highlighter`) put a plain colour behind a unit's icon in
+`input/1_interface/icon_highlighter`) put a plain colour behind a unit's icon in
 the selection panel: blue villagers, yellow trade, green fishing ships, grey
 siege, purple monks, red herd animals, heroes with a gold band. A file is the
 game's icon `widgetui/textures/ingame/units/NNN_50730.dds` under the same
@@ -1404,7 +1404,7 @@ which go back out uncompressed under `rgba_header`.
 ## Lowered walls (RoomOnFire's Short Walls)
 
 "604137_[RoomOnFire] - Short Walls" (a copy in
-`input_data/5_buildings_walls/short_walls/mods`) lowers the stone and fortified walls of
+`input/5_buildings_walls/short_walls/mods`) lowers the stone and fortified walls of
 the 13 regular architecture styles: 260 SLD files, x1 and x2 - the wall, its
 construction (20 frames) and its three damage stages (5 frames each). In every
 column of a frame the wall above a band of plain wall moves down and the foot
@@ -1448,7 +1448,7 @@ was done and what is still RoomOnFire's (`VARIANTS` in the script); the
 thumbnail is the original's.
 
 ```powershell
-.venv\Scripts\python.exe scripts\short_walls.py collect    the game's 260 files into input_data\5_buildings_walls\short_walls\org
+.venv\Scripts\python.exe scripts\short_walls.py collect    the game's 260 files into input\5_buildings_walls\short_walls\org
 .venv\Scripts\python.exe scripts\short_walls.py            both versions
 .venv\Scripts\python.exe scripts\short_walls.py height     one of them (or blocks)
 .venv\Scripts\python.exe scripts\short_walls.py mod        only the mod folders again, from what was written
@@ -1509,8 +1509,8 @@ game (2026-11-30).
 ## The interface mod (panels, emblems)
 
 `scripts/ui_mod.py` makes v3 of the [sempire] interface mod
-(`input_data/1_interface/ui_mod/[sempire] ui 100-40 bottom - cropped -mix - 4k`, the same as
-the installed one on 2026-12-01) in `output/1_interface/ui_mod`. Next to it in `input_data/1_interface/ui_mod`
+(`input/1_interface/ui_mod/[sempire] ui 100-40 bottom - cropped -mix - 4k`, the same as
+the installed one on 2026-12-01) in `output/1_interface/ui_mod`. Next to it in `input/1_interface/ui_mod`
 is the Workshop mod 313241 ("Transparent Bigger Center Minimap and In Game
 Tech Tree UI"), where the mod's panels of the newer cultures came from.
 
@@ -1596,7 +1596,7 @@ stays byte for byte (spacing, tabs, CRLF line ends). The files under
 other unread files. Not yet tried in the game.
 
 **The minimap marks.** The map panels of all 16 cultures come from
-`input_data/1_interface/ui_mod/map_panels_orbit` (`MAP_PANELS`): a grey ring and two lines
+`input/1_interface/ui_mod/map_panels_orbit` (`MAP_PANELS`): a grey ring and two lines
 crossing at the minimap's centre, drawn first on the ORIE panel
 (`map-panel-phos.png`, in the same folder) and carried over to every culture
 by the orbit project (`aoe2-mods-ai/orbit`) - only onto the black diamond,
@@ -1625,7 +1625,7 @@ and 1 px up of the orbit project's place, the others plain) are kept in
 The three mods of the 2022 villager event exist as official SLD mods by AoE
 Official - "[Villager] Herdable Stew" (60286), "[Villager] Boar Banquet"
 (60287) and "[Villager] Boxer Villagers" (60285) - and as Zetnus' SMX
-versions, whose folders in `input_data/4_units_animals/villager_event` also hold SLD files made from
+versions, whose folders in `input/4_units_animals/villager_event` also hold SLD files made from
 them in 2024. `scripts/villager_event_mods.py` makes them anew on the game's
 current files and the official ones, into `output/4_units_animals/villager_event` (one folder
 per mod, named as Zetnus' folders, with the official mod's `info.json` and
@@ -1635,7 +1635,7 @@ thumbnail):
 .venv\Scripts\python.exe scripts\villager_event_mods.py collect
 ```
 
-copies the game's files it needs (and its data file) to `input_data/4_units_animals/villager_event/game`
+copies the game's files it needs (and its data file) to `input/4_units_animals/villager_event/game`
 on the PC with the game; then the script without `collect` builds the mods
 anywhere - 4 s on super, 84 files, 116 MB.
 
@@ -1723,7 +1723,7 @@ tried in the game (2026-12-01).
 ## Laser Beam Arrows v2
 
 The official event mod "Feb2021 - Laser Beam Arrows" (Zetnus, 16 SMX files,
-copy in `input_data/7_effects/laser_arrows/zetnus_mods`) draws arrows and
+copy in `input/7_effects/laser_arrows/zetnus_mods`) draws arrows and
 spears as laser beams. Its files still match the game's (32 directions, 11
 frames for arrows, 10 for spears; the beams centred where the game's
 projectiles are), but two units came later and kept their wooden ones: the
@@ -1752,7 +1752,7 @@ the game (2026-12-02).
 ### v3: on the official SLD files
 
 The official mod itself, "[Feb2021] Laser Beam Arrows" by AoE Official (16 SLD
-files, `input_data/9_event_mods/earlier_copies/official_mods/shanavii/21037_...`), holds the same pictures
+files, `input/9_event_mods/earlier_copies/official_mods/shanavii/21037_...`), holds the same pictures
 as Zetnus's SMX copy, packed anew (edges differ by a pixel, colours by the
 SLD's packing) - but for `p_spear_x1/x2.sld`: a grey beam in the player's
 colour, 40 % longer than the spear, that flies the same arc in all 32
@@ -1774,7 +1774,7 @@ byte, as Zetnus's copies (27921, 27925).
 While a game loads, the game shows `wpfg/resources/loading_slash.png` - or,
 by its own choice, `loading_slash_alt.png`, the same picture with another face
 in the middle: 3313 x 1651 pixels, transparent around the art. The Workshop
-mod 37430 (2021, copy in `input_data/2_menus/loading_screen`) puts one
+mod 37430 (2021, copy in `input/2_menus/loading_screen`) puts one
 picture in both files: the game's `loading_slash.png`, pixel for pixel, with
 Mr. Bean's face over the king's - but on a canvas of 3312 x 1648 with the art
 12 pixels to the right and 39 higher (the faint glow above the crown, alpha 16
@@ -1806,7 +1806,7 @@ option `SKIPINTRO` does.
 ## Terrain grid, player colours, minimap colours
 
 Three of the installed mods (copies in
-`input_data/3_terrain/grid_colours_minimap/mods`), rebuilt by
+`input/3_terrain/grid_colours_minimap/mods`), rebuilt by
 `scripts/other2_mods.py` into `output/3_terrain/grid_colours_minimap`, one folder per mod named
 as its title; `scripts/other2_mods_review.py` wrote the review they started
 from (`output/3_terrain/grid_colours_minimap/review`). The script's docstring says what each
@@ -1927,7 +1927,7 @@ Good to know:
 ## Comparing two SLX projects
 
 ```powershell
-.venv\Scripts\python.exe -m mandala compare ..\output\4_units_animals\mangonel\u_sie_mangonel_idleA_x2 ..\input_data\4_units_animals\mangonel\old\u_sie_mangonel_idleA_x2
+.venv\Scripts\python.exe -m mandala compare ..\output\4_units_animals\mangonel\u_sie_mangonel_idleA_x2 ..\input\4_units_animals\mangonel\old\u_sie_mangonel_idleA_x2
 ```
 
 Lists, per frame, how many pixels differ - in the picture, the data mask and
@@ -1937,8 +1937,8 @@ projects are identical.
 
 ## Checked against the old tool
 
-`tests/test_mangonel_reference.py` runs the ring on `input_data/4_units_animals/mangonel/org` and
-compares with the old tool's output in `input_data/4_units_animals/mangonel/old`:
+`tests/test_mangonel_reference.py` runs the ring on `input/4_units_animals/mangonel/org` and
+compares with the old tool's output in `input/4_units_animals/mangonel/old`:
 
 * the `.slx` file lists the same bitmaps in the same order;
 * every frame is as large as the old one or up to 3 pixels larger on the left
@@ -1957,7 +1957,7 @@ extraction of it (colours from the SMX palette). Here it is carried over from
 the source without change.
 
 `tests/test_town_center_reference.py` runs the farm outlines on
-`input_data/5_buildings_walls/town_center_dark/b_dark_town_center_age1_main_x2-astra` and compares with
+`input/5_buildings_walls/town_center_dark/b_dark_town_center_age1_main_x2-astra` and compares with
 the old tool's output in `...-farms`:
 
 * the damage mask is the same;
@@ -2030,7 +2030,7 @@ in a script, call it under `if __name__ == "__main__":` (see
 
 ## Layout
 
-The data lies beside this folder, in `../input_data` and `../output`, both as
+The data lies beside this folder, in `../input` and `../output`, both as
 `<group>/<topic>` with the same topic name on both sides (the groups are the
 game's mod list's: `1_interface` ... `9_event_mods`). `../DATA.md` lists every
 topic with what it holds, its scripts and its mods.
@@ -2081,7 +2081,7 @@ scripts/
   berry_shadows.py        the berry bushes at half their size on a dark tile
   foundation_labels.py    the game's building foundations with Anne HK's signs; the mod folder
   palisade_wall.py        Anne HK's palisade wall: the game's fence with her panel, no flags
-  panel_transparency.py   the interface panels at half opacity like input_data/1_interface/panels/ande-ref, to output/1_interface/panels (PNG -> PNG)
+  panel_transparency.py   the interface panels at half opacity like input/1_interface/panels/ande-ref, to output/1_interface/panels (PNG -> PNG)
   particle_mods.py        three old particle mods (relic glow, conversion lightning, photon laser) brought up to date
   relic_sun_mod.py        the relic glow (official sun over the game's beam) made again from its sources: v3, v3 fast beam
   short_walls.py          RoomOnFire's Short Walls (260 files) made from the game's SLD files; the mod folder
@@ -2093,7 +2093,7 @@ scripts/
   loading_screen_mod.py   Mr. Bean's face on the game's current loading picture; to output/2_menus/loading_screen
   mod_map.py              output/0_mod_list/mod_map/MODS.md: every mod built here, its game folder, place in the mod list,
                           whether the installed copy is the build, description and changelog (reads only)
-  data_map.py             ../DATA.md: every topic of input_data and output side by side, with its scripts
+  data_map.py             ../DATA.md: every topic of input and output side by side, with its scripts
                           and the mods built there (reads only)
 icons/            the icons' PNG files
 tests/

@@ -1,7 +1,7 @@
-# Event mods: what is in `input_data\9_event_mods\events`
+# Event mods: what is in `input\9_event_mods\events`
 
 Written by `mandala/scripts/event_mods_structure.py` from the folder as it
-is; run it again after changing the folder. `input_data` is not in git, so
+is; run it again after changing the folder. `input` is not in git, so
 this file is the record of the layout: with it the folder can be put together
 again from the downloaded mods, or checked against.
 
@@ -14,7 +14,7 @@ name "in case you missed it", with the event's main menu as a mod of its own.
 ## The layout
 
 ```
-input_data\9_event_mods\events\
+input\9_event_mods\events\
   <year>_<month>_<Event_Name>\        the month the event began; words joined by _
     official\<mod folders>             mods whose info.json says "AoE Official"
     zetnus\<mod folders>               Zetnus's copies
@@ -33,7 +33,7 @@ input_data\9_event_mods\events\
 
 ## Where the mods came from (2026-12-04)
 
-* `official`: the 84 mods of `input_data\9_event_mods\earlier_copies\official_mods` (collected earlier,
+* `official`: the 84 mods of `input\9_event_mods\earlier_copies\official_mods` (collected earlier,
   partly from another player), and those the user subscribed to that day in
   the game. Where both had a mod, the files were the same.
 * `zetnus`: the mods by Zetnus in the game's `mods\subscribed`, downloaded

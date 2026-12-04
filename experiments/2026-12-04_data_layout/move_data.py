@@ -18,6 +18,11 @@ empty by its move and removed at the end; that is logged too.
 
 The dry run also says how long the longest path becomes: the project lies
 under a 50-character folder and some files are deep already.
+
+Later the same day input_data itself was renamed to input (the user: "rename
+the dir just input instead of input_data"): RENAMED, the last step of --go and
+the last line of data/moves.tsv, so --undo takes that back first. The table
+below names the folders as they were when it ran.
 """
 import os
 import sys
@@ -165,6 +170,8 @@ OUTPUT = [
     ("icons_small_hunt_check.log", f"{G4}/animals/logs/icons_small_hunt_check.log"),
 ]
 
+RENAMED = (I, "input")      # the last step: the input folder's own name
+
 # left empty by the move of their only subfolder; removed (os.rmdir: only if empty)
 SHELLS = [f"{I}/other_mods", f"{I}/other2_mods", f"{I}/official_review"]
 
@@ -201,7 +208,7 @@ def dry_run():
             problems.append(f"source missing: {old}")
     then = {}
     for rel in today:
-        target = after(rel, MOVES)
+        target = after(after(rel, MOVES), [RENAMED])
         if target in then:
             problems.append(f"two things would be {target}: {then[target]} and {rel}")
         then[target] = rel
@@ -264,6 +271,9 @@ def go(resume=False):
             if (shell, "(removed, empty)") not in done:
                 os.rmdir(long(shell))               # fails unless empty
                 log.write(f"{shell}\t(removed, empty)\n")
+        if RENAMED not in done:
+            os.rename(long(RENAMED[0]), long(RENAMED[1]))
+            log.write(f"{RENAMED[0]}\t{RENAMED[1]}\n")
     print(f"{len(MOVES)} moves made, {len(SHELLS)} empty folders removed; log: {LOG}")
 
 

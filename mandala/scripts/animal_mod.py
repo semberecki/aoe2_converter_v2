@@ -51,7 +51,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 ANIMALS = PROJECT.parent / "output" / "4_units_animals" / "animals" / "icons"         # what unit_icons.py wrote
 ANIMALS2 = PROJECT.parent / "output" / "4_units_animals" / "animals" / "stand_ins"       # reindeer/, alfred/ (stand_in_animals.py),
                                                         # golden_sheep/ (golden_sheep_icons.py)
-SPECIAL = PROJECT.parent / "input_data" / "4_units_animals" / "animals" / "official_mods"     # the official mods
+SPECIAL = PROJECT.parent / "input" / "4_units_animals" / "animals" / "official_mods"     # the official mods
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "animals" / "mod"
 MOD_NAME = "[sempire] animal icons v3"

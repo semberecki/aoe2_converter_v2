@@ -27,7 +27,7 @@ from mandala.scale import Scale
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data" / "4_units_animals" / "mule_cart"    # the game's .sld files
+SOURCE = PROJECT.parent / "input" / "4_units_animals" / "mule_cart"    # the game's .sld files
 OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "mule_cart"
 
 FACTOR = 0.75           # how large the cart is drawn: 0.75 = three quarters of its size

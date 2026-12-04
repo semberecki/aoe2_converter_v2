@@ -10,8 +10,8 @@ the game's mods folder on 2026-12-03.
   points to files and lines. Mark anything you find out of date, but do not
   write into the game's mods folder, `mods\mod-status.json` or the game
   install unless the user says so in plain words (see the rules at the end).
-- **Paths:** `output/` and `input_data/` are `new_mandala\output` and
-  `new_mandala\input_data` (both git-ignored, this PC only). Scripts are
+- **Paths:** `output/` and `input/` are `new_mandala\output` and
+  `new_mandala\input` (both git-ignored, this PC only). Scripts are
   `new_mandala\mandala\scripts\*.py`. The game's mods folder is
   `C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods`; a mod
   lives in `mods\local\<folder>`; "priority" is its place in
@@ -72,7 +72,7 @@ files.** What was verified on 2026-12-03:
 | 2 | Four old v1 mods are still switched on and add nothing: every file of theirs that the game reads is overridden by its v2 (Grid, GABES, Minimap v1; the subscribed Clear Villager Creation Sound). | tidy | 3.2 |
 | 3 | `mod-status.json` has three entries for folders that no longer exist (28 priests with relic sunbeam, 34 animal icons, 68 priests with relic sunbeam v2); at its last start the game wrote a stray `mods\subscribed\info.json` for one of them. The mods folder also holds a loose 766 MB copy `mods\[sempire] units as heroes` the game never reads, a `grep.exe.stackdump` from a crashed command (2026-12-03 10:19) and nine copies of `mod-status.json`. | tidy | 3.2 |
 | 4 | Most mods have not been confirmed in the game since their last change (list in 3.3); that, not the files, is the main open question. | open | 3.3 |
-| 5 | Builds depend on data that exists only on this PC and is not in git: `input_data/` (10 GB), `dds/` (364 MB, untracked, read by `priest_sunbeam_mod.py`), `old_mandala_models/`. Super holds only code since 2026-12-03. There is no backup. | RISK | 6 |
+| 5 | Builds depend on data that exists only on this PC and is not in git: `input/` (10 GB), `dds/` (364 MB, untracked, read by `priest_sunbeam_mod.py`), `old_mandala_models/`. Super holds only code since 2026-12-03. There is no backup. | RISK | 6 |
 | 6 | Code review findings per mod (bugs and risks in scripts) | see each mod | 4 |
 
 ---
@@ -264,8 +264,8 @@ installed folder equals `output/` file for file on 2026-12-03.
   - **BUG: Macedonians and Thracians show the Greek panel art.** The mod's
     MACEDONIAN and THRACIAN command panels, single-selection panel and map
     panel are pixel copies of GREEK (inherited from 313241, also in
-    `input_data/1_interface/ui_mod/map_panels_orbit`). The game has had its own art for both
-    since 2025-11-01. Fix: build them from `input_data/1_interface/panels/org/MACEDONIAN`,
+    `input/1_interface/ui_mod/map_panels_orbit`). The game has had its own art for both
+    since 2025-11-01. Fix: build them from `input/1_interface/panels/org/MACEDONIAN`,
     `THRACIAN` (= today's game files) with `see_through(128)` + `CUT`, ring and
     cross copied from the Greek map panel.
   - Probably unintended: `panels/NORD` was copied whole from 313241, bringing
@@ -289,7 +289,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   files). `icon_highlighter_mods.py` -> `output/1_interface/icon_highlighter/`.
 - **Changelog:** v1 = the subscribed Unit Icon Highlighter mods of Pasatho,
   HeavenlyChorus (Monks - Updated) and Guaymallen2276 (copies in
-  `input_data/1_interface/icon_highlighter`). 2026-12-01 `f0f4b8b`: three mods; added
+  `input/1_interface/icon_highlighter`). 2026-12-01 `f0f4b8b`: three mods; added
   the Chronicles and Puru villagers and monks, the Donkey, Junk, Merchant Ship,
   Ox Cart and Capybara, the monk heroes Imam, Jadwiga, Tamar, Yu Ji and Zhang
   Jue; Friar Tuck made anew from the game's current icon.
@@ -471,7 +471,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   - NIT: keep="first" deaths stop one frame early (jump into the decay);
     an unknown conversion name crashes with `ProcessPoolExecutor(0)`.
   - Docs: README 846 and `OLD_MODS` point to the old mods in `mods\local`
-    (gone; only `input_data/4_units_animals/units_as_heroes/units/*/old` holds them); the spearman's idleB is
+    (gone; only `input/4_units_animals/units_as_heroes/units/*/old` holds them); the spearman's idleB is
     unused by today's dat.
 
 #### The four `[sempire] official ... - fixed` mods
@@ -493,7 +493,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **Review:** all 82 files match today's dat (n or n+1 frames); the four
   units are fully covered.
   - **RISK, do not run `official_mods_fixed.py collect`:** it deletes the
-    input copy in `input_data/4_units_animals/official_skins/mods/` and then copies from
+    input copy in `input/4_units_animals/official_skins/mods/` and then copies from
     `mods\subscribed`, where these four mods no longer are (lines 122-124):
     the inputs would be lost and the run would crash.
   - Festive idleC = idleA's frames 1-30 each twice: when idleC ends the unit
@@ -519,7 +519,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   ring's darkness 51 copied from it); "ok, it works". 2026-11-30 `829258e`:
   the mule cart's seven files at 3/4.
 - **Review (icons reviewer):** no findings, reproducible, on the grid. RISK:
-  the pre-Viking Jarl and the 2022 cart exist only in `input_data` on this
+  the pre-Viking Jarl and the 2022 cart exist only in `input` on this
   PC. Option: a packaging step for this combined folder (today it has the
   game's default info.json and ~60 stale files in subfolders).
 
@@ -553,7 +553,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **Changelog:**
   - Before: `[sempire] priest with cart` (old tool, April 2025; deleted by
     accident 2026-11-30, the recovered copy is
-    `input_data/4_units_animals/priests/old_priest_mod_recovery`), then `[sempire] new priest_mod`
+    `input/4_units_animals/priests/old_priest_mod_recovery`), then `[sempire] new priest_mod`
     (`output/4_units_animals/priests/icons`: icons above monks 2026-11-29 `b5434fe`, the western
     monk on his 2022 relic cart 2026-11-30 `4c2200d`).
   - Relic icon propositions 1-17, 2026-11-30 to 12-02 (`7a6f3d1`,
@@ -754,7 +754,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **Review (buildings reviewer):**
   - **RISK, confirmed by me: do not rerun `short_walls.py`** before fixing
     `INPUT_MOD` (line 78): the input folder was renamed to
-    `input_data/5_buildings_walls/short_walls/mods`. A full run crashes, and
+    `input/5_buildings_walls/short_walls/mods`. A full run crashes, and
     `short_walls.py mod` deletes the mod folder in output and writes an empty
     one (line 306). Fix the path and make `mod_files()` fail on a missing folder.
   - Not covered: greek, persian, thracian and puru walls (RoomOnFire has no
@@ -805,7 +805,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **Review (icons reviewer):** covers all 12 forage files. RISK
   `berry_shadows.py:32-33` reads the live game folder (cannot run on super;
   a patch would change its input silently): copy the 12 SLDs into
-  `input_data/berries`.
+  `input/berries`.
 
 #### [sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border
 
@@ -896,7 +896,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   relic atlas; it would matter for icon-like art. Fix: take the axis from
   `np.linalg.eigh` of the covariance; `tests/test_dds.py` has no test of
   `dxt5_file`.
-- **Rebuild needs undocumented inputs:** besides `input_data/7_effects/particle_mods/relic_sun/game`,
+- **Rebuild needs undocumented inputs:** besides `input/7_effects/particle_mods/relic_sun/game`,
   the untracked `dds/dds-original-mods/94225_[SunFestival] Relic Sun Marker`,
   the v2 build in `output/` and the user's movie GIF (`relic_sun_mod.py:74-80`);
   a fresh super mirror (code only) fails. `bleed()` would loop until memory
@@ -1012,7 +1012,7 @@ reference tests ran. No warnings.
   Layout section misses 12 scripts; `mandala/workers.py` duplicates
   `smxconv/parallel.py`; the converter's `.gitignore` lacks `.idea/`.
 
-**Data that exists only on this PC.** `input_data/` (10 GB: the game files
+**Data that exists only on this PC.** `input/` (10 GB: the game files
 each build was made from, the third-party mods, the user's own inputs, and
 `4_units_animals/priests/old_priest_mod_recovery`, the only copy of the old tool's priest results),
 `dds/` (untracked; `priest_sunbeam_mod.py` reads the official Relic Sun
@@ -1042,7 +1042,7 @@ still shows animal icons v1 and priests v1/v2 as installed.
   Option: derive "replaced by" from the ` vN` suffix instead of a hand table.
 - **`mod_status_groups.py`:** its `GROUPS` (lines 36-121) lack ui v3, animal
   icons v2 and priests v2/v3; run on the game's list it stops with "fix
-  GROUPS first", as designed. But it reads `input_data/0_mod_list/mod_status/mod-status.json`
+  GROUPS first", as designed. But it reads `input/0_mod_list/mod_status/mod-status.json`
   (line 30), a copy of 2026-12-02 21:52 with 66 entries, and a rerun on that
   copy succeeds silently with an old list. Option: read the game's file
   (read-only) or refuse when the copy differs from it. Animal icons v2 (67)
@@ -1071,7 +1071,7 @@ In rough order of value; none of them has been done.
    overview.
 4. **Bring `mod_map.py` up to date** with the current folders and rerun it,
    so `output/0_mod_list/mod_map/MODS.md` matches the game again.
-5. **A backup of `input_data/`, `dds/` and `old_mandala_models/`** (6).
+5. **A backup of `input/`, `dds/` and `old_mandala_models/`** (6).
 6. **Rebuild every mod on super from the committed scripts** and compare
    with the installed copies: proves the repository still makes exactly
    what is in the game (several library files changed after some mods were
@@ -1155,9 +1155,9 @@ Done in the scripts and in `output/`; **nothing copied into the game yet**.
   that held a `"` were rewritten the same way in `output/` (texts otherwise
   unchanged). To install: the 11 of them that belong to installed mods.
 - **Unsafe reruns fixed:** `short_walls.py` reads
-  `input_data/5_buildings_walls/short_walls/mods` and stops if it finds no SLD
+  `input/5_buildings_walls/short_walls/mods` and stops if it finds no SLD
   (it finds 260); `official_mods_fixed.py collect` keeps the copies in
-  `input_data/4_units_animals/official_skins/mods` when the mods are no longer subscribed
+  `input/4_units_animals/official_skins/mods` when the mods are no longer subscribed
   (they are not) instead of deleting them.
 - **Puru town centers:** `buildings_farms.py` matches names without regard
   to capitals and adds `b_archaic_town_center_age1_main_x2` (the Dark Age
@@ -1226,7 +1226,7 @@ Done in the scripts and in `output/`; **nothing copied into the game yet**.
   they are switched off.
 - **Old versions removed by the user (2026-12-03):** Minimap v2 and the local
   v1s of Minimap, GABES and the grid are gone from `mods\local` (their builds
-  and inputs stay in `output/` and `input_data/`); their entries 18, 64, 65,
+  and inputs stay in `output/` and `input/`); their entries 18, 64, 65,
   66 are still in `mod-status.json` until the game drops them. Minimap v3 has
   no other mod carrying its files, so it takes effect once the game adds it.
   The subscribed Clear Villager Creation Sound (63) is still on and adds

@@ -5,7 +5,7 @@ sys.path.insert(0, str(ROOT / "smx-converter"))
 import numpy as np
 from PIL import Image
 import smxconv
-SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
 GR = "resources/_common/drs/graphics"
 H = SRC / "[sempire] sld 94072_Villager Event - Herdable Stew" / GR
 B = SRC / "[sempire] sld 94071_Villager Event - Boxer Villagers" / GR

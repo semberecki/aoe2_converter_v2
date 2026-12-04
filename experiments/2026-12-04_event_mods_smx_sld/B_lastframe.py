@@ -20,4 +20,4 @@ for p in sys.argv[1:]:
     same = [i for i in range(n - 1) if key(s.frames[i]) == k]
     ys, xs = np.nonzero(last.alpha)
     box = (xs.min() - last.anchor_x, ys.min() - last.anchor_y, xs.max() - last.anchor_x, ys.max() - last.anchor_y) if len(xs) else None
-    print("%-60s n=%d last frame = frame %s  box %s pixels %d" % (Path(p).name + " " + Path(p).parts[-6][:22] if "input_data" in p else Path(p).name + " game", n, same[:5], box, int(last.alpha.sum())))
+    print("%-60s n=%d last frame = frame %s  box %s pixels %d" % (Path(p).name + " " + Path(p).parts[-6][:22] if "input" in p else Path(p).name + " game", n, same[:5], box, int(last.alpha.sum())))

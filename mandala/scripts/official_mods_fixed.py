@@ -53,7 +53,7 @@ from mandala import modinfo  # noqa: E402
 # ---------------------------------------------------------------- settings
 SUBSCRIBED = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods\subscribed")
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common")
-INPUT = PROJECT.parent / "input_data" / "4_units_animals" / "official_skins"
+INPUT = PROJECT.parent / "input" / "4_units_animals" / "official_skins"
 OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "official_skins" / "fixed"
 SIZES = ("x1", "x2")
 DIRECTIONS = 16

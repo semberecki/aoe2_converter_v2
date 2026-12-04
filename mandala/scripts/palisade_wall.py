@@ -52,7 +52,7 @@ from foundation_labels import sheet_of, text_strip, where_they_differ        # n
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
 MOD_NAME = "[sempire] sld 55841_Anne_HK - New Palisade Wall (with Player Color) No Flags version"
 OLD_MOD = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods\local") / MOD_NAME
-INPUT = PROJECT.parent / "input_data" / "5_buildings_walls" / "palisade"
+INPUT = PROJECT.parent / "input" / "5_buildings_walls" / "palisade"
 OUTPUT = PROJECT.parent / "output" / "5_buildings_walls" / "palisade"
 
 SIZES = ("x1", "x2")

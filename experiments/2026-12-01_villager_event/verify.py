@@ -8,7 +8,7 @@ import numpy as np
 import smxconv
 
 OUT = ROOT / "new_mandala/output/4_units_animals/villager_event"
-SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
 G = SRC / "game"
 GR = Path("resources/_common/drs/graphics")
 

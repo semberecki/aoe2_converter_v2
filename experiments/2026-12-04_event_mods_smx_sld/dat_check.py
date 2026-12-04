@@ -1,6 +1,6 @@
 """Every sprite file of the official event mods against today's game.
 
-For each .sld / .smx under input_data/9_event_mods/events/<event>/official it prints:
+For each .sld / .smx under input/9_event_mods/events/<event>/official it prints:
 
 * the frames in the mod's file;
 * what the game's data file wants for the graphic of that file name
@@ -40,7 +40,7 @@ import smxconv  # noqa: E402
 from mandala import genie  # noqa: E402
 from compare import frame_pair  # noqa: E402
 
-MODS = ROOT / "input_data" / "9_event_mods" / "events"
+MODS = ROOT / "input" / "9_event_mods" / "events"
 GAME = HERE / "data" / "game"
 _DAT = None
 

@@ -5,7 +5,7 @@ r"""Three installed mods brought up to today's game: the terrain grid, GABES's p
 
 `collect` copies the game's files these mods need into GAME, so that they can be
 built where the game is not installed. The sources are the copies of the
-installed mods in SOURCE (input_data\3_terrain\grid_colours_minimap\mods, see
+installed mods in SOURCE (input\3_terrain\grid_colours_minimap\mods, see
 scripts\other2_mods_review.py for what was measured there). Everything goes to
 OUTPUT, one folder per mod named as its title, and pictures to OUTPUT/previews.
 
@@ -70,9 +70,9 @@ sys.path.insert(0, str(PROJECT))
 from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data" / "3_terrain" / "grid_colours_minimap" / "mods"
+SOURCE = PROJECT.parent / "input" / "3_terrain" / "grid_colours_minimap" / "mods"
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE")
-GAME = PROJECT.parent / "input_data" / "3_terrain" / "grid_colours_minimap" / "game"     # what `collect` copies
+GAME = PROJECT.parent / "input" / "3_terrain" / "grid_colours_minimap" / "game"     # what `collect` copies
 OUTPUT = PROJECT.parent / "output" / "3_terrain" / "grid_colours_minimap"
 DATE = "2026-12-02"
 

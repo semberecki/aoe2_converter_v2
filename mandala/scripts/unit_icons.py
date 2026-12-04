@@ -65,7 +65,7 @@ import chicken_rings  # noqa: E402 - the herded chickens' ring, as that script d
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data" / "4_units_animals"
+SOURCE = PROJECT.parent / "input" / "4_units_animals"
 OUTPUT = PROJECT.parent / "output" / "4_units_animals"
 # a group's folder: where its .sld files lie under SOURCE, where its results go under OUTPUT
 FOLDERS = {

@@ -1,6 +1,6 @@
 r"""Three official event mods of 2021 next to what the game has today.
 
-The folder input_data\7_effects\laser_arrows\zetnus_mods holds copies of
+The folder input\7_effects\laser_arrows\zetnus_mods holds copies of
 three mods by Zetnus (the game's own team) from the game's mods\subscribed:
 
 * 21548 Feb2021 - Laser Beam Arrows: 16 SMX files, arrows and spears (with
@@ -41,8 +41,8 @@ from mandala import sld  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
-MODS = PROJECT.parent / "input_data" / "7_effects" / "laser_arrows" / "zetnus_mods"
-GAME = PROJECT.parent / "input_data" / "7_effects" / "laser_arrows" / "game"   # what `collect` copies
+MODS = PROJECT.parent / "input" / "7_effects" / "laser_arrows" / "zetnus_mods"
+GAME = PROJECT.parent / "input" / "7_effects" / "laser_arrows" / "game"   # what `collect` copies
 OUTPUT = PROJECT.parent / "output" / "7_effects" / "laser_arrows" / "review"
 
 COLLECT = ("p_arrow*.sld", "p_spear*.sld")

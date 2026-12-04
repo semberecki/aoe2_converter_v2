@@ -13,6 +13,9 @@ The table is move_data.py's. Two forms are rewritten, on both sides
 * as parts of a Python path or of os.path.join: `"output" / "mango"`,
   `"input_data", "stew"`.
 
+Last, input_data itself is rewritten to input wherever the word stands: the
+folder was renamed after the move (move_data.py's RENAMED).
+
 What it cannot see is printed at the end for a look by hand: an old folder
 name in quotes that was not rewritten (`SOURCE / "animals"`), an old name with
 a - or a digit in it anywhere, and - in .py files - a rewritten path with a
@@ -51,6 +54,7 @@ def folder_map(pairs):
 
 MAPS = {move_data.I: folder_map(move_data.INPUT), move_data.O: folder_map(move_data.OUTPUT)}
 NAME = r"[A-Za-z0-9_\-]"
+RENAMED = move_data.RENAMED     # input_data itself became input: rewritten wherever the word stands
 
 
 def rewrite(text):
@@ -70,7 +74,9 @@ def rewrite(text):
                 return m.group(1) + side + m.group(1) + sep + sep.join(q + p + q for p in new.split("/"))
             text, n = pattern.subn(parts, text)
             changes += n
-    return text, changes
+    # the folder's own new name, last: in the paths rewritten above and wherever else it is named
+    text, n = re.subn(rf"(?<![A-Za-z0-9_]){RENAMED[0]}(?![A-Za-z0-9_])", RENAMED[1], text)
+    return text, changes + n
 
 
 def unraw_backslashes(text):
@@ -80,7 +86,7 @@ def unraw_backslashes(text):
         for token in tokenize.generate_tokens(io.StringIO(text).readline):
             if token.type == tokenize.STRING:
                 prefix = re.match(r"[A-Za-z]*", token.string).group(0).lower()
-                if "r" not in prefix and re.search(r"(input_data|output)\\(?!\\)\d", token.string):
+                if "r" not in prefix and re.search(r"(input|input_data|output)\\(?!\\)\d", token.string):
                     found.append(token.start[0])
     except (tokenize.TokenError, IndentationError, SyntaxError):
         pass

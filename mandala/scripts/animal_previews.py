@@ -34,7 +34,7 @@ import unit_icons  # noqa: E402 - the groups, their icons and where their result
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data" / "4_units_animals" / "animals" / "game"      # the game's .sld files
+SOURCE = PROJECT.parent / "input" / "4_units_animals" / "animals" / "game"      # the game's .sld files
 WITH_ICONS = unit_icons.OUTPUT / unit_icons.FOLDERS["animals"][1]     # what unit_icons.py wrote
 OUTPUT = PROJECT.parent / "output" / "4_units_animals" / "animals" / "animal_previews"
 

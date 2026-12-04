@@ -1,6 +1,6 @@
 """Frames of one graphics file from every event mod that has it, and the game's.
 
-One row per file found under input_data/9_event_mods/events (official, zetnus, ...)
+One row per file found under input/9_event_mods/events (official, zetnus, ...)
 and one for the game's own file (data/game), one column per frame. Every
 frame is laid on its anchor, on grass, with its shadow as a darkening of the
 ground and player colour in blue. The label of a row says where the file is
@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT.parent / "smx-converter"))
 
 import smxconv  # noqa: E402
 
-MODS = ROOT / "input_data" / "9_event_mods" / "events"
+MODS = ROOT / "input" / "9_event_mods" / "events"
 GAME = HERE / "data" / "game"
 GRASS = np.array((92, 122, 60), np.float32)
 BLUE = np.array((0.25, 0.45, 1.0), np.float32)

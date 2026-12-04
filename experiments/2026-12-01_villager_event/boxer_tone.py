@@ -5,7 +5,7 @@ ROOT = Path(sys.argv[1])
 sys.path.insert(0, str(ROOT / "smx-converter"))
 import numpy as np
 import smxconv
-SRC = ROOT / "new_mandala/input_data/4_units_animals/villager_event"
+SRC = ROOT / "new_mandala/input/4_units_animals/villager_event"
 GR = "resources/_common/drs/graphics"
 F = {"official": SRC / "60285_[Villager] Boxer Villagers" / GR,
      "my rebuild": ROOT / "new_mandala/output/4_units_animals/villager_event/[sempire] sld 94071_Villager Event - Boxer Villagers" / GR,

@@ -1,6 +1,6 @@
 r"""Side by side: five old interface mods and the game's own files they replace.
 
-The folder input_data\1_interface\small_ui_mods\mods holds five mods from the
+The folder input\1_interface\small_ui_mods\mods holds five mods from the
 game's mods\subscribed: Tooltip Background Remover (2019), [KoBHV] Mouse
 Cursor Set and [KoBHV] Knock Out Area Attack Cursor (2020), Improved Control
 Group Numbers (2020) and Better Civ Emblems (kept up to date by its author).
@@ -31,8 +31,8 @@ from mandala import sld  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE")
-MODS = PROJECT.parent / "input_data" / "1_interface" / "small_ui_mods" / "mods"
-GAME = PROJECT.parent / "input_data" / "1_interface" / "small_ui_mods" / "game"      # what `collect` copies
+MODS = PROJECT.parent / "input" / "1_interface" / "small_ui_mods" / "mods"
+GAME = PROJECT.parent / "input" / "1_interface" / "small_ui_mods" / "game"      # what `collect` copies
 OUTPUT = PROJECT.parent / "output" / "1_interface" / "small_ui_mods" / "review"
 
 GRASS = (92, 122, 60)

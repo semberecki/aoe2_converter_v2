@@ -9,7 +9,7 @@ and draws the first differing spot of each file, enlarged, in all three.
 Runs on super, from the project's environment:
     cd ~/intel/aoe2-mods-ai/new_mandala/mandala
     .venv/bin/python ../experiments/2026-12-03_sunbeam5_rebuild/rebuild_and_compare.py
-Needs: input_data/4_units_animals/priests/carry_2022/*.sld, input_data/7_effects/particle_mods/old_mods/[sempire] relic
+Needs: input/4_units_animals/priests/carry_2022/*.sld, input/7_effects/particle_mods/old_mods/[sempire] relic
 glow sun light, the PC's build in pc_2026-11-30/ and super's in output/4_units_animals/priests/relic_icons/5_sunbeam.
 """
 import hashlib

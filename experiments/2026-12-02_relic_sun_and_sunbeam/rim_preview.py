@@ -16,8 +16,8 @@ import relic_icon_propositions as propositions  # noqa: E402
 
 VARIANTS = [(f"round, {w} px", w, True) for w in (6, 7, 8, 9, 10, 11, 12)]     # (label, RIM, ROUND)
 OUT = mod.OUTPUT / "rim_preview"
-SOURCES = [("Saracen monk standing", ROOT / "input_data/4_units_animals/priests/game/u_monk_orie_carryidleA_x2.sld", 0.05),
-           ("Saracen monk walking", ROOT / "input_data/4_units_animals/priests/game/u_monk_orie_carrywalkA_x2.sld", 0.0142)]
+SOURCES = [("Saracen monk standing", ROOT / "input/4_units_animals/priests/game/u_monk_orie_carryidleA_x2.sld", 0.05),
+           ("Saracen monk walking", ROOT / "input/4_units_animals/priests/game/u_monk_orie_carrywalkA_x2.sld", 0.0142)]
 SIZE = (300, 440)                # a picture: the anchor at (150, 400)
 ANCHOR = (150, 400)
 GRASS = np.array(animal_previews.GRASS, np.uint8)

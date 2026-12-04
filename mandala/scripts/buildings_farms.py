@@ -27,7 +27,7 @@ from mandala.farms import FOLWARK, MILL, TOWN_CENTER
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input_data" / "5_buildings_walls" / "building_farms"
+SOURCE = PROJECT.parent / "input" / "5_buildings_walls" / "building_farms"
 OUTPUT = PROJECT.parent / "output" / "5_buildings_walls" / "building_farms"
 
 GROUPS = [
