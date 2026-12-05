@@ -22,7 +22,7 @@ and it reads only file headers and frame headers.
 6. The newest file of the game's install (a patch after the builds would
    make the copies the mods were built from stale).
 7. Every mod built in output/ against its installed copy, with mod_map.py's
-   own comparison (imported, so output/mod_map/MODS.md is not rewritten).
+   own comparison (imported, so output/30_mod_map/MODS.md is not rewritten).
 """
 import json
 import re

@@ -1,7 +1,7 @@
 title: [sempire] priests with relic sunbeam v3
 95 SLD files; other files in graphics: []
-same names as output/priests: True
-non-carriers identical to output/priests: 63 of 63
+same names as output/04_priests: True
+non-carriers identical to output/04_priests: 63 of 63
 u_monk_west_carryidleA_x2.sld = super's proposition 5: False
 u_monk_west_carrywalkA_x2.sld = super's proposition 5: False
   u_inf_warrior_priest_carryidleA_x2.sld: 961 frames (input 961), 60/direction, (284, 164, 3) first; changed outside the icon: 0; rim pixels (player colour) 2974

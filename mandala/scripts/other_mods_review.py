@@ -32,8 +32,8 @@ from mandala import sld  # noqa: E402
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE")
 MODS = PROJECT.parent / "input" / "mods_others"
-GAME = PROJECT.parent / "input" / "game" / "small_ui_mods"      # what `collect` copies
-OUTPUT = PROJECT.parent / "output" / "small_ui_mods" / "review"
+GAME = PROJECT.parent / "input" / "game" / "20_small_ui_mods"      # what `collect` copies
+OUTPUT = PROJECT.parent / "output" / "20_small_ui_mods" / "review"
 
 GRASS = (92, 122, 60)
 SAND = (214, 196, 150)

@@ -3,7 +3,7 @@
     .venv\\Scripts\\python.exe ..\\experiments\\2026-12-03_tc_ring_quarters\\preview_parts.py VERSION_FOLDER OUT_FOLDER [MAP]
 
 VERSION_FOLDER holds the four SLD files (b_dark_town_center_age1_{main,center,
-front,back}_x2.sld), e.g. output/town_center_dark/11_tc-dark-ranges-upper-left-in-main.
+front,back}_x2.sld), e.g. output/02_town_center_dark/11_tc-dark-ranges-upper-left-in-main.
 Writes <part>.png and all.png to OUT_FOLDER: every picture on the same canvas
 around the one anchor all four are drawn at, a quarter of the size, on a
 grass colour; shadow darkens the ground, the frame of the sprite is outlined

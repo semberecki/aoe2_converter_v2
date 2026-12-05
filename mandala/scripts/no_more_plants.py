@@ -39,7 +39,7 @@ from mandala import modinfo  # noqa: E402
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
 ORIGINAL = PROJECT.parent / "input" / "mods_others" / "2553_No more plants"
-OUTPUT = PROJECT.parent / "output" / "no_more_plants"
+OUTPUT = PROJECT.parent / "output" / "25_no_more_plants"
 MOD_NAME = "[sempire] No more plants v2 - from 2553_No more plants"
 ADDED = ("n_plant_heather", "n_plant_kelp_seaweeds", "n_water_lily")
 TEMPLATE = "n_plant_weed"       # the mod's file whose empty frame the new files repeat

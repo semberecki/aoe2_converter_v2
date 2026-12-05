@@ -49,10 +49,10 @@ import unit_icons  # noqa: E402 - the icons, and where they go
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-GAME = PROJECT.parent / "input" / "game" / "animals"        # the game's .sld files
+GAME = PROJECT.parent / "input" / "game" / "05_animals"        # the game's .sld files
 REINDEER = (PROJECT.parent / "input" / "mods_official" / "2022_12_Frosty_Friends_from_the_North" / "official" / "126035_[FrostyFriends] Reindeers"
             / "resources" / "_common" / "drs" / "graphics")
-OUTPUT = PROJECT.parent / "output" / "animals" / "stand_ins"
+OUTPUT = PROJECT.parent / "output" / "05_animals" / "stand_ins"
 
 # Which frames of the animal's animation are shown: the frames of one direction
 # in the order they are shown, numbered from 1 (see mandala/retime.py).

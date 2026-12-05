@@ -43,3 +43,4 @@ Desktop.ini
 /experiments/2026-12-04_data_layout/data/*
 !/experiments/2026-12-04_data_layout/data/moves.tsv
 !/experiments/2026-12-04_data_layout/data/moves_flat.tsv
+!/experiments/2026-12-04_data_layout/data/moves_numbers.tsv

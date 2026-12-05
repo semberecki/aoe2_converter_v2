@@ -11,7 +11,7 @@ src = (ROOT / "new_mandala/experiments/2026-12-01_villager_event/shadow_variant.
 ns = {"__name__": "x", "sys": sys}
 exec(src, ns)
 parse, frames_of = ns["parse"], ns["frames_of"]
-SRC = ROOT / "new_mandala/input/game/villager_event"
+SRC = ROOT / "new_mandala/input/game/17_villager_event"
 H = SRC / "[sempire] sld 94072_Villager Event - Herdable Stew/resources/_common/drs/graphics"
 game = smxconv.read_sprite(SRC / "game/a_herd_cow_brown_deathA_x2.sld").frames
 stats = {True: [0, 0, 0, []], False: [0, 0, 0, []]}

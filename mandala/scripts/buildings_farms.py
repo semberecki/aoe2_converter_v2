@@ -27,8 +27,8 @@ from mandala.farms import FOLWARK, MILL, TOWN_CENTER
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "game" / "building_farms"
-OUTPUT = PROJECT.parent / "output" / "building_farms"
+SOURCE = PROJECT.parent / "input" / "game" / "03_building_farms"
+OUTPUT = PROJECT.parent / "output" / "03_building_farms"
 
 GROUPS = [
     # (folder in SOURCE and in OUTPUT, which of its .sld files, the farms' layout)

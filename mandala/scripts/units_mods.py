@@ -49,7 +49,7 @@ from read_frame_lists import notation                      # noqa: E402
 import unit_conversions as uc                              # noqa: E402
 
 # ---------------------------------------------------------------- settings
-OUTPUT = PROJECT.parent / "output" / "units_as_heroes" / "mods"
+OUTPUT = PROJECT.parent / "output" / "10_units_as_heroes" / "mods"
 DATA = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\dat\empires2_x2_p1.dat")
 DATA_2022 = PROJECT.parent / "old_mandala_models" / "empires2_x2_p1.dat"     # for the report; may be missing
 TOLERANCE = 1           # frames: an attack this close counts as in step
@@ -170,7 +170,7 @@ def report(rows, data: bytes, old: Optional[bytes]) -> Path:
         + (f" and, for the 2022 column, the data of 2022 ({genie.version(old)})." if old else "."),
         "",
         f"* `{RESYNCED}/{RESYNCED_TITLE}` - the mod as `unit_conversions.py` makes it: every attack "
-        "puts the hero's blow or shot on the unit's frame (the same files as `output/units_as_heroes/conversions/mod`, "
+        "puts the hero's blow or shot on the unit's frame (the same files as `output/10_units_as_heroes/conversions/mod`, "
         "under another name).",
         f"* `{EARLIER}/{EARLIER_TITLE}` - the same, but with the attack lists of the earlier mods "
         "(`EARLIER_ATTACKS` in `unit_conversions.py`), made when the game timed the attacks otherwise.",

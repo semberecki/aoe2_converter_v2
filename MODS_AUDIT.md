@@ -85,14 +85,14 @@ files.** What was verified on 2026-12-03:
    covers is in `experiments/README.md`). It reads `mod-status.json`, every
    mod folder, the game's graphics and data file, and imports the comparison
    of `mandala/scripts/mod_map.py` without letting it rewrite
-   `output/mod_map/MODS.md`.
+   `output/30_mod_map/MODS.md`.
 2. **Code review by area**, read-only, six parts: icons and rings on units;
    units as heroes, official event mods and Villager Event mods; buildings,
    walls, trees, plants and fish; interface, palettes and strings; particles,
    projectiles, sounds and the mod-list tools; the core library and the
    smx-converter (with both test suites run).
 3. **Sources for the changelogs:** the git history (`git log`), each mod's
-   `info.json`, `mandala/README.md`, `output/mod_map/MODS.md` (2026-12-02 23:31) and
+   `info.json`, `mandala/README.md`, `output/30_mod_map/MODS.md` (2026-12-02 23:31) and
    the notes kept from earlier sessions.
 
 ### What was checked and what was not
@@ -243,7 +243,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   culture panels, civ emblems, minimap marks.
 - **Where:** priority 1, on; same as the build (257 files). `ui_mod.py`
   (with `map_panel_ring.py`; panels from `panel_transparency.py`) ->
-  `output/ui_mod/`.
+  `output/16_ui_mod/`.
 - **Changelog:**
   - v1 (2025, made by hand by the user, 2,202 files; now in
     `mods\local-redundant-other`).
@@ -264,8 +264,8 @@ installed folder equals `output/` file for file on 2026-12-03.
   - **BUG: Macedonians and Thracians show the Greek panel art.** The mod's
     MACEDONIAN and THRACIAN command panels, single-selection panel and map
     panel are pixel copies of GREEK (inherited from 313241, also in
-    `input/game/ui_mod/map_panels_orbit`). The game has had its own art for both
-    since 2025-11-01. Fix: build them from `input/game/panels/org/MACEDONIAN`,
+    `input/game/16_ui_mod/map_panels_orbit`). The game has had its own art for both
+    since 2025-11-01. Fix: build them from `input/game/07_panels/org/MACEDONIAN`,
     `THRACIAN` (= today's game files) with `see_through(128)` + `CUT`, ring and
     cross copied from the Greek map panel.
   - Probably unintended: `panels/NORD` was copied whole from 313241, bringing
@@ -286,7 +286,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   panel: villagers blue, trade units yellow, fishing ships green; monks and
   priests purple, heroes among them with a gold band; herd animals red.
 - **Where:** priorities 2, 3, 4, on; same as the build (38, 27 and 12
-  files). `icon_highlighter_mods.py` -> `output/icon_highlighter/`.
+  files). `icon_highlighter_mods.py` -> `output/15_icon_highlighter/`.
 - **Changelog:** v1 = the subscribed Unit Icon Highlighter mods of Pasatho,
   HeavenlyChorus (Monks - Updated) and Guaymallen2276 (copies in
   `input/mods_others`). 2026-12-01 `f0f4b8b`: three mods; added
@@ -309,7 +309,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** bigger white control group digits with a dark outline (the 4K
   digits).
 - **Where:** 6, on; same as the build (4 files). `other_mods.py` ->
-  `output/small_ui_mods/`.
+  `output/20_small_ui_mods/`.
 - **Changelog:** v1 = HeavenlyChorus's Improved Control Group Numbers (3526).
   2026-12-02 `f53f058`: 34 off-colour palette entries swapped for clean ones,
   283 holes in the outline filled, the same digits in `groupnum.smx` and
@@ -338,7 +338,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   `key-value-modded-strings-utf8.txt`; replaces the user's hand edit of the
   game's strings file after every patch.
 - **Where:** 8, on; same as the build (2 files). `short_tooltips_mod.py` ->
-  `output/short_tooltips/`.
+  `output/28_short_tooltips/`.
 - **Changelog:** v1 2026-12-02 `37c6d3f` (18 strings, two of them empty): the
   game crashed on quitting in 3 of 4 launches. v2 `a633539`: no empty strings
   (16); two clean launches, "I think it works now".
@@ -362,7 +362,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 
 - **What:** Mr. Bean's face on the loading picture.
 - **Where:** 15, on; same as the build (4 files). `loading_screen_mod.py` ->
-  `output/loading_screen/`.
+  `output/21_loading_screen/`.
 - **Changelog:** v1 = 37430 (2021, MahoganyBird252): its picture sat 39 px
   too high and 12 px too far right. v2 2026-12-02 `f300ef8`: the game's
   current picture with only the face's colours from the mod; `a58f24a`
@@ -376,7 +376,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** lines on the ground every tile, wider every 5 and 10 tiles; dark
   snow and ice; no bright sand (the user's "green Arabia" rule).
 - **Where:** 16, on; same as the build (76 files). `other2_mods.py` ->
-  `output/grid_colours_minimap/`.
+  `output/27_grid_colours_minimap/`.
 - **Changelog:** v1 = the user's own `[sempire] 17248_0xDB ... Green Arabia`
   (0xDB's 17205 + 17248, sand drawn as grass; still on at 66, adds nothing).
   v2 2026-12-02 `51ae15f`: the author's 60 files byte for byte; beaches,
@@ -430,7 +430,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **Where:** 19, on; same as the build (153 files, UHD only).
   `unit_conversions.py` (the table), `units_mods.py` (the variants),
   `read_frame_lists.py`, `idle_survey.py`, `check_unit_conversions.py` ->
-  `output/units_as_heroes/conversions/mod`, `output/units_as_heroes/mods/`.
+  `output/10_units_as_heroes/conversions/mod`, `output/10_units_as_heroes/mods/`.
 - **Changelog:**
   - v1: the user's per-unit mods of 2022, frame orders made by hand in SLX
     Studio (now in `mods\local-redundant-units`).
@@ -471,7 +471,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   - NIT: keep="first" deaths stop one frame early (jump into the decay);
     an unknown conversion name crashes with `ProcessPoolExecutor(0)`.
   - Docs: README 846 and `OLD_MODS` point to the old mods in `mods\local`
-    (gone; only `input/game/units_as_heroes/units/*/old` holds them); the spearman's idleB is
+    (gone; only `input/game/10_units_as_heroes/units/*/old` holds them); the spearman's idleB is
     unused by today's dat.
 
 #### The four `[sempire] official ... - fixed` mods
@@ -480,7 +480,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   Spearman Line (52159), Golden Bombard Cannons (14787), Colorful Siege Ram
   (52155), Gbeto to Princess Yodit (21735).
 - **Where:** 20-23, on; same as the build (40, 12, 12, 26 files).
-  `official_mods_fixed.py` -> `output/official_skins/fixed/`.
+  `official_mods_fixed.py` -> `output/26_official_skins/fixed/`.
 - **Changelog:** v1 = the subscribed official mods (2021-2022; the user's
   older SLD conversions are in `mods\local-redundant-events`). 2026-12-02
   `060ad90`: the siege ram's idle one frame a direction (it had 60, so a
@@ -512,8 +512,8 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** the Mameluke as the old Jarl and the Elite Mameluke as Shah
   Ismail, both with a range ring; the mule cart at three quarters of its size.
 - **Where:** 29, on; same as the build (19 SLDs, UHD only).
-  `mameluke_heroes.py`, `mule_cart_smaller.py` -> `output/mameluke`,
-  `output/mule_cart`. 63 files of older work in side folders.
+  `mameluke_heroes.py`, `mule_cart_smaller.py` -> `output/06_mameluke`,
+  `output/08_mule_cart`. 63 files of older work in side folders.
 - **Changelog:** v1 = the old tool's mod. 2026-11-29 `583a21e`: rebuilt,
   frame lists read off the old mod (the Jarl's idle one still frame and the
   ring's darkness 51 copied from it); "ok, it works". 2026-11-30 `829258e`:
@@ -527,7 +527,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 
 - **What:** the mangonel with its range ring (7 tiles).
 - **Where:** 30, on; same as the build (3 SLDs, UHD only). `mangonel_range.py`
-  -> `output/mangonel`.
+  -> `output/01_mangonel`.
 - **Changelog:** v1 = the old tool's ring. 2026-11-29 `1de7142` seamless
   ring, canvas grown in steps of 4 px; `421539e` pictures as PNG, the unit
   brought back exactly; `cc73d66` run script; `1bc6596` several processes.
@@ -548,13 +548,13 @@ installed folder equals `output/` file for file on 2026-12-03.
   round border in the owner's colour.
 - **Where:** 69 (last), on; same as the build except `info.json` (broken by
   the game, 3.1); 95 files, UHD only. `priest_sunbeam_mod.py` with
-  `relic_icon_propositions.py` (the base `output/priests/icons` from
-  `unit_icons.py`) -> `output/priests/priest_sunbeam_mod/`.
+  `relic_icon_propositions.py` (the base `output/04_priests/icons` from
+  `unit_icons.py`) -> `output/04_priests/priest_sunbeam_mod/`.
 - **Changelog:**
   - Before: `[sempire] priest with cart` (old tool, April 2025; deleted by
     accident 2026-11-30, the recovered copy is
     `input/mods_mine/[sempire] priest with cart (recovered)`), then `[sempire] new priest_mod`
-    (`output/priests/icons`: icons above monks 2026-11-29 `b5434fe`, the western
+    (`output/04_priests/icons`: icons above monks 2026-11-29 `b5434fe`, the western
     monk on his 2022 relic cart 2026-11-30 `4c2200d`).
   - Relic icon propositions 1-17, 2026-11-30 to 12-02 (`7a6f3d1`,
     `7fce728`, `14ec30d`): the user chose 5.
@@ -573,7 +573,7 @@ installed folder equals `output/` file for file on 2026-12-03.
     user's "Keep it" was for the old thin rim. Lifting the sun ~20 px for the
     two cart files would clear it.
   - RISK `priest_sunbeam_mod.py:242-250`: copies whatever is in
-    `output/priests/icons` without checking all 63 non-carrier files are there.
+    `output/04_priests/icons` without checking all 63 non-carrier files are there.
   - NIT: walking rounds differ (0.70-1.0 s) though the docstring says equal;
     line 1 says "relic glow mod's sun" but the source is the official one;
     the README never mentions `priest_sunbeam_mod.py` or the propositions.
@@ -583,7 +583,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** Boxer Villagers (boxing gloves), Boar Banquet (a platter as the
   boar's remains), Herdable Stew (a pot of stew as the herdables' remains).
 - **Where:** 31, 32, 33, on; same as the build (6, 14, 70 files).
-  `villager_event_mods.py` -> `output/villager_event/` (the folders keep
+  `villager_event_mods.py` -> `output/17_villager_event/` (the folders keep
   Zetnus' names).
 - **Changelog:** v1 = Zetnus' SMX versions (the user's older SLD conversions
   in `mods\local-redundant-other`). 2026-12-01 `570c671`: rebuilt on the
@@ -600,7 +600,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   fit; the script hard-codes the `a_herd_` prefix). The banquet could also go
   to elk and walrus (decay fits) and elephant and rhino (decay needs
   doubling) - the user's call. RISK `villager_event_mods.py:88`: Alfred's
-  death is read from `output/animals/stand_ins/alfred`, a git-ignored build folder;
+  death is read from `output/05_animals/stand_ins/alfred`, a git-ignored build folder;
   removing it breaks the stew build. RISK: output folders are never cleared,
   so an animal taken off a list keeps its old files. README still says "not
   yet tried".
@@ -615,7 +615,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   game, 3.1); 250 files (the 11 standard-graphics ones are the official
   reindeer and golden sheep). `unit_icons.py`, `stand_in_animals.py`,
   `golden_sheep_icons.py`, `chicken_rings.py`, `green_icon_borders.py`,
-  `animal_mod.py` -> `output/animals/mod/`.
+  `animal_mod.py` -> `output/05_animals/mod/`.
 - **Changelog:**
   - Before: the old tool's animal icons; `[sempire] chickens` and
     `[sempire] alfred-alpaca` (now in `mods\local-redundant-food`).
@@ -641,7 +641,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   is not a step. No animal missing by the mod's own rules.
   - RISK (from the dat, not seen in game): pasture argali (unit 1899) shows
     the small-hunt deer, pasture ibex (1900) nothing - shared files.
-  - RISK `animal_mod.py:153-158`: packs whatever is in `output/animals/icons`
+  - RISK `animal_mod.py:153-158`: packs whatever is in `output/05_animals/icons`
     without a staleness check; option: a `--verify` mode or a manifest.
   - NIT: inconsistent name patterns (`unit_icons.py:171-179`, `[AB]?` vs
     `[A-Z]?`) could skip a new idleC silently; Windows-only font for the
@@ -658,8 +658,8 @@ installed folder equals `output/` file for file on 2026-12-03.
   and 28 tiles, split in quarters over the town center's part sprites.
 - **Where:** 35, on; same as the build (54 SLDs, UHD only).
   `buildings_farms.py`, `town_center_ring_halves.py` (with
-  `town_center_farms.py`, `town_center_ranges.py`) -> `output/building_farms/town_center`,
-  `output/town_center_dark/10_tc-dark-ranges-quarters-astra3`. 150 files of
+  `town_center_farms.py`, `town_center_ranges.py`) -> `output/03_building_farms/town_center`,
+  `output/02_town_center_dark/10_tc-dark-ranges-quarters-astra3`. 150 files of
   older work in side folders.
 - **Changelog:** v1 = the old tool's mod. 2026-11-29 `72b10ec`, `34ed917`
   farm outlines (one line on the farms' edges); `00104dd` rings around a
@@ -690,8 +690,8 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** farm outlines around every mill, folwark, settlement and
   granary; the mill's foundation with Anne HK's sign and the farms.
 - **Where:** 36, on; same as the build (44 SLDs, UHD only).
-  `buildings_farms.py`, `mill_foundation.py` -> `output/building_farms/mill_other`,
-  `output/building_farms/mill`. 126 files of older work in side folders.
+  `buildings_farms.py`, `mill_foundation.py` -> `output/03_building_farms/mill_other`,
+  `output/03_building_farms/mill`. 126 files of older work in side folders.
 - **Changelog:** 2026-11-29 `dd4d0be`; 2026-11-30 `b7217b2` the mill
   foundation.
 - **Review (buildings reviewer):** BUG (low): `b_scen_granary` is a
@@ -707,7 +707,7 @@ installed folder equals `output/` file for file on 2026-12-03.
   foundations (house, mill, camps, dock ... donjon). The castle carries a joke
   banner with a real person's face: never share or publish it.
 - **Where:** 37, on; same as the build (23 files, UHD only).
-  `foundation_labels.py` -> `output/foundations/mod/`.
+  `foundation_labels.py` -> `output/11_foundations/mod/`.
 - **Changelog:** v1 = `[sempire] Building Foundation Label (with Player
   Color) - farms` (Anne's 2021 SMX as SLD; in `mods\local-redundant-buildings`).
   2026-11-30 `149d556`: only the signs taken from the old files, onto the
@@ -729,7 +729,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** Anne HK's palisade: the game's scenario fence (`b_scen_fence`
   frame 3) with a player-colour panel, for all five wall frames.
 - **Where:** 38, on; same as the build (6 files). `palisade_wall.py` ->
-  `output/palisade/mod/`. 8 files of older work in side folders.
+  `output/12_palisade/mod/`. 8 files of older work in side folders.
 - **Changelog:** v1 = Anne's 55841 as SMX converted to SLD. 2026-11-30
   `344d9eb`: rebuilt on the game's own fence.
 - **Review (buildings reviewer):** the six Chronicles civs use
@@ -744,7 +744,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** lower stone and fortified walls for the 13 regular styles,
   standard and UHD, with walls under construction and damaged.
 - **Where:** 39, on; same as the build (262 files). `short_walls.py` (with
-  `mandala/rowmap.py`) -> `output/short_walls/mod/`.
+  `mandala/rowmap.py`) -> `output/14_short_walls/mod/`.
 - **Changelog:** v1 = RoomOnFire's 604137 (the user's older SLD conversion
   56304 is in `mods\local-redundant-buildings`). 2026-11-30 `af42854`:
   rebuilt from the game's files (rows lined up, shifts rounded to whole 4x4
@@ -769,7 +769,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** every tree drawn small on its own darkened tile; felled trees
   tidied, no stumps.
 - **Where:** 41, on; same as the build (112 files). `small_trees.py` ->
-  `output/small_trees/mod/`.
+  `output/23_small_trees/mod/`.
 - **Changelog:** v1 = Anne's 22781 (SMX, palette colours). 2026-12-02
   `8623b0a`: every tree is the game's current tree shrunk around its anchor
   onto her dark tile; scenario trees D and J now load (her file names had a
@@ -799,7 +799,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** berry bushes (with papaya and pineapple) at half size on a dark
   tile.
 - **Where:** 43, on; same as the build (12 SLDs, UHD only).
-  `berry_shadows.py` -> `output/berries`. 12 files of older work in `old/`.
+  `berry_shadows.py` -> `output/09_berries`. 12 files of older work in `old/`.
 - **Changelog:** v1 = the old mod. 2026-11-30 `32f3fc5` half size on a dark
   tile; `693f867` papaya and pineapple from their own pictures.
 - **Review (icons reviewer):** covers all 12 forage files. RISK
@@ -811,7 +811,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 
 - **What:** a bold ring around every fish, shore fish and whale.
 - **Where:** 44, on; same as the build (22 files). `fish_border.py` ->
-  `output/fish_border/mod/`.
+  `output/22_fish_border/mod/`.
 - **Changelog:** v1 = Anne's 72359 (SMX). 2026-12-02 `431f36c`: her ring laid
   under the game's own fish (surface layers only); the perch keeps her layout
   (moved 55 px in UHD on purpose: the game's perch shoal swims below its
@@ -827,7 +827,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 
 - **What:** laser beams instead of arrows and spears.
 - **Where:** 46, on; same as the build (36 files). `laser_arrows_v2.py` ->
-  `output/laser_arrows/`.
+  `output/19_laser_arrows/`.
 - **Changelog:** v1 = Zetnus' 21548 (February 2021 event, 16 SMX).
   2026-12-02 `d464386`: the Blackwood Archer and its elite (12 SMX copies)
   and the War Chariot (the spear laser at 0.48) too; `d30cc34` README.
@@ -850,7 +850,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 
 - **What:** gunpowder shots leave a trail of small laser pieces.
 - **Where:** 47, on; same as the build (2 files). `particle_mods.py` ->
-  `output/particle_mods/`.
+  `output/13_particle_mods/`.
 - **Changelog:** v1 = the user's old photon-laser mod. 2026-11-30 `f78f6fc`
   v2 brought up to date with the game's particle file; `0712505` versions in
   the names, v3 aligned (every piece in its own direction, not spinning).
@@ -880,7 +880,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **What:** sunlight over relics: the official Relic Sun Marker's sun over
   the game's beam of light.
 - **Where:** 49, on; same as the build (4 files). `relic_sun_mod.py` ->
-  `output/particle_mods/`.
+  `output/13_particle_mods/`.
 - **Changelog:** v1 = the user's 2024 mod (`dds/dds_processor`). v2
   2026-11-30 (`f78f6fc`, `0712505`). v3 2026-12-02 `f6515b1`: made again
   from its sources: sun over the beam, the glow faded round, loops
@@ -896,13 +896,13 @@ installed folder equals `output/` file for file on 2026-12-03.
   relic atlas; it would matter for icon-like art. Fix: take the axis from
   `np.linalg.eigh` of the covariance; `tests/test_dds.py` has no test of
   `dxt5_file`.
-- **Rebuild needs undocumented inputs:** besides `input/game/particle_mods/relic_sun`,
+- **Rebuild needs undocumented inputs:** besides `input/game/13_particle_mods/relic_sun`,
   the untracked `dds/dds-original-mods/94225_[SunFestival] Relic Sun Marker`,
   the v2 build in `output/` and the user's movie GIF (`relic_sun_mod.py:74-80`);
   a fresh super mirror (code only) fails. `bleed()` would loop until memory
   runs out on a fully transparent frame (`relic_sun_mod.py:244-251`; not with
   today's input).
-- **Docs out of date:** `output/particle_mods/PARTICLE_MODS.md` (and README
+- **Docs out of date:** `output/13_particle_mods/PARTICLE_MODS.md` (and README
   lines 1281-1283) still say v2 is installed under the old folder name; its
   lines 144-145 hold a carriage-return byte where the `\r` of
   `scripts\relic_sun_mod.py` should be (the heredoc trap of section 10).
@@ -913,7 +913,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 
 - **What:** a voice saying "Villager" when a villager is made.
 - **Where:** 55, on; same as the build (3 files). `sound_mods.py` ->
-  `output/sound_mods/`.
+  `output/24_sound_mods/`.
 - **Changelog:** v1 = ShadowLike66's 14329 (subscribed, still on at 63,
   adds nothing). 2026-12-02 `7a377cd`: the quarter second of silence before
   the word cut; one channel instead of two identical ones.
@@ -948,7 +948,7 @@ installed folder equals `output/` file for file on 2026-12-03.
 - **Side note:** 27925 (Age 3 shipment age-up, above this mod) ships
   `age_up.wem` in lower case; if the game matches names exactly, this mod's
   `Age_Up.wem` plays instead. Unverified.
-- **Docs out of date:** `output/sound_mods/SOUND_MODS.md` still says "Not
+- **Docs out of date:** `output/24_sound_mods/SOUND_MODS.md` still says "Not
   installed".
 
 ---
@@ -986,7 +986,7 @@ reference tests ran. No warnings.
   opaque outside the picture, so they are packed again and damage colours
   inside the picture change. Reviewer: 31 of 816 building SLDs (27 mills, both
   Slavic folwarks, mill and town center foundations). **Confirmed in our
-  build** (2026-12-03): `output/building_farms/mill/b_puru_mill_age2_x2.sld` has up to ~170
+  build** (2026-12-03): `output/03_building_farms/mill/b_puru_mill_age2_x2.sld` has up to ~170
   damage pixels a frame changed, by up to 43/255, in the later frames (the
   building's colours are untouched). Shows only on a damaged mill, slightly.
   Fix: compare damage blocks only where the main layer is opaque; then rebuild
@@ -1023,9 +1023,9 @@ inputs of every build. A copy somewhere of the user's choosing would cover
 it (super has 950 GB free under `~/intel`, but the user wants super to hold
 only code, so ask).
 
-**Tools for the mod list.** `mod_map.py` writes `output/mod_map/MODS.md` (which game
+**Tools for the mod list.** `mod_map.py` writes `output/30_mod_map/MODS.md` (which game
 mod each build is, with changelogs); `mod_status_groups.py` wrote the grouped
-`mod-status.json` of 2026-12-02. `output/mod_map/MODS.md` is from 2026-12-02 23:31: it
+`mod-status.json` of 2026-12-02. `output/30_mod_map/MODS.md` is from 2026-12-02 23:31: it
 still shows animal icons v1 and priests v1/v2 as installed.
 
 - **`mod_map.py`, what a rerun would get wrong:** (a) animal icons v2 and
@@ -1042,7 +1042,7 @@ still shows animal icons v1 and priests v1/v2 as installed.
   Option: derive "replaced by" from the ` vN` suffix instead of a hand table.
 - **`mod_status_groups.py`:** its `GROUPS` (lines 36-121) lack ui v3, animal
   icons v2 and priests v2/v3; run on the game's list it stops with "fix
-  GROUPS first", as designed. But it reads `input/game/mod_status/mod-status.json`
+  GROUPS first", as designed. But it reads `input/game/29_mod_status/mod-status.json`
   (line 30), a copy of 2026-12-02 21:52 with 66 entries, and a rerun on that
   copy succeeds silently with an old list. Option: read the game's file
   (read-only) or refuse when the copy differs from it. Animal icons v2 (67)
@@ -1070,7 +1070,7 @@ In rough order of value; none of them has been done.
    was rebuilt. Only matters if a mod is ever shared, and for the user's own
    overview.
 4. **Bring `mod_map.py` up to date** with the current folders and rerun it,
-   so `output/mod_map/MODS.md` matches the game again.
+   so `output/30_mod_map/MODS.md` matches the game again.
 5. **A backup of `input/`, `dds/` and `old_mandala_models/`** (6).
 6. **Rebuild every mod on super from the committed scripts** and compare
    with the installed copies: proves the repository still makes exactly
@@ -1162,7 +1162,7 @@ Done in the scripts and in `output/`; **nothing copied into the game yet**.
 - **Puru town centers:** `buildings_farms.py` matches names without regard
   to capitals and adds `b_archaic_town_center_age1_main_x2` (the Dark Age
   town center of the Puru and the five Chronicles civs). Built on super:
-  `output/building_farms/town_center/b_puru_town_center_age3_Main_x2.sld` and
+  `output/03_building_farms/town_center/b_puru_town_center_age3_Main_x2.sld` and
   `b_archaic_town_center_age1_main_x2.sld`; checked against the game's files:
   building, player colour and damage unchanged, on the 4-px grid, only the
   farm lines added.
@@ -1181,7 +1181,7 @@ Done in the scripts and in `output/`; **nothing copied into the game yet**.
 - **Minimap v3:** `other2_mods.py` sets palette entries 242 (blue player) and
   129 (grey player) to the UIColors values (60,120,255) and (30,30,30) - the
   game's palette has the eight player colours at 36, 84, 129, 241, 242, 243,
-  251, 252. Built on super: `output/grid_colours_minimap/[sempire] map 21749_Simplified
+  251, 252. Built on super: `output/27_grid_colours_minimap/[sempire] map 21749_Simplified
   Minimap Colors v3`; it differs from v2 only in those two entries and its
   description. To install in place of v2.
 - **Janissary:** the 1-frame fix of `f2591df` is fine; the problem is the
@@ -1197,10 +1197,10 @@ Done in the scripts and in `output/`; **nothing copied into the game yet**.
   version byte for byte; his other four files are unchanged. Both mod
   folders in `output/` were put together again; against the installed copy
   only this one file differs. Kotyan and Girgen left as they are.
-- **Previews:** `output/ui_mod/macedonian_thracian_panels_preview.png` (v3 now =
+- **Previews:** `output/16_ui_mod/macedonian_thracian_panels_preview.png` (v3 now =
   Greek art, against the game's own Macedonian and Thracian art at 128/255,
   cut like the others, minimap marks kept) and
-  `output/priests/priest_sunbeam_mod/cart_monk_crook_preview.png` / `..._30px.png`:
+  `output/04_priests/priest_sunbeam_mod/cart_monk_crook_preview.png` / `..._30px.png`:
   the v3 sun's border covers the top of the cart monk's crook in every frame
   (up to about 280 pixels of it); 20 px higher still covers 27-41, 30 px
   higher 0-18. Nothing built from them yet.

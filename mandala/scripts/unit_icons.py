@@ -19,7 +19,7 @@ not want. Every group has a name, a folder of the game's SLD files, the files
 in it that get an icon, the icon, and what else is done to them first.
 
 For every group this is written to its results folder (FOLDERS: the priests' to
-output/priests/icons, the animals' to .../animals/icons):
+output/04_priests/icons, the animals' to output/05_animals/icons):
 
     <name>.sld      the file for the game
     <name>/         the frames with the icon, as an SLX project
@@ -69,9 +69,9 @@ SOURCE = PROJECT.parent / "input" / "game"
 OUTPUT = PROJECT.parent / "output"
 # a group's folder: where its .sld files lie under SOURCE, where its results go under OUTPUT
 FOLDERS = {
-    "priests": ("priests", "priests/icons"),
-    "priests_carry": ("priests/carry_2022", "priests/carry_2022"),
-    "animals": ("animals", "animals/icons"),
+    "priests": ("04_priests", "04_priests/icons"),
+    "priests_carry": ("04_priests/carry_2022", "04_priests/carry_2022"),
+    "animals": ("05_animals", "05_animals/icons"),
 }
 ICONS = PROJECT / "icons"
 

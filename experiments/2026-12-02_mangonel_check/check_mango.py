@@ -24,8 +24,8 @@ NAMES = ["u_sie_mangonel_idleA_x2", "u_sie_mangonel_walkA_x2", "u_sie_mangonel_a
 SOURCES = {
     "game": CHECK / "game",                          # copied from mods\local\[sempire] manadala mango
     "fresh": CHECK / "fresh",                        # built now
-    "nov29": MIRROR / "output" / "mangonel",            # built 29 Nov 18:41
-    "org": MIRROR / "input" / "game" / "mangonel" / "org",  # the game's own mangonel
+    "nov29": MIRROR / "output" / "01_mangonel",            # built 29 Nov 18:41
+    "org": MIRROR / "input" / "game" / "01_mangonel" / "org",  # the game's own mangonel
 }
 
 

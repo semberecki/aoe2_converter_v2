@@ -52,8 +52,8 @@ from mandala.frame import MASK_EMPTY, MASK_NORMAL, MASK_PLAYER, MASK_SHADOW  # n
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
 OLD_MOD = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods\local"
                r"\[sempire] Building Foundation Label (with Player Color) - farms")
-INPUT = PROJECT.parent / "input" / "game" / "foundations"
-OUTPUT = PROJECT.parent / "output" / "foundations"
+INPUT = PROJECT.parent / "input" / "game" / "11_foundations"
+OUTPUT = PROJECT.parent / "output" / "11_foundations"
 MOD_NAME = "[sempire] Building Foundation Label (with Player Color) - farms"
 
 FOUNDATIONS = [

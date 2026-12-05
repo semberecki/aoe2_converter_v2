@@ -7,16 +7,16 @@ from PIL import Image, ImageDraw
 
 ROOT = Path.home() / "intel/aoe2-mods-ai/new_mandala"
 sys.path.insert(0, str(ROOT / "mandala"))
-sys.path.insert(0, str(ROOT / "output/priests/relic_icons"))
+sys.path.insert(0, str(ROOT / "output/04_priests/relic_icons"))
 sys.path.insert(0, str(Path.home() / "intel/aoe2-mods-ai/new_mandala/experiments/2026-12-02_relic_sun_and_sunbeam"))
 from mandala import sld  # noqa: E402
 from measure_motion import measure  # noqa: E402
 from check_mod import window  # noqa: E402
 
-OUT = ROOT / "output/priests/priest_sunbeam_mod"
+OUT = ROOT / "output/04_priests/priest_sunbeam_mod"
 SAMPLES = [("glow mod frames, beam taken out", OUT / "sample_orie"),
            ("official frames", OUT / "sample_orie_official")]
-SOURCE = ROOT / "input/game/priests"
+SOURCE = ROOT / "input/game/04_priests"
 BIG = (520, 700, 520, 260)
 GRASS = (92, 122, 60)
 

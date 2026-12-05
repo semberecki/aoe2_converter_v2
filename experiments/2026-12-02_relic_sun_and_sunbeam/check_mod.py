@@ -42,11 +42,11 @@ def main():
     others = sorted(p.name for p in GRAPHICS.parent.iterdir() if p.is_file() and p.suffix != ".sld")
     print(len(files), "SLD files; other files in graphics:", others)
     priests = {p.name: p for p in m.PRIESTS.glob("*.sld")}
-    print("same names as output/priests/icons:", set(files) == set(priests))
+    print("same names as output/04_priests/icons:", set(files) == set(priests))
     carriers = m.carriers()
     same = sum(md5(GRAPHICS / n) == md5(priests[n]) for n in files if n not in carriers)
-    print(f"non-carriers identical to output/priests/icons: {same} of {len(files) - len(carriers)}")
-    five = ROOT / "output/priests/relic_icons/5_sunbeam"
+    print(f"non-carriers identical to output/04_priests/icons: {same} of {len(files) - len(carriers)}")
+    five = ROOT / "output/04_priests/relic_icons/5_sunbeam"
     for n in ("u_monk_west_carryidleA_x2.sld", "u_monk_west_carrywalkA_x2.sld"):
         print(f"{n} = super's proposition 5: {md5(GRAPHICS / n) == md5(five / n)}")
     BIG = (520, 700, 520, 260)

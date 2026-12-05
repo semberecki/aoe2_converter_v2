@@ -35,7 +35,7 @@ from read_frame_lists import notation                      # noqa: E402
 import unit_conversions as uc                              # noqa: E402
 
 # ---------------------------------------------------------------- settings
-OUTPUT = PROJECT.parent / "output" / "units_as_heroes" / "mods"
+OUTPUT = PROJECT.parent / "output" / "10_units_as_heroes" / "mods"
 DATA = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\dat\empires2_x2_p1.dat")
 DATA_2022 = PROJECT.parent / "old_mandala_models" / "empires2_x2_p1.dat"
 BOX = (-180, -240, 140, 70)         # around the anchor: left, top, right, bottom

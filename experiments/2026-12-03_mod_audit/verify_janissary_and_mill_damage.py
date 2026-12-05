@@ -13,7 +13,7 @@ sys.path.insert(0, r"C:\Users\Piotr\workspace\aoe2-mods-ai\smx-converter")
 from smxconv import sld as S  # noqa: E402
 
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
-OUT = Path(r"C:\Users\Piotr\workspace\aoe2-mods-ai\new_mandala\output\building_farms")
+OUT = Path(r"C:\Users\Piotr\workspace\aoe2-mods-ai\new_mandala\output\03_building_farms")
 
 
 def placed(frame, box):

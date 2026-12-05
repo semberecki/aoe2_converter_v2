@@ -21,8 +21,8 @@ from mandala import RangeRing, run
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "game" / "mangonel" / "org"    # the game's .sld files
-OUTPUT = PROJECT.parent / "output" / "mangonel"
+SOURCE = PROJECT.parent / "input" / "game" / "01_mangonel" / "org"    # the game's .sld files
+OUTPUT = PROJECT.parent / "output" / "01_mangonel"
 
 ANIMATIONS = [
     "u_sie_mangonel_idleA_x2",          # 16 frames, a few seconds

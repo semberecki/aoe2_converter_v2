@@ -35,8 +35,8 @@ from mandala import sld  # noqa: E402
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
 MODS = PROJECT.parent / "input" / "mods_others"
-GAME = PROJECT.parent / "input" / "game" / "old_visual_mods"      # what `collect` copies
-OUTPUT = PROJECT.parent / "output" / "old_visual_mods"
+GAME = PROJECT.parent / "input" / "game" / "18_old_visual_mods"      # what `collect` copies
+OUTPUT = PROJECT.parent / "output" / "18_old_visual_mods"
 
 COLLECT = ("*_dock_age?_x2.sld", "n_tree_*_x2.sld", "n_plant_*_x2.sld", "a_fish_*_x2.sld",
            "b_misc_foundation_castle_x2.sld", "s_aura_quest_indicator_lavender_x2.sld")

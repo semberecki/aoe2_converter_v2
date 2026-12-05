@@ -5,7 +5,7 @@ r"""The Golden Sheep mod with the herdables' icon: the mod's SLD files -> SLD fi
 
 The icon is the sheep of unit_icons.py, at the same size and height as above
 the game's own herdables (the white llama's height, measured on the game's
-files in input/game/animals). Only the x2 files of the living sheep get it;
+files in input/game/05_animals). Only the x2 files of the living sheep get it;
 the dying and the dead sheep and the x1 files are left as the mod has them.
 
 Written to OUTPUT:
@@ -36,7 +36,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 OFFICIAL = PROJECT.parent / "input" / "mods_official" / "2022_08_Dress_to_Impress" / "official" / "96732_[DressToImpress] Golden Sheep"
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 SOURCE = OFFICIAL / GRAPHICS
-OUTPUT = PROJECT.parent / "output" / "animals" / "stand_ins" / "golden_sheep"
+OUTPUT = PROJECT.parent / "output" / "05_animals" / "stand_ins" / "golden_sheep"
 MOD_NAME = "[sempire] official 96732_[DressToImpress] Golden Sheep - with icon"
 DESCRIPTION = (
     "Sheep have a golden fleece, and a sheep icon above them.\n\n"

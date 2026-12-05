@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-MOVIE = Path.home() / "intel/aoe2-mods-ai/new_mandala/input/game/priests/carry_2022/AoE2DE_s_yL8Tb12RUt.gif"
+MOVIE = Path.home() / "intel/aoe2-mods-ai/new_mandala/input/game/04_priests/carry_2022/AoE2DE_s_yL8Tb12RUt.gif"
 BINS = 36
 
 

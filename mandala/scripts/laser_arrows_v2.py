@@ -40,7 +40,7 @@ import official_mods_review as review  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 SOURCE = review.MODS[review.LASER]
-OUTPUT = PROJECT.parent / "output" / "laser_arrows"
+OUTPUT = PROJECT.parent / "output" / "19_laser_arrows"
 NAME = "[sempire] Laser Beam Arrows v2"
 TITLE = NAME
 DESCRIPTION = ("Laser beam arrows from the February 2021 event. v2 (2026-12-02): the Blackwood "

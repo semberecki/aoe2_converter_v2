@@ -41,7 +41,7 @@ import laser_arrows_v2 as v2  # noqa: E402
 # ---------------------------------------------------------------- settings
 OFFICIAL = (PROJECT.parent / "input" / "mods_official" / "2021_02_Feb2021_Comp-Stomp-Extravaganza" / "official" / "21037_[Feb2021] Laser Beam Arrows")
 SMX = review.MODS[review.LASER]             # Zetnus's copy, for the spear
-OUTPUT = PROJECT.parent / "output" / "laser_arrows"
+OUTPUT = PROJECT.parent / "output" / "19_laser_arrows"
 NAME = "[sempire] Laser Beam Arrows v3"
 TITLE = NAME
 DESCRIPTION = ("Laser beam arrows from the February 2021 event, on the official SLD files. "

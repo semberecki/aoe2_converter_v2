@@ -72,9 +72,9 @@ PROJECT = Path(__file__).resolve().parents[1]
 # ---------------------------------------------------------------- settings
 SOURCE = PROJECT.parent / "input" / "mods_others"     # the source mods, as downloaded
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\dat")
-GAME = PROJECT.parent / "input" / "game" / "sound_mods"   # the game's data file and sounds.json,
+GAME = PROJECT.parent / "input" / "game" / "24_sound_mods"   # the game's data file and sounds.json,
                                                         # as `collect` copies them
-OUTPUT = PROJECT.parent / "output" / "sound_mods"
+OUTPUT = PROJECT.parent / "output" / "24_sound_mods"
 SOUNDS = "2397_Original Sounds"                       # the source mods, in SOURCE
 VILLAGER = "14329_Clear Villager Creation Sound"
 SOUNDS_V2 = "[sempire] 2397_Original Sounds v2"       # the mods written, in OUTPUT

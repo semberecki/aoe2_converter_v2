@@ -73,8 +73,8 @@ from mandala import modinfo  # noqa: E402
 MINE = PROJECT.parent / "input" / "mods_mine"         # the user's mods, as they were installed
 OTHERS = PROJECT.parent / "input" / "mods_others"     # the mods they were put together from
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE")
-GAME = PROJECT.parent / "input" / "game" / "grid_colours_minimap"     # what `collect` copies
-OUTPUT = PROJECT.parent / "output" / "grid_colours_minimap"
+GAME = PROJECT.parent / "input" / "game" / "27_grid_colours_minimap"     # what `collect` copies
+OUTPUT = PROJECT.parent / "output" / "27_grid_colours_minimap"
 DATE = "2026-12-02"
 
 GRID = MINE / "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia"

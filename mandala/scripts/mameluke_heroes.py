@@ -41,8 +41,8 @@ from mandala.retime import frame_order
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "game" / "mameluke"
-OUTPUT = PROJECT.parent / "output" / "mameluke"
+SOURCE = PROJECT.parent / "input" / "game" / "06_mameluke"
+OUTPUT = PROJECT.parent / "output" / "06_mameluke"
 
 # Which frame of the hero's animation is shown when: the frames of one
 # direction in the order they are shown, numbered from 1. Every list is 60

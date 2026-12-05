@@ -8,8 +8,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 import smxconv
 
-SRC = ROOT / "new_mandala/input/game/villager_event"
-OUT = ROOT / "new_mandala/output/villager_event"
+SRC = ROOT / "new_mandala/input/game/17_villager_event"
+OUT = ROOT / "new_mandala/output/17_villager_event"
 GAME = SRC / "game"
 GR = "resources/_common/drs/graphics"
 STEW = "[sempire] sld 94072_Villager Event - Herdable Stew"

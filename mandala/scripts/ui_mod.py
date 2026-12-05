@@ -114,7 +114,7 @@ from panel_transparency import see_through  # noqa: E402
 # ---------------------------------------------------------------- settings
 INPUT = PROJECT.parent / "input" / "mods_mine" / "[sempire] ui 100-40 bottom - cropped -mix - 4k"
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\widgetui")
-OUTPUT = PROJECT.parent / "output" / "ui_mod"
+OUTPUT = PROJECT.parent / "output" / "16_ui_mod"
 NAME = "[sempire] ui 100-40 bottom - cropped -mix - 4k v3"     # the folder
 TITLE = "[sempire] ui 100-40 bottom - cropped -mix 4k v3"      # the name in the game's mod list
 DESCRIPTION = ("Transparent panels, menu at the bottom, small civ button for the tech tree. "
@@ -128,7 +128,7 @@ DESCRIPTION = ("Transparent panels, menu at the bottom, small civ button for the
 
 PANELS = Path("widgetui/textures/ingame/panels")
 EMBLEM_DIR = Path("widgetui/textures/ingame/emblems")
-MAP_PANELS = PROJECT.parent / "input" / "game" / "ui_mod" / "map_panels_orbit"   # map-panel_<CULTURE>.png
+MAP_PANELS = PROJECT.parent / "input" / "game" / "16_ui_mod" / "map_panels_orbit"   # map-panel_<CULTURE>.png
 RING_SHIFT = (5, -1)    # px right and down: the ring onto the crossing of the lines
 OLD_MAP_PANELS = Path("widgetui/old/map-panels-before-orbit")             # <CULTURE>/map-panel.png
 CUT = {                 # culture -> the first row of single-selection-panel.png kept, where its pillars start

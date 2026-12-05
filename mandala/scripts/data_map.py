@@ -6,16 +6,18 @@ Reads only (the two data folders and the scripts beside this one); writes one
 file, DATA.md, at the top of the project. Run it again after adding a mod, a
 topic or a script.
 
-The layout it describes (since 2026-12-04, see
+The layout it describes (since 2026-12-05, see
 experiments/2026-12-04_data_layout):
 
     input/
       mods_others/     every mod by another author, as downloaded, one folder each
       mods_mine/       the user's own mods as they were before this project
       mods_official/   the official event mods: <event>/<official|zetnus|...>/<mod>
-      game/<topic>/    the game's files and the old tool's results a topic's scripts read
+      game/<NN>_<topic>/   the game's files and the old tool's results a topic's scripts read
       duplicates/      copies of mods that are above; no script reads them
-    output/<topic>/    what the scripts wrote; the same topic names as input/game
+    output/<NN>_<topic>/   what the scripts wrote; the same names as in input/game
+
+<NN> is the order in which the topics were developed (01_mangonel first).
 
 DATA.md has a table of the topics (both sides, their scripts, the mods they
 read and the mods built there) and a list of every mod of mods_others and
@@ -27,7 +29,7 @@ settings read - the Paths at the top, also inside tables - and its text is
 searched for the mods' folder names, as many scripts join a name to a folder
 only when they run. unit_icons.py's table of folders (FOLDERS) is read too.
 Which built mod is installed in the game is not here but in
-output/mod_map/MODS.md (mod_map.py).
+output/30_mod_map/MODS.md (mod_map.py).
 """
 import dataclasses
 import importlib
@@ -218,10 +220,12 @@ def main():
         "  mods_others/     every mod by another author, as downloaded, one folder each",
         "  mods_mine/       your own mods as they were before this project",
         "  mods_official/   the official event mods by event (see EVENT_MODS.md)",
-        "  game/<topic>/    the game's files and the old tool's results a topic's scripts read",
+        "  game/<NN>_<topic>/   the game's files and the old tool's results a topic's scripts read",
         "  duplicates/      copies of mods that are above; no script reads them",
-        "output/<topic>/    what the scripts wrote; the same topic names as input/game",
-        "```", ""]
+        "output/<NN>_<topic>/   what the scripts wrote; the same names as in input/game",
+        "```", "",
+        "The number in front of a topic is the order in which the topics were developed; a new "
+        "topic takes the next one. Numbers missing in `input/game` are topics without input.", ""]
     body = ["## Topics", "",
             "| Topic | `input/game` | `output` | Scripts | Mods they read | Mods built |",
             "|---|---|---|---|---|---|"]

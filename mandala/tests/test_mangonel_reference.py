@@ -1,6 +1,6 @@
 """The mangonel range ring against the output of the old tool.
 
-Needs ``input/game/mangonel`` next to the project folder; skipped without it.
+Needs ``input/game/01_mangonel`` next to the project folder; skipped without it.
 
 The frames list the same bitmaps in the same order. Laid over each other at
 their anchors, old and new differ in three ways, each on purpose:
@@ -26,7 +26,7 @@ from mandala.frame import MASK_SHADOW
 from mandala.range_ring import RangeRing, ring_pixels, ring_reach
 
 NAME = "u_sie_mangonel_idleA_x2"
-DATA = Path(__file__).resolve().parents[2] / "input" / "game" / "mangonel"
+DATA = Path(__file__).resolve().parents[2] / "input" / "game" / "01_mangonel"
 ORG = DATA / "org" / NAME / f"{NAME}.slx"
 OLD = DATA / "old" / NAME / f"{NAME}.slx"
 

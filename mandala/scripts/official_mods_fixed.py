@@ -2,7 +2,7 @@ r"""Four official event mods, fixed for today's game.
 
 The developers made these mods ("AoE Official", subscribed in the game) as SLD
 files in 2022-2024 and have not changed them since; the game has. Checked
-against it on 2026-12-02 (output/official_skins/review):
+against it on 2026-12-02 (output/26_official_skins/review):
 
 * Colorful Siege Ram (52155): a standing siege ram is now one frame a
   direction; the mod still has an idle of 60 frames a direction, so the game
@@ -54,8 +54,8 @@ from mandala import modinfo  # noqa: E402
 # ---------------------------------------------------------------- settings
 GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common")
 OFFICIAL = PROJECT.parent / "input" / "mods_official"      # the event mods: <event>/official/<mod>
-INPUT = PROJECT.parent / "input" / "game" / "official_skins"
-OUTPUT = PROJECT.parent / "output" / "official_skins" / "fixed"
+INPUT = PROJECT.parent / "input" / "game" / "26_official_skins"
+OUTPUT = PROJECT.parent / "output" / "26_official_skins" / "fixed"
 SIZES = ("x1", "x2")
 DIRECTIONS = 16
 DATE = "2026-12-02"

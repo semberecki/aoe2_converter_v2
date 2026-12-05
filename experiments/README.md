@@ -36,8 +36,8 @@ Villagers) on the game's own SLD files; the build itself is
 
 Most scripts take the root of the mirror as their first argument:
 `.../experiments/2026-12-01_villager_event/<script>.py ~/intel/aoe2-mods-ai`.
-They need `input/game/villager_event` (the mods, the 2024 SLDs and `game/` with the
-game's files and `empires2_x2_p1.dat`), `output/villager_event` and
+They need `input/game/17_villager_event` (the mods, the 2024 SLDs and `game/` with the
+game's files and `empires2_x2_p1.dat`), `output/17_villager_event` and
 `smx-converter`.
 
 | Script | Question | What it found |
@@ -52,16 +52,16 @@ game's files and `empires2_x2_p1.dat`), `output/villager_event` and
 | `official_food.py`, `official_map.py`, `official_align.py` | The official Herdable Stew (60286) and Boar Banquet (60287) against the game's files | stew = the game's death frames with the pot as each direction's last frame; the official goat and goose decays have one extra leading frame (dropped in the build); the official boar shows the platter in all death frames (the build keeps the falling boar) |
 | `verify_official.py` | The rebuilt stew and banquet, frame by frame, against the game's and the official files | every frame matched, nothing re-encoded |
 | `boar_units.py`, `boar_units2.py`, `boar_units3.py` | Which units use the boar's death (2454) and decay (2456) graphics | tapir and javelina too: they got the platter |
-| `boar_preview.py` | Animated previews of the boar's death: rebuilt above official | went to `output/villager_event/previews` |
+| `boar_preview.py` | Animated previews of the boar's death: rebuilt above official | went to `output/17_villager_event/previews` |
 | `ve_rebuild.sh` | Rebuild the three mods and list which output files changed | - |
 
 ## 2026-12-02_relic_sun_and_sunbeam
 
 The relic icon propositions and the "[sempire] priests with relic sunbeam"
 mod (`mandala/scripts/relic_icon_propositions.py`, `priest_sunbeam_mod.py`).
-They need `input/game/priests/carry_2022` (your movie `AoE2DE_s_yL8Tb12RUt.gif` and
-the carry files), `output/priests/relic_icons` (its `measure_motion.py` is imported),
-`output/priests/icons`, `output/priests/priest_sunbeam_mod`, and for the official frames
+They need `input/game/04_priests/carry_2022` (your movie `AoE2DE_s_yL8Tb12RUt.gif` and
+the carry files), `output/04_priests/relic_icons` (its `measure_motion.py` is imported),
+`output/04_priests/icons`, `output/04_priests/priest_sunbeam_mod`, and for the official frames
 `dds/dds-original-mods` (not in the push: copy it by hand).
 
 | Script | Question | What it found |
@@ -71,11 +71,11 @@ the carry files), `output/priests/relic_icons` (its `measure_motion.py` is impor
 | `compare_movie.py` | The sun from the movie beside 13, 14 and 15, at the movie's zoom and the usual one | - |
 | `try_looks.py` | First pictures of 14 and 15 with a few settings | - |
 | `try_nobeam.py` | Proposition 5 with and without its beam of light | the beam's top left a bulge: `SOLID = 0.9` removes it |
-| `check_mod.py` | Checks of the built sunbeam mod from its files | carriers changed only in the icon, the rest identical to `output/priests/icons` |
+| `check_mod.py` | Checks of the built sunbeam mod from its files | carriers changed only in the icon, the rest identical to `output/04_priests/icons` |
 | `check_official.py` | The Saracen sample from the official frames against the glow mod's | loop restart 3.1 against largest step 3.0: the official glow hides the loop-end step; the mod was rebuilt from the official frames |
 | `wobble.py` | What makes the sun wobble, and how steady smoothed variants are | the rays' shimmer made jumpy by 1-bit pixels and the rim; averaging over +-8 frames: usual step 2.2 -> 1.0, restart jump gone (v2, `SMOOTH = 8`) |
-| `rim_preview.py` | Thicker player-colour rims drawn over the Saracen monk's frames, without SLDs (writes `output/priests/priest_sunbeam_mod/rim_preview`) | you chose a round 8 px rim (v3) |
-| `v3check.txt` | The check report of v3 | 95 SLDs; 63 non-carriers identical to `output/priests/icons`; nothing changed outside the icon |
+| `rim_preview.py` | Thicker player-colour rims drawn over the Saracen monk's frames, without SLDs (writes `output/04_priests/priest_sunbeam_mod/rim_preview`) | you chose a round 8 px rim (v3) |
+| `v3check.txt` | The check report of v3 | 95 SLDs; 63 non-carriers identical to `output/04_priests/icons`; nothing changed outside the icon |
 
 ## 2026-12-02_grid_review
 
@@ -96,11 +96,11 @@ the grid mods: 17205 and 17248 in `input/mods_others`, the [sempire] one in
 
 Was the installed mangonel (`mods\local\[sempire] manadala mango`) the
 current build? Checked while comparing every installed mod with its build
-(`output/mod_map/MODS.md`).
+(`output/30_mod_map/MODS.md`).
 
 Before a run: copy the installed `u_sie_mangonel_{idleA,walkA,attackA}_x2.sld`
-into `game/` here; it also needs `output/mangonel` (the 29 November build) and
-`input/game/mangonel/org` (the game's own mangonel). `check_mango.py` builds
+into `game/` here; it also needs `output/01_mangonel` (the 29 November build) and
+`input/game/01_mangonel/org` (the game's own mangonel). `check_mango.py` builds
 `fresh/` with today's code and reads all four into SLX projects in `slx/`
 (about 1 GB together); `mango_magnitude.py` and `mango_picture.py` read those.
 Delete `game/`, `fresh/` and `slx/` afterwards.
@@ -118,12 +118,12 @@ copied into the mod on 2026-12-02.
 ## 2026-12-03_sunbeam5_rebuild
 
 Which build of relic icon proposition 5 is the proper one? Two builds of
-`output/priests/relic_icons/5_sunbeam/u_monk_west_carry{idle,walk}A_x2.sld` existed:
+`output/04_priests/relic_icons/5_sunbeam/u_monk_west_carry{idle,walk}A_x2.sld` existed:
 30 November (on the PC) and 1 December (on super, found when super was tidied).
 `rebuild_and_compare.py` builds 5 again with today's
-`relic_icon_propositions.py` into `build/` (never into `output/priests/relic_icons`)
+`relic_icon_propositions.py` into `build/` (never into `output/04_priests/relic_icons`)
 and compares the three, frame by frame. Before a run: push
-`input/game/priests/carry_2022/*.sld`, `input/mods_mine/[sempire] relic glow sun light`
+`input/game/04_priests/carry_2022/*.sld`, `input/mods_mine/[sempire] relic glow sun light`
 and the PC's two SLDs into `pc_2026-11-30/` here; delete `build/` and
 `pc_2026-11-30/` afterwards.
 
@@ -195,7 +195,7 @@ not, the 4x4 blocks were cut anew - expected for scaled sprites and for
 pictures that come from another file, a blur bug otherwise); particle
 textures; info.json files the game has broken; the newest file of the game's
 install; and every build in `output/` against its installed copy, with
-`mandala/scripts/mod_map.py`'s own comparison (imported, so `output/mod_map/MODS.md`
+`mandala/scripts/mod_map.py`'s own comparison (imported, so `output/30_mod_map/MODS.md`
 is not rewritten).
 
 Added the same day, after the audit: `damage_masks.py` (on super: which built
@@ -203,14 +203,14 @@ farm buildings have a damage layer that differs from the game's; its run is
 `damage_masks.txt`: 29 mills and folwarks plus the mill foundation's sign),
 `preview_own_panels.py` (on this PC: the Macedonian and Thracian panels of ui
 v3 against panels made from the game's own art; writes
-`output/ui_mod/macedonian_thracian_panels_preview.png`) and `preview_cart_monk.py`
+`output/16_ui_mod/macedonian_thracian_panels_preview.png`) and `preview_cart_monk.py`
 (on super: how much of the cart monk's crook the v3 sun covers, and the sun
-moved up; pictures in `output/priests/priest_sunbeam_mod/cart_monk_crook_preview*.png`).
+moved up; pictures in `output/04_priests/priest_sunbeam_mod/cart_monk_crook_preview*.png`).
 
 ## 2026-12-03_tc_ring_quarters
 
 Versions 11 to 14 of the Dark Age town center's range rings
-(`output/town_center_dark`, see `TC_DARK_VERSIONS.md` there): in 11 the left
+(`output/02_town_center_dark`, see `TC_DARK_VERSIONS.md` there): in 11 the left
 half of the rings split like the right one, its upper quarter put into
 `main`; in 12 the same `main`, and the parts overlapping as far as they can;
 in 13 each part a quarter and 45 degrees more at either end, cut to fit, so
@@ -221,8 +221,8 @@ that the parts overlap around the places they meet; in 14 the same with
 | Script | Where | What it answers |
 |--------|-------|-----------------|
 | `tc_annexes.py [dat]` | this PC (reads the game's `empires2_x2_p1.dat`) | Where the game puts the four parts: the town center itself shows `back`, `main`/`center`/`front` are annexes 96 px above, 48 px below and 96 px below it (x2), and each part's graphic draws its sprite moved back by as much, so all four share one anchor but are dropped by where they stand |
-| `check_ring_parts.py ROOT [11\|12\|13\|14]` | super (needs version 10's SLD files, and those of the version compared with: 11 for 12, 13 for 14, in `output/town_center_dark` in the mirror) | Version 11 to 14 against whole rings and earlier versions: frame widths within 4092, each part holding exactly its share of the rings (disjoint in 11, overlapping in 12; in 13 and 14 all of its arc between the columns it is cut at, which are printed) and together exactly the three rings, `main` holding version 10's `main` unchanged, the dotted ring cut in gaps, the files that should equal an earlier version's byte for byte. Writes `out/parts.png` (the rings coloured by part, white where two hold them); delete `out/` afterwards |
-| `preview_parts.py VERSION_FOLDER OUT_FOLDER [MAP]` | this PC or super (four SLD files, some seconds) | Pictures of a version's four sprites, each alone and all together, on one canvas around their shared anchor, a quarter of the size, with each sprite's frame outlined, and `sheet.png` with all of them (first the `parts.png` of `check_ring_parts.py`, if given as a third argument). The `preview` folders of versions 11 to 14 in `output/town_center_dark` were made so, on super |
+| `check_ring_parts.py ROOT [11\|12\|13\|14]` | super (needs version 10's SLD files, and those of the version compared with: 11 for 12, 13 for 14, in `output/02_town_center_dark` in the mirror) | Version 11 to 14 against whole rings and earlier versions: frame widths within 4092, each part holding exactly its share of the rings (disjoint in 11, overlapping in 12; in 13 and 14 all of its arc between the columns it is cut at, which are printed) and together exactly the three rings, `main` holding version 10's `main` unchanged, the dotted ring cut in gaps, the files that should equal an earlier version's byte for byte. Writes `out/parts.png` (the rings coloured by part, white where two hold them); delete `out/` afterwards |
+| `preview_parts.py VERSION_FOLDER OUT_FOLDER [MAP]` | this PC or super (four SLD files, some seconds) | Pictures of a version's four sprites, each alone and all together, on one canvas around their shared anchor, a quarter of the size, with each sprite's frame outlined, and `sheet.png` with all of them (first the `parts.png` of `check_ring_parts.py`, if given as a third argument). The `preview` folders of versions 11 to 14 in `output/02_town_center_dark` were made so, on super |
 
 ```bash
 ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../experiments/2026-12-03_tc_ring_quarters/check_ring_parts.py ~/intel/aoe2-mods-ai 14'
@@ -235,16 +235,16 @@ Runs of 2026-12-03: versions 11 to 14, no problem.
 Checks of the animals' icons (`mandala/scripts/unit_icons.py`, the stand-ins of
 `stand_in_animals.py`, the golden sheep of `golden_sheep_icons.py`): each
 result against the file it was made from. Run after the build, on super, from
-the `mandala` folder; they need the input the build read (`input/game/animals`,
-the two official animal mods of `input/mods_official`) and its results (`output/animals/icons`,
-`output/animals/stand_ins`) in the mirror.
+the `mandala` folder; they need the input the build read (`input/game/05_animals`,
+the two official animal mods of `input/mods_official`) and its results (`output/05_animals/icons`,
+`output/05_animals/stand_ins`) in the mirror.
 
 | Script | What it answers |
 |--------|-----------------|
 | `check_icons.py GROUP ...` | Per frame of every animation of the groups: every pixel of the icon there, in its colours, not in player colour; the animal's shape the same; nothing changed away from the icon. Against the game's file for groups drawn on it as it is; for groups packed anew (scaled, ringed) its colour tolerance is too strict - use `check_without_icon.py` for those |
 | `check_icons.py stand-ins` | The same for the reindeer, Alfred (against his retimed files) and the golden sheep; their dying and dead files must be the same bytes as the files they are copied from |
 | `check_without_icon.py GROUP` | A group packed anew (`unlurable`, `herd-chickens`) against the same operations without the icon, written to `without_icon/` here and deleted afterwards: away from the icon not one pixel may differ |
-| `check_ring_chickens.py` | The herded chickens against `chicken_rings.py`'s ring-only chickens in `output/animals/chickens` (its `check` is also what `check_without_icon.py` compares with) |
+| `check_ring_chickens.py` | The herded chickens against `chicken_rings.py`'s ring-only chickens in `output/05_animals/chickens` (its `check` is also what `check_without_icon.py` compares with) |
 
 ```bash
 ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../experiments/2026-12-03_animal_icons_check/check_icons.py herdables cows'
@@ -285,13 +285,13 @@ ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../ex
 ssh super 'cd ~/intel/aoe2-mods-ai/new_mandala/mandala && .venv/bin/python ../experiments/2026-12-04_event_mods_smx_sld/sheet.py a_hunt_boar_deathA_x2 --range 0:30:5'
 ```
 
-The pictures fetched to the PC are in `output/event_mods/`. What is in
+The pictures fetched to the PC are in `output/31_event_mods/`. What is in
 `input/mods_official`, folder by folder, is written down in
 `../EVENT_MODS.md` (by `mandala/scripts/event_mods_structure.py`).
 
 ## 2026-12-04_data_layout
 
-The data folders put in order, in three steps on 2026-12-04 and 05, all on the
+The data folders put in order, in four steps on 2026-12-04 and 05, all on the
 PC (the data is only there), all by renames on the same drive: nothing was
 copied, deleted or overwritten, and every step was checked by a hash list of
 every file before and after.
@@ -304,6 +304,11 @@ every file before and after.
    user finding step 1 "too nested": `flatten_data.py`, 115 moves. `input` is
    now `mods_others`, `mods_mine`, `mods_official`, `game/<topic>` and
    `duplicates`; `output` is `<topic>`. `../DATA.md` describes the result.
+4. Every topic numbered in the order it was developed, `01_mangonel` to
+   `31_event_mods`, the same number in `output` and in `input/game` (the user:
+   "add number based what was chronologically developed"; "both, same numbers,
+   but do not add numbers for input original mods"): `number_topics.py`, 54
+   renames. A new topic takes the next number.
 
 | Script | What it does |
 |--------|--------------|
@@ -315,14 +320,18 @@ every file before and after.
 | `rewrite_flat.py [--write] FILES...` | Step 3: the same from `<group>/<topic>` to the flat layout; official mods whose copies went to `duplicates` are named where the scripts read them now |
 | `path_constants.py` | Every data path the scripts of `mandala/scripts` name and whether it exists; `--compare before after` |
 | `mod_names.py` | Every mod a script names by its folder name alone: is it in a folder the script reads? |
+| `topic_dates.py [input]` | Step 4: the oldest files of every topic of `output` (or `input/game`), by creation time: when the topic was started |
+| `number_topics.py` | Step 4: the topics in their order, with the earliest sign of each; a dry run without arguments, `--go` renames and writes `data/moves_numbers.tsv`, `--undo` takes it back |
+| `rewrite_numbers.py [--write] FILES...` | Step 4: `output/<topic>` and `input/game/<topic>` in scripts and documents rewritten to the numbered names, and a list of what needs a look by hand (the tables of `mod_map.py` and `unit_icons.py` hold paths below `output` without naming it) |
+| `path_lengths.py [--add N]` | The longest path under every data folder and the room left to 259 characters, also as if every name grew by N: run it before a folder gets a longer name or another level |
 
 What they found and did:
 
 * The user's copy of the whole project on another drive (made before step 1)
   against the original: 245,069 files and empty folders, all the same.
 * Each step, before against after through its log: 222,655 entries (step 3:
-  222,654, one report having been written anew in between), each at its new
-  path with the same content.
+  222,654, one report having been written anew in between; step 4: 222,655),
+  each at its new path with the same content.
 * The scripts: every path setting exists after each step as before (one did
   not exist before either: `old_mods_review.py`'s `game` folder, which its
   `collect` makes); `unit_icons.py`'s and `buildings_farms.py`'s groups find
@@ -344,8 +353,19 @@ What they found and did:
   `official_mods_review.py`); `official_mods_fixed.py collect` no longer
   copies the four mods from the game's folder.
 
-Kept in git: the scripts and the two logs of moves. Not kept: the hash lists
+* Step 4's order is the earliest sign of each topic: the oldest file in its
+  output folder or the first commit of its script, whichever is earlier. The
+  two agree but for three places, which are a call: priests before animals
+  (the same run of `unit_icons.py`), `particle_mods` before `short_walls`
+  (its script was committed at 15:03 on 30 November, its oldest files that
+  survived are a rebuild of 19:15) and `mod_map` by its script, not by the
+  progress slides filed in its folder that morning. The three characters of
+  the number fit everywhere: `output/14_short_walls` keeps 20 characters of
+  room, the tightest. `mods_mine` has room for one character only, so the
+  folders at the top of `input` cannot take a prefix as they are named.
+
+Kept in git: the scripts and the three logs of moves. Not kept: the hash lists
 (`data/*.tsv`, 30 MB each). Not rewritten: the reports earlier experiments
 wrote (`*.txt`, `compare.json`) and the notes inside the data folders
 (`TC_DARK_VERSIONS.md`, `RELIC_ICONS.md` and others): they name the folders
-as they were when they were written; the two logs map old to new.
+as they were when they were written; the three logs map old to new.

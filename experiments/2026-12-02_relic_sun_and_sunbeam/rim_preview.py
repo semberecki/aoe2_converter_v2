@@ -1,5 +1,5 @@
 """A preview of thicker player-colour rims on v2's sun, drawn over the Saracen monk's frames
-without making SLD files. Runs on super; writes into output/priests/priest_sunbeam_mod/rim_preview."""
+without making SLD files. Runs on super; writes into output/04_priests/priest_sunbeam_mod/rim_preview."""
 import sys
 from pathlib import Path
 
@@ -16,8 +16,8 @@ import relic_icon_propositions as propositions  # noqa: E402
 
 VARIANTS = [(f"round, {w} px", w, True) for w in (6, 7, 8, 9, 10, 11, 12)]     # (label, RIM, ROUND)
 OUT = mod.OUTPUT / "rim_preview"
-SOURCES = [("Saracen monk standing", ROOT / "input/game/priests/u_monk_orie_carryidleA_x2.sld", 0.05),
-           ("Saracen monk walking", ROOT / "input/game/priests/u_monk_orie_carrywalkA_x2.sld", 0.0142)]
+SOURCES = [("Saracen monk standing", ROOT / "input/game/04_priests/u_monk_orie_carryidleA_x2.sld", 0.05),
+           ("Saracen monk walking", ROOT / "input/game/04_priests/u_monk_orie_carrywalkA_x2.sld", 0.0142)]
 SIZE = (300, 440)                # a picture: the anchor at (150, 400)
 ANCHOR = (150, 400)
 GRASS = np.array(animal_previews.GRASS, np.uint8)
@@ -70,8 +70,8 @@ def main():
             kind = "standing" if "standing" in label else "walking"
             gif[0].save(OUT / f"rim{rim}{'_round' if round_ else ''}_{kind}.gif", save_all=True, append_images=gif[1:],
                         duration=round(seconds * every * 1000), loop=0)
-    # today's sun (output/priests/icons, unit_icons.py) on the same monk, for comparison
-    today = sld.read_frames(ROOT / "output/priests/icons/u_monk_orie_carryidleA_x2.sld")
+    # today's sun (output/04_priests/icons, unit_icons.py) on the same monk, for comparison
+    today = sld.read_frames(ROOT / "output/04_priests/icons/u_monk_orie_carryidleA_x2.sld")
     frame = today[2 * (len(today) // 16)]
     base = np.broadcast_to(GRASS, (SIZE[1], SIZE[0], 3)).copy()
     image = animal_previews.on_grass(frame)

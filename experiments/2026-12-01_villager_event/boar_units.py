@@ -14,7 +14,7 @@ ROOT = Path(sys.argv[1])
 sys.path.insert(0, str(ROOT / "new_mandala/mandala"))
 from mandala import genie
 
-data = genie.load(ROOT / "new_mandala/input/game/villager_event/empires2_x2_p1.dat")
+data = genie.load(ROOT / "new_mandala/input/game/17_villager_event/empires2_x2_p1.dat")
 gids = {}
 for name in ("a_hunt_boar_deathA_x1", "a_hunt_boar_decayA_x1", "a_hunt_boar_idleA_x1", "a_hunt_boar_standA_x1"):
     for g in genie.graphics(data, name):

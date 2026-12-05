@@ -9,8 +9,8 @@ ROOT = Path.home() / "intel/aoe2-mods-ai/new_mandala"
 sys.path.insert(0, str(ROOT / "mandala"))
 from mandala import sld  # noqa: E402
 
-MOVIE = ROOT / "input/game/priests/carry_2022/AoE2DE_s_yL8Tb12RUt.gif"
-ICONS = ROOT / "output/priests/relic_icons"
+MOVIE = ROOT / "input/game/04_priests/carry_2022/AoE2DE_s_yL8Tb12RUt.gif"
+ICONS = ROOT / "output/04_priests/relic_icons"
 OUT = ICONS / "15_sunbeam-as-in-game/compare_with_the_relic.png"
 ZOOM = 1.483                    # the movie shows x2 sprite pixels this large (the icon's rim: 129 px for 87)
 GROUND = (140, 146, 64)         # the movie's grass next to the relic

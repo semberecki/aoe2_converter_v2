@@ -28,8 +28,8 @@ from mandala import FarmOutlines, run
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "game" / "town_center_dark"      # where the town centers lie
-OUTPUT = PROJECT.parent / "output" / "town_center_dark" / "1_tc-dark"
+SOURCE = PROJECT.parent / "input" / "game" / "02_town_center_dark"      # where the town centers lie
+OUTPUT = PROJECT.parent / "output" / "02_town_center_dark" / "1_tc-dark"
 
 TOWN_CENTERS = [
     # (an .sld file in SOURCE, or a folder there that holds an SLX project,

@@ -45,7 +45,7 @@ ICONS = [                       # (red-bordered icon, the one written, its borde
 ]
 EXTRA = 8                       # pixels of the 256 picture the border grows by
 BRIGHTER = [                    # (icon, the one written, its brown's value times this)
-    # 1.2 to 1.8 were tried (output/animals/review/javelina-brighter)
+    # 1.2 to 1.8 were tried (output/05_animals/review/javelina-brighter)
     ("medium-hunt-javelina-outline.png", "medium-hunt-javelina-brighter.png", 1.5),
 ]
 # -------------------------------------------------------------------------

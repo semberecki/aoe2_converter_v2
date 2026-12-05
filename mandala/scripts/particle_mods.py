@@ -55,7 +55,7 @@ from mandala import modinfo  # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INPUT = PROJECT.parent / "input" / "mods_mine"
-OUTPUT = PROJECT.parent / "output" / "particle_mods"
+OUTPUT = PROJECT.parent / "output" / "13_particle_mods"
 PARTICLES = Path("resources/_common/particles")
 ATLASES = PARTICLES / "textures/atlases"
 

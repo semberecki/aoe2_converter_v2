@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "smx-converter"))
 import numpy as np
 import smxconv
 
-SRC = ROOT / "new_mandala/input/game/villager_event"
+SRC = ROOT / "new_mandala/input/game/17_villager_event"
 GR = "resources/_common/drs/graphics"
 
 

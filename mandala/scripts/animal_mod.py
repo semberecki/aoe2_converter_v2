@@ -19,7 +19,7 @@ into the game's mods\local:
 
 The mod holds, in this order, each later one in place of what is already there:
 
-    1. every animal of output/animals/icons (unit_icons.py): an icon above every
+    1. every animal of output/05_animals/icons (unit_icons.py): an icon above every
        hunted, herded and dangerous animal, the unlurable hunt half again as
        large, the herded chickens with a ring in their owner's colour;
     2. STAND_INS - other animals in place of the game's, with the same icons:
@@ -48,14 +48,14 @@ import unit_icons  # noqa: E402 - the groups and their results
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-ANIMALS = PROJECT.parent / "output" / "animals" / "icons"         # what unit_icons.py wrote
-ANIMALS2 = PROJECT.parent / "output" / "animals" / "stand_ins"       # reindeer/, alfred/ (stand_in_animals.py),
+ANIMALS = PROJECT.parent / "output" / "05_animals" / "icons"         # what unit_icons.py wrote
+ANIMALS2 = PROJECT.parent / "output" / "05_animals" / "stand_ins"       # reindeer/, alfred/ (stand_in_animals.py),
                                                         # golden_sheep/ (golden_sheep_icons.py)
 OFFICIAL = PROJECT.parent / "input" / "mods_official"   # the official mods: <event>/official/<mod>
 REINDEERS = OFFICIAL / "2022_12_Frosty_Friends_from_the_North" / "official" / "126035_[FrostyFriends] Reindeers"
 GOLDEN_SHEEP = OFFICIAL / "2022_08_Dress_to_Impress" / "official" / "96732_[DressToImpress] Golden Sheep"
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
-OUTPUT = PROJECT.parent / "output" / "animals" / "mod"
+OUTPUT = PROJECT.parent / "output" / "05_animals" / "mod"
 MOD_NAME = "[sempire] animal icons v3"
 DATE = "2026-12-03"
 
@@ -162,7 +162,7 @@ def main(output=OUTPUT):
     if extra:
         print(f"left out, made by no group of unit_icons.py: {extra}")
     copy_all([ANIMALS / name for name in wanted], graphics)
-    print(f"{len(wanted)} files of output/animals/icons")
+    print(f"{len(wanted)} files of output/05_animals/icons")
     # 2. the stand-ins, in place of the game's animals
     for place, official, ours, count in STAND_INS:
         files = sorted((official / GRAPHICS).glob("*.sld")) if official else []
@@ -175,7 +175,7 @@ def main(output=OUTPUT):
         copy_all(with_icon, graphics)
         source = f"{len(files)} of {official.name}, " if official else ""
         print(f"in place of {place}: {len(names)} files ({source}{len(with_icon)} of "
-              f"output/animals/stand_ins/{ours.name}), {replaced} of them in place of the above")
+              f"output/05_animals/stand_ins/{ours.name}), {replaced} of them in place of the above")
     thumbnail(graphics).save(mod / "thumbnail.png")
     modinfo.write(mod / "info.json", {
         "Author": AUTHOR, "CacheStatus": 0, "Description": DESCRIPTION, "Title": MOD_NAME})

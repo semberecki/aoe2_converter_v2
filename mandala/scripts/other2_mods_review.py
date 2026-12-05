@@ -45,7 +45,7 @@ MODS = PROJECT.parent / "input" / "mods_mine"
 GABES = MODS / "[sempire] 14940_GABES Vibrant Color Palette"
 MINIMAP = MODS / "[sempire] map 21749_Simplified Minimap Colors"
 GRID = MODS / "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia"
-OUTPUT = PROJECT.parent / "output" / "grid_colours_minimap" / "review"
+OUTPUT = PROJECT.parent / "output" / "27_grid_colours_minimap" / "review"
 
 # player number, UIColors table, legacy palette (palettes.conf: 55-62, used by SMX/SLP sprites)
 PLAYERS = [(1, "Blue", "blue"), (2, "Red", "red"), (3, "Green", "green"), (4, "Yellow", "yellow"),

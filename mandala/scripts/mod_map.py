@@ -1,9 +1,9 @@
-r"""Which game mod each mod built here is: output/mod_map/MODS.md.
+r"""Which game mod each mod built here is: output/30_mod_map/MODS.md.
 
     .venv\Scripts\python.exe scripts\mod_map.py
 
 Reads only: output/, the game's mods folder and the git history. Writes one
-file, output/mod_map/MODS.md, with, for every mod of the [sempire] set:
+file, output/30_mod_map/MODS.md, with, for every mod of the [sempire] set:
 
 * where it is in the game (mods\local\<folder>), its place in the mod list
   (priority 1 wins) and whether it is on;
@@ -31,37 +31,37 @@ REPO = PROJECT.parent
 # ---------------------------------------------------------------- settings
 MODS = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods")
 OUTPUT = PROJECT.parent / "output"
-TARGET = OUTPUT / "mod_map" / "MODS.md"
+TARGET = OUTPUT / "30_mod_map" / "MODS.md"
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 
 # the scripts behind each folder of output/ that holds mods (in mandala/scripts): by the start
 # of the mod's path under output/, <topic> or deeper; the longest that fits is taken
 SCRIPTS = {
-    "ui_mod": ["ui_mod.py", "map_panel_ring.py"],
-    "icon_highlighter": ["icon_highlighter_mods.py"],
-    "small_ui_mods": ["other_mods.py", "other_mods_review.py"],
-    "short_tooltips": ["short_tooltips_mod.py"],
-    "loading_screen": ["loading_screen_mod.py"],
-    "grid_colours_minimap": ["other2_mods.py", "other2_mods_review.py"],
-    "units_as_heroes/conversions": ["unit_conversions.py", "read_frame_lists.py",
+    "16_ui_mod": ["ui_mod.py", "map_panel_ring.py"],
+    "15_icon_highlighter": ["icon_highlighter_mods.py"],
+    "20_small_ui_mods": ["other_mods.py", "other_mods_review.py"],
+    "28_short_tooltips": ["short_tooltips_mod.py"],
+    "21_loading_screen": ["loading_screen_mod.py"],
+    "27_grid_colours_minimap": ["other2_mods.py", "other2_mods_review.py"],
+    "10_units_as_heroes/conversions": ["unit_conversions.py", "read_frame_lists.py",
                                     "check_unit_conversions.py"],
-    "units_as_heroes/mods": ["unit_conversions.py", "units_mods.py", "idle_survey.py",
+    "10_units_as_heroes/mods": ["unit_conversions.py", "units_mods.py", "idle_survey.py",
                              "read_frame_lists.py", "check_unit_conversions.py"],
-    "official_skins/fixed": ["official_mods_fixed.py"],
-    "priests/priest_sunbeam_mod": ["priest_sunbeam_mod.py", "relic_icon_propositions.py"],
-    "villager_event": ["villager_event_mods.py"],
-    "animals/mod": ["animal_mod.py", "unit_icons.py", "stand_in_animals.py", "golden_sheep_icons.py",
+    "26_official_skins/fixed": ["official_mods_fixed.py"],
+    "04_priests/priest_sunbeam_mod": ["priest_sunbeam_mod.py", "relic_icon_propositions.py"],
+    "17_villager_event": ["villager_event_mods.py"],
+    "05_animals/mod": ["animal_mod.py", "unit_icons.py", "stand_in_animals.py", "golden_sheep_icons.py",
                     "chicken_rings.py"],
-    "animals/stand_ins": ["golden_sheep_icons.py"],
-    "foundations": ["foundation_labels.py"],
-    "palisade": ["palisade_wall.py"],
-    "short_walls": ["short_walls.py"],
-    "small_trees": ["small_trees.py"],
-    "no_more_plants": ["no_more_plants.py"],
-    "fish_border": ["fish_border.py"],
-    "laser_arrows": ["laser_arrows_v2.py"],
-    "particle_mods": ["particle_mods.py"],
-    "sound_mods": ["sound_mods.py"],
+    "05_animals/stand_ins": ["golden_sheep_icons.py"],
+    "11_foundations": ["foundation_labels.py"],
+    "12_palisade": ["palisade_wall.py"],
+    "14_short_walls": ["short_walls.py"],
+    "23_small_trees": ["small_trees.py"],
+    "25_no_more_plants": ["no_more_plants.py"],
+    "22_fish_border": ["fish_border.py"],
+    "19_laser_arrows": ["laser_arrows_v2.py"],
+    "13_particle_mods": ["particle_mods.py"],
+    "24_sound_mods": ["sound_mods.py"],
 }
 # a mod whose scripts are not its folder's (by its folder name)
 SCRIPTS_OF_MOD = {
@@ -102,24 +102,24 @@ KEYWORDS = {
 # (game folder, [(output folder, script)], what it is)
 LOOSE = [
     ("[sempire] jarl mameluke_range and mule cart",
-     [("mameluke", "mameluke_heroes.py"), ("mule_cart", "mule_cart_smaller.py")],
+     [("06_mameluke", "mameluke_heroes.py"), ("08_mule_cart", "mule_cart_smaller.py")],
      "The Mameluke shown as the old Jarl and the Elite Mameluke as Shah Ismail, both with a range "
      "ring; the mule cart at three quarters of its size. The folder also holds older work of the "
      "same mod (side folders the game does not read)."),
-    ("[sempire] manadala mango", [("mangonel", "mangonel_range.py")],
+    ("[sempire] manadala mango", [("01_mangonel", "mangonel_range.py")],
      "The mangonel with its range ring of 7 tiles (idle, walk, attack). The folder also holds "
      "older _old.sld and SMX files the game does not use."),
     ("[sempire] town center farms",
-     [("building_farms/town_center", "buildings_farms.py"),
-      ("town_center_dark/15_tc-dark-ranges-all-that-fits", "town_center_ring_halves.py")],
+     [("03_building_farms/town_center", "buildings_farms.py"),
+      ("02_town_center_dark/15_tc-dark-ranges-all-that-fits", "town_center_ring_halves.py")],
      "The outlines of the eight farms around every town center; the dark town center with its "
      "range rings, every sprite holding all that fits its width (version 15 in "
-     "output/town_center_dark, installed 2026-12-03; version 10 before)."),
+     "output/02_town_center_dark, installed 2026-12-03; version 10 before)."),
     ("[sempire] town center farms - mill",
-     [("building_farms/mill", "mill_foundation.py"), ("building_farms/mill_other", "buildings_farms.py")],
+     [("03_building_farms/mill", "mill_foundation.py"), ("03_building_farms/mill_other", "buildings_farms.py")],
      "The farm outlines around every mill, folwark, settlement and granary; the mill's "
      "foundation with Anne HK's sign."),
-    ("[sempire] berries dark 50 210", [("berries", "berry_shadows.py")],
+    ("[sempire] berries dark 50 210", [("09_berries", "berry_shadows.py")],
      "Berry bushes at half their size on a dark tile."),
 ]
 # built mods that are not meant to be in the game: what replaced them

@@ -42,8 +42,8 @@ from mandala import sld  # noqa: E402
 # ---------------------------------------------------------------- settings
 INSTALL = Path(r"C:\Program Files (x86)\Steam\steamapps\common\AoE2DE\resources\_common\drs\graphics")
 EVENTS = PROJECT.parent / "input" / "mods_official"       # <event>/zetnus/<mod>: Zetnus's copies
-GAME = PROJECT.parent / "input" / "game" / "laser_arrows"   # what `collect` copies
-OUTPUT = PROJECT.parent / "output" / "laser_arrows" / "review"
+GAME = PROJECT.parent / "input" / "game" / "19_laser_arrows"   # what `collect` copies
+OUTPUT = PROJECT.parent / "output" / "19_laser_arrows" / "review"
 
 COLLECT = ("p_arrow*.sld", "p_spear*.sld")
 GRASS = (92, 122, 60)

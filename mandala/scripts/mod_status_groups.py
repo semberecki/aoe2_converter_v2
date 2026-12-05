@@ -37,8 +37,8 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
-SOURCE = PROJECT.parent / "input" / "game" / "mod_status" / "mod-status.json"
-OUTPUT = PROJECT.parent / "output" / "mod_status" / "mod-status.json"
+SOURCE = PROJECT.parent / "input" / "game" / "29_mod_status" / "mod-status.json"
+OUTPUT = PROJECT.parent / "output" / "29_mod_status" / "mod-status.json"
 MODS = Path(r"C:\Users\Piotr\Games\Age of Empires 2 DE\76561198162687738\mods")
 NOT_GAME_FILES = {"info.json", "thumbnail.jpg", "thumbnail.png"}
 

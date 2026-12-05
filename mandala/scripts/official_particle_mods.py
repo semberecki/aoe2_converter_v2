@@ -55,7 +55,7 @@ from particle_mods import particle_text          # noqa: E402
 
 # ---------------------------------------------------------------- settings
 INPUT = PROJECT.parent / "input" / "mods_official"
-OUTPUT = PROJECT.parent / "output" / "particle_mods"
+OUTPUT = PROJECT.parent / "output" / "13_particle_mods"
 PARTICLES = Path("resources/_common/particles")
 
 GLOW = {"StartMode": "Fade", "SortBias": 100, "Timer": "Real"}     # as the game's building_researching_glow_*

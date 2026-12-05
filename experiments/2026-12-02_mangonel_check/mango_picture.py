@@ -54,7 +54,7 @@ d = crop(replace(g2, image=red.astype(np.uint8), mask=np.full_like(g2.mask, 255)
 panels = [Image.fromarray(c).resize((c.shape[1] * ZOOM, c.shape[0] * ZOOM), Image.NEAREST)
           for c in crops + [d]]
 labels = ["the game's own mangonel", "installed in [sempire] manadala mango",
-          "today's build (output/mangonel)", f"red: {int(diff.sum())} pixels differ (installed vs today)"]
+          "today's build (output/01_mangonel)", f"red: {int(diff.sum())} pixels differ (installed vs today)"]
 
 whole = Image.fromarray(on_ground(f2))
 whole = whole.resize((whole.width // 2, whole.height // 2), Image.LANCZOS)
