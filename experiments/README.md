@@ -17,7 +17,7 @@ on super).
 They were run on super, with the project's environment
 (`new_mandala/mandala/.venv`), and they read files from the mirror
 (`~/intel/aoe2-mods-ai/new_mandala/input`, `output`). Super keeps only the
-code, so first push this folder (the push command in `../CLAUDE.md` includes
+code, so first push this folder (the push command in `../AGENTS.md` includes
 `new_mandala/experiments`) and the input folders named below. Bulky data a
 script makes stays in a subfolder of its experiment folder: delete it there
 once you are done.

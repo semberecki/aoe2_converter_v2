@@ -1130,7 +1130,7 @@ From the user's instructions in earlier sessions:
 - Before deleting, tidying or moving data: send the complete plan (what is
   kept, copied, deleted, how each deletion is checked) and wait for a yes,
   again after every change to the plan.
-- Builds and analyses run on super (`new_mandala/CLAUDE.md`); everything for
+- Builds and analyses run on super (`new_mandala/AGENTS.md`); everything for
   this project there stays under `~/intel/aoe2-mods-ai/new_mandala`, one-off
   scripts in `experiments/<date>_<topic>/`.
 - Commit only when the user says so, straight to `main`, staging explicit
