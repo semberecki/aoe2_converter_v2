@@ -18,8 +18,13 @@ enabled in place of v3:
   (notificationpanel.json, its bottom edge kept at the same height within
   the panel) and the game's notices above it (GameNotificationPanel.json).
 
-The menu buttons in the bottom left corner, the scores in the bottom right
-one and the messages stay where they are.
+* the menu buttons in the bottom left corner (menupanel.json: the row along
+  the map panel's bottom and the tech tree button beside its lower left
+  round button) grow with the panel too, so they sit on its picture as in
+  v3 (added 2026-12-08; before, they stayed put and the round button grew
+  into the tech tree one).
+
+The scores in the bottom right corner and the messages stay where they are.
 
 How much fits: the bottom panels end 1645 px right of the map panel's edge
 (BOTTOM_WIDTH), and the score box of a two-player game starts at x 3295
@@ -63,6 +68,10 @@ VERSIONS = {            # the end of the folder's name and of the title -> the f
     "minimap x1.43 up to the scores": FILL,
 }
 MAP_BUTTONS = ("ButtonFlare", "ButtonPlayer", "ButtonFilter", "ButtonColor")
+MENU_BUTTONS = ("Menu", "Diplomacy", "Chat", "Objectives", "Settings", "Techtree")
+MENU_ROW_MIDDLE = "Diplomacy"   # the third of the five in the row, right under the tech tree button
+MENU_SPREAD = 1.0               # 1.12 was tried on 2026-12-08: the left button came out cropped in game,
+                                # also with the panel's edge moved left; the user had it undone
 SHIFT_RIGHT = ("commandpanel.json", "resourcepanel.json", "technologyprogresspanel.json",
                "worldtimerpanel.json", "timerpanel.json")
 BOX = ("xorigin", "yorigin", "width", "height")
@@ -103,6 +112,44 @@ def larger_map_panel(text: str, factor: float) -> tuple:
     return text, notes
 
 
+def larger_menu(text: str, factor: float) -> tuple:
+    """The menu buttons kept where they are on the map panel's picture: the row along its
+    bottom and the tech tree button beside the lower left round one. Places and sizes grow
+    from the screen's bottom left corner, as the map panel does."""
+    notes = []
+    box = {k: widgetui.get_value(text, ("Collection", "ViewPort", k)) for k in BOX}
+    left, top = box["xorigin"] - box["width"], box["yorigin"]           # aligned TopRight
+    new_left, new_top = round(left * factor), SCREEN_HEIGHT - round((SCREEN_HEIGHT - top) * factor)
+    text = move(text, "xorigin", new_left + box["width"], notes)
+    text = move(text, "yorigin", new_top, notes)
+    for button in MENU_BUTTONS:
+        text = scale_box(text, ("ViewPort",), factor, button, notes)
+        radius = widgetui.get_value(text, ("Radius",), button)
+        text = widgetui.set_value(text, ("Radius",), round(radius * factor), button)
+    # the row spread out from its middle button, which stays under the tech tree one
+    middle = widgetui.get_value(text, ("ViewPort", "xorigin"), MENU_ROW_MIDDLE)
+    row_y = widgetui.get_value(text, ("ViewPort", "yorigin"), MENU_ROW_MIDDLE)
+    row = sorted((widgetui.get_value(text, ("ViewPort", "xorigin"), b), b) for b in MENU_BUTTONS
+                 if widgetui.get_value(text, ("ViewPort", "yorigin"), b) == row_y)   # not the tech tree button
+    step = round((row[-1][0] - row[0][0]) / (len(row) - 1) * MENU_SPREAD)            # the same between all
+    at = [b for _, b in row].index(MENU_ROW_MIDDLE)
+    for i, (x, button) in enumerate(row):
+        spread = middle + (i - at) * step
+        text = widgetui.set_value(text, ("ViewPort", "xorigin"), spread, button)
+        notes.append(f"  {button} spread: x {x} -> {spread}")
+    # the game cuts a button off at the panel's left edge (seen in game, 2026-12-08): the panel
+    # starts further left by what the row sticks out, and the buttons stand as much further in
+    boxes = {b: [widgetui.get_value(text, ("ViewPort", k), b) for k in BOX] for b in MENU_BUTTONS}
+    out = max(0, -min(x - (w + 1) // 2 for x, _, w, _ in boxes.values()))
+    if out:
+        for button, (x, _, _, _) in boxes.items():
+            text = widgetui.set_value(text, ("ViewPort", "xorigin"), x + out, button)
+        right = widgetui.get_value(text, ("Collection", "ViewPort", "xorigin"))
+        text = move(text, "xorigin", right - out, notes)
+        notes.append(f"  the panel starts {out} px further left, its buttons stand {out} px further in")
+    return text, notes
+
+
 def move(text: str, key: str, new: int, notes: list) -> str:
     old = widgetui.get_value(text, ("Collection", "ViewPort", key))
     notes.append(f"  {key}: {old} -> {new}")
@@ -127,6 +174,7 @@ def build(label: str, factor: float):
     changes = {}
     text, notes = larger_map_panel(ui_mod.read_layout(out / "widgetui" / "mappanel.json"), factor)
     changes["mappanel.json"] = (text, notes)
+    changes["menupanel.json"] = larger_menu(ui_mod.read_layout(out / "widgetui" / "menupanel.json"), factor)
     for name in SHIFT_RIGHT:
         notes = []
         text = ui_mod.read_layout(out / "widgetui" / name)
