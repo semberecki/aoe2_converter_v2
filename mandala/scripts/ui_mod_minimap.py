@@ -29,10 +29,14 @@ The scores in the bottom right corner and the messages stay where they are.
 NO_SCORE_BOX lists the versions that are also made without the dark box
 behind the scores ("<version> - no score box", asked for on 2026-12-12): the
 box is the game's own BlackPanel pieces at 191/255, the one panel of that
-corner the mod had left as it was. Its "drawbox" in scorepanel.json is set
-to false; the names and scores are then drawn straight on the map. The
-pieces are shared with the notices, the objectives and the wonder timer,
-which is why the pictures themselves are not made lighter.
+corner the mod had left as it was. In scorepanel.json each of the nine
+pieces is replaced with one of the game's menu decoration materials
+(CLEAR_PIECES), whose pictures in textures/menu/decoration are fully
+transparent; the names and scores are then drawn straight on the map.
+Setting the box's "drawbox" to false was tried first and changed nothing in
+game (2026-12-12). The BlackPanel pieces are shared with the notices, the
+objectives and the wonder timer, which is why the pictures themselves are
+not made lighter.
 
 How much fits: the bottom panels end 1645 px right of the map panel's edge
 (BOTTOM_WIDTH), and the score box of a two-player game starts at x 3295
@@ -76,6 +80,13 @@ VERSIONS = {            # the end of the folder's name and of the title -> the f
     "minimap x1.43 up to the scores": FILL,
 }
 NO_SCORE_BOX = ("minimap x1.17 (1.75x the game)",)     # these also as "<label> - no score box"
+CLEAR_PIECES = {        # the score box's piece -> a material of the game's with an empty picture
+    "TL": "BackgroundDecorationOrnamentTopLeft", "TC": "BackgroundDecorationTopBar",
+    "TR": "BackgroundDecorationOrnamentTopRight", "CL": "BackgroundDecorationLeftBar",
+    "CC": "BackgroundDecorationTopBar", "CR": "BackgroundDecorationRightBar",
+    "BL": "BackgroundDecorationOrnamentBottomLeft", "BC": "BackgroundDecorationBottomBar",
+    "BR": "BackgroundDecorationOrnamentBottomRight",
+}
 MAP_BUTTONS = ("ButtonFlare", "ButtonPlayer", "ButtonFilter", "ButtonColor")
 MENU_BUTTONS = ("Menu", "Diplomacy", "Chat", "Objectives", "Settings", "Techtree")
 MENU_ROW_MIDDLE = "Diplomacy"   # the third of the five in the row, right under the tech tree button
@@ -204,9 +215,13 @@ def build(label: str, factor: float, score_box: bool = True):
     changes["GameNotificationPanel.json"] = (text, notes)
     if not score_box:
         text = ui_mod.read_layout(out / "widgetui" / "scorepanel.json")
-        old = widgetui.get_value(text, ("Box", "drawbox"), "Background")
-        text = widgetui.set_value(text, ("Box", "drawbox"), False, "Background")
-        changes["scorepanel.json"] = (text, [f"  Background/Box/drawbox: {old} -> False"])
+        notes = []
+        for piece, clear in CLEAR_PIECES.items():
+            old = f'"BlackPanel_{piece}"'
+            notes.append(f"  {old} -> {clear}, {text.count(old)} states")
+            text = text.replace(old, f'"{clear}"')
+        assert "BlackPanel" not in text
+        changes["scorepanel.json"] = (text, notes)
 
     for name, (text, notes) in changes.items():
         json.loads(text)
