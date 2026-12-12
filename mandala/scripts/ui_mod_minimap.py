@@ -39,10 +39,11 @@ objectives and the wonder timer, which is why the pictures themselves are
 not made lighter there.
 
 LIGHT_BOXES lists the versions also made with the box kept but half
-transparent ("<version> - score box at 50%", 2026-12-12): the nine pieces
+transparent ("<version> - score box at 50", 2026-12-12): the nine pieces
 (textures/ingame/panels/npanel_*_4k.png) are added to the mod with their
 alpha taken from 191 down to BOX_ALPHA, the mod's other panels' 128. This
 one does lighten the other boxes drawn with the same pieces.
+No "%" in the name: the game renamed the installed folder without it.
 
 How much fits: the bottom panels end 1645 px right of the map panel's edge
 (BOTTOM_WIDTH), and the score box of a two-player game starts at x 3295
@@ -89,7 +90,7 @@ VERSIONS = {            # the end of the folder's name and of the title -> the f
     "minimap x1.43 up to the scores": FILL,
 }
 NO_SCORE_BOX = ("minimap x1.17 (1.75x the game)",)     # these also as "<label> - no score box"
-LIGHT_BOXES = ("minimap x1.17 (1.75x the game)",)      # these also as "<label> - score box at 50%"
+LIGHT_BOXES = ("minimap x1.17 (1.75x the game)",)      # these also as "<label> - score box at 50"
 BOX_ALPHA = 128         # the dark boxes' alpha in those; the game's pieces are at GAME_BOX_ALPHA
 GAME_BOX_ALPHA = 191
 BOX_PIECES = "textures/ingame/panels/npanel_*_4k.png"
@@ -212,7 +213,7 @@ def build(label: str, factor: float, score: str = "game"):
     if score == "none":
         label += " - no score box"
     elif score == "light":
-        label += " - score box at 50%"
+        label += " - score box at 50"
     out = SOURCE.with_name(f"{SOURCE.name} - {label}")
     if out.exists():
         shutil.rmtree(out)
