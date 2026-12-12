@@ -26,6 +26,14 @@ enabled in place of v3:
 
 The scores in the bottom right corner and the messages stay where they are.
 
+NO_SCORE_BOX lists the versions that are also made without the dark box
+behind the scores ("<version> - no score box", asked for on 2026-12-12): the
+box is the game's own BlackPanel pieces at 191/255, the one panel of that
+corner the mod had left as it was. Its "drawbox" in scorepanel.json is set
+to false; the names and scores are then drawn straight on the map. The
+pieces are shared with the notices, the objectives and the wonder timer,
+which is why the pictures themselves are not made lighter.
+
 How much fits: the bottom panels end 1645 px right of the map panel's edge
 (BOTTOM_WIDTH), and the score box of a two-player game starts at x 3295
 (SCORE_LEFT, measured on the screenshot), so FILL = (3295 - 1645) / 1150 =
@@ -67,6 +75,7 @@ VERSIONS = {            # the end of the folder's name and of the title -> the f
     "minimap x1.5": 1.5,
     "minimap x1.43 up to the scores": FILL,
 }
+NO_SCORE_BOX = ("minimap x1.17 (1.75x the game)",)     # these also as "<label> - no score box"
 MAP_BUTTONS = ("ButtonFlare", "ButtonPlayer", "ButtonFilter", "ButtonColor")
 MENU_BUTTONS = ("Menu", "Diplomacy", "Chat", "Objectives", "Settings", "Techtree")
 MENU_ROW_MIDDLE = "Diplomacy"   # the third of the five in the row, right under the tech tree button
@@ -156,7 +165,9 @@ def move(text: str, key: str, new: int, notes: list) -> str:
     return widgetui.set_value(text, ("Collection", "ViewPort", key), new)
 
 
-def build(label: str, factor: float):
+def build(label: str, factor: float, score_box: bool = True):
+    if not score_box:
+        label += " - no score box"
     out = SOURCE.with_name(f"{SOURCE.name} - {label}")
     if out.exists():
         shutil.rmtree(out)
@@ -164,7 +175,8 @@ def build(label: str, factor: float):
     info = json.loads((out / "info.json").read_text(encoding="utf-8"))
     info.update(Title=f"{info['Title']} - {label}",
                 Description=info["Description"] + f" This one: the minimap {factor:.2f} times larger, "
-                            "the bottom panels moved right to make room (2026-12-06).")
+                            "the bottom panels moved right to make room (2026-12-06)."
+                            + ("" if score_box else " No dark box behind the scores (2026-12-12)."))
     modinfo.write(out / "info.json", info, compact=True)
 
     dx = round(MAP_RIGHT * factor) - MAP_RIGHT
@@ -190,6 +202,11 @@ def build(label: str, factor: float):
     y = widgetui.get_value(text, ("Collection", "ViewPort", "yorigin"))
     text = move(text, "yorigin", y - (round(620 * factor) - 620), notes)
     changes["GameNotificationPanel.json"] = (text, notes)
+    if not score_box:
+        text = ui_mod.read_layout(out / "widgetui" / "scorepanel.json")
+        old = widgetui.get_value(text, ("Box", "drawbox"), "Background")
+        text = widgetui.set_value(text, ("Box", "drawbox"), False, "Background")
+        changes["scorepanel.json"] = (text, [f"  Background/Box/drawbox: {old} -> False"])
 
     for name, (text, notes) in changes.items():
         json.loads(text)
@@ -201,6 +218,8 @@ def build(label: str, factor: float):
 def main():
     for label, factor in VERSIONS.items():
         build(label, factor)
+        if label in NO_SCORE_BOX:
+            build(label, factor, score_box=False)
 
 
 if __name__ == "__main__":
