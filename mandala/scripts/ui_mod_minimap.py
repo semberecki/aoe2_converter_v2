@@ -38,10 +38,12 @@ game (2026-12-12). The BlackPanel pieces are shared with the notices, the
 objectives and the wonder timer, which is why the pictures themselves are
 not made lighter there.
 
-LIGHT_BOXES lists the versions also made with the box kept but half
-transparent ("<version> - score box at 50", 2026-12-12): the nine pieces
+LIGHT_BOXES lists the versions also made with the box kept but lighter
+("<version> - score box at 50" and "... at 20", the box's opacity in per
+cent; 2026-12-12, the user tried 50 in game and asked for 20): the nine pieces
 (textures/ingame/panels/npanel_*_4k.png) are added to the mod with their
-alpha taken from 191 down to BOX_ALPHA, the mod's other panels' 128. This
+alpha taken from 191 down to that opacity (50 = the mod's other panels' 128,
+20 = 51). This
 one does lighten the other boxes drawn with the same pieces.
 No "%" in the name: the game renamed the installed folder without it.
 
@@ -90,9 +92,10 @@ VERSIONS = {            # the end of the folder's name and of the title -> the f
     "minimap x1.43 up to the scores": FILL,
 }
 NO_SCORE_BOX = ("minimap x1.17 (1.75x the game)",)     # these also as "<label> - no score box"
-LIGHT_BOXES = ("minimap x1.17 (1.75x the game)",)      # these also as "<label> - score box at 50"
-BOX_ALPHA = 128         # the dark boxes' alpha in those; the game's pieces are at GAME_BOX_ALPHA
-GAME_BOX_ALPHA = 191
+LIGHT_BOXES = {         # these also as "<label> - score box at <opacity in per cent>"
+    "minimap x1.17 (1.75x the game)": (50, 20),
+}
+GAME_BOX_ALPHA = 191    # the dark boxes' alpha in the game's pieces
 BOX_PIECES = "textures/ingame/panels/npanel_*_4k.png"
 CLEAR_PIECES = {        # the score box's piece -> a material of the game's with an empty picture
     "TL": "BackgroundDecorationOrnamentTopLeft", "TC": "BackgroundDecorationTopBar",
@@ -190,30 +193,32 @@ def move(text: str, key: str, new: int, notes: list) -> str:
     return widgetui.set_value(text, ("Collection", "ViewPort", key), new)
 
 
-def lighter_boxes(out: Path) -> list:
-    """The game's dark box pieces copied into the mod at BOX_ALPHA."""
+def lighter_boxes(out: Path, percent: int) -> list:
+    """The game's dark box pieces copied into the mod, as opaque as percent says."""
+    alpha = round(255 * percent / 100)
     notes = []
     pieces = sorted(ui_mod.GAME.glob(BOX_PIECES))
     assert len(pieces) == 9, pieces
     for piece in pieces:
         game = Image.open(piece).convert("RGBA")
         assert game.getchannel("A").getextrema()[1] == GAME_BOX_ALPHA, piece
-        light = see_through(game, round(BOX_ALPHA * 255 / GAME_BOX_ALPHA))
+        light = see_through(game, round(alpha * 255 / GAME_BOX_ALPHA))
         target = out / "widgetui" / piece.relative_to(ui_mod.GAME)
         target.parent.mkdir(parents=True, exist_ok=True)
+        assert light.getchannel("A").getextrema()[1] == alpha, (piece, alpha)
         light.save(target)
         notes.append(f"  {piece.name}: alpha {game.getchannel('A').getextrema()} -> "
                      f"{light.getchannel('A').getextrema()}")
     return notes
 
 
-def build(label: str, factor: float, score: str = "game"):
-    """score: "game" = the box as the game draws it, "none" = no box, "light" = at BOX_ALPHA."""
+def build(label: str, factor: float, score="game"):
+    """score: "game" = the box as the game draws it, "none" = no box, a number = its opacity in per cent."""
     score_box = score != "none"
     if score == "none":
         label += " - no score box"
-    elif score == "light":
-        label += " - score box at 50"
+    elif score != "game":
+        label += f" - score box at {score}"
     out = SOURCE.with_name(f"{SOURCE.name} - {label}")
     if out.exists():
         shutil.rmtree(out)
@@ -222,9 +227,9 @@ def build(label: str, factor: float, score: str = "game"):
     info.update(Title=f"{info['Title']} - {label}",
                 Description=info["Description"] + f" This one: the minimap {factor:.2f} times larger, "
                             "the bottom panels moved right to make room (2026-12-06)."
-                            + {"game": "", "none": " No dark box behind the scores (2026-12-12).",
-                               "light": " The dark box behind the scores, and the notices' and objectives', "
-                                        "half transparent (2026-12-12)."}[score])
+                            + {"game": "", "none": " No dark box behind the scores (2026-12-12)."}.get(
+                                score, " The dark box behind the scores, and the notices' and objectives', "
+                                       f"at {score} per cent opacity (2026-12-12)."))
     modinfo.write(out / "info.json", info, compact=True)
 
     dx = round(MAP_RIGHT * factor) - MAP_RIGHT
@@ -265,8 +270,8 @@ def build(label: str, factor: float, score: str = "game"):
         with open(out / "widgetui" / name, "w", encoding="utf-8", newline="") as f:
             f.write(text)
         print(f" {name}:", *notes, sep="\n")
-    if score == "light":
-        print(f" {BOX_PIECES}:", *lighter_boxes(out), sep="\n")
+    if score not in ("game", "none"):
+        print(f" {BOX_PIECES}:", *lighter_boxes(out, score), sep="\n")
 
 
 def main():
@@ -274,8 +279,8 @@ def main():
         build(label, factor)
         if label in NO_SCORE_BOX:
             build(label, factor, score="none")
-        if label in LIGHT_BOXES:
-            build(label, factor, score="light")
+        for percent in LIGHT_BOXES.get(label, ()):
+            build(label, factor, score=percent)
 
 
 if __name__ == "__main__":
