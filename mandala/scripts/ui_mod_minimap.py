@@ -40,10 +40,10 @@ not made lighter there.
 
 LIGHT_BOXES lists the versions also made with the box kept but lighter
 ("<version> - score box at 50" and "... at 20", the box's opacity in per
-cent; 2026-12-12, the user tried 50 in game and asked for 20): the nine pieces
+cent; 2026-12-12, the user tried 50 in game, asked for 20 and then for 10): the nine pieces
 (textures/ingame/panels/npanel_*_4k.png) are added to the mod with their
 alpha taken from 191 down to that opacity (50 = the mod's other panels' 128,
-20 = 51). This
+20 = 51, 10 = 26). This
 one does lighten the other boxes drawn with the same pieces.
 No "%" in the name: the game renamed the installed folder without it.
 
@@ -93,7 +93,7 @@ VERSIONS = {            # the end of the folder's name and of the title -> the f
 }
 NO_SCORE_BOX = ("minimap x1.17 (1.75x the game)",)     # these also as "<label> - no score box"
 LIGHT_BOXES = {         # these also as "<label> - score box at <opacity in per cent>"
-    "minimap x1.17 (1.75x the game)": (50, 20),
+    "minimap x1.17 (1.75x the game)": (50, 20, 10),
 }
 GAME_BOX_ALPHA = 191    # the dark boxes' alpha in the game's pieces
 BOX_PIECES = "textures/ingame/panels/npanel_*_4k.png"
