@@ -1666,7 +1666,7 @@ The rebuilt files:
 
 | | Herdable Stew | Boar Banquet | Boxer Villagers |
 |---|---|---|---|
-| animals / files | all 17 herdables of today's game: the official 11 and the argali, capybara, three chickens, white llama | boar, tapir, javelina | male and female |
+| animals / files | all 17 herdables of today's game: the official 11 and the argali, capybara, three chickens, white llama | boar, tapir, javelina, elk, walrus, rhino, elephant (the last four since 2026-12-06; the rhino's and the elephant's decays have 60 frames a direction, so the platter's 30 are each written twice) | male and female |
 | frames before the last of a direction | the game's own | the game's own | the official mod's |
 | the pot / platter | official: an animal's own file's, else the brown cow's | the official boar's | - |
 | decay | the official one with as many frames a direction | the official boar's | - |

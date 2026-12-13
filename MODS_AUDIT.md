@@ -592,7 +592,8 @@ installed folder equals `output/` file for file on 2026-12-03.
   60287) with the game's files: the game's death, the official pot or
   platter as each direction's last frame; all 17 herdables; tapir and
   javelina get the platter. 2026-12-02 `c448c17`: golden sheep and Alfred
-  fall as themselves, then the pot (`STAND_INS`).
+  fall as themselves, then the pot (`STAND_INS`). 2026-12-06: the elk,
+  walrus, rhino and elephant get the platter too (the user asked).
 - **My call, not confirmed:** the banquet keeps the game's dying boar (the
   official mod shows the platter in every frame).
 - **Review:** the 17 herdables are complete (every livestock unit plus the

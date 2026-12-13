@@ -39,8 +39,11 @@ So the stew and the banquet are built from the game's SLD files and the
 official ones, every frame taken over block for block (nothing is packed
 anew). Animals the game has today and the official mods had not get the same:
 the herdables argali, capybara, the three chickens and the white llama; the
-tapir and the javelina get the platter. Every file keeps the game's number of
-frames, checked against its data file.
+tapir and the javelina get the platter, and so do the elk, the walrus, the
+rhino and the elephant (the user, 2026-12-06). Every file keeps the game's
+number of frames, checked against its data file: the rhino's and the
+elephant's decays have 60 frames a direction to the platter's 30, so there
+every frame of the platter's decay is written twice.
 
 Written to OUTPUT, one folder per mod, named as the 2024 folders in
 input/mods_mine, each with the official mod's info.json and thumbnail and its
@@ -91,7 +94,7 @@ STAND_INS = {
     ("llama", "x2"): PROJECT.parent / "output" / "05_animals" / "stand_ins" / "alfred" / "a_herd_llama_deathA_x2.sld",
 }
 # the hunted animals (a_hunt_<name>_...) that get the boar's platter
-ROASTED = ["boar", "tapir", "javelina"]
+ROASTED = ["boar", "tapir", "javelina", "elk", "walrus", "rhino", "elephant"]
 BOXING = ["u_vil_male_villager_attackA", "u_vil_female_villager_attackA"]
 RESOLUTIONS = ("x1", "x2")
 OVERWRITE = True
@@ -235,6 +238,13 @@ def build(job: Job) -> str:
             frames.append(source[d * source_per + source_per - 1])
         frames += game[DIRECTIONS * job.per:]           # what follows the last direction
     else:
+        if job.per != source_per and job.per % source_per == 0 and len(source) >= DIRECTIONS * source_per:
+            # the game's decay has a whole number of times as many frames (the rhino's and the
+            # elephant's 60 to the platter's 30): every frame that many times, so it lasts as long
+            times = job.per // source_per
+            source = ([frame for frame in source[:DIRECTIONS * source_per] for _ in range(times)]
+                      + source[DIRECTIONS * source_per:])
+            source_per = job.per
         if source_per != job.per:
             raise ValueError(f"{job.source.name}: {source_per} frames a direction, the game's "
                              f"{job.game.name} {job.per}")
