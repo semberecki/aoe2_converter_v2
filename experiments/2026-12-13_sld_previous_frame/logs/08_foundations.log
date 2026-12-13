@@ -1,0 +1,172 @@
+b_misc_foundation_archery_range_x2: sign of 8484, 8554, 8585 pixels
+b_misc_foundation_archery_range_x2.sld: SLD -> SLX, as b_misc_foundation_archery_range_x2
+b_misc_foundation_archery_range_x2: 3 frames
+b_misc_foundation_archery_range_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  32553 of 37100 blocks were taken unchanged from b_misc_foundation_archery_range_x2.sld.original; the other 4547 hold pixels that are new or changed and were packed anew (picture 1736, shadow 76, damage mask 1736, player colour 999)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_archery_range_x2.sld
+b_misc_foundation_barracks_x2: sign of 8439, 8449, 8408 pixels
+b_misc_foundation_barracks_x2.sld: SLD -> SLX, as b_misc_foundation_barracks_x2
+b_misc_foundation_barracks_x2: 3 frames
+b_misc_foundation_barracks_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  36279 of 40774 blocks were taken unchanged from b_misc_foundation_barracks_x2.sld.original; the other 4495 hold pixels that are new or changed and were packed anew (picture 1693, shadow 65, damage mask 1693, player colour 1044)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_barracks_x2.sld
+b_misc_foundation_blacksmith_x2: sign of 8335, 8335, 8335 pixels
+b_misc_foundation_blacksmith_x2.sld: SLD -> SLX, as b_misc_foundation_blacksmith_x2
+b_misc_foundation_blacksmith_x2: 3 frames
+b_misc_foundation_blacksmith_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  34287 of 38803 blocks were taken unchanged from b_misc_foundation_blacksmith_x2.sld.original; the other 4516 hold pixels that are new or changed and were packed anew (picture 1737, shadow 31, damage mask 1737, player colour 1011)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_blacksmith_x2.sld
+b_misc_foundation_castle_x2: sign of 52670, 47653, 50976 pixels
+b_misc_foundation_castle_x2.sld: SLD -> SLX, as b_misc_foundation_castle_x2
+b_misc_foundation_castle_x2: 3 frames
+b_misc_foundation_castle_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  72382 of 92735 blocks were taken unchanged from b_misc_foundation_castle_x2.sld.original; the other 20353 hold pixels that are new or changed and were packed anew (picture 9750, shadow 799, damage mask 9754, player colour 50)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_castle_x2.sld
+b_misc_foundation_castle_x2_non_daut: sign of 33526, 33397, 33546 pixels
+b_misc_foundation_castle_x2.sld: SLD -> SLX, as b_misc_foundation_castle_x2_non_daut
+b_misc_foundation_castle_x2_non_daut: 3 frames
+b_misc_foundation_castle_x2_non_daut: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  79092 of 95625 blocks were taken unchanged from b_misc_foundation_castle_x2_non_daut.sld.original; the other 16533 hold pixels that are new or changed and were packed anew (picture 6532, shadow 94, damage mask 6532, player colour 3375)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_castle_x2_non_daut.sld
+b_misc_foundation_dock_x2: sign of 8282, 8311, 8361 pixels
+b_misc_foundation_dock_x2.sld: SLD -> SLX, as b_misc_foundation_dock_x2
+b_misc_foundation_dock_x2: 3 frames
+b_misc_foundation_dock_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  15156 of 19631 blocks were taken unchanged from b_misc_foundation_dock_x2.sld.original; the other 4475 hold pixels that are new or changed and were packed anew (picture 1657, shadow 48, damage mask 1657, player colour 1113)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_dock_x2.sld
+b_misc_foundation_donjon_x2: sign of 8531, 8507, 8486 pixels
+b_misc_foundation_donjon_x2.sld: SLD -> SLX, as b_misc_foundation_donjon_x2
+b_misc_foundation_donjon_x2: 3 frames
+b_misc_foundation_donjon_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  15443 of 19658 blocks were taken unchanged from b_misc_foundation_donjon_x2.sld.original; the other 4215 hold pixels that are new or changed and were packed anew (picture 1739, shadow 92, damage mask 1739, player colour 645)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_donjon_x2.sld
+b_misc_foundation_house_x2: sign of 8507, 8531, 8558 pixels
+b_misc_foundation_house_x2.sld: SLD -> SLX, as b_misc_foundation_house_x2
+b_misc_foundation_house_x2: 3 frames
+b_misc_foundation_house_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  20206 of 24834 blocks were taken unchanged from b_misc_foundation_house_x2.sld.original; the other 4628 hold pixels that are new or changed and were packed anew (picture 1747, shadow 96, damage mask 1747, player colour 1038)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_house_x2.sld
+b_misc_foundation_krepost_x2: sign of 8350, 8238, 8180 pixels
+b_misc_foundation_krepost_x2.sld: SLD -> SLX, as b_misc_foundation_krepost_x2
+b_misc_foundation_krepost_x2: 3 frames
+b_misc_foundation_krepost_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  56375 of 60718 blocks were taken unchanged from b_misc_foundation_krepost_x2.sld.original; the other 4343 hold pixels that are new or changed and were packed anew (picture 1669, shadow 9, damage mask 1669, player colour 996)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_krepost_x2.sld
+b_misc_foundation_lumber_camp_x2: sign of 8302, 8309, 8293 pixels
+b_misc_foundation_lumber_camp_x2.sld: SLD -> SLX, as b_misc_foundation_lumber_camp_x2
+b_misc_foundation_lumber_camp_x2: 3 frames
+b_misc_foundation_lumber_camp_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  9977 of 14500 blocks were taken unchanged from b_misc_foundation_lumber_camp_x2.sld.original; the other 4523 hold pixels that are new or changed and were packed anew (picture 1664, shadow 61, damage mask 1664, player colour 1134)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_lumber_camp_x2.sld
+b_misc_foundation_market_x2: sign of 8333, 8264, 8230 pixels
+b_misc_foundation_market_x2.sld: SLD -> SLX, as b_misc_foundation_market_x2
+b_misc_foundation_market_x2: 3 frames
+b_misc_foundation_market_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  51568 of 56050 blocks were taken unchanged from b_misc_foundation_market_x2.sld.original; the other 4482 hold pixels that are new or changed and were packed anew (picture 1653, shadow 64, damage mask 1653, player colour 1112)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_market_x2.sld
+b_misc_foundation_mining_camp_x2: sign of 8309, 8274, 8299 pixels
+b_misc_foundation_mining_camp_x2.sld: SLD -> SLX, as b_misc_foundation_mining_camp_x2
+b_misc_foundation_mining_camp_x2: 3 frames
+b_misc_foundation_mining_camp_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  15740 of 20248 blocks were taken unchanged from b_misc_foundation_mining_camp_x2.sld.original; the other 4508 hold pixels that are new or changed and were packed anew (picture 1665, shadow 47, damage mask 1665, player colour 1131)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_mining_camp_x2.sld
+b_misc_foundation_monastery_x2: sign of 8287, 8275, 8280 pixels
+b_misc_foundation_monastery_x2.sld: SLD -> SLX, as b_misc_foundation_monastery_x2
+b_misc_foundation_monastery_x2: 3 frames
+b_misc_foundation_monastery_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  38315 of 42822 blocks were taken unchanged from b_misc_foundation_monastery_x2.sld.original; the other 4507 hold pixels that are new or changed and were packed anew (picture 1708, shadow 62, damage mask 1708, player colour 1029)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_monastery_x2.sld
+b_misc_foundation_outpost_x2: sign of 8498, 8521, 8508 pixels
+b_misc_foundation_outpost_x2.sld: SLD -> SLX, as b_misc_foundation_outpost_x2
+b_misc_foundation_outpost_x2: 3 frames
+b_misc_foundation_outpost_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  5173 of 9728 blocks were taken unchanged from b_misc_foundation_outpost_x2.sld.original; the other 4555 hold pixels that are new or changed and were packed anew (picture 1718, shadow 34, damage mask 1718, player colour 1085)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_outpost_x2.sld
+b_misc_foundation_siege_workshop_x2: sign of 8524, 8524, 8498 pixels
+b_misc_foundation_siege_workshop_x2.sld: SLD -> SLX, as b_misc_foundation_siege_workshop_x2
+b_misc_foundation_siege_workshop_x2: 3 frames
+b_misc_foundation_siege_workshop_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  48694 of 53263 blocks were taken unchanged from b_misc_foundation_siege_workshop_x2.sld.original; the other 4569 hold pixels that are new or changed and were packed anew (picture 1746, shadow 51, damage mask 1746, player colour 1026)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_siege_workshop_x2.sld
+b_misc_foundation_stable_1_x2: sign of 8511, 8360, 8448 pixels
+b_misc_foundation_stable_1_x2.sld: SLD -> SLX, as b_misc_foundation_stable_1_x2
+b_misc_foundation_stable_1_x2: 3 frames
+b_misc_foundation_stable_1_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  36959 of 41438 blocks were taken unchanged from b_misc_foundation_stable_1_x2.sld.original; the other 4479 hold pixels that are new or changed and were packed anew (picture 1723, shadow 55, damage mask 1723, player colour 978)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_stable_1_x2.sld
+b_misc_foundation_stable_2_x2: sign of 8490, 8596, 8670 pixels
+b_misc_foundation_stable_2_x2.sld: SLD -> SLX, as b_misc_foundation_stable_2_x2
+b_misc_foundation_stable_2_x2: 3 frames
+b_misc_foundation_stable_2_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  38597 of 43102 blocks were taken unchanged from b_misc_foundation_stable_2_x2.sld.original; the other 4505 hold pixels that are new or changed and were packed anew (picture 1735, shadow 56, damage mask 1735, player colour 979)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_stable_2_x2.sld
+b_misc_foundation_tower_x2: sign of 8641, 8748, 8753 pixels
+b_misc_foundation_tower_x2.sld: SLD -> SLX, as b_misc_foundation_tower_x2
+b_misc_foundation_tower_x2: 3 frames
+b_misc_foundation_tower_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  11059 of 15625 blocks were taken unchanged from b_misc_foundation_tower_x2.sld.original; the other 4566 hold pixels that are new or changed and were packed anew (picture 1757, shadow 32, damage mask 1757, player colour 1020)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_tower_x2.sld
+b_misc_foundation_university_1_x2: sign of 8339, 8339, 8324 pixels
+b_misc_foundation_university_1_x2.sld: SLD -> SLX, as b_misc_foundation_university_1_x2
+b_misc_foundation_university_1_x2: 3 frames
+b_misc_foundation_university_1_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  56560 of 60946 blocks were taken unchanged from b_misc_foundation_university_1_x2.sld.original; the other 4386 hold pixels that are new or changed and were packed anew (picture 1689, shadow 63, damage mask 1689, player colour 945)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_university_1_x2.sld
+b_misc_foundation_university_2_x2: sign of 8362, 8708, 8347 pixels
+b_misc_foundation_university_2_x2.sld: SLD -> SLX, as b_misc_foundation_university_2_x2
+b_misc_foundation_university_2_x2: 3 frames
+b_misc_foundation_university_2_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  55947 of 60364 blocks were taken unchanged from b_misc_foundation_university_2_x2.sld.original; the other 4417 hold pixels that are new or changed and were packed anew (picture 1714, shadow 44, damage mask 1714, player colour 945)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_university_2_x2.sld
+b_misc_foundation_wonder_x2: sign of 8453, 8528, 8456 pixels
+b_misc_foundation_wonder_x2.sld: SLD -> SLX, as b_misc_foundation_wonder_x2
+b_misc_foundation_wonder_x2: 3 frames
+b_misc_foundation_wonder_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player, damage
+  80312 of 84808 blocks were taken unchanged from b_misc_foundation_wonder_x2.sld.original; the other 4496 hold pixels that are new or changed and were packed anew (picture 1776, shadow 77, damage mask 1776, player colour 867)
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/b_misc_foundation_wonder_x2.sld
+mod: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/mod/[sempire] Building Foundation Label (with Player Color) - farms
+preview: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/preview.png
+b_misc_foundation_archery_range_x2: 109446 pixels, 7240 colour off, 62 other, 337 shadow, 8585 label
+b_misc_foundation_barracks_x2: 110652 pixels, 7399 colour off, 51 other, 267 shadow, 8408 label
+b_misc_foundation_blacksmith_x2: 106257 pixels, 7088 colour off, 51 other, 277 shadow, 8335 label
+b_misc_foundation_castle_x2: 293331 pixels, 24101 colour off, 88 other, 564 shadow, 50976 label
+b_misc_foundation_castle_x2_non_daut: 289728 pixels, 21872 colour off, 83 other, 483 shadow, 33546 label
+b_misc_foundation_dock_x2: 50167 pixels, 4128 colour off, 77 other, 196 shadow, 8361 label
+b_misc_foundation_donjon_x2: 57416 pixels, 3406 colour off, 67 other, 304 shadow, 8486 label
+b_misc_foundation_house_x2: 67073 pixels, 4126 colour off, 39 other, 222 shadow, 8558 label
+b_misc_foundation_krepost_x2: 195570 pixels, 13256 colour off, 38 other, 393 shadow, 8180 label
+b_misc_foundation_lumber_camp_x2: 37540 pixels, 1634 colour off, 31 other, 90 shadow, 8293 label
+b_misc_foundation_market_x2: 157780 pixels, 10587 colour off, 97 other, 356 shadow, 8230 label
+b_misc_foundation_mining_camp_x2: 53645 pixels, 3526 colour off, 48 other, 197 shadow, 8299 label
+b_misc_foundation_monastery_x2: 115956 pixels, 7183 colour off, 44 other, 293 shadow, 8280 label
+b_misc_foundation_outpost_x2: 24409 pixels, 1105 colour off, 17 other, 113 shadow, 8508 label
+b_misc_foundation_siege_workshop_x2: 142924 pixels, 9908 colour off, 124 other, 303 shadow, 8498 label
+b_misc_foundation_stable_1_x2: 117272 pixels, 7846 colour off, 49 other, 282 shadow, 8448 label
+b_misc_foundation_stable_2_x2: 122367 pixels, 8477 colour off, 38 other, 299 shadow, 8670 label
+b_misc_foundation_tower_x2: 48528 pixels, 2968 colour off, 20 other, 272 shadow, 8753 label
+b_misc_foundation_university_1_x2: 189811 pixels, 12549 colour off, 84 other, 360 shadow, 8324 label
+b_misc_foundation_university_2_x2: 185791 pixels, 10518 colour off, 88 other, 381 shadow, 8347 label
+b_misc_foundation_wonder_x2: 270625 pixels, 19294 colour off, 87 other, 435 shadow, 8456 label
+differences: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/11_foundations/differences.png
+21 foundations in 35.5 s

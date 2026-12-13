@@ -1,0 +1,97 @@
+u_cav_hero_jarl_idleA_x2.sld -> u_cam_mameluke_idleA_x2: 961 -> 961 frames
+  every frame as it is in u_cav_hero_jarl_idleA_x2.sld
+u_cam_mameluke_idleA_x2.sld: SLD -> SLX
+u_cam_mameluke_idleA_x2: 961 frames
+u_cam_mameluke_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  796479 of 1795919 blocks were taken unchanged from u_cam_mameluke_idleA_x2.sld.original; the other 999440 hold pixels that are new or changed and were packed anew (shadow 999440)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_idleA_x2.sld
+  3.8 s
+u_cav_hero_jarl_walkA_x2.sld -> u_cam_mameluke_walkA_x2: 481 -> 961 frames
+  every frame as it is in u_cav_hero_jarl_walkA_x2.sld
+u_cam_mameluke_walkA_x2.sld: SLD -> SLX
+u_cam_mameluke_walkA_x2: 961 frames
+u_cam_mameluke_walkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  870839 of 1870279 blocks were taken unchanged from u_cam_mameluke_walkA_x2.sld.original; the other 999440 hold pixels that are new or changed and were packed anew (shadow 999440)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_walkA_x2.sld
+  3.7 s
+u_cav_hero_jarl_attackA_x2.sld -> u_cam_mameluke_attackA_x2: 481 -> 961 frames
+  every frame as it is in u_cav_hero_jarl_attackA_x2.sld
+u_cam_mameluke_attackA_x2.sld: SLD -> SLX
+u_cam_mameluke_attackA_x2: 961 frames
+u_cam_mameluke_attackA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  812731 of 1812171 blocks were taken unchanged from u_cam_mameluke_attackA_x2.sld.original; the other 999440 hold pixels that are new or changed and were packed anew (shadow 999440)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_attackA_x2.sld
+  3.7 s
+u_cav_hero_jarl_attackA_x2.sld -> u_cam_mameluke_attackB_x2: 481 -> 961 frames
+  every frame as it is in u_cav_hero_jarl_attackA_x2.sld
+u_cam_mameluke_attackB_x2.sld: SLD -> SLX
+u_cam_mameluke_attackB_x2: 961 frames
+u_cam_mameluke_attackB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  812731 of 1812171 blocks were taken unchanged from u_cam_mameluke_attackB_x2.sld.original; the other 999440 hold pixels that are new or changed and were packed anew (shadow 999440)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_attackB_x2.sld
+  3.6 s
+u_cav_hero_jarl_deathA_x2.sld -> u_cam_mameluke_deathA_x2: 961 -> 961 frames
+  every frame as it is in u_cav_hero_jarl_deathA_x2.sld
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_deathA_x2.sld
+  1.3 s
+u_cav_hero_jarl_decayA_x2.sld -> u_cam_mameluke_decayA_x2: 481 -> 961 frames
+  every frame as it is in u_cav_hero_jarl_decayA_x2.sld
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_decayA_x2.sld
+  0.7 s
+u_cav_hero_ismail_idleA_x2.sld -> u_cam_mameluke_elite_idleA_x2: 721 -> 961 frames
+  every frame as it is in u_cav_hero_ismail_idleA_x2.sld
+u_cam_mameluke_elite_idleA_x2.sld: SLD -> SLX
+u_cam_mameluke_elite_idleA_x2: 961 frames
+u_cam_mameluke_elite_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  951005 of 1881253 blocks were taken unchanged from u_cam_mameluke_elite_idleA_x2.sld.original; the other 930248 hold pixels that are new or changed and were packed anew (shadow 930248)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_elite_idleA_x2.sld
+  4.0 s
+u_cav_hero_ismail_walkA_x2.sld -> u_cam_mameluke_elite_walkA_x2: 481 -> 961 frames
+  every frame as it is in u_cav_hero_ismail_walkA_x2.sld
+u_cam_mameluke_elite_walkA_x2.sld: SLD -> SLX
+u_cam_mameluke_elite_walkA_x2: 961 frames
+u_cam_mameluke_elite_walkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  961329 of 1891577 blocks were taken unchanged from u_cam_mameluke_elite_walkA_x2.sld.original; the other 930248 hold pixels that are new or changed and were packed anew (shadow 930248)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_elite_walkA_x2.sld
+  3.9 s
+u_cav_hero_ismail_attackA_x2.sld -> u_cam_mameluke_elite_attackA_x2: 481 -> 961 frames
+  every frame as it is in u_cav_hero_ismail_attackA_x2.sld
+u_cam_mameluke_elite_attackA_x2.sld: SLD -> SLX
+u_cam_mameluke_elite_attackA_x2: 961 frames
+u_cam_mameluke_elite_attackA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  934816 of 1934256 blocks were taken unchanged from u_cam_mameluke_elite_attackA_x2.sld.original; the other 999440 hold pixels that are new or changed and were packed anew (shadow 999440)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_elite_attackA_x2.sld
+  3.8 s
+u_cav_hero_ismail_attackA_x2.sld -> u_cam_mameluke_elite_attackB_x2: 481 -> 961 frames
+  every frame as it is in u_cav_hero_ismail_attackA_x2.sld
+u_cam_mameluke_elite_attackB_x2.sld: SLD -> SLX
+u_cam_mameluke_elite_attackB_x2: 961 frames
+u_cam_mameluke_elite_attackB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  934816 of 1934256 blocks were taken unchanged from u_cam_mameluke_elite_attackB_x2.sld.original; the other 999440 hold pixels that are new or changed and were packed anew (shadow 999440)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_elite_attackB_x2.sld
+  3.9 s
+u_cav_hero_ismail_deathA_x2.sld -> u_cam_mameluke_elite_deathA_x2: 721 -> 961 frames
+  every frame as it is in u_cav_hero_ismail_deathA_x2.sld
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_elite_deathA_x2.sld
+  1.2 s
+u_cav_hero_ismail_decayA_x2.sld -> u_cam_mameluke_elite_decayA_x2: 481 -> 961 frames
+  every frame as it is in u_cav_hero_ismail_decayA_x2.sld
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/06_mameluke/u_cam_mameluke_elite_decayA_x2.sld
+  0.8 s
+12 animations in 34.3 s

@@ -1,0 +1,48 @@
+144 SLD files and 8 portraits -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/10_units_as_heroes/mods/2_attack_resynced/[sempire] units as heroes resynced
+  u_cav_hero_robert_guiscard_attackA_x2.sld (721) -> u_cav_scout_attackA_x2.sld (481)
+  u_cav_hero_envoy_attackA_x2.sld (481) -> u_cav_light_attackA_x2.sld (481)
+  u_cav_hero_asian_attackA_x2.sld (960) -> u_cav_hussar_attackA_x2.sld (481)
+  u_cav_hero_girgen_attackA_x2.sld (721) -> u_cav_archer_attackA_x2.sld (720)
+  u_cav_hero_kotyan_attackA_x2.sld (721) -> u_cav_archer_heavy_attackA_x2.sld (961)
+  u_inf_hippeus_attackA_x2.sld (721) -> u_inf_militia_attackA_x2.sld (481)
+  u_inf_hero_ataulf_attackA_x2.sld (961) -> u_inf_twohandedswordsman_attackA_x2.sld (721)
+  u_inf_hero_ataulf_attackA_x2.sld (961) -> u_inf_twohandedswordsman_attackB_x2.sld (720)
+  u_inf_strategos_attackA_x2.sld (481) -> u_inf_champion_attackA_x2.sld (720)
+  u_arc_bowman_attackA_x2.sld (481) -> u_arc_archer_attackA_x2.sld (481)
+  u_arc_recurve_bowman_attackA_x2.sld (481) -> u_arc_arbalest_attackA_x2.sld (721)
+  u_arc_ant_elite_skirmisher_attackA_x2.sld (721) -> u_arc_eliteskirmisher_attackA_x2.sld (720)
+  u_inf_elite_guardsman_attackA_x2.sld (481) -> u_inf_spearman_attackA_x2.sld (481)
+  u_cav_hero_savar_attackA_x2.sld (481) -> u_cav_steppe_lancer_attackA_x2.sld (481)
+  u_cav_hero_aristagoras_attackA_x2.sld (481) -> u_cav_knight_attackA_x2.sld (481)
+  u_cav_hero_frankish_paladin_attackA_x2.sld (721) -> u_cav_cavalier_attackA_x2.sld (961)
+  u_cav_hero_vytautas_attackA_x2.sld (481) -> u_cav_paladin_attackA_x2.sld (481)
+  u_arc_royaljanissary_attackA_x2.sld (481) -> u_arc_janissary_attackA_x2.sld (481)
+144 SLD files and 8 portraits -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/10_units_as_heroes/mods/1_earlier_attacks/[sempire] units as heroes earlier attacks
+scout-guiscard                     attackA: sound earlier  -2, table  +0
+light_cavalry-envoy                attackA: sound earlier  +2, table  +0
+hussar-asian_hero                  attackA: sound earlier  +5, table  +0
+cavalry_archer-girgen_khan         attackA: shot  earlier  -8, table  +0
+heavy_cavalry_archer-kotyan_khan   attackA: shot  earlier -15, table  +0
+militia-hippeus                    attackA: sound earlier  -4, table  +0
+man_at_arms-themistocles           attackA: sound earlier  +0, table  +0
+long_swordsman-ivaylo              attackA: sound earlier  +0, table  +0
+long_swordsman-ivaylo              attackB: sound earlier  +0, table  +0
+two_handed_swordsman-ataulf        attackA: sound earlier  -6, table  +0
+two_handed_swordsman-ataulf        attackB: sound earlier  -6, table  +0
+champion-strategos                 attackA: sound earlier  -3, table  +0
+archer-bowman                      attackA: shot  earlier  +4, table  +0
+crossbowman-gastraphetoros         attackA: shot  earlier  +1, table  +1
+arbalester-recurve_bowman          attackA: shot  earlier  +8, table  +0
+skirmisher-antiquity_skirmisher    attackA: shot  earlier  +0, table  +0
+elite_skirmisher-elite_antiquity_skirmisher attackA: shot  earlier  -5, table  +0
+spearman-elite_guardsman           attackA: sound earlier  +3, table  +0
+pikeman-heavy_pikeman              attackA: sound earlier  +0, table  +0
+steppe_lancer-savar                attackA: sound earlier  -2, table  +0
+knight-aristagoras                 attackA: sound earlier  +2, table  +0
+cavalier-frankish_paladin          attackA: sound earlier  -2, table  +0
+paladin-vytautas                   attackA: sound earlier  +8, table  +0
+janissary-royal_janissary          attackA: shot  earlier  -7, table  -7  OUT OF STEP, in step: each(1, 3, times=3) + each(4, times=2) + each(5, 7) + each(9, 10) + each(12, 14) + each(16, 17) + each(19, 20) + each(22, 24) + each(26, 27) + each(29, 30)
+samurai-ninja                      attackA: sound earlier  +1, table  +1
+elite_elephant_archer-dagnajan     attackA: shot  earlier  +0, table  +0
+elite_genitour-tariq               attackA: shot  earlier  +0, table  +0
+written to /home/piotr/intel/aoe2-mods-ai/new_mandala/output/10_units_as_heroes/mods (UNITS_MODS.md)

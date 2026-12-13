@@ -369,3 +369,108 @@ Kept in git: the scripts and the three logs of moves. Not kept: the hash lists
 wrote (`*.txt`, `compare.json`) and the notes inside the data folders
 (`TC_DARK_VERSIONS.md`, `RELIC_ICONS.md` and others): they name the folders
 as they were when they were written; the three logs map old to new.
+
+## 2026-12-13_sld_previous_frame
+
+Why the windmills of the mill mod drag trails of their sails behind them
+(the user saw "shades" on rotating mills from the Feudal Age on). A layer with
+flag 0x80 takes the blocks it does not store from another frame. The
+smx-converter takes them from the frame before; the game's files are written
+against the last frame that stands on its own (flag not set; in a mill that is
+frame 0). Read the converter's way, the sails of every earlier frame stay.
+Evidence: the number of stored blocks per frame falls back to almost nothing
+on the frame that repeats frame 0 (`layer_flags.py`), and read against frame 0
+the picture is clean (`west_mill_age2_two_ways.png`: top row the converter,
+bottom row against frame 0; frames 10, 30, 60, 89). Not fixed yet.
+
+* `layer_flags.py <sld>`: every frame's layer boxes, flags and block counts.
+* `two_ways_picture.py <sld> <png> <frames...>`: the picture above.
+* `two_ways_count.py <sld or pattern> ...`: in how many frames and pixels the
+  two readings differ (main and shadow layer). West mill: all but the first;
+  a monk's idle: about 30 pixels a frame.
+* `chained_frames_scan.py <folder>`: the files where the two readings can
+  differ at all (a flagged frame after a flagged frame), by topic folder.
+
+Fixed the same day in `smx-converter/smxconv/sld.py` (`read_sld`: each layer
+builds on the last frame that stores it whole), with a three-frame test. First
+rebuild, on super: `output/03_building_farms/mill/b_orie_mill_age2_x2.sld`
+(picture = the game's in all 90 frames). `b_orie_mill_age2_x2.before_fix.sld`
+is the build from before, `orie_mill_age2_before_after.png` shows both
+(top: before; frames 20, 60, 88). The other mills, the folwarks and every
+other mod built from flagged frames are not rebuilt yet.
+
+Units too (same day): `click_mask_oracle.py <sld or pattern> ...` settles
+which reading is right. Every frame stores a click mask of its true outline;
+the mask made from the last-whole reading equals the stored one in every
+flagged frame (west mill 90 of 90, sheep idle 942 of 942, Alfred idle 902 of
+902), the frame-before reading in 1, 606 and 483. `worst_frame_picture.py
+<sld> <png>` draws the frame where the readings differ most, old | new |
+differing pixels in red (`sheep_idle_worst_frame.png`: the body is patchy in
+the old reading). Units differ far less than mills: sheep idle a median of 49
+pixels a frame of about 1500, mostly colours inside the body; walk, attack and
+death animations in few frames; the warrior priest's files use no flag at all.
+
+Which installed mods carry the old reading (same day, on super, 35 s):
+`check_mods.py list` pairs every SLD of the "[sempire]" mods with the game's
+file of the same name where the readings can differ (557 pairs,
+`data/list.tsv`); `pack_for_super.py` sends them as a tar stream;
+`check_mods.py check` counts, over the pixels where the readings differ,
+whether the mod has the old or the new one (`mods_report.tsv`);
+`summarise.py mods_report.tsv` sums it by mod. Clearly old: the mill mod (all
+mills but the rebuilt orie Feudal one, the folwarks), animal icons v4 (62
+files), manadala mango (2), priests v3 (15), Boar Banquet (6), Herdable Stew
+(19), one foundation (siege workshop), 8 short wall files (a few pixels).
+The check cannot tell where a mod shows another picture under the game's
+name (units as heroes, the Mameluke mods, laser arrows, the official skins):
+those need their real sources. The 4.9 GB of copies on super were deleted.
+
+The whole mill mod rebuilt the same day on super (`rebuild_mills.log`: 43
+buildings, 4646 frames, 121 s): 36 mills into `output/03_building_farms/mill`,
+the folwarks, settlements and the granary into `mill_other`. `verify_build.py
+<game folder> <built folder>` reads both with the fixed reading and counts the
+pixels where the build's picture is not the game's: none in all 43. Fetched
+SLD files only, checksums equal to super's; the run's files on super deleted.
+
+All the other SLD mods rebuilt the same day on super (`rebuild_all.sh`, 17
+steps, about 13 minutes; `logs/`): mangonel, unit icons (priests and
+animals), stand-ins, animal icons v4, priests v3, the three Villager Event
+mods, foundations, short walls, fish border, units as heroes, Jarl Mameluke
+and mule cart, laser arrows v3 and v4, the official skins. The whole `input`
+(14 GB) and `dds/dds-original-mods/94225_...` (the priest mod's sun) went to
+super for it and were deleted there afterwards, with the outputs; kept on
+super: `input/game/32-34_*` and `output/33_ismail_on_savar` (not this run's).
+2,892 SLD files fetched into `output`, checksums equal. Shah Ismail as
+Mameluke remade from the rebuilt `06_mameluke` elite files (unchanged);
+astra's Ismail on Savar Horse left alone.
+
+`compare_builds.py <mods\local> <output> <report.tsv> [processes [mod]]`:
+every SLD of an installed mod against the rebuilt file of that name
+(`rebuild_report.tsv`, `rebuild_report_foundations.tsv`). 244 files differ in
+their picture: units as heroes 67, animal icons 68, Herdable Stew 41, Boar
+Banquet 20, short walls 16, priests 15, Festive Spearman 6, Jarl Mameluke 3,
+laser arrows 3, mangonel 2, foundations 2 (siege workshop, castle), fish 1.
+Where `mods_report.tsv` had a clear count the change is that count exactly
+(mangonel walk 130,053 pixels, komodo idle 56,264, Asian monk idle 17,193).
+Unchanged: Boxer Villagers, Golden Bombard Cannons, Gbeto to Yodit, Colorful
+Siege Ram, Shah Ismail. The foundation script writes its mod as "... (with
+Player Color) - farms"; the 18 changed files were copied into the output's
+"... (with Player Colors) regenerated" folder, the name installed. Nothing
+installed in the game.
+
+Ismail on Savar Horse as Elite Mameluke (astra's `ismail_savar.py`) rebuilt
+too, at the user's word, the same day. It needs OpenCV, which no environment
+of the project has: run on super as `~/.local/bin/uv run --no-project --python
+.venv/bin/python --with opencv-python-headless python scripts/ismail_savar.py`
+(24 s; the project's venv is not changed). Against the installed mod: idle and
+decay byte for byte the same, attack 25,027 pixels in 566 frames, death
+42,921 in 245, walk 66,153 in 903. Put into `output/33_ismail_on_savar`
+(`rider_swap`, its mod folder, and the "as Elite Mameluke" folder).
+
+Installed the same day at the user's word ("yes, install but mark it as
+sld_fix"): `install_fixed.py <mods\local> <output> install` copied 312 rebuilt
+files into 14 installed mods (every file whose bytes differ from the build;
+side folders and the mangonel's three `_old` files left alone) and put
+"sld_fix 2026-12-13. " at the start of the description in the info.json of
+the 15 fixed mods (those 14 and the mill mod), in the game and in the mod's
+folder in output where it has one of the same name. Run without `install` it
+only lists; afterwards it lists 0 files to copy.

@@ -1,0 +1,25 @@
+a_hunt_zebra stands 106 pixels tall: the icon's top edge is 169 pixels above the anchor
+a_herd_sheep_idleA_x2.sld: SLD -> SLX
+a_herd_sheep_idleA_x2: 961 frames
+a_herd_sheep_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  356299 of 550421 blocks were taken unchanged from a_herd_sheep_idleA_x2.sld.original; the other 194122 hold pixels that are new or changed and were packed anew (picture 97061, damage mask 97061)
+  layers: main, shadow, player, damage
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/stand_ins/golden_sheep/a_herd_sheep_idleA_x2.sld
+a_herd_sheep_idleB_x2.sld: SLD -> SLX
+a_herd_sheep_idleB_x2: 961 frames
+a_herd_sheep_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  356608 of 550730 blocks were taken unchanged from a_herd_sheep_idleB_x2.sld.original; the other 194122 hold pixels that are new or changed and were packed anew (picture 97061, damage mask 97061)
+  layers: main, shadow, player, damage
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/stand_ins/golden_sheep/a_herd_sheep_idleB_x2.sld
+a_herd_sheep_walkA_x2.sld: SLD -> SLX
+a_herd_sheep_walkA_x2: 481 frames
+a_herd_sheep_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  174591 of 271753 blocks were taken unchanged from a_herd_sheep_walkA_x2.sld.original; the other 97162 hold pixels that are new or changed and were packed anew (picture 48581, damage mask 48581)
+  layers: main, shadow, player, damage
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/stand_ins/golden_sheep/a_herd_sheep_walkA_x2.sld
+3 animations, 2403 frames in 4.4 s
+mod: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/stand_ins/[sempire] official 96732_[DressToImpress] Golden Sheep - with icon
+  10 files of the official mod, 3 of them with the icon

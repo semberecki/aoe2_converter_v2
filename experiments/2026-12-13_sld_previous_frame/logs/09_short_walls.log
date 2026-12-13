@@ -1,0 +1,46 @@
+blocks: [sempire] Short Walls (proper SLD) - from 604137_[RoomOnFire] - Short Walls
+20 of 260 files (3 s)
+40 of 260 files (4 s)
+60 of 260 files (5 s)
+80 of 260 files (7 s)
+100 of 260 files (8 s)
+120 of 260 files (9 s)
+140 of 260 files (12 s)
+160 of 260 files (12 s)
+180 of 260 files (13 s)
+200 of 260 files (14 s)
+220 of 260 files (16 s)
+240 of 260 files (16 s)
+260 of 260 files (18 s)
+260 files, 2080 frames
+blocks taken over unchanged from the game's files (main, player) or the mod's (shadow): main 883726 of 1132394 (78%), shadow 237016 of 358017 (66%), player 137170 of 159089 (86%)
+off the game's pixels, mean per colour channel (frames' mean): mod 2.54, new 0.96; player colour strength: mod 0.40, new 0.01
+filled shadow under the walls seen: 173177 px in all, now the ground's shadow
+columns taken over from the mod as they are (the game's has fewer pixels): 0
+report: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/14_short_walls/report.txt
+mod: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/14_short_walls/mod/[sempire] Short Walls (proper SLD) - from 604137_[RoomOnFire] - Short Walls
+preview: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/14_short_walls/preview.png
+done in 21.8 s
+height: [sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls
+20 of 260 files (3 s)
+40 of 260 files (4 s)
+60 of 260 files (5 s)
+80 of 260 files (7 s)
+100 of 260 files (8 s)
+120 of 260 files (9 s)
+140 of 260 files (12 s)
+160 of 260 files (12 s)
+180 of 260 files (13 s)
+200 of 260 files (14 s)
+220 of 260 files (16 s)
+240 of 260 files (16 s)
+260 of 260 files (19 s)
+260 files, 2080 frames
+blocks taken over unchanged from the game's files (main, player) or the mod's (shadow): main 525857 of 1130328 (47%), shadow 237719 of 360785 (66%), player 99209 of 159303 (62%)
+off the game's pixels, mean per colour channel (frames' mean): mod 2.54, new 2.19; player colour strength: mod 0.40, new 0.04
+filled shadow under the walls seen: 185231 px in all, now the ground's shadow
+columns taken over from the mod as they are (the game's has fewer pixels): 0
+report: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/14_short_walls/report_height.txt
+mod: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/14_short_walls/mod/[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls
+preview: /home/piotr/intel/aoe2-mods-ai/new_mandala/output/14_short_walls/preview_height.png
+done in 22.0 s

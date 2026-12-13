@@ -1,0 +1,58 @@
+14 files of the official mod copied
+p_arrow_bwa_x1.sld = p_arrow_x1.sld
+p_arrow_bwa_x2.sld = p_arrow_x2.sld
+p_arrow_bwa_fire_x1.sld = p_arrow_fire_x1.sld
+p_arrow_bwa_fire_x2.sld = p_arrow_fire_x2.sld
+p_arrow_bwa_shadow_x1.sld = p_arrow_shadow_x1.sld
+p_arrow_bwa_shadow_x2.sld = p_arrow_shadow_x2.sld
+p_arrow_bwa_elite_x1.sld = p_arrow_x1.sld
+p_arrow_bwa_elite_x2.sld = p_arrow_x2.sld
+p_arrow_bwa_elite_fire_x1.sld = p_arrow_fire_x1.sld
+p_arrow_bwa_elite_fire_x2.sld = p_arrow_fire_x2.sld
+p_arrow_bwa_elite_shadow_x1.sld = p_arrow_shadow_x1.sld
+p_arrow_bwa_elite_shadow_x2.sld = p_arrow_shadow_x2.sld
+p_spear_x1.sld: 320 frames, 9344 blocks (from p_spear_x1.smx)
+p_spear_x2.sld: 320 frames, 24939 blocks (from p_spear_x2.smx)
+p_spear_small_x1.sld: 320 frames, 3730 blocks
+p_spear_small_x2.sld: 320 frames, 8785 blocks
+p_spear_small_fire_x1.sld: 320 frames, 6922 blocks
+p_spear_small_fire_x2.sld: 320 frames, 16085 blocks
+p_spear_small_shadow_x1.sld: 320 frames, 4941 blocks
+p_spear_small_shadow_x2.sld: 320 frames, 14587 blocks
+[sempire] Laser Beam Arrows v3 official spear: p_spear_x1.sld = the official file
+[sempire] Laser Beam Arrows v3 official spear: p_spear_x2.sld = the official file
+p_arrow_bwa_elite_fire_x1.sld     352 frames
+p_arrow_bwa_elite_fire_x2.sld     352 frames
+p_arrow_bwa_elite_shadow_x1.sld   352 frames
+p_arrow_bwa_elite_shadow_x2.sld   352 frames
+p_arrow_bwa_elite_x1.sld          352 frames
+p_arrow_bwa_elite_x2.sld          352 frames
+p_arrow_bwa_fire_x1.sld           352 frames
+p_arrow_bwa_fire_x2.sld           352 frames
+p_arrow_bwa_shadow_x1.sld         352 frames
+p_arrow_bwa_shadow_x2.sld         352 frames
+p_arrow_bwa_x1.sld                352 frames
+p_arrow_bwa_x2.sld                352 frames
+p_arrow_decay_x1.sld              352 frames
+p_arrow_decay_x2.sld              352 frames
+p_arrow_fire_x1.sld               352 frames
+p_arrow_fire_x2.sld               352 frames
+p_arrow_shadow_x1.sld             352 frames
+p_arrow_shadow_x2.sld             352 frames
+p_arrow_x1.sld                    352 frames
+p_arrow_x2.sld                    352 frames
+p_spear_decay_x1.sld              320 frames
+p_spear_decay_x2.sld              320 frames
+p_spear_fire_x1.sld               320 frames
+p_spear_fire_x2.sld               320 frames
+p_spear_shadow_x1.sld             320 frames
+p_spear_shadow_x2.sld             320 frames
+p_spear_small_fire_x1.sld         320 frames
+p_spear_small_fire_x2.sld         320 frames
+p_spear_small_shadow_x1.sld       320 frames
+p_spear_small_shadow_x2.sld       320 frames
+p_spear_small_x1.sld              320 frames
+p_spear_small_x2.sld              320 frames
+p_spear_x1.sld                    320 frames
+p_spear_x2.sld                    320 frames
+/home/piotr/intel/aoe2-mods-ai/new_mandala/output/19_laser_arrows/check_v3.png

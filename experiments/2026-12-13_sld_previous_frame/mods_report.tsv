@@ -1,0 +1,558 @@
+mod	file	frames game	frames mod	frames where readings differ	pixels differing	mod = old reading	mod = new reading	neither	frames mostly old	problem
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_mining_camp_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_dock_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_house_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_archery_range_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_monastery_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_outpost_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_blacksmith_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_stable_1_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_tower_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_stable_2_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_lumber_camp_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_market_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_arrow_shadow_x1.sld	352	352	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_krepost_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_barracks_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_university_2_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_siege_workshop_x2.sld	3	3	1	5699	5674	0	25	1	
+[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border	a_fish_boxturtles_x1.sld	180	180	1	1	1	0	0	1	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_university_1_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_arrow_decay_x1.sld	352	352	22	45	0	0	45	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_castle_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Building Foundation Label (with Player Colors) regenerated	b_misc_foundation_wonder_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_arrow_x1.sld	352	352	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_spear_decay_x1.sld	320	320	40	177	0	0	177	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_afri_wall_stone_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_asia_wall_fortified_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_spear_shadow_x1.sld	320	320	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_arrow_shadow_x2.sld	352	352	0	0	0	0	0	0	
+[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border	a_fish_perch_x1.sld	91	91	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_spear_x1.sld	320	320	1	4	0	0	4	0	
+[sempire] Laser Beam Arrows v4	p_arrow_x2.sld	352	352	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_arrow_decay_x2.sld	352	352	102	713	24	18	671	11	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_ceas_wall_fortified_constr_x1.sld	20	20	2	49	35	2	12	2	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_ceas_wall_stone_constr_x1.sld	20	20	3	108	44	15	49	3	
+[sempire] Laser Beam Arrows v4	p_throwing_scimitar_x2.sld	320	320	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_afri_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_east_wall_fortified_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_east_wall_stone_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_spear_decay_x2.sld	320	320	129	1454	4	0	1450	1	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_ande_wall_fortified_constr_x2.sld	20	20	4	218	46	29	143	2	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_indi_wall_fortified_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_asia_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_asia_wall_fortified_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_indi_wall_stone_constr_x1.sld	20	20	1	1	1	0	0	1	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_meso_wall_fortified_constr_x1.sld	20	20	2	68	68	0	0	2	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_meso_wall_stone_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_medi_wall_stone_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Bold Fish Border (proper SLD) - from 72359_Anne_HK - Bold Fish Border	a_fish_boxturtles_x2.sld	180	180	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_ceas_wall_stone_constr_x2.sld	20	20	5	279	170	23	86	4	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_seas_wall_fortified_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_east_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_east_wall_fortified_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_indi_wall_fortified_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_slav_wall_fortified_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_indi_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_west_wall_stone_constr_x1.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_meso_wall_fortified_constr_x2.sld	20	20	3	529	485	19	25	2	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_orie_wall_fortified_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_meso_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow	n_tree_reeds_x1.sld	12	12	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_orie_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow	n_tree_dragon_x1.sld	36	36	0	0	0	0	0	0	
+[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow	n_tree_reeds_x2.sld	12	12	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_seas_wall_fortified_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_seas_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_ceas_wall_fortified_constr_x2.sld	20	20	5	227	227	0	0	5	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_slav_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_slav_wall_fortified_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_west_wall_fortified_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_west_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Short Walls (proper SLD, RoomOnFire height) - from 604137_[RoomOnFire] - Short Walls	b_medi_wall_stone_constr_x2.sld	20	20	0	0	0	0	0	0	
+[sempire] Laser Beam Arrows v4	p_spear_x2.sld	320	320	3	32	0	0	32	0	
+[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow	n_tree_pine_x2.sld	27	27	0	0	0	0	0	0	
+[sempire] Small Trees (proper SLD) - from 22781_Anne_HK - Selected Small Trees with Grid Shadow	n_tree_dragon_x2.sld	36	36	0	0	0	0	0	0	
+[sempire] animal icons v4	a_herd_buffalo_walkA_x2.sld	721	721	9	284	284	0	0	9	
+[sempire] animal icons v4	a_herd_cow_blackandwhite_walkA_x2.sld	720	720	59	1346	1346	0	0	59	
+[sempire] Shah Ismail as Mameluke	u_cam_mameluke_decayA_x2.sld	961	961	18	581	7	14	560	1	
+[sempire] animal icons v4	a_herd_cow_brown_walkA_x2.sld	720	720	115	3064	3064	0	0	115	
+[sempire] animal icons v4	a_herd_cow_brownandwhite_walkA_x2.sld	720	720	62	1650	1650	0	0	62	
+[sempire] Shah Ismail as Mameluke	u_cam_mameluke_deathA_x2.sld	961	961	97	11792	149	496	11147	10	
+[sempire] Shah Ismail as Mameluke	u_cam_mameluke_attackA_x2.sld	961	961	220	10126	393	860	8873	47	
+[sempire] Shah Ismail as Mameluke	u_cam_mameluke_walkA_x2.sld	961	961	1	22	0	1	21	0	
+[sempire] animal icons v4	a_herd_cow_black_walkA_x2.sld	961	961	153	3689	3689	0	0	153	
+[sempire] Shah Ismail as Mameluke	u_cam_mameluke_idleA_x2.sld	961	961	855	77120	2326	3455	71339	238	
+[sempire] animal icons v4	a_herd_cow_blackandwhite_idleB_x2.sld	960	960	390	19171	19171	0	0	390	
+[sempire] animal icons v4	a_herd_cow_black_idleB_x2.sld	961	961	441	18584	18584	0	0	441	
+[sempire] animal icons v4	a_herd_cow_brown_idleB_x2.sld	960	960	444	21598	21598	0	0	444	
+[sempire] animal icons v4	a_herd_cow_black_idleA_x2.sld	961	961	769	38564	38564	0	0	769	
+[sempire] animal icons v4	a_herd_cow_blackandwhite_idleA_x2.sld	960	960	724	40225	40225	0	0	724	
+[sempire] animal icons v4	a_herd_buffalo_idleA_x2.sld	961	961	714	22235	22235	0	0	714	
+[sempire] animal icons v4	a_herd_cow_brown_idleA_x2.sld	960	960	754	43231	43231	0	0	754	
+[sempire] animal icons v4	a_herd_cow_brownandwhite_idleB_x2.sld	960	960	370	16537	16537	0	0	370	
+[sempire] animal icons v4	a_herd_cow_brownandwhite_idleA_x2.sld	960	960	715	38349	38349	0	0	715	
+[sempire] animal icons v4	a_herd_goat_idleA_x2.sld	961	961	876	27975	27975	0	0	876	
+[sempire] animal icons v4	a_herd_sheep_deathA_x1.sld	481	481	39	340	36	19	285	15	
+[sempire] animal icons v4	a_herd_sheep_decayA_x1.sld	481	481	7	81	5	5	71	0	
+[sempire] animal icons v4	a_herd_sheep_walkA_x1.sld	481	481	53	593	28	35	530	6	
+[sempire] animal icons v4	a_herd_goose_walkA_x2.sld	481	481	33	323	323	0	0	33	
+[sempire] animal icons v4	a_herd_llama_deathA_x2.sld	480	480	9	119	3	8	108	0	
+[sempire] animal icons v4	a_herd_llama_decayA_x2.sld	480	480	4	16	1	1	14	1	
+[sempire] animal icons v4	a_herd_sheep_idleA_x1.sld	960	961	908	27399	1174	1567	24658	188	
+[sempire] animal icons v4	a_hunt_deer_decayA_x1.sld	481	481	12	78	2	9	67	0	
+[sempire] animal icons v4	a_hunt_deer_deathA_x1.sld	720	721	154	2105	182	194	1729	45	
+[sempire] animal icons v4	a_herd_pig_walkA_x2.sld	481	481	22	347	347	0	0	22	
+[sempire] animal icons v4	a_herd_sheep_deathA_x2.sld	481	481	24	383	32	52	299	7	
+[sempire] animal icons v4	a_herd_sheep_decayA_x2.sld	481	481	1	3	0	2	1	0	
+[sempire] animal icons v4	a_herd_sheep_walkA_x2.sld	481	481	8	154	21	14	119	3	
+[sempire] animal icons v4	a_herd_turkey_walkA_x2.sld	481	481	7	120	120	0	0	7	
+[sempire] animal icons v4	a_hunt_deer_runA_x1.sld	481	481	5	24	2	3	19	1	
+[sempire] animal icons v4	a_herd_llama_walkA_x2.sld	721	720	9	148	1	1	146	1	
+[sempire] animal icons v4	a_herd_goat_walkA_x2.sld	960	960	34	415	415	0	0	34	
+[sempire] animal icons v4	a_hunt_deer_idleA_x1.sld	960	960	835	15927	1582	1800	12545	288	
+[sempire] animal icons v4	a_hunt_deer_walkA_x1.sld	480	481	67	729	51	76	602	10	
+[sempire] animal icons v4	a_herd_goose_idleA_x2.sld	961	961	666	12081	12081	0	0	666	
+[sempire] animal icons v4	a_hunt_deer_idleB_x1.sld	961	960	583	8683	737	1498	6448	140	
+[sempire] animal icons v4	a_hunt_deer_decayA_x2.sld	481	481	4	37	10	4	23	2	
+[sempire] animal icons v4	a_hunt_boar_attackA_x2.sld	721	721	13	119	119	0	0	13	
+[sempire] animal icons v4	a_herd_llama_idleA_x2.sld	961	960	819	40106	1158	1574	37374	217	
+[sempire] animal icons v4	a_hunt_deer_deathA_x2.sld	720	721	174	4989	472	697	3820	33	
+[sempire] animal icons v4	a_herd_pig_idleA_x2.sld	961	961	702	16488	16488	0	0	702	
+[sempire] animal icons v4	a_hunt_boar_walkA_x2.sld	721	721	13	248	248	0	0	13	
+[sempire] animal icons v4	a_hunt_gazelle_runA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] animal icons v4	a_hunt_deer_runA_x2.sld	481	481	1	4	0	0	4	0	
+[sempire] animal icons v4	a_herd_turkey_idleA_x2.sld	961	961	665	10383	10383	0	0	665	
+[sempire] animal icons v4	a_hunt_deer_walkA_x2.sld	480	481	17	300	20	37	243	2	
+[sempire] animal icons v4	a_herd_sheep_idleA_x2.sld	960	961	924	61165	2806	4006	54353	286	
+[sempire] animal icons v4	a_hunt_boar_idleA_x2.sld	961	961	771	17600	17600	0	0	771	
+[sempire] animal icons v4	a_hunt_boar_idleB_x2.sld	961	961	799	18166	18166	0	0	799	
+[sempire] animal icons v4	a_hunt_gazelle_idleA_x2.sld	961	961	898	77050	77050	0	0	898	
+[sempire] animal icons v4	a_hunt_ibex_walkA_x2.sld	481	481	1	10	10	0	0	1	
+[sempire] animal icons v4	a_hunt_deer_idleA_x2.sld	960	960	825	39148	4733	4713	29702	330	
+[sempire] animal icons v4	a_hunt_ostrich_runA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] animal icons v4	a_hunt_deer_idleB_x2.sld	961	960	463	17132	2015	2711	12406	146	
+[sempire] animal icons v4	a_hunt_gazelle_walkA_x2.sld	1441	1441	280	7582	7582	0	0	280	
+[sempire] animal icons v4	a_hunt_rhino_runA_x2.sld	480	480	8	234	234	0	0	8	
+[sempire] animal icons v4	a_hunt_ostrich_walkA_x2.sld	721	721	49	898	898	0	0	49	
+[sempire] animal icons v4	a_hunt_zebra_runA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] animal icons v4	a_hunt_zebra_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] animal icons v4	a_hunt_rhino_attackA_x2.sld	721	721	143	6146	6146	0	0	143	
+[sempire] animal icons v4	a_hunt_ostrich_idleA_x2.sld	961	961	349	6313	6313	0	0	349	
+[sempire] animal icons v4	a_hunt_ostrich_idleB_x2.sld	961	961	217	5376	5376	0	0	217	
+[sempire] animal icons v4	a_hunt_ibex_idleA_x2.sld	961	961	785	35159	35159	0	0	785	
+[sempire] animal icons v4	a_pred_bear_runA_x2.sld	480	480	0	0	0	0	0	0	
+[sempire] animal icons v4	a_pred_bear_attackA_x2.sld	720	720	60	1123	1123	0	0	60	
+[sempire] animal icons v4	a_pred_bear_walkA_x2.sld	720	720	0	0	0	0	0	0	
+[sempire] animal icons v4	a_hunt_rhino_walkA_x2.sld	961	961	295	18595	18595	0	0	295	
+[sempire] animal icons v4	a_hunt_rhino_idleA_x2.sld	961	961	803	53091	53091	0	0	803	
+[sempire] animal icons v4	a_hunt_zebra_idleA_x2.sld	961	961	837	51831	51831	0	0	837	
+[sempire] animal icons v4	a_pred_jaguar_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] animal icons v4	a_pred_crocodile_attackA_x2.sld	721	721	28	487	487	0	0	28	
+[sempire] animal icons v4	a_pred_komodo_attackA_x2.sld	481	481	11	250	250	0	0	11	
+[sempire] animal icons v4	a_pred_jaguar_attackA_x2.sld	720	720	2	26	26	0	0	2	
+[sempire] animal icons v4	a_pred_bear_idleA_x2.sld	961	961	762	20127	20127	0	0	762	
+[sempire] animal icons v4	a_pred_lion_runA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] animal icons v4	a_pred_crocodile_idleA_x2.sld	961	961	289	6263	6263	0	0	289	
+[sempire] animal icons v4	a_pred_snowleopard_attackA_x2.sld	481	481	5	101	101	0	0	5	
+[sempire] animal icons v4	a_pred_jaguar_idleB_x2.sld	961	961	42	407	407	0	0	42	
+[sempire] animal icons v4	a_pred_jaguar_idleA_x2.sld	961	961	342	6587	6587	0	0	342	
+[sempire] animal icons v4	a_pred_tiger_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] animal icons v4	a_pred_lion_attackA_x2.sld	961	961	19	276	276	0	0	19	
+[sempire] jarl mameluke_range and mule cart	p_throwing_scimitar_shadow_x1.sld	320	320	0	0	0	0	0	0	
+[sempire] animal icons v4	a_pred_komodo_idleA_x2.sld	961	961	685	56264	56264	0	0	685	
+[sempire] jarl mameluke_range and mule cart	p_throwing_scimitar_shadow_x2.sld	320	320	0	0	0	0	0	0	
+[sempire] animal icons v4	a_pred_tiger_attackA_x2.sld	721	721	1	15	15	0	0	1	
+[sempire] animal icons v4	a_pred_lion_idleA_x2.sld	961	961	756	38145	38145	0	0	756	
+[sempire] jarl mameluke_range and mule cart	p_throwing_scimitar_x2.sld	320	320	0	0	0	0	0	0	
+[sempire] animal icons v4	a_pred_wolf_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] animal icons v4	a_pred_lion_walkA_x2.sld	961	961	22	332	332	0	0	22	
+[sempire] animal icons v4	a_pred_snowleopard_walkA_x2.sld	961	961	13	221	221	0	0	13	
+[sempire] animal icons v4	a_pred_snowleopard_idleA_x2.sld	960	960	644	27706	27706	0	0	644	
+[sempire] animal icons v4	a_pred_tiger_idleA_x2.sld	961	961	584	14479	14479	0	0	584	
+[sempire] animal icons v4	a_pred_wolf_attackA_x2.sld	961	961	16	257	257	0	0	16	
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed	u_sie_bombard_cannon_attackA_x1.sld	960	961	489	9583	2357	2478	4748	217	
+[sempire] animal icons v4	a_pred_wolf_idleA_x2.sld	961	961	827	42598	42598	0	0	827	
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed	u_sie_bombard_cannon_deathA_x1.sld	960	960	409	12468	1990	1920	8558	167	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_decayA_x2.sld	961	961	18	581	29	17	535	4	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_attackA_x2.sld	961	961	220	10126	894	1369	7863	71	
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed	u_sie_bombard_cannon_decayA_x2.sld	320	320	0	0	0	0	0	0	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_deathA_x2.sld	961	961	97	11792	506	759	10527	28	
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed	u_sie_bombard_cannon_idleA_x1.sld	960	961	920	59817	12407	15304	32106	417	
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed	u_sie_bombard_cannon_walkA_x1.sld	480	481	414	16285	1960	2375	11950	140	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_idleA_x2.sld	961	961	855	77120	6203	7529	63388	295	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_decayA_x2.sld	961	961	18	581	24	15	542	5	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_walkA_x2.sld	961	961	1	22	0	1	21	0	
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed	u_sie_bombard_cannon_attackA_x2.sld	960	961	506	18442	3520	4408	10514	186	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_attackA_x2.sld	961	961	220	10126	867	1340	7919	72	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_deathA_x2.sld	961	961	97	11792	484	784	10524	27	
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed	u_sie_bombard_cannon_walkA_x2.sld	480	481	442	78017	5884	12117	60016	66	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_walkA_x2.sld	961	961	1	22	0	1	21	0	
+[sempire] jarl mameluke_range and mule cart	u_cam_mameluke_idleA_x2.sld	961	961	855	77120	6040	7022	64058	323	
+[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed	u_sie_siege_ram_attackA_x1.sld	960	961	511	41988	8505	9188	24295	192	
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed	u_sie_bombard_cannon_deathA_x2.sld	960	960	382	35069	8678	9021	17370	167	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_halberdier_deathA_x1.sld	481	481	2	6	0	4	2	0	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_halberdier_decayA_x1.sld	481	481	29	249	81	120	48	12	
+[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed	u_sie_siege_ram_deathA_x1.sld	960	961	443	24035	1874	1777	20384	195	
+[sempire] animal icons v4	a_hunt_elephant_attackA_x2.sld	960	960	148	15291	15240	1	50	148	
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed	u_sie_bombard_cannon_idleA_x2.sld	960	961	928	197536	30101	41921	125514	272	
+[sempire] animal icons v4	a_hunt_elephant_walkA_x2.sld	960	960	5	170	107	1	62	5	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_halberdier_walkA_x1.sld	481	481	3	20	2	15	3	0	
+[sempire] animal icons v4	a_hunt_elephant_runA_x2.sld	960	960	3	145	137	0	8	3	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_deathA_x1.sld	481	481	87	1203	363	718	122	20	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_decayA_x1.sld	481	481	19	174	50	71	53	7	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_halberdier_idleA_x1.sld	961	961	724	15890	4570	5558	5762	242	
+[sempire] manadala mango	u_sie_mangonel_attackA_x2.sld	960	960	165	28952	28952	0	0	165	
+[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed	u_sie_siege_ram_decayA_x2.sld	480	481	0	0	0	0	0	0	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_halberdier_deathA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_walkA_x1.sld	481	481	13	71	21	27	23	6	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_halberdier_decayA_x2.sld	481	481	17	246	69	151	26	3	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_spearman_deathA_x1.sld	480	481	23	299	14	22	263	4	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_idleA_x1.sld	961	961	841	22968	7700	7865	7403	366	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_idleB_x1.sld	961	961	812	16896	4356	5365	7175	248	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_halberdier_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] animal icons v4	a_hunt_elephant_idleA_x2.sld	960	960	769	148316	147748	0	568	769	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_spearman_decayA_x1.sld	480	481	11	66	2	4	60	0	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_decayA_x2.sld	481	481	10	136	60	38	38	7	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_spearman_walkA_x1.sld	480	481	7	41	3	2	36	2	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_deathA_x2.sld	481	481	75	5083	1717	3092	274	16	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_spearman_idleA_x1.sld	960	961	830	20277	1601	1823	16853	219	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_spearman_deathA_x2.sld	480	481	30	933	48	130	755	8	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_spearman_decayA_x2.sld	480	481	5	97	3	4	90	0	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_spearman_walkA_x2.sld	480	481	1	5	0	1	4	0	
+[sempire] priests with relic sunbeam v3	u_monk_asia_walkA_x2.sld	481	481	2	43	43	0	0	2	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_halberdier_idleA_x2.sld	961	961	701	33603	10560	11202	11841	298	
+[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed	u_sie_siege_ram_attackA_x2.sld	960	961	329	65261	11033	12787	41441	102	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_idleA_x2.sld	961	961	833	54734	18400	19459	16875	358	
+[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed	u_sie_siege_ram_deathA_x2.sld	960	961	407	70037	4956	4688	60393	195	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_pikeman_idleB_x2.sld	961	961	794	33305	8374	10346	14585	258	
+[sempire] priests with relic sunbeam v3	u_monk_asia_attackA_x2.sld	721	721	0	0	0	0	0	0	
+[sempire] priests with relic sunbeam v3	u_monk_missionary_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed	u_inf_spearman_idleA_x2.sld	960	961	790	51659	3622	4542	43495	249	
+[sempire] priests with relic sunbeam v3	u_monk_missionary_attackA_x2.sld	721	721	137	3462	3461	0	1	137	
+[sempire] priests with relic sunbeam v3	u_monk_orie_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] priests with relic sunbeam v3	u_monk_asia_idleA_x2.sld	961	961	565	17193	17193	0	0	565	
+[sempire] priests with relic sunbeam v3	u_monk_orie_attackA_x2.sld	721	721	1	23	23	0	0	1	
+[sempire] priests with relic sunbeam v3	u_monk_missionary_idleA_x2.sld	721	721	541	19039	19039	0	0	541	
+[sempire] priests with relic sunbeam v3	u_monk_meso_idleA_x2.sld	961	961	292	6842	6842	0	0	292	
+[sempire] sld 55841_Anne_HK - New Palisade Wall (with Player Color) No Flags version	b_dark_wall_palisade_flag_x1.sld	450	450	19	83	0	41	42	0	
+[sempire] sld 55841_Anne_HK - New Palisade Wall (with Player Color) No Flags version	b_dark_wall_palisade_flag_x1.sld	450	450	19	83	0	41	42	0	
+[sempire] sld 55841_Anne_HK - New Palisade Wall (with Player Color) No Flags version	b_dark_wall_palisade_flag_x2.sld	450	450	46	3132	6	2464	662	2	
+[sempire] priests with relic sunbeam v3	u_monk_orie_idleA_x2.sld	721	721	299	5799	5799	0	0	299	
+[sempire] priests with relic sunbeam v3	u_monk_priest_attackA_x2.sld	960	960	0	0	0	0	0	0	
+[sempire] priests with relic sunbeam v3	u_monk_priest_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] sld 55841_Anne_HK - New Palisade Wall (with Player Color) No Flags version	b_dark_wall_palisade_flag_x2.sld	450	450	46	3132	6	2464	662	2	
+[sempire] priests with relic sunbeam v3	u_monk_priest_carrywalkA_x2.sld	480	480	2	136	136	0	0	2	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_boar_decayA_x1.sld	480	480	20	137	6	4	127	3	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_boar_deathA_x1.sld	721	721	26	324	223	1	100	20	
+[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed	u_sie_siege_ram_walkA_x1.sld	960	961	898	202834	33005	37858	131971	318	
+[sempire] priests with relic sunbeam v3	u_monk_meso_carryidleA_x2.sld	961	961	416	20986	20986	0	0	416	
+[sempire] priests with relic sunbeam v3	u_monk_meso_carrywalkA_x2.sld	961	961	67	2361	2361	0	0	67	
+[sempire] priests with relic sunbeam v3	u_monk_orie_idleB_x2.sld	961	961	678	15964	15964	0	0	678	
+[sempire] priests with relic sunbeam v3	u_monk_west_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] priests with relic sunbeam v3	u_monk_west_attackA_x2.sld	721	721	1	10	10	0	0	1	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_boar_decayA_x2.sld	480	480	2	9	1	0	8	1	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_rhino_deathA_x1.sld	961	961	248	12760	11427	23	1310	232	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_rhino_decayA_x1.sld	961	961	40	1236	15	21	1200	4	
+[sempire] sld 94071_Villager Event - Boxer Villagers	u_vil_female_villager_attackA_x1.sld	721	721	43	335	41	68	226	6	
+[sempire] priests with relic sunbeam v3	u_monk_priest_idleA_x2.sld	961	961	695	19146	19146	0	0	695	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_buffalo_decayA_x1.sld	481	481	3	23	7	0	16	1	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_boar_deathA_x2.sld	721	721	8	110	29	3	78	5	
+[sempire] sld 94071_Villager Event - Boxer Villagers	u_vil_male_villager_attackA_x1.sld	961	961	152	1335	239	349	747	43	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_buffalo_deathA_x1.sld	721	721	27	251	227	2	22	23	
+[sempire] priests with relic sunbeam v3	u_monk_west_idleA_x2.sld	961	961	497	10642	10642	0	0	497	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_black_decayA_x1.sld	481	481	14	135	7	11	117	1	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_black_deathA_x1.sld	721	721	212	4614	4262	20	332	204	
+[sempire] priests with relic sunbeam v3	u_monk_priest_carryidleA_x2.sld	961	961	516	18587	18587	0	0	516	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_elephant_decayA_x1.sld	960	960	43	1464	15	9	1440	6	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_buffalo_decayA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_elephant_deathA_x1.sld	960	960	256	20892	19470	24	1398	240	
+[sempire] sld 94071_Villager Event - Boxer Villagers	u_vil_female_villager_attackA_x2.sld	721	721	32	360	50	72	238	11	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_blackandwhite_decayA_x1.sld	480	480	6	27	0	0	27	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_blackandwhite_deathA_x1.sld	720	720	187	5140	4425	27	688	173	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_brown_deathA_x1.sld	720	720	210	4662	4302	15	345	198	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_brown_decayA_x1.sld	480	480	12	96	5	0	91	3	
+[sempire] priests with relic sunbeam v3	u_monk_west_carrywalkA_x2.sld	961	960	126	4301	138	134	4029	32	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_black_decayA_x2.sld	481	481	1	2	0	0	2	0	
+[sempire] priests with relic sunbeam v3	u_monk_west_carryidleA_x2.sld	961	961	412	14774	909	910	12955	133	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_rhino_decayA_x2.sld	961	961	20	1039	14	6	1019	4	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_brownandwhite_deathA_x1.sld	720	720	184	5998	5314	42	642	172	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_buffalo_deathA_x2.sld	721	721	0	0	0	0	0	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_brownandwhite_decayA_x1.sld	480	480	7	51	2	0	49	1	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_rhino_deathA_x2.sld	961	961	178	21599	19229	21	2349	169	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_blackandwhite_decayA_x2.sld	480	480	0	0	0	0	0	0	
+[sempire] sld 94071_Villager Event - Boxer Villagers	u_vil_male_villager_attackA_x2.sld	961	961	100	1972	364	485	1123	29	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_black_deathA_x2.sld	721	721	145	6641	5906	59	676	137	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_goat_deathA_x1.sld	961	961	130	1471	1244	25	202	118	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_goat_decayA_x1.sld	960	960	82	795	56	58	681	16	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_goose_deathA_x1.sld	721	721	23	257	231	0	26	21	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_brown_decayA_x2.sld	480	480	1	4	0	0	4	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_llama_deathA_x1.sld	480	480	27	212	156	3	53	22	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_llama_decayA_x1.sld	480	480	6	60	3	6	51	1	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_goose_decayA_x1.sld	960	960	69	1091	35	26	1030	9	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_blackandwhite_deathA_x2.sld	720	720	156	10668	9290	34	1344	147	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_brownandwhite_decayA_x2.sld	480	480	0	0	0	0	0	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_pig_decayA_x1.sld	481	481	9	61	2	2	57	2	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_pig_deathA_x1.sld	721	721	75	758	571	16	171	63	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_sheep_deathA_x1.sld	481	481	39	340	34	16	290	13	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_sheep_decayA_x1.sld	481	481	7	81	1	4	76	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_brown_deathA_x2.sld	720	720	157	8912	7914	110	888	147	
+[sempire] town center farms	b_misc_foundation_town_center_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_cow_brownandwhite_deathA_x2.sld	720	720	140	9724	8514	46	1164	133	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_turkey_deathA_x1.sld	721	721	22	208	132	4	72	17	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_llama_deathA_x2.sld	480	480	9	119	3	8	108	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_turkey_decayA_x1.sld	721	721	33	363	17	21	325	3	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_llama_decayA_x2.sld	480	480	4	16	0	1	15	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_pig_decayA_x2.sld	481	481	1	13	0	0	13	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_goose_deathA_x2.sld	721	721	7	197	168	2	27	6	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_sheep_deathA_x2.sld	481	481	24	383	27	21	335	7	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_sheep_decayA_x2.sld	481	481	1	3	0	0	3	0	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_goat_deathA_x2.sld	961	961	99	3602	2798	42	762	90	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_goat_decayA_x2.sld	960	960	38	575	24	29	522	5	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_pig_deathA_x2.sld	721	721	63	1778	1258	39	481	53	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_goose_decayA_x2.sld	960	960	36	722	35	29	658	8	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_turkey_deathA_x2.sld	721	721	3	23	23	0	0	3	
+[sempire] town center farms - mill	b_ande_mill_age3_x2.sld	120	120	118	1033917	1033917	0	0	118	
+[sempire] town center farms - mill	b_ande_mill_age2_x2.sld	120	120	118	1320558	1320558	0	0	118	
+[sempire] sld 94072_Villager Event - Herdable Stew	a_herd_turkey_decayA_x2.sld	721	721	13	169	3	1	165	2	
+[sempire] town center farms - mill	b_ceas_mill_age2_x2.sld	90	90	88	318897	318897	0	0	88	
+[sempire] town center farms - mill	b_afri_mill_age3_x2.sld	181	181	179	899376	899376	0	0	179	
+[sempire] town center farms - mill	b_ceas_mill_age3_x2.sld	90	90	88	305559	305559	0	0	88	
+[sempire] town center farms - mill	b_misc_foundation_mill_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] town center farms - mill	b_afri_mill_age2_x2.sld	181	181	175	506805	506805	0	0	175	
+[sempire] town center farms - mill	b_asia_mill_age3_x2.sld	120	120	118	1063158	1063158	0	0	118	
+[sempire] town center farms - mill	b_dark_mill_age1_x2.sld	181	181	179	1723168	1723168	0	0	179	
+[sempire] town center farms - mill	b_east_mill_age2_x2.sld	91	91	89	2805769	2805769	0	0	89	
+[sempire] town center farms - mill	b_indi_mill_age3_x2.sld	90	90	88	786714	786714	0	0	88	
+[sempire] town center farms - mill	b_medi_mill_age2_x2.sld	90	90	86	2037348	2037348	0	0	86	
+[sempire] town center farms - mill	b_medi_mill_age3_x2.sld	90	90	78	1078699	1078699	0	0	78	
+[sempire] town center farms - mill	b_indi_mill_age2_x2.sld	120	120	118	1018741	1018741	0	0	118	
+[sempire] town center farms - mill	b_asia_mill_age2_x2.sld	120	120	118	909489	909489	0	0	118	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_elephant_decayA_x2.sld	960	960	19	1291	8	4	1279	3	
+[sempire] town center farms - mill	b_meso_mill_age2_x2.sld	60	60	58	1768856	1768856	0	0	58	
+[sempire] town center farms - mill	b_east_mill_age3_x2.sld	90	90	88	4352827	4352827	0	0	88	
+[sempire] town center farms - mill	b_greek_mill_age2_x2.sld	121	121	119	880951	880951	0	0	119	
+[sempire] town center farms - mill	b_meso_mill_age3_x2.sld	60	60	58	2245884	2245884	0	0	58	
+[sempire] town center farms - mill	b_greek_mill_age3_x2.sld	121	121	119	997772	997772	0	0	119	
+[sempire] sld 94070_Villager Event - Boar Banquet	a_hunt_elephant_deathA_x2.sld	960	960	203	62913	57499	50	5364	188	
+[sempire] town center farms - mill	b_orie_mill_age2_x2.sld	90	90	88	1122201	0	1122201	0	0	
+[sempire] town center farms - mill	b_archaic_mill_age1_x2.sld	181	181	178	1892931	1892931	0	0	178	
+[sempire] town center farms - mill	b_orie_mill_age3_x2.sld	90	90	88	1252443	1252443	0	0	88	
+[sempire] town center farms - mill	b_persian_mill_age2_x2.sld	121	121	119	1313039	1313039	0	0	119	
+[sempire] town center farms - mill	b_thracian_mill_age2_x2.sld	181	181	179	864924	864924	0	0	179	
+[sempire] town center farms - mill	b_puru_mill_age3_x2.sld	180	180	178	1683137	1683137	0	0	178	
+[sempire] town center farms - mill	b_west_mill_age3_x2.sld	90	90	56	175496	175496	0	0	56	
+[sempire] town center farms - mill	b_slav_mill_age2_x2.sld	91	91	89	2306381	2306381	0	0	89	
+[sempire] town center farms - mill	b_slav_mill_age3_x2.sld	91	91	89	2603013	2603013	0	0	89	
+[sempire] town center farms - mill	b_persian_mill_age3_x2.sld	121	121	119	1069240	1069240	0	0	119	
+[sempire] town center farms - mill	b_west_mill_age2_x2.sld	91	91	89	3186620	3186620	0	0	89	
+[sempire] town center farms - mill	b_seas_mill_age2_x2.sld	120	120	118	1012731	1012731	0	0	118	
+[sempire] town center farms - mill	b_slav_folwark_age2_x2.sld	90	90	88	1401616	1401616	0	0	88	
+[sempire] town center farms - mill	b_slav_folwark_age3_x2.sld	90	90	88	1332604	1332604	0	0	88	
+[sempire] town center farms - mill	b_seas_mill_age3_x2.sld	120	120	118	1126920	1126920	0	0	118	
+[sempire] town center farms - mill	b_misc_foundation_mill_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] town center farms - mill	b_thracian_mill_age3_x2.sld	281	281	275	872644	872644	0	0	275	
+[sempire] town center farms - mill	b_afri_mill_age3_x2.sld	181	182	179	899376	383931	359155	156290	134	
+[sempire] town center farms - mill	b_afri_mill_age2_x2.sld	181	182	175	506805	222466	223482	60857	81	
+[sempire] town center farms - mill	b_ceas_mill_age2_x2.sld	90	90	88	318897	116256	163698	38943	1	
+[sempire] town center farms - mill	b_puru_mill_age2_x2.sld	291	291	289	3226602	3226602	0	0	289	
+[sempire] town center farms - mill	b_asia_mill_age3_x2.sld	120	120	118	1063158	435425	477474	150259	0	
+[sempire] town center farms - mill	b_ceas_mill_age3_x2.sld	90	90	88	305559	105048	158979	41532	0	
+[sempire] town center farms - mill	b_dark_mill_age1_x2.sld	181	181	179	1723168	623939	685256	413973	3	
+[sempire] town center farms - mill	b_indi_mill_age3_x2.sld	90	90	88	786714	256331	361967	168416	0	
+[sempire] town center farms - mill	b_east_mill_age2_x2.sld	91	91	89	2805769	459617	2127651	218501	1	
+[sempire] town center farms - mill	b_medi_mill_age2_x2.sld	90	90	86	2037348	240283	1645412	151653	0	
+[sempire] town center farms - mill	b_medi_mill_age3_x2.sld	90	90	78	1078699	184197	775304	119198	0	
+[sempire] town center farms - mill	b_indi_mill_age2_x2.sld	120	120	118	1018741	356439	440120	222182	0	
+[sempire] town center farms - mill	b_asia_mill_age2_x2.sld	120	120	118	909489	365105	400815	143569	3	
+[sempire] town center farms - mill	b_meso_mill_age2_x2.sld	60	60	58	1768856	306374	1310209	152273	0	
+[sempire] town center farms - mill	b_west_mill_age3_x2.sld	90	90	56	175496	56724	94488	24284	4	
+[sempire] town center farms - mill	b_meso_mill_age3_x2.sld	60	60	58	2245884	493807	1503528	248549	0	
+[sempire] town center farms - mill	b_slav_mill_age2_x2.sld	91	91	89	2306381	401581	1749120	155680	0	
+[sempire] town center farms - mill	b_slav_mill_age3_x2.sld	91	90	89	2505511	380182	1868880	256449	1	
+[sempire] town center farms - mill	b_west_mill_age2_x2.sld	91	90	89	3092844	504618	2296989	291237	1	
+[sempire] town center farms - mill	b_east_mill_age3_x2.sld	90	90	88	4352827	370846	3736470	245511	0	
+[sempire] manadala mango	u_sie_mangonel_walkA_x2.sld	960	960	521	130053	130053	0	0	521	
+[sempire] town center farms - mill	b_ceas_mill_age2_x2.sld	90	90	88	318897	116256	163698	38943	1	
+[sempire] town center farms - mill	b_orie_mill_age3_x2.sld	90	90	88	1252443	348242	764025	140176	1	
+[sempire] town center farms - mill	b_orie_mill_age2_x2.sld	90	90	88	1122201	339551	670047	112603	0	
+[sempire] town center farms - mill	b_misc_foundation_mill_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] town center farms - mill	b_afri_mill_age3_x2.sld	181	182	179	899376	383931	358260	157185	140	
+[sempire] town center farms - mill	b_afri_mill_age2_x2.sld	181	182	175	506805	222059	223724	61022	78	
+[sempire] town center farms - mill	b_asia_mill_age3_x2.sld	120	120	118	1063158	435305	477484	150369	0	
+[sempire] town center farms - mill	b_ceas_mill_age3_x2.sld	90	90	88	305559	105064	158791	41704	0	
+[sempire] town center farms - mill	b_seas_mill_age2_x2.sld	120	120	118	1012731	386698	432564	193469	0	
+[sempire] town center farms - mill	b_seas_mill_age3_x2.sld	120	120	118	1126920	437140	479219	210561	0	
+[sempire] town center farms - mill	b_indi_mill_age3_x2.sld	90	90	88	786714	255678	362832	168204	0	
+[sempire] town center farms - mill	b_slav_folwark_age3_x2.sld	90	90	88	1332604	33	454	1332117	0	
+[sempire] town center farms - mill	b_slav_folwark_age2_x2.sld	90	90	88	1401616	586354	647145	168117	1	
+[sempire] town center farms - mill	b_dark_mill_age1_x2.sld	181	181	179	1723168	623939	685256	413973	3	
+[sempire] town center farms - mill	b_medi_mill_age2_x2.sld	90	90	86	2037348	240283	1645411	151654	0	
+[sempire] town center farms - mill	b_east_mill_age2_x2.sld	91	91	89	2805769	459526	2127596	218647	1	
+[sempire] town center farms - mill	b_indi_mill_age2_x2.sld	120	120	118	1018741	356082	440610	222049	0	
+[sempire] town center farms - mill	b_asia_mill_age2_x2.sld	120	120	118	909489	365093	400832	143564	3	
+[sempire] town center farms - mill	b_medi_mill_age3_x2.sld	90	90	78	1078699	183984	775363	119352	0	
+[sempire] town center farms - mill	b_meso_mill_age2_x2.sld	60	60	58	1768856	306329	1310319	152208	0	
+[sempire] town center farms - mill	b_meso_mill_age3_x2.sld	60	60	58	2245884	493567	1502460	249857	0	
+[sempire] town center farms - mill	b_slav_mill_age2_x2.sld	91	91	89	2306381	401705	1748941	155735	0	
+[sempire] town center farms - mill	b_east_mill_age3_x2.sld	90	90	88	4352827	370846	3736470	245511	0	
+[sempire] town center farms - mill	b_west_mill_age3_x2.sld	90	90	56	175496	56782	94487	24227	4	
+[sempire] town center farms - mill	b_west_mill_age2_x2.sld	91	90	89	3092844	504620	2297001	291223	1	
+[sempire] town center farms - mill	b_slav_mill_age3_x2.sld	91	90	89	2505511	380176	1868880	256455	1	
+[sempire] town center farms - mill	b_ceas_mill_age2_x2.sld	90	90	88	318897	116256	163698	38943	1	
+[sempire] town center farms - mill	b_misc_foundation_mill_x2.sld	3	3	0	0	0	0	0	0	
+[sempire] town center farms - mill	b_afri_mill_age3_x2.sld	181	182	179	899376	383931	359155	156290	134	
+[sempire] town center farms - mill	b_ceas_mill_age3_x2.sld	90	90	88	305559	105048	158979	41532	0	
+[sempire] town center farms - mill	b_asia_mill_age3_x2.sld	120	120	118	1063158	435425	477474	150259	0	
+[sempire] town center farms - mill	b_orie_mill_age2_x2.sld	90	90	88	1122201	338887	669525	113789	0	
+[sempire] town center farms - mill	b_orie_mill_age3_x2.sld	90	90	88	1252443	348282	763945	140216	1	
+[sempire] town center farms - mill	b_afri_mill_age2_x2.sld	181	182	175	506805	222466	223482	60857	81	
+[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed	u_sie_siege_ram_walkA_x2.sld	960	961	818	360483	56993	61323	242167	270	
+[sempire] town center farms - mill	b_seas_mill_age2_x2.sld	120	120	118	1012731	386604	432470	193657	0	
+[sempire] town center farms - mill	b_dark_mill_age1_x2.sld	181	181	179	1723168	623939	685256	413973	3	
+[sempire] town center farms - mill	b_east_mill_age2_x2.sld	91	91	89	2805769	459617	2127651	218501	1	
+[sempire] town center farms - mill	b_seas_mill_age3_x2.sld	120	120	118	1126920	435953	479210	211757	0	
+[sempire] town center farms - mill	b_indi_mill_age3_x2.sld	90	90	88	786714	256331	361967	168416	0	
+[sempire] town center farms - mill	b_medi_mill_age2_x2.sld	90	90	86	2037348	240283	1645412	151653	0	
+[sempire] town center farms - mill	b_medi_mill_age3_x2.sld	90	90	78	1078699	184197	775304	119198	0	
+[sempire] town center farms - mill	b_indi_mill_age2_x2.sld	120	120	118	1018741	356439	440120	222182	0	
+[sempire] town center farms - mill	b_asia_mill_age2_x2.sld	120	120	118	909489	365105	400815	143569	3	
+[sempire] town center farms - mill	b_meso_mill_age2_x2.sld	60	60	58	1768856	306374	1310209	152273	0	
+[sempire] units as heroes resynced	u_arc_arbalest_deathA_x2.sld	481	481	124	14522	257	735	13530	18	
+[sempire] units as heroes resynced	u_arc_arbalest_decayA_x2.sld	481	481	1	6	1	0	5	1	
+[sempire] town center farms - mill	b_meso_mill_age3_x2.sld	60	60	58	2245884	493807	1503528	248549	0	
+[sempire] town center farms - mill	b_west_mill_age3_x2.sld	90	90	56	175496	56724	94488	24284	4	
+[sempire] town center farms - mill	b_slav_mill_age2_x2.sld	91	91	89	2306381	401581	1749120	155680	0	
+[sempire] town center farms - mill	b_slav_mill_age3_x2.sld	91	90	89	2505511	380182	1868880	256449	1	
+[sempire] units as heroes resynced	u_arc_arbalest_attackA_x2.sld	721	721	72	1765	118	141	1506	23	
+[sempire] town center farms - mill	b_west_mill_age2_x2.sld	91	90	89	3092844	504618	2296989	291237	1	
+[sempire] units as heroes resynced	u_arc_arbalest_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] town center farms - mill	b_east_mill_age3_x2.sld	90	90	88	4352827	370846	3736470	245511	0	
+[sempire] units as heroes resynced	u_arc_archer_attackA_x2.sld	481	481	64	1920	172	221	1527	23	
+[sempire] units as heroes resynced	u_arc_archer_decayA_x2.sld	481	481	9	116	7	5	104	1	
+[sempire] units as heroes resynced	u_arc_archer_deathA_x2.sld	481	481	51	1449	119	248	1082	14	
+[sempire] town center farms - mill	b_orie_mill_age2_x2.sld	90	90	88	1122201	339551	670047	112603	0	
+[sempire] units as heroes resynced	u_arc_archer_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] town center farms - mill	b_orie_mill_age3_x2.sld	90	90	88	1252443	348242	764025	140176	1	
+[sempire] units as heroes resynced	u_arc_crossbowman_attackA_x2.sld	481	481	93	2433	332	468	1633	36	
+[sempire] units as heroes resynced	u_arc_crossbowman_deathA_x2.sld	481	481	64	6222	56	142	6024	10	
+[sempire] units as heroes resynced	u_arc_crossbowman_decayA_x2.sld	481	481	2	23	0	0	23	0	
+[sempire] units as heroes resynced	u_arc_crossbowman_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_arc_eliteskirmisher_decayA_x2.sld	481	481	12	166	2	15	149	1	
+[sempire] units as heroes resynced	u_arc_eliteskirmisher_deathA_x2.sld	481	481	103	5265	223	1964	3078	2	
+[sempire] units as heroes resynced	u_arc_arbalest_idleA_x2.sld	961	961	756	31396	1868	2273	27255	220	
+[sempire] town center farms - mill	b_seas_mill_age3_x2.sld	120	120	118	1126920	437140	479219	210561	0	
+[sempire] town center farms - mill	b_seas_mill_age2_x2.sld	120	120	118	1012731	386698	432564	193469	0	
+[sempire] units as heroes resynced	u_arc_eliteskirmisher_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_arc_janissary_attackA_x2.sld	481	481	18	295	85	99	111	5	
+[sempire] units as heroes resynced	u_arc_janissary_decayA_x2.sld	480	480	11	185	22	27	136	3	
+[sempire] units as heroes resynced	u_arc_eliteskirmisher_attackA_x2.sld	720	720	4	41	1	0	40	1	
+[sempire] units as heroes resynced	u_arc_janissary_walkA_x2.sld	480	480	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_arc_archer_idleA_x2.sld	961	961	837	40738	3541	4614	32583	255	
+[sempire] units as heroes resynced	u_arc_skirmisher_decayA_x2.sld	481	481	17	315	0	1	314	0	
+[sempire] units as heroes resynced	u_arc_skirmisher_deathA_x2.sld	481	481	126	8883	66	4415	4402	3	
+[sempire] units as heroes resynced	u_arc_janissary_deathA_x2.sld	721	721	191	5970	1168	1244	3558	74	
+[sempire] units as heroes resynced	u_arc_skirmisher_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_archer_decayA_x2.sld	480	480	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_arc_crossbowman_idleA_x2.sld	961	961	910	65336	8220	8861	48255	376	
+[sempire] units as heroes resynced	u_arc_skirmisher_attackA_x2.sld	720	720	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_arc_eliteskirmisher_idleA_x2.sld	961	961	767	32573	1543	2168	28862	255	
+[sempire] units as heroes resynced	u_arc_eliteskirmisher_idleB_x2.sld	961	961	840	48322	3398	3627	41297	314	
+[sempire] units as heroes resynced	u_cav_archer_deathA_x2.sld	720	720	8	499	20	36	443	2	
+[sempire] units as heroes resynced	u_cav_archer_attackA_x2.sld	720	720	307	22485	1357	8693	12435	50	
+[sempire] units as heroes resynced	u_arc_janissary_idleA_x2.sld	961	961	798	22157	6798	8572	6787	336	
+[sempire] units as heroes resynced	u_cav_archer_walkA_x2.sld	480	480	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_arc_skirmisher_idleA_x2.sld	961	961	900	87005	6154	8251	72600	275	
+[sempire] units as heroes resynced	u_cav_archer_heavy_decayA_x2.sld	961	961	20	943	101	53	789	12	
+[sempire] units as heroes resynced	u_cav_archer_idleB_x2.sld	720	720	47	1875	173	559	1143	13	
+[sempire] units as heroes resynced	u_cav_archer_heavy_attackA_x2.sld	961	961	497	27983	805	9401	17777	70	
+[sempire] units as heroes resynced	u_cav_hussar_attackA_x2.sld	481	481	91	6261	176	1416	4669	15	
+[sempire] units as heroes resynced	u_cav_archer_idleA_x2.sld	720	720	617	45621	3945	5748	35928	191	
+[sempire] units as heroes resynced	u_cav_archer_heavy_deathA_x2.sld	961	961	24	2076	114	183	1779	5	
+[sempire] units as heroes resynced	u_cav_archer_heavy_idleB_x2.sld	961	961	97	2574	104	211	2259	20	
+[sempire] units as heroes resynced	u_cav_hussar_decayA_x2.sld	480	480	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_archer_heavy_idleA_x2.sld	961	961	830	62235	2329	8505	51401	145	
+[sempire] units as heroes resynced	u_cav_archer_heavy_walkA_x2.sld	961	961	4	81	9	13	59	1	
+[sempire] units as heroes resynced	u_cav_hussar_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_cavalier_attackA_x2.sld	961	961	168	10196	769	1239	8188	47	
+[sempire] units as heroes resynced	u_cav_cavalier_decayA_x2.sld	961	961	25	1244	12	34	1198	3	
+[sempire] units as heroes resynced	u_cav_knight_attackA_x2.sld	481	481	125	8993	127	3280	5586	11	
+[sempire] units as heroes resynced	u_cav_cavalier_deathA_x2.sld	961	961	203	24369	721	780	22868	75	
+[sempire] units as heroes resynced	u_cav_cavalier_idleA_x2.sld	961	961	5	125	17	15	93	2	
+[sempire] units as heroes resynced	u_cav_knight_decayA_x2.sld	481	481	5	87	13	5	69	4	
+[sempire] units as heroes resynced	u_cav_cavalier_walkA_x2.sld	961	961	2	82	12	8	62	1	
+[sempire] units as heroes resynced	u_cav_hussar_deathA_x2.sld	720	720	143	25438	1363	1682	22393	53	
+[sempire] units as heroes resynced	u_cav_cavalier_idleC_x2.sld	961	961	662	49921	4845	4894	40182	292	
+[sempire] units as heroes resynced	u_cav_knight_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_hussar_idleA_x2.sld	720	720	595	63823	2237	3248	58338	195	
+[sempire] units as heroes resynced	u_cav_light_decayA_x2.sld	480	480	1	25	6	0	19	1	
+[sempire] units as heroes resynced	u_cav_light_attackA_x2.sld	481	481	163	15524	1172	7274	7078	29	
+[sempire] units as heroes resynced	u_cav_knight_deathA_x2.sld	721	721	145	20724	1443	1506	17775	55	
+[sempire] units as heroes resynced	u_cav_knight_idleA_x2.sld	721	721	35	1177	38	101	1038	6	
+[sempire] units as heroes resynced	u_cav_knight_idleB_x2.sld	721	721	22	700	19	42	639	6	
+[sempire] units as heroes resynced	u_cav_light_walkA_x2.sld	480	480	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_paladin_attackA_x2.sld	481	481	3	151	4	8	139	0	
+[sempire] units as heroes resynced	u_cav_paladin_decayA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_knight_idleC_x2.sld	721	721	640	57538	1510	3390	52638	132	
+[sempire] units as heroes resynced	u_cav_light_deathA_x2.sld	720	720	144	20856	2352	2798	15706	57	
+[sempire] units as heroes resynced	u_cav_paladin_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_scout_attackA_x2.sld	481	481	103	6896	379	2327	4190	19	
+[sempire] units as heroes resynced	u_cav_light_idleB_x2.sld	720	720	42	1712	348	430	934	15	
+[sempire] units as heroes resynced	u_cav_light_idleA_x2.sld	720	720	625	56475	7840	8953	39682	276	
+[sempire] units as heroes resynced	u_cav_scout_decayA_x2.sld	481	481	7	186	1	2	183	0	
+[sempire] units as heroes resynced	u_cav_scout_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_paladin_deathA_x2.sld	721	721	171	37813	1120	2820	33873	27	
+[sempire] units as heroes resynced	u_cav_steppe_lancer_decayA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_paladin_idleB_x2.sld	721	721	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_paladin_idleA_x2.sld	721	721	390	26447	1519	1828	23100	140	
+[sempire] units as heroes resynced	u_cav_steppe_lancer_attackA_x2.sld	481	481	18	1067	225	513	329	6	
+[sempire] units as heroes resynced	u_cav_scout_deathA_x2.sld	721	721	153	14630	473	821	13336	27	
+[sempire] units as heroes resynced	u_cav_steppe_lancer_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_inf_champion_deathA_x2.sld	480	480	22	474	10	114	350	0	
+[sempire] units as heroes resynced	u_cav_steppe_lancer_deathA_x2.sld	721	721	9	520	128	136	256	4	
+[sempire] units as heroes resynced	u_inf_champion_decayA_x2.sld	480	480	12	227	0	0	227	0	
+[sempire] units as heroes resynced	u_cav_scout_idleB_x2.sld	961	961	95	3555	287	444	2824	26	
+[sempire] units as heroes resynced	u_inf_champion_walkA_x2.sld	480	480	2	88	10	3	75	1	
+[sempire] units as heroes resynced	u_inf_longswordsman_attackA_x2.sld	481	481	6	123	8	67	48	1	
+[sempire] units as heroes resynced	u_inf_longswordsman_decayA_x2.sld	481	481	14	202	0	0	202	0	
+[sempire] units as heroes resynced	u_inf_longswordsman_deathA_x2.sld	481	481	56	4734	0	211	4523	0	
+[sempire] units as heroes resynced	u_cav_scout_idleA_x2.sld	961	961	889	96306	9460	9257	77589	451	
+[sempire] units as heroes resynced	u_inf_champion_attackA_x2.sld	720	720	47	1214	55	193	966	7	
+[sempire] units as heroes resynced	u_inf_longswordsman_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_cav_steppe_lancer_idleB_x2.sld	961	961	51	1096	304	375	417	21	
+[sempire] units as heroes resynced	u_cav_steppe_lancer_idleA_x2.sld	961	961	819	60064	16511	18572	24981	308	
+[sempire] units as heroes resynced	u_inf_manatarms_attackA_x2.sld	481	481	1	9	0	0	9	0	
+[sempire] units as heroes resynced	u_inf_manatarms_deathA_x2.sld	481	481	53	5818	26	41	5751	11	
+[sempire] units as heroes resynced	u_inf_manatarms_idleA_x2.sld	481	481	411	13870	810	815	12245	134	
+[sempire] units as heroes resynced	u_inf_manatarms_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_inf_militia_decayA_x2.sld	481	481	8	88	0	0	88	0	
+[sempire] units as heroes resynced	u_inf_militia_attackA_x2.sld	481	481	7	136	2	38	96	0	
+[sempire] units as heroes resynced	u_inf_militia_deathA_x2.sld	481	481	113	3620	10	844	2766	2	
+[sempire] units as heroes resynced	u_inf_militia_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_inf_militia_idleA_x2.sld	481	481	323	10706	352	501	9853	69	
+[sempire] units as heroes resynced	u_inf_champion_idleA_x2.sld	960	960	886	61948	3594	4218	54136	295	
+[sempire] units as heroes resynced	u_inf_longswordsman_idleA_x2.sld	960	960	772	27917	3618	3511	20788	341	
+[sempire] units as heroes resynced	u_inf_pikeman_deathA_x2.sld	481	481	75	5083	3	1395	3685	0	
+[sempire] units as heroes resynced	u_inf_samurai_attackA_x2.sld	720	720	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_inf_pikeman_decayA_x2.sld	481	481	10	136	0	0	136	0	
+[sempire] units as heroes resynced	u_inf_pikeman_walkA_x2.sld	481	481	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_inf_spearman_decayA_x2.sld	480	480	5	97	0	0	97	0	
+[sempire] units as heroes resynced	u_inf_spearman_deathA_x2.sld	480	480	30	933	1	85	847	0	
+[sempire] units as heroes resynced	u_inf_spearman_walkA_x2.sld	480	480	1	5	0	1	4	0	
+[sempire] units as heroes resynced	u_inf_twohandedswordsman_deathA_x2.sld	481	481	63	2471	39	512	1920	3	
+[sempire] units as heroes resynced	u_inf_militia_idleB_x2.sld	961	961	833	27806	965	1325	25516	159	
+[sempire] units as heroes resynced	u_inf_twohandedswordsman_decayA_x2.sld	481	481	9	136	7	4	125	1	
+[sempire] units as heroes resynced	u_inf_twohandedswordsman_walkA_x2.sld	481	481	1	5	0	0	5	0	
+[sempire] units as heroes resynced	u_inf_twohandedswordsman_attackA_x2.sld	721	721	9	167	9	43	115	0	
+[sempire] units as heroes resynced	u_inf_pikeman_idleA_x2.sld	961	961	833	54734	10127	10421	34186	364	
+[sempire] units as heroes resynced	u_inf_pikeman_idleB_x2.sld	961	961	794	33305	5324	6626	21355	297	
+[sempire] units as heroes resynced	u_inf_spearman_idleA_x2.sld	960	960	790	51659	3420	3942	44297	266	
+[sempire] units as heroes resynced	u_inf_spearman_idleB_x2.sld	960	960	714	29760	1823	2106	25831	248	
+[sempire] units as heroes resynced	u_inf_twohandedswordsman_idleA_x2.sld	961	961	832	38825	3477	4274	31074	244	
+[sempire] units as heroes resynced	u_inf_twohandedswordsman_idleB_x2.sld	961	961	889	43961	3518	5018	35425	281	
+[sempire] units as heroes resynced	u_ele_elephant_archer_elite_decayA_x2.sld	961	961	14	1023	60	52	911	6	
+[sempire] units as heroes resynced	u_ele_elephant_archer_elite_deathA_x2.sld	961	961	182	138603	13162	14934	110507	61	
+[sempire] units as heroes resynced	u_ele_elephant_archer_elite_walkA_x2.sld	961	961	0	0	0	0	0	0	
+[sempire] units as heroes resynced	u_ele_elephant_archer_elite_attackA_x2.sld	961	961	486	82584	14236	15215	53133	209	
+[sempire] units as heroes resynced	u_ele_elephant_archer_elite_idleA_x2.sld	961	961	637	101490	19275	18719	63496	312	

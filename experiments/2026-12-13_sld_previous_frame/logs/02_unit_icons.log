@@ -1,0 +1,2332 @@
+u_inf_warrior_priest_attackA_x2.sld: SLD -> SLX
+u_inf_warrior_priest_attackA_x2: 721 frames
+u_inf_warrior_priest_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  261397 of 385409 blocks were taken unchanged from u_inf_warrior_priest_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_inf_warrior_priest_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_inf_warrior_priest_idleA_x2.sld: SLD -> SLX
+u_inf_warrior_priest_idleA_x2: 961 frames
+u_inf_warrior_priest_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  320130 of 485422 blocks were taken unchanged from u_inf_warrior_priest_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_inf_warrior_priest_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_inf_warrior_priest_taskA_x2.sld: SLD -> SLX
+u_inf_warrior_priest_taskA_x2: 721 frames
+u_inf_warrior_priest_taskA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  298821 of 418507 blocks were taken unchanged from u_inf_warrior_priest_taskA_x2.sld.original; the other 119686 hold pixels that are new or changed and were packed anew (picture 92288, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_inf_warrior_priest_taskA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_inf_warrior_priest_walkA_x2.sld: SLD -> SLX
+u_inf_warrior_priest_walkA_x2: 481 frames
+u_inf_warrior_priest_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  152427 of 235159 blocks were taken unchanged from u_inf_warrior_priest_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_inf_warrior_priest_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_afri_attackA_x2.sld: SLD -> SLX
+u_monk_afri_attackA_x2: 721 frames
+u_monk_afri_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  304417 of 428429 blocks were taken unchanged from u_monk_afri_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_afri_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_afri_attackB_x2.sld: SLD -> SLX
+u_monk_afri_attackB_x2: 721 frames
+u_monk_afri_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  286198 of 410210 blocks were taken unchanged from u_monk_afri_attackB_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_afri_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_afri_idleA_x2.sld: SLD -> SLX
+u_monk_afri_idleA_x2: 961 frames
+u_monk_afri_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  367657 of 532949 blocks were taken unchanged from u_monk_afri_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_afri_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_afri_walkA_x2.sld: SLD -> SLX
+u_monk_afri_walkA_x2: 481 frames
+u_monk_afri_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  183350 of 266082 blocks were taken unchanged from u_monk_afri_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_afri_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_ande_attackA_x2.sld: SLD -> SLX
+u_monk_ande_attackA_x2: 721 frames
+u_monk_ande_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  279454 of 399140 blocks were taken unchanged from u_monk_ande_attackA_x2.sld.original; the other 119686 hold pixels that are new or changed and were packed anew (picture 92288, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ande_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_ande_attackB_x2.sld: SLD -> SLX
+u_monk_ande_attackB_x2: 721 frames
+u_monk_ande_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  277905 of 397591 blocks were taken unchanged from u_monk_ande_attackB_x2.sld.original; the other 119686 hold pixels that are new or changed and were packed anew (picture 92288, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ande_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_ande_idleA_x2.sld: SLD -> SLX
+u_monk_ande_idleA_x2: 961 frames
+u_monk_ande_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  334162 of 499454 blocks were taken unchanged from u_monk_ande_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ande_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_ande_walkA_x2.sld: SLD -> SLX
+u_monk_ande_walkA_x2: 481 frames
+u_monk_ande_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  173244 of 255976 blocks were taken unchanged from u_monk_ande_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ande_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_asia_attackA_x2.sld: SLD -> SLX
+u_monk_asia_attackA_x2: 721 frames
+u_monk_asia_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  400335 of 524375 blocks were taken unchanged from u_monk_asia_attackA_x2.sld.original; the other 124040 hold pixels that are new or changed and were packed anew (picture 96614, shadow 28, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_asia_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_asia_attackB_x2.sld: SLD -> SLX
+u_monk_asia_attackB_x2: 721 frames
+u_monk_asia_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  346581 of 470628 blocks were taken unchanged from u_monk_asia_attackB_x2.sld.original; the other 124047 hold pixels that are new or changed and were packed anew (picture 96614, shadow 35, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_asia_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_asia_idleA_x2.sld: SLD -> SLX
+u_monk_asia_idleA_x2: 961 frames
+u_monk_asia_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  403804 of 569096 blocks were taken unchanged from u_monk_asia_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_asia_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_asia_walkA_x2.sld: SLD -> SLX
+u_monk_asia_walkA_x2: 481 frames
+u_monk_asia_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  207703 of 290435 blocks were taken unchanged from u_monk_asia_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_asia_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_ceas_attackA_x2.sld: SLD -> SLX
+u_monk_ceas_attackA_x2: 721 frames
+u_monk_ceas_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  401359 of 521045 blocks were taken unchanged from u_monk_ceas_attackA_x2.sld.original; the other 119686 hold pixels that are new or changed and were packed anew (picture 92288, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ceas_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_ceas_attackB_x2.sld: SLD -> SLX
+u_monk_ceas_attackB_x2: 961 frames
+u_monk_ceas_attackB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  516000 of 681292 blocks were taken unchanged from u_monk_ceas_attackB_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ceas_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_ceas_idleA_x2.sld: SLD -> SLX
+u_monk_ceas_idleA_x2: 961 frames
+u_monk_ceas_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  432181 of 597473 blocks were taken unchanged from u_monk_ceas_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ceas_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_ceas_walkA_x2.sld: SLD -> SLX
+u_monk_ceas_walkA_x2: 481 frames
+u_monk_ceas_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  220336 of 303068 blocks were taken unchanged from u_monk_ceas_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ceas_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_indi_attackA_x2.sld: SLD -> SLX
+u_monk_indi_attackA_x2: 721 frames
+u_monk_indi_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  334361 of 458373 blocks were taken unchanged from u_monk_indi_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_indi_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_indi_attackB_x2.sld: SLD -> SLX
+u_monk_indi_attackB_x2: 721 frames
+u_monk_indi_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  315705 of 439717 blocks were taken unchanged from u_monk_indi_attackB_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_indi_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_indi_idleA_x2.sld: SLD -> SLX
+u_monk_indi_idleA_x2: 961 frames
+u_monk_indi_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  393497 of 558789 blocks were taken unchanged from u_monk_indi_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_indi_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_indi_walkA_x2.sld: SLD -> SLX
+u_monk_indi_walkA_x2: 481 frames
+u_monk_indi_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  203085 of 285817 blocks were taken unchanged from u_monk_indi_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_indi_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_medi_attackA_x2.sld: SLD -> SLX
+u_monk_medi_attackA_x2: 721 frames
+u_monk_medi_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  315083 of 439095 blocks were taken unchanged from u_monk_medi_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_medi_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_medi_attackB_x2.sld: SLD -> SLX
+u_monk_medi_attackB_x2: 721 frames
+u_monk_medi_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  299151 of 423163 blocks were taken unchanged from u_monk_medi_attackB_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_medi_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_medi_idleA_x2.sld: SLD -> SLX
+u_monk_medi_idleA_x2: 961 frames
+u_monk_medi_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  375529 of 540821 blocks were taken unchanged from u_monk_medi_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_medi_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_medi_walkA_x2.sld: SLD -> SLX
+u_monk_medi_walkA_x2: 481 frames
+u_monk_medi_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  193083 of 275815 blocks were taken unchanged from u_monk_medi_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_medi_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_meso_attackA_x2.sld: SLD -> SLX
+u_monk_meso_attackA_x2: 721 frames
+u_monk_meso_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  394342 of 518407 blocks were taken unchanged from u_monk_meso_attackA_x2.sld.original; the other 124065 hold pixels that are new or changed and were packed anew (picture 96614, shadow 53, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_meso_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_meso_attackB_x2.sld: SLD -> SLX
+u_monk_meso_attackB_x2: 721 frames
+u_monk_meso_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  378562 of 502578 blocks were taken unchanged from u_monk_meso_attackB_x2.sld.original; the other 124016 hold pixels that are new or changed and were packed anew (picture 96614, shadow 4, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_meso_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_meso_idleA_x2.sld: SLD -> SLX
+u_monk_meso_idleA_x2: 961 frames
+u_monk_meso_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  458335 of 623627 blocks were taken unchanged from u_monk_meso_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_meso_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_meso_walkA_x2.sld: SLD -> SLX
+u_monk_meso_walkA_x2: 481 frames
+u_monk_meso_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  244360 of 327092 blocks were taken unchanged from u_monk_meso_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_meso_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_missionary_attackA_x2.sld: SLD -> SLX
+u_monk_missionary_attackA_x2: 721 frames
+u_monk_missionary_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  527716 of 651926 blocks were taken unchanged from u_monk_missionary_attackA_x2.sld.original; the other 124210 hold pixels that are new or changed and were packed anew (picture 96614, shadow 198, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_missionary_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_missionary_attackB_x2.sld: SLD -> SLX
+u_monk_missionary_attackB_x2: 481 frames
+u_monk_missionary_attackB_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  340340 of 423142 blocks were taken unchanged from u_monk_missionary_attackB_x2.sld.original; the other 82802 hold pixels that are new or changed and were packed anew (picture 64453, shadow 71, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_missionary_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_missionary_idleA_x2.sld: SLD -> SLX
+u_monk_missionary_idleA_x2: 721 frames
+u_monk_missionary_idleA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  496145 of 620157 blocks were taken unchanged from u_monk_missionary_idleA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_missionary_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_missionary_walkA_x2.sld: SLD -> SLX
+u_monk_missionary_walkA_x2: 481 frames
+u_monk_missionary_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  337314 of 420046 blocks were taken unchanged from u_monk_missionary_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_missionary_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_nors_attackA_x2.sld: SLD -> SLX
+u_monk_nors_attackA_x2: 721 frames
+u_monk_nors_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  338457 of 458143 blocks were taken unchanged from u_monk_nors_attackA_x2.sld.original; the other 119686 hold pixels that are new or changed and were packed anew (picture 92288, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_nors_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_nors_attackB_x2.sld: SLD -> SLX
+u_monk_nors_attackB_x2: 721 frames
+u_monk_nors_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  331603 of 451289 blocks were taken unchanged from u_monk_nors_attackB_x2.sld.original; the other 119686 hold pixels that are new or changed and were packed anew (picture 92288, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_nors_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_nors_idleA_x2.sld: SLD -> SLX
+u_monk_nors_idleA_x2: 961 frames
+u_monk_nors_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  405105 of 570397 blocks were taken unchanged from u_monk_nors_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_nors_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_nors_walkA_x2.sld: SLD -> SLX
+u_monk_nors_walkA_x2: 481 frames
+u_monk_nors_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  204007 of 286739 blocks were taken unchanged from u_monk_nors_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_nors_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_orie_attackA_x2.sld: SLD -> SLX
+u_monk_orie_attackA_x2: 721 frames
+u_monk_orie_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  276853 of 400865 blocks were taken unchanged from u_monk_orie_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_orie_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_orie_attackB_x2.sld: SLD -> SLX
+u_monk_orie_attackB_x2: 721 frames
+u_monk_orie_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  261210 of 385222 blocks were taken unchanged from u_monk_orie_attackB_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_orie_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_orie_idleA_x2.sld: SLD -> SLX
+u_monk_orie_idleA_x2: 721 frames
+u_monk_orie_idleA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  247124 of 371136 blocks were taken unchanged from u_monk_orie_idleA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_orie_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_orie_idleB_x2.sld: SLD -> SLX
+u_monk_orie_idleB_x2: 961 frames
+u_monk_orie_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  318310 of 483602 blocks were taken unchanged from u_monk_orie_idleB_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_orie_idleB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_orie_walkA_x2.sld: SLD -> SLX
+u_monk_orie_walkA_x2: 481 frames
+u_monk_orie_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  157371 of 240103 blocks were taken unchanged from u_monk_orie_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_orie_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_pagan_priest_attackA_x2.sld: SLD -> SLX
+u_monk_pagan_priest_attackA_x2: 721 frames
+u_monk_pagan_priest_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  342708 of 466720 blocks were taken unchanged from u_monk_pagan_priest_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_pagan_priest_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_pagan_priest_attackB_x2.sld: SLD -> SLX
+u_monk_pagan_priest_attackB_x2: 721 frames
+u_monk_pagan_priest_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  319959 of 443971 blocks were taken unchanged from u_monk_pagan_priest_attackB_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_pagan_priest_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_pagan_priest_idleA_x2.sld: SLD -> SLX
+u_monk_pagan_priest_idleA_x2: 961 frames
+u_monk_pagan_priest_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  385865 of 551157 blocks were taken unchanged from u_monk_pagan_priest_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_pagan_priest_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_pagan_priest_walkA_x2.sld: SLD -> SLX
+u_monk_pagan_priest_walkA_x2: 481 frames
+u_monk_pagan_priest_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  195705 of 278437 blocks were taken unchanged from u_monk_pagan_priest_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_pagan_priest_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_priest_attackA_x2.sld: SLD -> SLX
+u_monk_priest_attackA_x2: 960 frames
+u_monk_priest_attackA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  410023 of 569383 blocks were taken unchanged from u_monk_priest_attackA_x2.sld.original; the other 159360 hold pixels that are new or changed and were packed anew (picture 122880, player colour 36480)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_priest_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_priest_idleA_x2.sld: SLD -> SLX
+u_monk_priest_idleA_x2: 961 frames
+u_monk_priest_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  353128 of 518420 blocks were taken unchanged from u_monk_priest_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_priest_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_priest_walkA_x2.sld: SLD -> SLX
+u_monk_priest_walkA_x2: 481 frames
+u_monk_priest_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  184053 of 266785 blocks were taken unchanged from u_monk_priest_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_priest_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_slav_attackA_x2.sld: SLD -> SLX
+u_monk_slav_attackA_x2: 961 frames
+u_monk_slav_attackA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  472017 of 637346 blocks were taken unchanged from u_monk_slav_attackA_x2.sld.original; the other 165329 hold pixels that are new or changed and were packed anew (picture 128774, shadow 15, player colour 36540)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_slav_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_slav_attackB_x2.sld: SLD -> SLX
+u_monk_slav_attackB_x2: 961 frames
+u_monk_slav_attackB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  451448 of 616740 blocks were taken unchanged from u_monk_slav_attackB_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_slav_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_slav_idleA_x2.sld: SLD -> SLX
+u_monk_slav_idleA_x2: 961 frames
+u_monk_slav_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  405852 of 571144 blocks were taken unchanged from u_monk_slav_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_slav_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_slav_walkA_x2.sld: SLD -> SLX
+u_monk_slav_walkA_x2: 481 frames
+u_monk_slav_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  205550 of 288282 blocks were taken unchanged from u_monk_slav_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_slav_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_west_attackA_x2.sld: SLD -> SLX
+u_monk_west_attackA_x2: 721 frames
+u_monk_west_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  355107 of 479159 blocks were taken unchanged from u_monk_west_attackA_x2.sld.original; the other 124052 hold pixels that are new or changed and were packed anew (picture 96614, shadow 40, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_west_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_west_attackB_x2.sld: SLD -> SLX
+u_monk_west_attackB_x2: 721 frames
+u_monk_west_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  326409 of 450435 blocks were taken unchanged from u_monk_west_attackB_x2.sld.original; the other 124026 hold pixels that are new or changed and were packed anew (picture 96614, shadow 14, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_west_attackB_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_west_idleA_x2.sld: SLD -> SLX
+u_monk_west_idleA_x2: 961 frames
+u_monk_west_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  381761 of 547053 blocks were taken unchanged from u_monk_west_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_west_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_monk_west_walkA_x2.sld: SLD -> SLX
+u_monk_west_walkA_x2: 481 frames
+u_monk_west_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  187765 of 270497 blocks were taken unchanged from u_monk_west_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_west_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_priestess_attackA_x2.sld: SLD -> SLX
+u_priestess_attackA_x2: 721 frames
+u_priestess_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  279306 of 403318 blocks were taken unchanged from u_priestess_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 96614, player colour 27398)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_priestess_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_priestess_idleA_x2.sld: SLD -> SLX
+u_priestess_idleA_x2: 961 frames
+u_priestess_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  313616 of 478908 blocks were taken unchanged from u_priestess_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 128774, player colour 36518)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_priestess_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_priestess_walk_x2.sld: SLD -> SLX
+u_priestess_walk_x2: 481 frames
+u_priestess_walk_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  176842 of 259574 blocks were taken unchanged from u_priestess_walk_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 64454, player colour 18278)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_priestess_walk_x2.sld  (icon's top edge 182 pixels above the anchor)
+u_inf_warrior_priest_carryidleA_x2.sld: SLD -> SLX
+u_inf_warrior_priest_carryidleA_x2: 961 frames
+u_inf_warrior_priest_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  579524 of 1183032 blocks were taken unchanged from u_inf_warrior_priest_carryidleA_x2.sld.original; the other 603508 hold pixels that are new or changed and were packed anew (picture 375751, player colour 227757)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_inf_warrior_priest_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_inf_warrior_priest_carrywalkA_x2.sld: SLD -> SLX
+u_inf_warrior_priest_carrywalkA_x2: 481 frames
+u_inf_warrior_priest_carrywalkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  289972 of 592040 blocks were taken unchanged from u_inf_warrior_priest_carrywalkA_x2.sld.original; the other 302068 hold pixels that are new or changed and were packed anew (picture 188071, player colour 113997)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_inf_warrior_priest_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_afri_carryidleA_x2.sld: SLD -> SLX
+u_monk_afri_carryidleA_x2: 961 frames
+u_monk_afri_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  603891 of 1226619 blocks were taken unchanged from u_monk_afri_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_afri_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_afri_carrywalkA_x2.sld: SLD -> SLX
+u_monk_afri_carrywalkA_x2: 481 frames
+u_monk_afri_carrywalkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  305144 of 607212 blocks were taken unchanged from u_monk_afri_carrywalkA_x2.sld.original; the other 302068 hold pixels that are new or changed and were packed anew (picture 188071, player colour 113997)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_afri_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_ande_carryidleA_x2.sld: SLD -> SLX
+u_monk_ande_carryidleA_x2: 961 frames
+u_monk_ande_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  571006 of 1174514 blocks were taken unchanged from u_monk_ande_carryidleA_x2.sld.original; the other 603508 hold pixels that are new or changed and were packed anew (picture 375751, player colour 227757)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ande_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_ande_carrywalkA_x2.sld: SLD -> SLX
+u_monk_ande_carrywalkA_x2: 481 frames
+u_monk_ande_carrywalkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  280020 of 582088 blocks were taken unchanged from u_monk_ande_carrywalkA_x2.sld.original; the other 302068 hold pixels that are new or changed and were packed anew (picture 188071, player colour 113997)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ande_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_asia_carryidleA_x2.sld: SLD -> SLX
+u_monk_asia_carryidleA_x2: 961 frames
+u_monk_asia_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  619089 of 1222597 blocks were taken unchanged from u_monk_asia_carryidleA_x2.sld.original; the other 603508 hold pixels that are new or changed and were packed anew (picture 375751, player colour 227757)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_asia_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_asia_carrywalkA_x2.sld: SLD -> SLX
+u_monk_asia_carrywalkA_x2: 481 frames
+u_monk_asia_carrywalkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  311278 of 613346 blocks were taken unchanged from u_monk_asia_carrywalkA_x2.sld.original; the other 302068 hold pixels that are new or changed and were packed anew (picture 188071, player colour 113997)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_asia_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_ceas_carryidleA_x2.sld: SLD -> SLX
+u_monk_ceas_carryidleA_x2: 961 frames
+u_monk_ceas_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  660118 of 1282846 blocks were taken unchanged from u_monk_ceas_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ceas_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_ceas_carrywalkA_x2.sld: SLD -> SLX
+u_monk_ceas_carrywalkA_x2: 961 frames
+u_monk_ceas_carrywalkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  651739 of 1274467 blocks were taken unchanged from u_monk_ceas_carrywalkA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_ceas_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_indi_carryidleA_x2.sld: SLD -> SLX
+u_monk_indi_carryidleA_x2: 961 frames
+u_monk_indi_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  602179 of 1224907 blocks were taken unchanged from u_monk_indi_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_indi_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_indi_carrywalkA_x2.sld: SLD -> SLX
+u_monk_indi_carrywalkA_x2: 961 frames
+u_monk_indi_carrywalkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  592107 of 1214835 blocks were taken unchanged from u_monk_indi_carrywalkA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_indi_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_medi_carryidleA_x2.sld: SLD -> SLX
+u_monk_medi_carryidleA_x2: 961 frames
+u_monk_medi_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  607233 of 1229961 blocks were taken unchanged from u_monk_medi_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_medi_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_medi_carrywalkA_x2.sld: SLD -> SLX
+u_monk_medi_carrywalkA_x2: 961 frames
+u_monk_medi_carrywalkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  599154 of 1221882 blocks were taken unchanged from u_monk_medi_carrywalkA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_medi_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_meso_carryidleA_x2.sld: SLD -> SLX
+u_monk_meso_carryidleA_x2: 961 frames
+u_monk_meso_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  691733 of 1314461 blocks were taken unchanged from u_monk_meso_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_meso_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_meso_carrywalkA_x2.sld: SLD -> SLX
+u_monk_meso_carrywalkA_x2: 961 frames
+u_monk_meso_carrywalkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  685185 of 1307913 blocks were taken unchanged from u_monk_meso_carrywalkA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_meso_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_missionary_carryidleA_x2.sld: SLD -> SLX
+u_monk_missionary_carryidleA_x2: 721 frames
+u_monk_missionary_carryidleA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  584040 of 1036828 blocks were taken unchanged from u_monk_missionary_carryidleA_x2.sld.original; the other 452788 hold pixels that are new or changed and were packed anew (picture 281911, player colour 170877)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_missionary_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_missionary_carrywalkA_x2.sld: SLD -> SLX
+u_monk_missionary_carrywalkA_x2: 481 frames
+u_monk_missionary_carrywalkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  392279 of 694347 blocks were taken unchanged from u_monk_missionary_carrywalkA_x2.sld.original; the other 302068 hold pixels that are new or changed and were packed anew (picture 188071, player colour 113997)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_missionary_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_nors_carryidleA_x2.sld: SLD -> SLX
+u_monk_nors_carryidleA_x2: 961 frames
+u_monk_nors_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  626541 of 1230049 blocks were taken unchanged from u_monk_nors_carryidleA_x2.sld.original; the other 603508 hold pixels that are new or changed and were packed anew (picture 375751, player colour 227757)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_nors_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_nors_carrywalkA_x2.sld: SLD -> SLX
+u_monk_nors_carrywalkA_x2: 481 frames
+u_monk_nors_carrywalkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  303853 of 605921 blocks were taken unchanged from u_monk_nors_carrywalkA_x2.sld.original; the other 302068 hold pixels that are new or changed and were packed anew (picture 188071, player colour 113997)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_nors_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_orie_carryidleA_x2.sld: SLD -> SLX
+u_monk_orie_carryidleA_x2: 961 frames
+u_monk_orie_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  572530 of 1195258 blocks were taken unchanged from u_monk_orie_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_orie_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_orie_carrywalkA_x2.sld: SLD -> SLX
+u_monk_orie_carrywalkA_x2: 961 frames
+u_monk_orie_carrywalkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  557132 of 1179860 blocks were taken unchanged from u_monk_orie_carrywalkA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_orie_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_pagan_priest_carryidleA_x2.sld: SLD -> SLX
+u_monk_pagan_priest_carryidleA_x2: 961 frames
+u_monk_pagan_priest_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  625640 of 1248368 blocks were taken unchanged from u_monk_pagan_priest_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_pagan_priest_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_pagan_priest_carrywalkA_x2.sld: SLD -> SLX
+u_monk_pagan_priest_carrywalkA_x2: 961 frames
+u_monk_pagan_priest_carrywalkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  638571 of 1261299 blocks were taken unchanged from u_monk_pagan_priest_carrywalkA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_pagan_priest_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_priest_carryidleA_x2.sld: SLD -> SLX
+u_monk_priest_carryidleA_x2: 961 frames
+u_monk_priest_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  598103 of 1220831 blocks were taken unchanged from u_monk_priest_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_priest_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_priest_carrywalkA_x2.sld: SLD -> SLX
+u_monk_priest_carrywalkA_x2: 480 frames
+u_monk_priest_carrywalkA_x2: SLX -> SLD
+  480 frame(s), read and packed by 32 processes
+  304852 of 606292 blocks were taken unchanged from u_monk_priest_carrywalkA_x2.sld.original; the other 301440 hold pixels that are new or changed and were packed anew (picture 187680, player colour 113760)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_priest_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_slav_carryidleA_x2.sld: SLD -> SLX
+u_monk_slav_carryidleA_x2: 961 frames
+u_monk_slav_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  604487 of 1207995 blocks were taken unchanged from u_monk_slav_carryidleA_x2.sld.original; the other 603508 hold pixels that are new or changed and were packed anew (picture 375751, player colour 227757)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_slav_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_slav_carrywalkA_x2.sld: SLD -> SLX
+u_monk_slav_carrywalkA_x2: 481 frames
+u_monk_slav_carrywalkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  312433 of 624121 blocks were taken unchanged from u_monk_slav_carrywalkA_x2.sld.original; the other 311688 hold pixels that are new or changed and were packed anew (picture 189514, player colour 122174)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_slav_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_west_carryidleA_x2.sld: SLD -> SLX
+u_monk_west_carryidleA_x2: 961 frames
+u_monk_west_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  585634 of 1208362 blocks were taken unchanged from u_monk_west_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_west_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_west_carrywalkA_x2.sld: SLD -> SLX
+u_monk_west_carrywalkA_x2: 961 frames
+u_monk_west_carrywalkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  585243 of 1207971 blocks were taken unchanged from u_monk_west_carrywalkA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_monk_west_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_priestess_carryidleA_x2.sld: SLD -> SLX
+u_priestess_carryidleA_x2: 961 frames
+u_priestess_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  572743 of 1195471 blocks were taken unchanged from u_priestess_carryidleA_x2.sld.original; the other 622728 hold pixels that are new or changed and were packed anew (picture 378634, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_priestess_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_priestess_carrywalk_x2.sld: SLD -> SLX
+u_priestess_carrywalk_x2: 481 frames
+u_priestess_carrywalk_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  289462 of 601150 blocks were taken unchanged from u_priestess_carrywalk_x2.sld.original; the other 311688 hold pixels that are new or changed and were packed anew (picture 189514, player colour 122174)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/icons/u_priestess_carrywalk_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_west_carryidleA_x2.sld: SLD -> SLX
+u_monk_west_carryidleA_x2: 961 frames
+u_monk_west_carryidleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  1082979 of 1706754 blocks were taken unchanged from u_monk_west_carryidleA_x2.sld.original; the other 623775 hold pixels that are new or changed and were packed anew (picture 378634, shadow 1047, player colour 244094)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/carry_2022/u_monk_west_carryidleA_x2.sld  (icon's top edge 250 pixels above the anchor)
+u_monk_west_carrywalkA_x2.sld: SLD -> SLX
+u_monk_west_carrywalkA_x2: 960 frames
+u_monk_west_carrywalkA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  1080466 of 1703488 blocks were taken unchanged from u_monk_west_carrywalkA_x2.sld.original; the other 623022 hold pixels that are new or changed and were packed anew (picture 378240, shadow 942, player colour 243840)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/04_priests/carry_2022/u_monk_west_carrywalkA_x2.sld  (icon's top edge 250 pixels above the anchor)
+a_hunt_boar_attackA_x2.sld: SLD -> SLX
+a_hunt_boar_attackA_x2: 721 frames
+a_hunt_boar_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  289731 of 448351 blocks were taken unchanged from a_hunt_boar_attackA_x2.sld.original; the other 158620 hold pixels that are new or changed and were packed anew (picture 158620)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_boar_attackA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_boar_idleA_x2.sld: SLD -> SLX
+a_hunt_boar_idleA_x2: 961 frames
+a_hunt_boar_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  377122 of 588542 blocks were taken unchanged from a_hunt_boar_idleA_x2.sld.original; the other 211420 hold pixels that are new or changed and were packed anew (picture 211420)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_boar_idleA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_boar_idleB_x2.sld: SLD -> SLX
+a_hunt_boar_idleB_x2: 961 frames
+a_hunt_boar_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  374920 of 586340 blocks were taken unchanged from a_hunt_boar_idleB_x2.sld.original; the other 211420 hold pixels that are new or changed and were packed anew (picture 211420)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_boar_idleB_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_boar_runA_x2.sld: SLD -> SLX
+a_hunt_boar_runA_x2: 481 frames
+a_hunt_boar_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  193041 of 298861 blocks were taken unchanged from a_hunt_boar_runA_x2.sld.original; the other 105820 hold pixels that are new or changed and were packed anew (picture 105820)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_boar_runA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_boar_walkA_x2.sld: SLD -> SLX
+a_hunt_boar_walkA_x2: 721 frames
+a_hunt_boar_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  284933 of 443553 blocks were taken unchanged from a_hunt_boar_walkA_x2.sld.original; the other 158620 hold pixels that are new or changed and were packed anew (picture 158620)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_boar_walkA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_rhino_attackA_x2.sld: SLD -> SLX
+a_hunt_rhino_attackA_x2: 721 frames
+a_hunt_rhino_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  535996 of 670823 blocks were taken unchanged from a_hunt_rhino_attackA_x2.sld.original; the other 134827 hold pixels that are new or changed and were packed anew (picture 134827)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_rhino_attackA_x2.sld  (icon's top edge 176 pixels above the anchor)
+a_hunt_rhino_idleA_x2.sld: SLD -> SLX
+a_hunt_rhino_idleA_x2: 961 frames
+a_hunt_rhino_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  721887 of 901594 blocks were taken unchanged from a_hunt_rhino_idleA_x2.sld.original; the other 179707 hold pixels that are new or changed and were packed anew (picture 179707)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_rhino_idleA_x2.sld  (icon's top edge 176 pixels above the anchor)
+a_hunt_rhino_runA_x2.sld: SLD -> SLX
+a_hunt_rhino_runA_x2: 480 frames
+a_hunt_rhino_runA_x2: SLX -> SLD
+  480 frame(s), read and packed by 32 processes
+  343293 of 433053 blocks were taken unchanged from a_hunt_rhino_runA_x2.sld.original; the other 89760 hold pixels that are new or changed and were packed anew (picture 89760)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_rhino_runA_x2.sld  (icon's top edge 176 pixels above the anchor)
+a_hunt_rhino_walkA_x2.sld: SLD -> SLX
+a_hunt_rhino_walkA_x2: 961 frames
+a_hunt_rhino_walkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  720145 of 899852 blocks were taken unchanged from a_hunt_rhino_walkA_x2.sld.original; the other 179707 hold pixels that are new or changed and were packed anew (picture 179707)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_rhino_walkA_x2.sld  (icon's top edge 176 pixels above the anchor)
+a_hunt_elephant_attackA_x2.sld: SLD -> SLX
+a_hunt_elephant_attackA_x2: 960 frames
+a_hunt_elephant_attackA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  1513211 of 1735490 blocks were taken unchanged from a_hunt_elephant_attackA_x2.sld.original; the other 222279 hold pixels that are new or changed and were packed anew (picture 221760, shadow 519)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_elephant_attackA_x2.sld  (icon's top edge 182 pixels above the anchor)
+a_hunt_elephant_idleA_x2.sld: SLD -> SLX
+a_hunt_elephant_idleA_x2: 960 frames
+a_hunt_elephant_idleA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  1539796 of 1762250 blocks were taken unchanged from a_hunt_elephant_idleA_x2.sld.original; the other 222454 hold pixels that are new or changed and were packed anew (picture 221760, shadow 694)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_elephant_idleA_x2.sld  (icon's top edge 182 pixels above the anchor)
+a_hunt_elephant_runA_x2.sld: SLD -> SLX
+a_hunt_elephant_runA_x2: 960 frames
+a_hunt_elephant_runA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  1609338 of 1831844 blocks were taken unchanged from a_hunt_elephant_runA_x2.sld.original; the other 222506 hold pixels that are new or changed and were packed anew (picture 221760, shadow 746)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_elephant_runA_x2.sld  (icon's top edge 182 pixels above the anchor)
+a_hunt_elephant_walkA_x2.sld: SLD -> SLX
+a_hunt_elephant_walkA_x2: 960 frames
+a_hunt_elephant_walkA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  1570447 of 1792980 blocks were taken unchanged from a_hunt_elephant_walkA_x2.sld.original; the other 222533 hold pixels that are new or changed and were packed anew (picture 221760, shadow 773)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_elephant_walkA_x2.sld  (icon's top edge 182 pixels above the anchor)
+a_hunt_javelina_attackA_x2.sld: SLD -> SLX
+a_hunt_javelina_attackA_x2: 481 frames
+a_hunt_javelina_attackA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  162005 of 256281 blocks were taken unchanged from a_hunt_javelina_attackA_x2.sld.original; the other 94276 hold pixels that are new or changed and were packed anew (picture 94276)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_javelina_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_hunt_javelina_idleA_x2.sld: SLD -> SLX
+a_hunt_javelina_idleA_x2: 961 frames
+a_hunt_javelina_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  317283 of 505639 blocks were taken unchanged from a_hunt_javelina_idleA_x2.sld.original; the other 188356 hold pixels that are new or changed and were packed anew (picture 188356)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_javelina_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_hunt_javelina_idleB_x2.sld: SLD -> SLX
+a_hunt_javelina_idleB_x2: 961 frames
+a_hunt_javelina_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  312513 of 500869 blocks were taken unchanged from a_hunt_javelina_idleB_x2.sld.original; the other 188356 hold pixels that are new or changed and were packed anew (picture 188356)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_javelina_idleB_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_hunt_javelina_runA_x2.sld: SLD -> SLX
+a_hunt_javelina_runA_x2: 481 frames
+a_hunt_javelina_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  161740 of 256016 blocks were taken unchanged from a_hunt_javelina_runA_x2.sld.original; the other 94276 hold pixels that are new or changed and were packed anew (picture 94276)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_javelina_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_hunt_javelina_walkA_x2.sld: SLD -> SLX
+a_hunt_javelina_walkA_x2: 481 frames
+a_hunt_javelina_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  156011 of 250287 blocks were taken unchanged from a_hunt_javelina_walkA_x2.sld.original; the other 94276 hold pixels that are new or changed and were packed anew (picture 94276)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_javelina_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_hunt_tapir_attackA_x2.sld: SLD -> SLX
+a_hunt_tapir_attackA_x2: 481 frames
+a_hunt_tapir_attackA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  246733 of 353515 blocks were taken unchanged from a_hunt_tapir_attackA_x2.sld.original; the other 106782 hold pixels that are new or changed and were packed anew (picture 106782)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_tapir_attackA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_tapir_idleA_x2.sld: SLD -> SLX
+a_hunt_tapir_idleA_x2: 961 frames
+a_hunt_tapir_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  491001 of 704343 blocks were taken unchanged from a_hunt_tapir_idleA_x2.sld.original; the other 213342 hold pixels that are new or changed and were packed anew (picture 213342)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_tapir_idleA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_tapir_idleB_x2.sld: SLD -> SLX
+a_hunt_tapir_idleB_x2: 961 frames
+a_hunt_tapir_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  475183 of 688525 blocks were taken unchanged from a_hunt_tapir_idleB_x2.sld.original; the other 213342 hold pixels that are new or changed and were packed anew (picture 213342)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_tapir_idleB_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_tapir_runA_x2.sld: SLD -> SLX
+a_hunt_tapir_runA_x2: 481 frames
+a_hunt_tapir_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  244564 of 351346 blocks were taken unchanged from a_hunt_tapir_runA_x2.sld.original; the other 106782 hold pixels that are new or changed and were packed anew (picture 106782)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_tapir_runA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_tapir_walkA_x2.sld: SLD -> SLX
+a_hunt_tapir_walkA_x2: 481 frames
+a_hunt_tapir_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  241887 of 348669 blocks were taken unchanged from a_hunt_tapir_walkA_x2.sld.original; the other 106782 hold pixels that are new or changed and were packed anew (picture 106782)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_tapir_walkA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_elk_attackA_x2.sld: SLD -> SLX
+a_hunt_elk_attackA_x2: 721 frames
+a_hunt_elk_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  521980 of 651292 blocks were taken unchanged from a_hunt_elk_attackA_x2.sld.original; the other 129312 hold pixels that are new or changed and were packed anew (picture 129059, shadow 253)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_elk_attackA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_elk_idleA_x2.sld: SLD -> SLX
+a_hunt_elk_idleA_x2: 961 frames
+a_hunt_elk_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  726324 of 890730 blocks were taken unchanged from a_hunt_elk_idleA_x2.sld.original; the other 164406 hold pixels that are new or changed and were packed anew (picture 164331, shadow 75)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_elk_idleA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_elk_runA_x2.sld: SLD -> SLX
+a_hunt_elk_runA_x2: 481 frames
+a_hunt_elk_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  346279 of 428542 blocks were taken unchanged from a_hunt_elk_runA_x2.sld.original; the other 82263 hold pixels that are new or changed and were packed anew (picture 82251, shadow 12)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_elk_runA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_elk_walkA_x2.sld: SLD -> SLX
+a_hunt_elk_walkA_x2: 961 frames
+a_hunt_elk_walkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  718818 of 883149 blocks were taken unchanged from a_hunt_elk_walkA_x2.sld.original; the other 164331 hold pixels that are new or changed and were packed anew (picture 164331)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_elk_walkA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_walrus_attackA_x2.sld: SLD -> SLX
+a_hunt_walrus_attackA_x2: 961 frames
+a_hunt_walrus_attackA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  620025 of 769941 blocks were taken unchanged from a_hunt_walrus_attackA_x2.sld.original; the other 149916 hold pixels that are new or changed and were packed anew (picture 149916)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_walrus_attackA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_walrus_idleA_x2.sld: SLD -> SLX
+a_hunt_walrus_idleA_x2: 961 frames
+a_hunt_walrus_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  611946 of 761862 blocks were taken unchanged from a_hunt_walrus_idleA_x2.sld.original; the other 149916 hold pixels that are new or changed and were packed anew (picture 149916)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_walrus_idleA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_hunt_walrus_walkA_x2.sld: SLD -> SLX
+a_hunt_walrus_walkA_x2: 721 frames
+a_hunt_walrus_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  462604 of 575080 blocks were taken unchanged from a_hunt_walrus_walkA_x2.sld.original; the other 112476 hold pixels that are new or changed and were packed anew (picture 112476)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_walrus_walkA_x2.sld  (icon's top edge 186 pixels above the anchor)
+a_herd_argali_idleA_x2.sld: SLD -> SLX
+a_herd_argali_idleA_x2: 961 frames
+a_herd_argali_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  201214 of 283860 blocks were taken unchanged from a_herd_argali_idleA_x2.sld.original; the other 82646 hold pixels that are new or changed and were packed anew (picture 82646)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_argali_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_herd_argali_idleB_x2.sld: SLD -> SLX
+a_herd_argali_idleB_x2: 961 frames
+a_herd_argali_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  223210 of 305856 blocks were taken unchanged from a_herd_argali_idleB_x2.sld.original; the other 82646 hold pixels that are new or changed and were packed anew (picture 82646)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_argali_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_herd_argali_run_x2.sld: SLD -> SLX
+a_herd_argali_run_x2: 481 frames
+a_herd_argali_run_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  108953 of 150319 blocks were taken unchanged from a_herd_argali_run_x2.sld.original; the other 41366 hold pixels that are new or changed and were packed anew (picture 41366)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_argali_run_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_herd_argali_walk_x2.sld: SLD -> SLX
+a_herd_argali_walk_x2: 481 frames
+a_herd_argali_walk_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  110185 of 151551 blocks were taken unchanged from a_herd_argali_walk_x2.sld.original; the other 41366 hold pixels that are new or changed and were packed anew (picture 41366)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_argali_walk_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_deer_idleA_x2.sld: SLD -> SLX
+a_hunt_deer_idleA_x2: 960 frames
+a_hunt_deer_idleA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  254801 of 335441 blocks were taken unchanged from a_hunt_deer_idleA_x2.sld.original; the other 80640 hold pixels that are new or changed and were packed anew (picture 80640)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_deer_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_deer_idleB_x2.sld: SLD -> SLX
+a_hunt_deer_idleB_x2: 961 frames
+a_hunt_deer_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  250691 of 331415 blocks were taken unchanged from a_hunt_deer_idleB_x2.sld.original; the other 80724 hold pixels that are new or changed and were packed anew (picture 80724)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_deer_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_deer_runA_x2.sld: SLD -> SLX
+a_hunt_deer_runA_x2: 481 frames
+a_hunt_deer_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  129619 of 170023 blocks were taken unchanged from a_hunt_deer_runA_x2.sld.original; the other 40404 hold pixels that are new or changed and were packed anew (picture 40404)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_deer_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_deer_walkA_x2.sld: SLD -> SLX
+a_hunt_deer_walkA_x2: 480 frames
+a_hunt_deer_walkA_x2: SLX -> SLD
+  480 frame(s), read and packed by 32 processes
+  127587 of 167907 blocks were taken unchanged from a_hunt_deer_walkA_x2.sld.original; the other 40320 hold pixels that are new or changed and were packed anew (picture 40320)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_deer_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_gazelle_idleA_x2.sld: SLD -> SLX
+a_hunt_gazelle_idleA_x2: 961 frames
+a_hunt_gazelle_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  318475 of 399199 blocks were taken unchanged from a_hunt_gazelle_idleA_x2.sld.original; the other 80724 hold pixels that are new or changed and were packed anew (picture 80724)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_gazelle_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_gazelle_runA_x2.sld: SLD -> SLX
+a_hunt_gazelle_runA_x2: 481 frames
+a_hunt_gazelle_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  162194 of 202598 blocks were taken unchanged from a_hunt_gazelle_runA_x2.sld.original; the other 40404 hold pixels that are new or changed and were packed anew (picture 40404)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_gazelle_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_gazelle_walkA_x2.sld: SLD -> SLX
+a_hunt_gazelle_walkA_x2: 1441 frames
+a_hunt_gazelle_walkA_x2: SLX -> SLD
+  1441 frame(s), read and packed by 32 processes
+  484748 of 605792 blocks were taken unchanged from a_hunt_gazelle_walkA_x2.sld.original; the other 121044 hold pixels that are new or changed and were packed anew (picture 121044)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_gazelle_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_guanaco_idleA_x2.sld: SLD -> SLX
+a_hunt_guanaco_idleA_x2: 961 frames
+a_hunt_guanaco_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  330004 of 410728 blocks were taken unchanged from a_hunt_guanaco_idleA_x2.sld.original; the other 80724 hold pixels that are new or changed and were packed anew (picture 80724)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_guanaco_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_guanaco_runA_x2.sld: SLD -> SLX
+a_hunt_guanaco_runA_x2: 481 frames
+a_hunt_guanaco_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  169542 of 209946 blocks were taken unchanged from a_hunt_guanaco_runA_x2.sld.original; the other 40404 hold pixels that are new or changed and were packed anew (picture 40404)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_guanaco_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_guanaco_walkA_x2.sld: SLD -> SLX
+a_hunt_guanaco_walkA_x2: 721 frames
+a_hunt_guanaco_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  248880 of 309444 blocks were taken unchanged from a_hunt_guanaco_walkA_x2.sld.original; the other 60564 hold pixels that are new or changed and were packed anew (picture 60564)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_guanaco_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_ibex_idleA_x2.sld: SLD -> SLX
+a_hunt_ibex_idleA_x2: 961 frames
+a_hunt_ibex_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  397983 of 478707 blocks were taken unchanged from a_hunt_ibex_idleA_x2.sld.original; the other 80724 hold pixels that are new or changed and were packed anew (picture 80724)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_ibex_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_ibex_runA_x2.sld: SLD -> SLX
+a_hunt_ibex_runA_x2: 481 frames
+a_hunt_ibex_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  192737 of 233141 blocks were taken unchanged from a_hunt_ibex_runA_x2.sld.original; the other 40404 hold pixels that are new or changed and were packed anew (picture 40404)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_ibex_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_ibex_walkA_x2.sld: SLD -> SLX
+a_hunt_ibex_walkA_x2: 481 frames
+a_hunt_ibex_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  195406 of 235810 blocks were taken unchanged from a_hunt_ibex_walkA_x2.sld.original; the other 40404 hold pixels that are new or changed and were packed anew (picture 40404)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_ibex_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_mouflon_idleA_x2.sld: SLD -> SLX
+a_hunt_mouflon_idleA_x2: 960 frames
+a_hunt_mouflon_idleA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  231342 of 310062 blocks were taken unchanged from a_hunt_mouflon_idleA_x2.sld.original; the other 78720 hold pixels that are new or changed and were packed anew (picture 78720)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_mouflon_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_mouflon_run_x2.sld: SLD -> SLX
+a_hunt_mouflon_run_x2: 480 frames
+a_hunt_mouflon_run_x2: SLX -> SLD
+  480 frame(s), read and packed by 32 processes
+  112121 of 151481 blocks were taken unchanged from a_hunt_mouflon_run_x2.sld.original; the other 39360 hold pixels that are new or changed and were packed anew (picture 39360)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_mouflon_run_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_mouflon_walk_x2.sld: SLD -> SLX
+a_hunt_mouflon_walk_x2: 480 frames
+a_hunt_mouflon_walk_x2: SLX -> SLD
+  480 frame(s), read and packed by 32 processes
+  113326 of 152686 blocks were taken unchanged from a_hunt_mouflon_walk_x2.sld.original; the other 39360 hold pixels that are new or changed and were packed anew (picture 39360)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_mouflon_walk_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_ostrich_idleA_x2.sld: SLD -> SLX
+a_hunt_ostrich_idleA_x2: 961 frames
+a_hunt_ostrich_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  395131 of 475855 blocks were taken unchanged from a_hunt_ostrich_idleA_x2.sld.original; the other 80724 hold pixels that are new or changed and were packed anew (picture 80724)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_ostrich_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_ostrich_idleB_x2.sld: SLD -> SLX
+a_hunt_ostrich_idleB_x2: 961 frames
+a_hunt_ostrich_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  362569 of 443293 blocks were taken unchanged from a_hunt_ostrich_idleB_x2.sld.original; the other 80724 hold pixels that are new or changed and were packed anew (picture 80724)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_ostrich_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_ostrich_runA_x2.sld: SLD -> SLX
+a_hunt_ostrich_runA_x2: 481 frames
+a_hunt_ostrich_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  188659 of 229063 blocks were taken unchanged from a_hunt_ostrich_runA_x2.sld.original; the other 40404 hold pixels that are new or changed and were packed anew (picture 40404)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_ostrich_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_ostrich_walkA_x2.sld: SLD -> SLX
+a_hunt_ostrich_walkA_x2: 721 frames
+a_hunt_ostrich_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  268494 of 329058 blocks were taken unchanged from a_hunt_ostrich_walkA_x2.sld.original; the other 60564 hold pixels that are new or changed and were packed anew (picture 60564)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_ostrich_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_rhea_idleA_x2.sld: SLD -> SLX
+a_hunt_rhea_idleA_x2: 961 frames
+a_hunt_rhea_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  290601 of 369403 blocks were taken unchanged from a_hunt_rhea_idleA_x2.sld.original; the other 78802 hold pixels that are new or changed and were packed anew (picture 78802)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_rhea_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_rhea_idleB_x2.sld: SLD -> SLX
+a_hunt_rhea_idleB_x2: 961 frames
+a_hunt_rhea_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  265520 of 344322 blocks were taken unchanged from a_hunt_rhea_idleB_x2.sld.original; the other 78802 hold pixels that are new or changed and were packed anew (picture 78802)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_rhea_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_rhea_runA_x2.sld: SLD -> SLX
+a_hunt_rhea_runA_x2: 481 frames
+a_hunt_rhea_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  139246 of 178688 blocks were taken unchanged from a_hunt_rhea_runA_x2.sld.original; the other 39442 hold pixels that are new or changed and were packed anew (picture 39442)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_rhea_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_rhea_walkA_x2.sld: SLD -> SLX
+a_hunt_rhea_walkA_x2: 721 frames
+a_hunt_rhea_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  197413 of 256535 blocks were taken unchanged from a_hunt_rhea_walkA_x2.sld.original; the other 59122 hold pixels that are new or changed and were packed anew (picture 59122)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_rhea_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_seal_idleA_x2.sld: SLD -> SLX
+a_hunt_seal_idleA_x2: 961 frames
+a_hunt_seal_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  274788 of 355512 blocks were taken unchanged from a_hunt_seal_idleA_x2.sld.original; the other 80724 hold pixels that are new or changed and were packed anew (picture 80724)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_seal_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_seal_walkA_x2.sld: SLD -> SLX
+a_hunt_seal_walkA_x2: 721 frames
+a_hunt_seal_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  204210 of 264774 blocks were taken unchanged from a_hunt_seal_walkA_x2.sld.original; the other 60564 hold pixels that are new or changed and were packed anew (picture 60564)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_seal_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_zebra_idleA_x2.sld: SLD -> SLX
+a_hunt_zebra_idleA_x2: 961 frames
+a_hunt_zebra_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  506197 of 586921 blocks were taken unchanged from a_hunt_zebra_idleA_x2.sld.original; the other 80724 hold pixels that are new or changed and were packed anew (picture 80724)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_zebra_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_zebra_runA_x2.sld: SLD -> SLX
+a_hunt_zebra_runA_x2: 481 frames
+a_hunt_zebra_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  246749 of 287153 blocks were taken unchanged from a_hunt_zebra_runA_x2.sld.original; the other 40404 hold pixels that are new or changed and were packed anew (picture 40404)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_zebra_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_zebra_walkA_x2.sld: SLD -> SLX
+a_hunt_zebra_walkA_x2: 481 frames
+a_hunt_zebra_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  249656 of 290060 blocks were taken unchanged from a_hunt_zebra_walkA_x2.sld.original; the other 40404 hold pixels that are new or changed and were packed anew (picture 40404)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_zebra_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_A_idleA_x2.sld: SLD -> SLX
+a_hunt_chicken_A_idleA_x2: 961 frames
+a_hunt_chicken_A_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 338775 blocks were taken unchanged from a_hunt_chicken_A_idleA_x2.sld.original; the other 338775 hold pixels that are new or changed and were packed anew (picture 219386, shadow 119389)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_A_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_A_idleB_x2.sld: SLD -> SLX
+a_hunt_chicken_A_idleB_x2: 961 frames
+a_hunt_chicken_A_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 328394 blocks were taken unchanged from a_hunt_chicken_A_idleB_x2.sld.original; the other 328394 hold pixels that are new or changed and were packed anew (picture 216004, shadow 112390)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_A_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_A_idleC_x2.sld: SLD -> SLX
+a_hunt_chicken_A_idleC_x2: 961 frames
+a_hunt_chicken_A_idleC_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 338089 blocks were taken unchanged from a_hunt_chicken_A_idleC_x2.sld.original; the other 338089 hold pixels that are new or changed and were packed anew (picture 219283, shadow 118806)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_A_idleC_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_A_run_x2.sld: SLD -> SLX
+a_hunt_chicken_A_run_x2: 481 frames
+a_hunt_chicken_A_run_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 194092 blocks were taken unchanged from a_hunt_chicken_A_run_x2.sld.original; the other 194092 hold pixels that are new or changed and were packed anew (picture 117971, shadow 76121)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_A_run_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_A_walk_x2.sld: SLD -> SLX
+a_hunt_chicken_A_walk_x2: 481 frames
+a_hunt_chicken_A_walk_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 167762 blocks were taken unchanged from a_hunt_chicken_A_walk_x2.sld.original; the other 167762 hold pixels that are new or changed and were packed anew (picture 108230, shadow 59532)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_A_walk_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_B_idleA_x2.sld: SLD -> SLX
+a_hunt_chicken_B_idleA_x2: 961 frames
+a_hunt_chicken_B_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 338766 blocks were taken unchanged from a_hunt_chicken_B_idleA_x2.sld.original; the other 338766 hold pixels that are new or changed and were packed anew (picture 219383, shadow 119383)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_B_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_B_idleB_x2.sld: SLD -> SLX
+a_hunt_chicken_B_idleB_x2: 961 frames
+a_hunt_chicken_B_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 328416 blocks were taken unchanged from a_hunt_chicken_B_idleB_x2.sld.original; the other 328416 hold pixels that are new or changed and were packed anew (picture 216003, shadow 112413)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_B_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_B_idleC_x2.sld: SLD -> SLX
+a_hunt_chicken_B_idleC_x2: 961 frames
+a_hunt_chicken_B_idleC_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 338087 blocks were taken unchanged from a_hunt_chicken_B_idleC_x2.sld.original; the other 338087 hold pixels that are new or changed and were packed anew (picture 219283, shadow 118804)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_B_idleC_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_B_run_x2.sld: SLD -> SLX
+a_hunt_chicken_B_run_x2: 481 frames
+a_hunt_chicken_B_run_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 194095 blocks were taken unchanged from a_hunt_chicken_B_run_x2.sld.original; the other 194095 hold pixels that are new or changed and were packed anew (picture 117970, shadow 76125)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_B_run_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_B_walk_x2.sld: SLD -> SLX
+a_hunt_chicken_B_walk_x2: 481 frames
+a_hunt_chicken_B_walk_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 167767 blocks were taken unchanged from a_hunt_chicken_B_walk_x2.sld.original; the other 167767 hold pixels that are new or changed and were packed anew (picture 108231, shadow 59536)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_B_walk_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_C_idleA_x2.sld: SLD -> SLX
+a_hunt_chicken_C_idleA_x2: 961 frames
+a_hunt_chicken_C_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 338766 blocks were taken unchanged from a_hunt_chicken_C_idleA_x2.sld.original; the other 338766 hold pixels that are new or changed and were packed anew (picture 219383, shadow 119383)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_C_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_C_idleB_x2.sld: SLD -> SLX
+a_hunt_chicken_C_idleB_x2: 961 frames
+a_hunt_chicken_C_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 328417 blocks were taken unchanged from a_hunt_chicken_C_idleB_x2.sld.original; the other 328417 hold pixels that are new or changed and were packed anew (picture 216004, shadow 112413)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_C_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_C_idleC_x2.sld: SLD -> SLX
+a_hunt_chicken_C_idleC_x2: 961 frames
+a_hunt_chicken_C_idleC_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 338089 blocks were taken unchanged from a_hunt_chicken_C_idleC_x2.sld.original; the other 338089 hold pixels that are new or changed and were packed anew (picture 219283, shadow 118806)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_C_idleC_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_C_run_x2.sld: SLD -> SLX
+a_hunt_chicken_C_run_x2: 481 frames
+a_hunt_chicken_C_run_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 194095 blocks were taken unchanged from a_hunt_chicken_C_run_x2.sld.original; the other 194095 hold pixels that are new or changed and were packed anew (picture 117970, shadow 76125)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_C_run_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_C_walk_x2.sld: SLD -> SLX
+a_hunt_chicken_C_walk_x2: 481 frames
+a_hunt_chicken_C_walk_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 167765 blocks were taken unchanged from a_hunt_chicken_C_walk_x2.sld.original; the other 167765 hold pixels that are new or changed and were packed anew (picture 108230, shadow 59535)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_C_walk_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_arctic_idleA_x2.sld: SLD -> SLX
+a_hunt_hare_arctic_idleA_x2: 961 frames
+a_hunt_hare_arctic_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 484670 blocks were taken unchanged from a_hunt_hare_arctic_idleA_x2.sld.original; the other 484670 hold pixels that are new or changed and were packed anew (picture 253413, shadow 231257)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_arctic_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_arctic_idleB_x2.sld: SLD -> SLX
+a_hunt_hare_arctic_idleB_x2: 961 frames
+a_hunt_hare_arctic_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 442477 blocks were taken unchanged from a_hunt_hare_arctic_idleB_x2.sld.original; the other 442477 hold pixels that are new or changed and were packed anew (picture 235632, shadow 206845)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_arctic_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_arctic_runA_x2.sld: SLD -> SLX
+a_hunt_hare_arctic_runA_x2: 481 frames
+a_hunt_hare_arctic_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 244124 blocks were taken unchanged from a_hunt_hare_arctic_runA_x2.sld.original; the other 244124 hold pixels that are new or changed and were packed anew (picture 128556, shadow 115568)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_arctic_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_arctic_walkA_x2.sld: SLD -> SLX
+a_hunt_hare_arctic_walkA_x2: 481 frames
+a_hunt_hare_arctic_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 239538 blocks were taken unchanged from a_hunt_hare_arctic_walkA_x2.sld.original; the other 239538 hold pixels that are new or changed and were packed anew (picture 122586, shadow 116952)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_arctic_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_brown_idleA_x2.sld: SLD -> SLX
+a_hunt_hare_brown_idleA_x2: 961 frames
+a_hunt_hare_brown_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 465861 blocks were taken unchanged from a_hunt_hare_brown_idleA_x2.sld.original; the other 465861 hold pixels that are new or changed and were packed anew (picture 241997, shadow 223864)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_brown_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_brown_idleB_x2.sld: SLD -> SLX
+a_hunt_hare_brown_idleB_x2: 961 frames
+a_hunt_hare_brown_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 428288 blocks were taken unchanged from a_hunt_hare_brown_idleB_x2.sld.original; the other 428288 hold pixels that are new or changed and were packed anew (picture 226466, shadow 201822)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_brown_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_brown_runA_x2.sld: SLD -> SLX
+a_hunt_hare_brown_runA_x2: 481 frames
+a_hunt_hare_brown_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 234173 blocks were taken unchanged from a_hunt_hare_brown_runA_x2.sld.original; the other 234173 hold pixels that are new or changed and were packed anew (picture 122959, shadow 111214)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_brown_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_brown_walkA_x2.sld: SLD -> SLX
+a_hunt_hare_brown_walkA_x2: 481 frames
+a_hunt_hare_brown_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 231481 blocks were taken unchanged from a_hunt_hare_brown_walkA_x2.sld.original; the other 231481 hold pixels that are new or changed and were packed anew (picture 117294, shadow 114187)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_brown_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_grey_idleA_x2.sld: SLD -> SLX
+a_hunt_hare_grey_idleA_x2: 961 frames
+a_hunt_hare_grey_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 465861 blocks were taken unchanged from a_hunt_hare_grey_idleA_x2.sld.original; the other 465861 hold pixels that are new or changed and were packed anew (picture 241997, shadow 223864)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_grey_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_grey_idleB_x2.sld: SLD -> SLX
+a_hunt_hare_grey_idleB_x2: 961 frames
+a_hunt_hare_grey_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 428288 blocks were taken unchanged from a_hunt_hare_grey_idleB_x2.sld.original; the other 428288 hold pixels that are new or changed and were packed anew (picture 226466, shadow 201822)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_grey_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_grey_runA_x2.sld: SLD -> SLX
+a_hunt_hare_grey_runA_x2: 481 frames
+a_hunt_hare_grey_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 234173 blocks were taken unchanged from a_hunt_hare_grey_runA_x2.sld.original; the other 234173 hold pixels that are new or changed and were packed anew (picture 122959, shadow 111214)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_grey_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_hare_grey_walkA_x2.sld: SLD -> SLX
+a_hunt_hare_grey_walkA_x2: 481 frames
+a_hunt_hare_grey_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 231481 blocks were taken unchanged from a_hunt_hare_grey_walkA_x2.sld.original; the other 231481 hold pixels that are new or changed and were packed anew (picture 117294, shadow 114187)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_grey_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_peacock_idleA_x2.sld: SLD -> SLX
+a_hunt_peacock_idleA_x2: 720 frames
+a_hunt_peacock_idleA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  0 of 341597 blocks were taken unchanged from a_hunt_peacock_idleA_x2.sld.original; the other 341597 hold pixels that are new or changed and were packed anew (picture 217094, shadow 124503)
+  720 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_peacock_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_peacock_walkA_x2.sld: SLD -> SLX
+a_hunt_peacock_walkA_x2: 720 frames
+a_hunt_peacock_walkA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  0 of 350112 blocks were taken unchanged from a_hunt_peacock_walkA_x2.sld.original; the other 350112 hold pixels that are new or changed and were packed anew (picture 218151, shadow 131961)
+  720 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_peacock_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_pheasant_idleA_x2.sld: SLD -> SLX
+a_hunt_pheasant_idleA_x2: 961 frames
+a_hunt_pheasant_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 419780 blocks were taken unchanged from a_hunt_pheasant_idleA_x2.sld.original; the other 419780 hold pixels that are new or changed and were packed anew (picture 248699, shadow 171081)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_pheasant_idleA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_pheasant_idleB_x2.sld: SLD -> SLX
+a_hunt_pheasant_idleB_x2: 961 frames
+a_hunt_pheasant_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 410861 blocks were taken unchanged from a_hunt_pheasant_idleB_x2.sld.original; the other 410861 hold pixels that are new or changed and were packed anew (picture 243731, shadow 167130)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_pheasant_idleB_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_pheasant_runA_x2.sld: SLD -> SLX
+a_hunt_pheasant_runA_x2: 481 frames
+a_hunt_pheasant_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 317189 blocks were taken unchanged from a_hunt_pheasant_runA_x2.sld.original; the other 317189 hold pixels that are new or changed and were packed anew (picture 189399, shadow 127790)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_pheasant_runA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_pheasant_walkA_x2.sld: SLD -> SLX
+a_hunt_pheasant_walkA_x2: 481 frames
+a_hunt_pheasant_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 201146 blocks were taken unchanged from a_hunt_pheasant_walkA_x2.sld.original; the other 201146 hold pixels that are new or changed and were packed anew (picture 122864, shadow 78282)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_pheasant_walkA_x2.sld  (icon's top edge 174 pixels above the anchor)
+a_hunt_chicken_A_death_x2.sld: SLD -> SLX
+a_hunt_chicken_A_death_x2: 721 frames
+a_hunt_chicken_A_death_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  0 of 161182 blocks were taken unchanged from a_hunt_chicken_A_death_x2.sld.original; the other 161182 hold pixels that are new or changed and were packed anew (picture 77582, shadow 83600)
+  721 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_A_death_x2.sld  (no icon)
+a_hunt_chicken_A_decay_x2.sld: SLD -> SLX
+a_hunt_chicken_A_decay_x2: 481 frames
+a_hunt_chicken_A_decay_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 66566 blocks were taken unchanged from a_hunt_chicken_A_decay_x2.sld.original; the other 66566 hold pixels that are new or changed and were packed anew (picture 28119, shadow 38447)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_A_decay_x2.sld  (no icon)
+a_hunt_chicken_B_death_x2.sld: SLD -> SLX
+a_hunt_chicken_B_death_x2: 721 frames
+a_hunt_chicken_B_death_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  0 of 161182 blocks were taken unchanged from a_hunt_chicken_B_death_x2.sld.original; the other 161182 hold pixels that are new or changed and were packed anew (picture 77581, shadow 83601)
+  721 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_B_death_x2.sld  (no icon)
+a_hunt_chicken_B_decay_x2.sld: SLD -> SLX
+a_hunt_chicken_B_decay_x2: 481 frames
+a_hunt_chicken_B_decay_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 66567 blocks were taken unchanged from a_hunt_chicken_B_decay_x2.sld.original; the other 66567 hold pixels that are new or changed and were packed anew (picture 28120, shadow 38447)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_B_decay_x2.sld  (no icon)
+a_hunt_chicken_C_death_x2.sld: SLD -> SLX
+a_hunt_chicken_C_death_x2: 721 frames
+a_hunt_chicken_C_death_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  0 of 161180 blocks were taken unchanged from a_hunt_chicken_C_death_x2.sld.original; the other 161180 hold pixels that are new or changed and were packed anew (picture 77580, shadow 83600)
+  721 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_C_death_x2.sld  (no icon)
+a_hunt_chicken_C_decay_x2.sld: SLD -> SLX
+a_hunt_chicken_C_decay_x2: 481 frames
+a_hunt_chicken_C_decay_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 66567 blocks were taken unchanged from a_hunt_chicken_C_decay_x2.sld.original; the other 66567 hold pixels that are new or changed and were packed anew (picture 28119, shadow 38448)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_chicken_C_decay_x2.sld  (no icon)
+a_hunt_hare_arctic_deathA_x2.sld: SLD -> SLX
+a_hunt_hare_arctic_deathA_x2: 481 frames
+a_hunt_hare_arctic_deathA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 196039 blocks were taken unchanged from a_hunt_hare_arctic_deathA_x2.sld.original; the other 196039 hold pixels that are new or changed and were packed anew (picture 75540, shadow 120499)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_arctic_deathA_x2.sld  (no icon)
+a_hunt_hare_arctic_decayA_x2.sld: SLD -> SLX
+a_hunt_hare_arctic_decayA_x2: 481 frames
+a_hunt_hare_arctic_decayA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 118145 blocks were taken unchanged from a_hunt_hare_arctic_decayA_x2.sld.original; the other 118145 hold pixels that are new or changed and were packed anew (picture 37112, shadow 81033)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_arctic_decayA_x2.sld  (no icon)
+a_hunt_hare_brown_deathA_x2.sld: SLD -> SLX
+a_hunt_hare_brown_deathA_x2: 481 frames
+a_hunt_hare_brown_deathA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 187509 blocks were taken unchanged from a_hunt_hare_brown_deathA_x2.sld.original; the other 187509 hold pixels that are new or changed and were packed anew (picture 69710, shadow 117799)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_brown_deathA_x2.sld  (no icon)
+a_hunt_hare_brown_decayA_x2.sld: SLD -> SLX
+a_hunt_hare_brown_decayA_x2: 481 frames
+a_hunt_hare_brown_decayA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 108223 blocks were taken unchanged from a_hunt_hare_brown_decayA_x2.sld.original; the other 108223 hold pixels that are new or changed and were packed anew (picture 33068, shadow 75155)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_brown_decayA_x2.sld  (no icon)
+a_hunt_hare_grey_deathA_x2.sld: SLD -> SLX
+a_hunt_hare_grey_deathA_x2: 481 frames
+a_hunt_hare_grey_deathA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 187509 blocks were taken unchanged from a_hunt_hare_grey_deathA_x2.sld.original; the other 187509 hold pixels that are new or changed and were packed anew (picture 69710, shadow 117799)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_grey_deathA_x2.sld  (no icon)
+a_hunt_hare_grey_decayA_x2.sld: SLD -> SLX
+a_hunt_hare_grey_decayA_x2: 481 frames
+a_hunt_hare_grey_decayA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 108223 blocks were taken unchanged from a_hunt_hare_grey_decayA_x2.sld.original; the other 108223 hold pixels that are new or changed and were packed anew (picture 33068, shadow 75155)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_hare_grey_decayA_x2.sld  (no icon)
+a_hunt_peacock_deathA_x2.sld: SLD -> SLX
+a_hunt_peacock_deathA_x2: 720 frames
+a_hunt_peacock_deathA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  0 of 292606 blocks were taken unchanged from a_hunt_peacock_deathA_x2.sld.original; the other 292606 hold pixels that are new or changed and were packed anew (picture 157169, shadow 135437)
+  720 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_peacock_deathA_x2.sld  (no icon)
+a_hunt_peacock_decayA_x2.sld: SLD -> SLX
+a_hunt_peacock_decayA_x2: 720 frames
+a_hunt_peacock_decayA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  0 of 128782 blocks were taken unchanged from a_hunt_peacock_decayA_x2.sld.original; the other 128782 hold pixels that are new or changed and were packed anew (picture 71796, shadow 56986)
+  720 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_peacock_decayA_x2.sld  (no icon)
+a_hunt_pheasant_deathA_x2.sld: SLD -> SLX
+a_hunt_pheasant_deathA_x2: 961 frames
+a_hunt_pheasant_deathA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 582342 blocks were taken unchanged from a_hunt_pheasant_deathA_x2.sld.original; the other 582342 hold pixels that are new or changed and were packed anew (picture 304153, shadow 278189)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_pheasant_deathA_x2.sld  (no icon)
+a_hunt_pheasant_decayA_x2.sld: SLD -> SLX
+a_hunt_pheasant_decayA_x2: 481 frames
+a_hunt_pheasant_decayA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  0 of 116360 blocks were taken unchanged from a_hunt_pheasant_decayA_x2.sld.original; the other 116360 hold pixels that are new or changed and were packed anew (picture 56228, shadow 60132)
+  481 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_pheasant_decayA_x2.sld  (no icon)
+a_hunt_fox_arctic_attackA_x2.sld: SLD -> SLX
+a_hunt_fox_arctic_attackA_x2: 721 frames
+a_hunt_fox_arctic_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  168267 of 238204 blocks were taken unchanged from a_hunt_fox_arctic_attackA_x2.sld.original; the other 69937 hold pixels that are new or changed and were packed anew (picture 69937)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_fox_arctic_attackA_x2.sld  (icon's top edge 180 pixels above the anchor)
+a_hunt_fox_arctic_idleA_x2.sld: SLD -> SLX
+a_hunt_fox_arctic_idleA_x2: 961 frames
+a_hunt_fox_arctic_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  247426 of 340643 blocks were taken unchanged from a_hunt_fox_arctic_idleA_x2.sld.original; the other 93217 hold pixels that are new or changed and were packed anew (picture 93217)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_fox_arctic_idleA_x2.sld  (icon's top edge 180 pixels above the anchor)
+a_hunt_fox_arctic_runA_x2.sld: SLD -> SLX
+a_hunt_fox_arctic_runA_x2: 481 frames
+a_hunt_fox_arctic_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  117390 of 164047 blocks were taken unchanged from a_hunt_fox_arctic_runA_x2.sld.original; the other 46657 hold pixels that are new or changed and were packed anew (picture 46657)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_fox_arctic_runA_x2.sld  (icon's top edge 180 pixels above the anchor)
+a_hunt_fox_arctic_walkA_x2.sld: SLD -> SLX
+a_hunt_fox_arctic_walkA_x2: 481 frames
+a_hunt_fox_arctic_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  107468 of 154125 blocks were taken unchanged from a_hunt_fox_arctic_walkA_x2.sld.original; the other 46657 hold pixels that are new or changed and were packed anew (picture 46657)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_fox_arctic_walkA_x2.sld  (icon's top edge 180 pixels above the anchor)
+a_hunt_fox_red_attackA_x2.sld: SLD -> SLX
+a_hunt_fox_red_attackA_x2: 721 frames
+a_hunt_fox_red_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  168266 of 238203 blocks were taken unchanged from a_hunt_fox_red_attackA_x2.sld.original; the other 69937 hold pixels that are new or changed and were packed anew (picture 69937)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_fox_red_attackA_x2.sld  (icon's top edge 180 pixels above the anchor)
+a_hunt_fox_red_idleA_x2.sld: SLD -> SLX
+a_hunt_fox_red_idleA_x2: 961 frames
+a_hunt_fox_red_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  247426 of 340643 blocks were taken unchanged from a_hunt_fox_red_idleA_x2.sld.original; the other 93217 hold pixels that are new or changed and were packed anew (picture 93217)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_fox_red_idleA_x2.sld  (icon's top edge 180 pixels above the anchor)
+a_hunt_fox_red_runA_x2.sld: SLD -> SLX
+a_hunt_fox_red_runA_x2: 481 frames
+a_hunt_fox_red_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  117390 of 164047 blocks were taken unchanged from a_hunt_fox_red_runA_x2.sld.original; the other 46657 hold pixels that are new or changed and were packed anew (picture 46657)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_fox_red_runA_x2.sld  (icon's top edge 180 pixels above the anchor)
+a_hunt_fox_red_walkA_x2.sld: SLD -> SLX
+a_hunt_fox_red_walkA_x2: 481 frames
+a_hunt_fox_red_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  107468 of 154125 blocks were taken unchanged from a_hunt_fox_red_walkA_x2.sld.original; the other 46657 hold pixels that are new or changed and were packed anew (picture 46657)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_hunt_fox_red_walkA_x2.sld  (icon's top edge 180 pixels above the anchor)
+a_herd_capybara_idleA_x2.sld: SLD -> SLX
+a_herd_capybara_idleA_x2: 961 frames
+a_herd_capybara_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  228504 of 324604 blocks were taken unchanged from a_herd_capybara_idleA_x2.sld.original; the other 96100 hold pixels that are new or changed and were packed anew (picture 96100)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_capybara_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_capybara_idleB_x2.sld: SLD -> SLX
+a_herd_capybara_idleB_x2: 961 frames
+a_herd_capybara_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  207592 of 303692 blocks were taken unchanged from a_herd_capybara_idleB_x2.sld.original; the other 96100 hold pixels that are new or changed and were packed anew (picture 96100)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_capybara_idleB_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_capybara_walkA_x2.sld: SLD -> SLX
+a_herd_capybara_walkA_x2: 481 frames
+a_herd_capybara_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  113281 of 161381 blocks were taken unchanged from a_herd_capybara_walkA_x2.sld.original; the other 48100 hold pixels that are new or changed and were packed anew (picture 48100)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_capybara_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_goat_idleA_x2.sld: SLD -> SLX
+a_herd_goat_idleA_x2: 961 frames
+a_herd_goat_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  308383 of 405444 blocks were taken unchanged from a_herd_goat_idleA_x2.sld.original; the other 97061 hold pixels that are new or changed and were packed anew (picture 97061)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_goat_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_goat_walkA_x2.sld: SLD -> SLX
+a_herd_goat_walkA_x2: 960 frames
+a_herd_goat_walkA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  308612 of 405572 blocks were taken unchanged from a_herd_goat_walkA_x2.sld.original; the other 96960 hold pixels that are new or changed and were packed anew (picture 96960)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_goat_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_goose_idleA_x2.sld: SLD -> SLX
+a_herd_goose_idleA_x2: 961 frames
+a_herd_goose_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  196931 of 293992 blocks were taken unchanged from a_herd_goose_idleA_x2.sld.original; the other 97061 hold pixels that are new or changed and were packed anew (picture 97061)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_goose_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_goose_walkA_x2.sld: SLD -> SLX
+a_herd_goose_walkA_x2: 481 frames
+a_herd_goose_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  100207 of 148788 blocks were taken unchanged from a_herd_goose_walkA_x2.sld.original; the other 48581 hold pixels that are new or changed and were packed anew (picture 48581)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_goose_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_llama_idleA_x2.sld: SLD -> SLX
+a_herd_llama_idleA_x2: 961 frames
+a_herd_llama_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  408380 of 505441 blocks were taken unchanged from a_herd_llama_idleA_x2.sld.original; the other 97061 hold pixels that are new or changed and were packed anew (picture 97061)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_llama_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_llama_walkA_x2.sld: SLD -> SLX
+a_herd_llama_walkA_x2: 721 frames
+a_herd_llama_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  306795 of 379616 blocks were taken unchanged from a_herd_llama_walkA_x2.sld.original; the other 72821 hold pixels that are new or changed and were packed anew (picture 72821)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_llama_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_llama_white_idleA_x2.sld: SLD -> SLX
+a_herd_llama_white_idleA_x2: 961 frames
+a_herd_llama_white_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  396747 of 493808 blocks were taken unchanged from a_herd_llama_white_idleA_x2.sld.original; the other 97061 hold pixels that are new or changed and were packed anew (picture 97061)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_llama_white_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_llama_white_walkA_x2.sld: SLD -> SLX
+a_herd_llama_white_walkA_x2: 721 frames
+a_herd_llama_white_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  296237 of 369058 blocks were taken unchanged from a_herd_llama_white_walkA_x2.sld.original; the other 72821 hold pixels that are new or changed and were packed anew (picture 72821)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_llama_white_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_pig_idleA_x2.sld: SLD -> SLX
+a_herd_pig_idleA_x2: 961 frames
+a_herd_pig_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  252219 of 349280 blocks were taken unchanged from a_herd_pig_idleA_x2.sld.original; the other 97061 hold pixels that are new or changed and were packed anew (picture 97061)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_pig_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_pig_walkA_x2.sld: SLD -> SLX
+a_herd_pig_walkA_x2: 481 frames
+a_herd_pig_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  125985 of 174566 blocks were taken unchanged from a_herd_pig_walkA_x2.sld.original; the other 48581 hold pixels that are new or changed and were packed anew (picture 48581)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_pig_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_sheep_idleA_x2.sld: SLD -> SLX
+a_herd_sheep_idleA_x2: 960 frames
+a_herd_sheep_idleA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  245647 of 342607 blocks were taken unchanged from a_herd_sheep_idleA_x2.sld.original; the other 96960 hold pixels that are new or changed and were packed anew (picture 96960)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_sheep_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_sheep_walkA_x2.sld: SLD -> SLX
+a_herd_sheep_walkA_x2: 481 frames
+a_herd_sheep_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  120458 of 169039 blocks were taken unchanged from a_herd_sheep_walkA_x2.sld.original; the other 48581 hold pixels that are new or changed and were packed anew (picture 48581)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_sheep_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_turkey_idleA_x2.sld: SLD -> SLX
+a_herd_turkey_idleA_x2: 961 frames
+a_herd_turkey_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  210065 of 307126 blocks were taken unchanged from a_herd_turkey_idleA_x2.sld.original; the other 97061 hold pixels that are new or changed and were packed anew (picture 97061)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_turkey_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_turkey_walkA_x2.sld: SLD -> SLX
+a_herd_turkey_walkA_x2: 481 frames
+a_herd_turkey_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  106548 of 155129 blocks were taken unchanged from a_herd_turkey_walkA_x2.sld.original; the other 48581 hold pixels that are new or changed and were packed anew (picture 48581)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_turkey_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_buffalo_idleA_x2.sld: SLD -> SLX
+a_herd_buffalo_idleA_x2: 961 frames
+a_herd_buffalo_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  658244 of 753383 blocks were taken unchanged from a_herd_buffalo_idleA_x2.sld.original; the other 95139 hold pixels that are new or changed and were packed anew (picture 95139)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_buffalo_idleA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_buffalo_walkA_x2.sld: SLD -> SLX
+a_herd_buffalo_walkA_x2: 721 frames
+a_herd_buffalo_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  504946 of 576325 blocks were taken unchanged from a_herd_buffalo_walkA_x2.sld.original; the other 71379 hold pixels that are new or changed and were packed anew (picture 71379)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_buffalo_walkA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_black_idleA_x2.sld: SLD -> SLX
+a_herd_cow_black_idleA_x2: 961 frames
+a_herd_cow_black_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  526958 of 622097 blocks were taken unchanged from a_herd_cow_black_idleA_x2.sld.original; the other 95139 hold pixels that are new or changed and were packed anew (picture 95139)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_black_idleA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_black_idleB_x2.sld: SLD -> SLX
+a_herd_cow_black_idleB_x2: 961 frames
+a_herd_cow_black_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  505364 of 600503 blocks were taken unchanged from a_herd_cow_black_idleB_x2.sld.original; the other 95139 hold pixels that are new or changed and were packed anew (picture 95139)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_black_idleB_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_black_walkA_x2.sld: SLD -> SLX
+a_herd_cow_black_walkA_x2: 961 frames
+a_herd_cow_black_walkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  528728 of 623867 blocks were taken unchanged from a_herd_cow_black_walkA_x2.sld.original; the other 95139 hold pixels that are new or changed and were packed anew (picture 95139)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_black_walkA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_blackandwhite_idleA_x2.sld: SLD -> SLX
+a_herd_cow_blackandwhite_idleA_x2: 960 frames
+a_herd_cow_blackandwhite_idleA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  526336 of 621376 blocks were taken unchanged from a_herd_cow_blackandwhite_idleA_x2.sld.original; the other 95040 hold pixels that are new or changed and were packed anew (picture 95040)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_blackandwhite_idleA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_blackandwhite_idleB_x2.sld: SLD -> SLX
+a_herd_cow_blackandwhite_idleB_x2: 960 frames
+a_herd_cow_blackandwhite_idleB_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  501713 of 596753 blocks were taken unchanged from a_herd_cow_blackandwhite_idleB_x2.sld.original; the other 95040 hold pixels that are new or changed and were packed anew (picture 95040)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_blackandwhite_idleB_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_blackandwhite_walkA_x2.sld: SLD -> SLX
+a_herd_cow_blackandwhite_walkA_x2: 720 frames
+a_herd_cow_blackandwhite_walkA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  396407 of 467687 blocks were taken unchanged from a_herd_cow_blackandwhite_walkA_x2.sld.original; the other 71280 hold pixels that are new or changed and were packed anew (picture 71280)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_blackandwhite_walkA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_brown_idleA_x2.sld: SLD -> SLX
+a_herd_cow_brown_idleA_x2: 960 frames
+a_herd_cow_brown_idleA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  526326 of 621366 blocks were taken unchanged from a_herd_cow_brown_idleA_x2.sld.original; the other 95040 hold pixels that are new or changed and were packed anew (picture 95040)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_brown_idleA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_brown_idleB_x2.sld: SLD -> SLX
+a_herd_cow_brown_idleB_x2: 960 frames
+a_herd_cow_brown_idleB_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  501698 of 596738 blocks were taken unchanged from a_herd_cow_brown_idleB_x2.sld.original; the other 95040 hold pixels that are new or changed and were packed anew (picture 95040)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_brown_idleB_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_brown_walkA_x2.sld: SLD -> SLX
+a_herd_cow_brown_walkA_x2: 720 frames
+a_herd_cow_brown_walkA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  396402 of 467682 blocks were taken unchanged from a_herd_cow_brown_walkA_x2.sld.original; the other 71280 hold pixels that are new or changed and were packed anew (picture 71280)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_brown_walkA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_brownandwhite_idleA_x2.sld: SLD -> SLX
+a_herd_cow_brownandwhite_idleA_x2: 960 frames
+a_herd_cow_brownandwhite_idleA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  526347 of 621387 blocks were taken unchanged from a_herd_cow_brownandwhite_idleA_x2.sld.original; the other 95040 hold pixels that are new or changed and were packed anew (picture 95040)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_brownandwhite_idleA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_brownandwhite_idleB_x2.sld: SLD -> SLX
+a_herd_cow_brownandwhite_idleB_x2: 960 frames
+a_herd_cow_brownandwhite_idleB_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  501717 of 596757 blocks were taken unchanged from a_herd_cow_brownandwhite_idleB_x2.sld.original; the other 95040 hold pixels that are new or changed and were packed anew (picture 95040)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_brownandwhite_idleB_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_cow_brownandwhite_walkA_x2.sld: SLD -> SLX
+a_herd_cow_brownandwhite_walkA_x2: 720 frames
+a_herd_cow_brownandwhite_walkA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  396421 of 467701 blocks were taken unchanged from a_herd_cow_brownandwhite_walkA_x2.sld.original; the other 71280 hold pixels that are new or changed and were packed anew (picture 71280)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_cow_brownandwhite_walkA_x2.sld  (icon's top edge 171 pixels above the anchor)
+a_herd_chicken_black_idleA_x2.sld: SLD -> SLX
+a_herd_chicken_black_idleA_x2: 961 frames
+a_herd_chicken_black_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  116664 of 285319 blocks were taken unchanged from a_herd_chicken_black_idleA_x2.sld.original; the other 168655 hold pixels that are new or changed and were packed anew (picture 128618, shadow 8480, player colour 31557)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_chicken_black_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_chicken_black_idleB_x2.sld: SLD -> SLX
+a_herd_chicken_black_idleB_x2: 960 frames
+a_herd_chicken_black_idleB_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  113464 of 280859 blocks were taken unchanged from a_herd_chicken_black_idleB_x2.sld.original; the other 167395 hold pixels that are new or changed and were packed anew (picture 127864, shadow 8627, player colour 30904)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_chicken_black_idleB_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_chicken_black_walkA_x2.sld: SLD -> SLX
+a_herd_chicken_black_walkA_x2: 481 frames
+a_herd_chicken_black_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  57390 of 141786 blocks were taken unchanged from a_herd_chicken_black_walkA_x2.sld.original; the other 84396 hold pixels that are new or changed and were packed anew (picture 64264, shadow 4449, player colour 15683)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_chicken_black_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_chicken_brown_idleA_x2.sld: SLD -> SLX
+a_herd_chicken_brown_idleA_x2: 961 frames
+a_herd_chicken_brown_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  116672 of 285327 blocks were taken unchanged from a_herd_chicken_brown_idleA_x2.sld.original; the other 168655 hold pixels that are new or changed and were packed anew (picture 128618, shadow 8480, player colour 31557)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_chicken_brown_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_chicken_brown_idleB_x2.sld: SLD -> SLX
+a_herd_chicken_brown_idleB_x2: 960 frames
+a_herd_chicken_brown_idleB_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  113551 of 280457 blocks were taken unchanged from a_herd_chicken_brown_idleB_x2.sld.original; the other 166906 hold pixels that are new or changed and were packed anew (picture 127619, shadow 8628, player colour 30659)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_chicken_brown_idleB_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_chicken_brown_walkA_x2.sld: SLD -> SLX
+a_herd_chicken_brown_walkA_x2: 481 frames
+a_herd_chicken_brown_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  57397 of 141794 blocks were taken unchanged from a_herd_chicken_brown_walkA_x2.sld.original; the other 84397 hold pixels that are new or changed and were packed anew (picture 64264, shadow 4450, player colour 15683)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_chicken_brown_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_chicken_white_idleA_x2.sld: SLD -> SLX
+a_herd_chicken_white_idleA_x2: 961 frames
+a_herd_chicken_white_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  116673 of 285328 blocks were taken unchanged from a_herd_chicken_white_idleA_x2.sld.original; the other 168655 hold pixels that are new or changed and were packed anew (picture 128618, shadow 8480, player colour 31557)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_chicken_white_idleA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_chicken_white_idleB_x2.sld: SLD -> SLX
+a_herd_chicken_white_idleB_x2: 960 frames
+a_herd_chicken_white_idleB_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  113530 of 280935 blocks were taken unchanged from a_herd_chicken_white_idleB_x2.sld.original; the other 167405 hold pixels that are new or changed and were packed anew (picture 127911, shadow 8543, player colour 30951)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_chicken_white_idleB_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_herd_chicken_white_walkA_x2.sld: SLD -> SLX
+a_herd_chicken_white_walkA_x2: 481 frames
+a_herd_chicken_white_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  57397 of 141794 blocks were taken unchanged from a_herd_chicken_white_walkA_x2.sld.original; the other 84397 hold pixels that are new or changed and were packed anew (picture 64264, shadow 4450, player colour 15683)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_herd_chicken_white_walkA_x2.sld  (icon's top edge 169 pixels above the anchor)
+a_pred_arabian_wolf_attackA_x2.sld: SLD -> SLX
+a_pred_arabian_wolf_attackA_x2: 961 frames
+a_pred_arabian_wolf_attackA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  337619 of 502911 blocks were taken unchanged from a_pred_arabian_wolf_attackA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 165292)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_arabian_wolf_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_arabian_wolf_idleA_x2.sld: SLD -> SLX
+a_pred_arabian_wolf_idleA_x2: 961 frames
+a_pred_arabian_wolf_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  372575 of 545555 blocks were taken unchanged from a_pred_arabian_wolf_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_arabian_wolf_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_arabian_wolf_runA_x2.sld: SLD -> SLX
+a_pred_arabian_wolf_runA_x2: 481 frames
+a_pred_arabian_wolf_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  183462 of 270042 blocks were taken unchanged from a_pred_arabian_wolf_runA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_arabian_wolf_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_arabian_wolf_walkA_x2.sld: SLD -> SLX
+a_pred_arabian_wolf_walkA_x2: 481 frames
+a_pred_arabian_wolf_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  171456 of 258036 blocks were taken unchanged from a_pred_arabian_wolf_walkA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_arabian_wolf_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_attackA_x2.sld: SLD -> SLX
+a_pred_bear_attackA_x2: 720 frames
+a_pred_bear_attackA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  363487 of 493087 blocks were taken unchanged from a_pred_bear_attackA_x2.sld.original; the other 129600 hold pixels that are new or changed and were packed anew (picture 129600)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_attackB_x2.sld: SLD -> SLX
+a_pred_bear_attackB_x2: 721 frames
+a_pred_bear_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  365613 of 495393 blocks were taken unchanged from a_pred_bear_attackB_x2.sld.original; the other 129780 hold pixels that are new or changed and were packed anew (picture 129780)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_attackB_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_black_attackA_x2.sld: SLD -> SLX
+a_pred_bear_black_attackA_x2: 721 frames
+a_pred_bear_black_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  361304 of 485316 blocks were taken unchanged from a_pred_bear_black_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 124012)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_black_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_black_attackB_x2.sld: SLD -> SLX
+a_pred_bear_black_attackB_x2: 721 frames
+a_pred_bear_black_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  362874 of 486886 blocks were taken unchanged from a_pred_bear_black_attackB_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 124012)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_black_attackB_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_black_idleA_x2.sld: SLD -> SLX
+a_pred_bear_black_idleA_x2: 961 frames
+a_pred_bear_black_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  479311 of 652291 blocks were taken unchanged from a_pred_bear_black_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_black_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_black_runA_x2.sld: SLD -> SLX
+a_pred_bear_black_runA_x2: 481 frames
+a_pred_bear_black_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  226712 of 313292 blocks were taken unchanged from a_pred_bear_black_runA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_black_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_black_walkA_x2.sld: SLD -> SLX
+a_pred_bear_black_walkA_x2: 721 frames
+a_pred_bear_black_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  355408 of 485188 blocks were taken unchanged from a_pred_bear_black_walkA_x2.sld.original; the other 129780 hold pixels that are new or changed and were packed anew (picture 129780)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_black_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_idleA_x2.sld: SLD -> SLX
+a_pred_bear_idleA_x2: 961 frames
+a_pred_bear_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  483187 of 656167 blocks were taken unchanged from a_pred_bear_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_polar_attackA_x2.sld: SLD -> SLX
+a_pred_bear_polar_attackA_x2: 721 frames
+a_pred_bear_polar_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  361306 of 485318 blocks were taken unchanged from a_pred_bear_polar_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 124012)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_polar_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_polar_attackB_x2.sld: SLD -> SLX
+a_pred_bear_polar_attackB_x2: 721 frames
+a_pred_bear_polar_attackB_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  362875 of 486887 blocks were taken unchanged from a_pred_bear_polar_attackB_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 124012)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_polar_attackB_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_polar_idleA_x2.sld: SLD -> SLX
+a_pred_bear_polar_idleA_x2: 961 frames
+a_pred_bear_polar_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  479311 of 652291 blocks were taken unchanged from a_pred_bear_polar_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_polar_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_polar_runA_x2.sld: SLD -> SLX
+a_pred_bear_polar_runA_x2: 481 frames
+a_pred_bear_polar_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  226710 of 313290 blocks were taken unchanged from a_pred_bear_polar_runA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_polar_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_polar_walkA_x2.sld: SLD -> SLX
+a_pred_bear_polar_walkA_x2: 721 frames
+a_pred_bear_polar_walkA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  355405 of 485185 blocks were taken unchanged from a_pred_bear_polar_walkA_x2.sld.original; the other 129780 hold pixels that are new or changed and were packed anew (picture 129780)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_polar_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_runA_x2.sld: SLD -> SLX
+a_pred_bear_runA_x2: 480 frames
+a_pred_bear_runA_x2: SLX -> SLD
+  480 frame(s), read and packed by 32 processes
+  227850 of 314250 blocks were taken unchanged from a_pred_bear_runA_x2.sld.original; the other 86400 hold pixels that are new or changed and were packed anew (picture 86400)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_bear_walkA_x2.sld: SLD -> SLX
+a_pred_bear_walkA_x2: 720 frames
+a_pred_bear_walkA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  357298 of 486898 blocks were taken unchanged from a_pred_bear_walkA_x2.sld.original; the other 129600 hold pixels that are new or changed and were packed anew (picture 129600)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_bear_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_black_panther_attackA_x2.sld: SLD -> SLX
+a_pred_black_panther_attackA_x2: 721 frames
+a_pred_black_panther_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  269849 of 399629 blocks were taken unchanged from a_pred_black_panther_attackA_x2.sld.original; the other 129780 hold pixels that are new or changed and were packed anew (picture 129780)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_black_panther_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_black_panther_idleA_x2.sld: SLD -> SLX
+a_pred_black_panther_idleA_x2: 961 frames
+a_pred_black_panther_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  365461 of 538441 blocks were taken unchanged from a_pred_black_panther_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_black_panther_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_black_panther_idleB_x2.sld: SLD -> SLX
+a_pred_black_panther_idleB_x2: 961 frames
+a_pred_black_panther_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  369075 of 542055 blocks were taken unchanged from a_pred_black_panther_idleB_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_black_panther_idleB_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_black_panther_runA_x2.sld: SLD -> SLX
+a_pred_black_panther_runA_x2: 481 frames
+a_pred_black_panther_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  180732 of 267312 blocks were taken unchanged from a_pred_black_panther_runA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_black_panther_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_black_panther_walkA_x2.sld: SLD -> SLX
+a_pred_black_panther_walkA_x2: 481 frames
+a_pred_black_panther_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  175167 of 261747 blocks were taken unchanged from a_pred_black_panther_walkA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_black_panther_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_caiman_attackA_x2.sld: SLD -> SLX
+a_pred_caiman_attackA_x2: 721 frames
+a_pred_caiman_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  218986 of 346603 blocks were taken unchanged from a_pred_caiman_attackA_x2.sld.original; the other 127617 hold pixels that are new or changed and were packed anew (picture 127617)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_caiman_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_caiman_idleA_x2.sld: SLD -> SLX
+a_pred_caiman_idleA_x2: 961 frames
+a_pred_caiman_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  297183 of 467280 blocks were taken unchanged from a_pred_caiman_idleA_x2.sld.original; the other 170097 hold pixels that are new or changed and were packed anew (picture 170097)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_caiman_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_caiman_walkA_x2.sld: SLD -> SLX
+a_pred_caiman_walkA_x2: 481 frames
+a_pred_caiman_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  146977 of 232114 blocks were taken unchanged from a_pred_caiman_walkA_x2.sld.original; the other 85137 hold pixels that are new or changed and were packed anew (picture 85137)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_caiman_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_crocodile_attackA_x2.sld: SLD -> SLX
+a_pred_crocodile_attackA_x2: 721 frames
+a_pred_crocodile_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  301372 of 431152 blocks were taken unchanged from a_pred_crocodile_attackA_x2.sld.original; the other 129780 hold pixels that are new or changed and were packed anew (picture 129780)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_crocodile_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_crocodile_idleA_x2.sld: SLD -> SLX
+a_pred_crocodile_idleA_x2: 961 frames
+a_pred_crocodile_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  408087 of 581067 blocks were taken unchanged from a_pred_crocodile_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_crocodile_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_crocodile_walkA_x2.sld: SLD -> SLX
+a_pred_crocodile_walkA_x2: 481 frames
+a_pred_crocodile_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  202111 of 288691 blocks were taken unchanged from a_pred_crocodile_walkA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_crocodile_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_jaguar_attackA_x2.sld: SLD -> SLX
+a_pred_jaguar_attackA_x2: 720 frames
+a_pred_jaguar_attackA_x2: SLX -> SLD
+  720 frame(s), read and packed by 32 processes
+  270078 of 399678 blocks were taken unchanged from a_pred_jaguar_attackA_x2.sld.original; the other 129600 hold pixels that are new or changed and were packed anew (picture 129600)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_jaguar_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_jaguar_idleA_x2.sld: SLD -> SLX
+a_pred_jaguar_idleA_x2: 961 frames
+a_pred_jaguar_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  370101 of 543081 blocks were taken unchanged from a_pred_jaguar_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_jaguar_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_jaguar_idleB_x2.sld: SLD -> SLX
+a_pred_jaguar_idleB_x2: 961 frames
+a_pred_jaguar_idleB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  367129 of 540109 blocks were taken unchanged from a_pred_jaguar_idleB_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_jaguar_idleB_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_jaguar_runA_x2.sld: SLD -> SLX
+a_pred_jaguar_runA_x2: 481 frames
+a_pred_jaguar_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  180732 of 267312 blocks were taken unchanged from a_pred_jaguar_runA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_jaguar_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_jaguar_walkA_x2.sld: SLD -> SLX
+a_pred_jaguar_walkA_x2: 481 frames
+a_pred_jaguar_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  175679 of 262259 blocks were taken unchanged from a_pred_jaguar_walkA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_jaguar_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_komodo_attackA_x2.sld: SLD -> SLX
+a_pred_komodo_attackA_x2: 481 frames
+a_pred_komodo_attackA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  238687 of 325267 blocks were taken unchanged from a_pred_komodo_attackA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_komodo_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_komodo_idleA_x2.sld: SLD -> SLX
+a_pred_komodo_idleA_x2: 961 frames
+a_pred_komodo_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  489800 of 662780 blocks were taken unchanged from a_pred_komodo_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_komodo_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_komodo_walkA_x2.sld: SLD -> SLX
+a_pred_komodo_walkA_x2: 481 frames
+a_pred_komodo_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  241317 of 327897 blocks were taken unchanged from a_pred_komodo_walkA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_komodo_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_lion_attackA_x2.sld: SLD -> SLX
+a_pred_lion_attackA_x2: 961 frames
+a_pred_lion_attackA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  444552 of 617532 blocks were taken unchanged from a_pred_lion_attackA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_lion_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_lion_attackB_x2.sld: SLD -> SLX
+a_pred_lion_attackB_x2: 961 frames
+a_pred_lion_attackB_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  454259 of 627239 blocks were taken unchanged from a_pred_lion_attackB_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_lion_attackB_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_lion_idleA_x2.sld: SLD -> SLX
+a_pred_lion_idleA_x2: 961 frames
+a_pred_lion_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  448778 of 621758 blocks were taken unchanged from a_pred_lion_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_lion_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_lion_runA_x2.sld: SLD -> SLX
+a_pred_lion_runA_x2: 481 frames
+a_pred_lion_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  221403 of 307983 blocks were taken unchanged from a_pred_lion_runA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_lion_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_lion_walkA_x2.sld: SLD -> SLX
+a_pred_lion_walkA_x2: 961 frames
+a_pred_lion_walkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  439846 of 612826 blocks were taken unchanged from a_pred_lion_walkA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_lion_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_lynx_attackA_x2.sld: SLD -> SLX
+a_pred_lynx_attackA_x2: 721 frames
+a_pred_lynx_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  215522 of 339534 blocks were taken unchanged from a_pred_lynx_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 124012)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_lynx_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_lynx_idleA_x2.sld: SLD -> SLX
+a_pred_lynx_idleA_x2: 961 frames
+a_pred_lynx_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  283344 of 456324 blocks were taken unchanged from a_pred_lynx_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_lynx_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_lynx_runA_x2.sld: SLD -> SLX
+a_pred_lynx_runA_x2: 481 frames
+a_pred_lynx_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  163453 of 250033 blocks were taken unchanged from a_pred_lynx_runA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_lynx_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_lynx_walkA_x2.sld: SLD -> SLX
+a_pred_lynx_walkA_x2: 481 frames
+a_pred_lynx_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  151206 of 237786 blocks were taken unchanged from a_pred_lynx_walkA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_lynx_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snake_ground_attackA_x2.sld: SLD -> SLX
+a_pred_snake_ground_attackA_x2: 721 frames
+a_pred_snake_ground_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  229348 of 353360 blocks were taken unchanged from a_pred_snake_ground_attackA_x2.sld.original; the other 124012 hold pixels that are new or changed and were packed anew (picture 124012)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snake_ground_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snake_ground_idleA_x2.sld: SLD -> SLX
+a_pred_snake_ground_idleA_x2: 961 frames
+a_pred_snake_ground_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  301805 of 467097 blocks were taken unchanged from a_pred_snake_ground_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 165292)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snake_ground_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snake_ground_walkA_x2.sld: SLD -> SLX
+a_pred_snake_ground_walkA_x2: 481 frames
+a_pred_snake_ground_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  175965 of 258697 blocks were taken unchanged from a_pred_snake_ground_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 82732)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snake_ground_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snake_water_attackA_x2.sld: SLD -> SLX
+a_pred_snake_water_attackA_x2: 721 frames
+a_pred_snake_water_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  164972 of 294752 blocks were taken unchanged from a_pred_snake_water_attackA_x2.sld.original; the other 129780 hold pixels that are new or changed and were packed anew (picture 129780)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snake_water_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snake_water_idleA_x2.sld: SLD -> SLX
+a_pred_snake_water_idleA_x2: 961 frames
+a_pred_snake_water_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  210097 of 375389 blocks were taken unchanged from a_pred_snake_water_idleA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 165292)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snake_water_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snake_water_walkA_x2.sld: SLD -> SLX
+a_pred_snake_water_walkA_x2: 481 frames
+a_pred_snake_water_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  103242 of 185974 blocks were taken unchanged from a_pred_snake_water_walkA_x2.sld.original; the other 82732 hold pixels that are new or changed and were packed anew (picture 82732)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snake_water_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snowleopard_attackA_x2.sld: SLD -> SLX
+a_pred_snowleopard_attackA_x2: 481 frames
+a_pred_snowleopard_attackA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  203730 of 290310 blocks were taken unchanged from a_pred_snowleopard_attackA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snowleopard_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snowleopard_idleA_x2.sld: SLD -> SLX
+a_pred_snowleopard_idleA_x2: 960 frames
+a_pred_snowleopard_idleA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  403895 of 576695 blocks were taken unchanged from a_pred_snowleopard_idleA_x2.sld.original; the other 172800 hold pixels that are new or changed and were packed anew (picture 172800)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snowleopard_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snowleopard_runA_x2.sld: SLD -> SLX
+a_pred_snowleopard_runA_x2: 480 frames
+a_pred_snowleopard_runA_x2: SLX -> SLD
+  480 frame(s), read and packed by 32 processes
+  200088 of 286488 blocks were taken unchanged from a_pred_snowleopard_runA_x2.sld.original; the other 86400 hold pixels that are new or changed and were packed anew (picture 86400)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snowleopard_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_snowleopard_walkA_x2.sld: SLD -> SLX
+a_pred_snowleopard_walkA_x2: 961 frames
+a_pred_snowleopard_walkA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  397169 of 570149 blocks were taken unchanged from a_pred_snowleopard_walkA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_snowleopard_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_tiger_attackA_x2.sld: SLD -> SLX
+a_pred_tiger_attackA_x2: 721 frames
+a_pred_tiger_attackA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  282935 of 412715 blocks were taken unchanged from a_pred_tiger_attackA_x2.sld.original; the other 129780 hold pixels that are new or changed and were packed anew (picture 129780)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_tiger_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_tiger_idleA_x2.sld: SLD -> SLX
+a_pred_tiger_idleA_x2: 961 frames
+a_pred_tiger_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  370141 of 543121 blocks were taken unchanged from a_pred_tiger_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_tiger_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_tiger_runA_x2.sld: SLD -> SLX
+a_pred_tiger_runA_x2: 480 frames
+a_pred_tiger_runA_x2: SLX -> SLD
+  480 frame(s), read and packed by 32 processes
+  188484 of 274884 blocks were taken unchanged from a_pred_tiger_runA_x2.sld.original; the other 86400 hold pixels that are new or changed and were packed anew (picture 86400)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_tiger_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_tiger_walkA_x2.sld: SLD -> SLX
+a_pred_tiger_walkA_x2: 481 frames
+a_pred_tiger_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  185329 of 271909 blocks were taken unchanged from a_pred_tiger_walkA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_tiger_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_wolf_arctic_attackA_x2.sld: SLD -> SLX
+a_pred_wolf_arctic_attackA_x2: 961 frames
+a_pred_wolf_arctic_attackA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  359547 of 524839 blocks were taken unchanged from a_pred_wolf_arctic_attackA_x2.sld.original; the other 165292 hold pixels that are new or changed and were packed anew (picture 165292)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_wolf_arctic_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_wolf_arctic_idleA_x2.sld: SLD -> SLX
+a_pred_wolf_arctic_idleA_x2: 961 frames
+a_pred_wolf_arctic_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  398099 of 571079 blocks were taken unchanged from a_pred_wolf_arctic_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_wolf_arctic_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_wolf_arctic_runA_x2.sld: SLD -> SLX
+a_pred_wolf_arctic_runA_x2: 481 frames
+a_pred_wolf_arctic_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  199395 of 285975 blocks were taken unchanged from a_pred_wolf_arctic_runA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_wolf_arctic_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_wolf_arctic_walkA_x2.sld: SLD -> SLX
+a_pred_wolf_arctic_walkA_x2: 481 frames
+a_pred_wolf_arctic_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  184068 of 270648 blocks were taken unchanged from a_pred_wolf_arctic_walkA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_wolf_arctic_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_wolf_attackA_x2.sld: SLD -> SLX
+a_pred_wolf_attackA_x2: 961 frames
+a_pred_wolf_attackA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  359014 of 531994 blocks were taken unchanged from a_pred_wolf_attackA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_wolf_attackA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_wolf_idleA_x2.sld: SLD -> SLX
+a_pred_wolf_idleA_x2: 961 frames
+a_pred_wolf_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  396521 of 569501 blocks were taken unchanged from a_pred_wolf_idleA_x2.sld.original; the other 172980 hold pixels that are new or changed and were packed anew (picture 172980)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_wolf_idleA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_wolf_runA_x2.sld: SLD -> SLX
+a_pred_wolf_runA_x2: 481 frames
+a_pred_wolf_runA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  195814 of 282394 blocks were taken unchanged from a_pred_wolf_runA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_wolf_runA_x2.sld  (icon's top edge 192 pixels above the anchor)
+a_pred_wolf_walkA_x2.sld: SLD -> SLX
+a_pred_wolf_walkA_x2: 481 frames
+a_pred_wolf_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  182259 of 268839 blocks were taken unchanged from a_pred_wolf_walkA_x2.sld.original; the other 86580 hold pixels that are new or changed and were packed anew (picture 86580)
+  layers: main, shadow
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/05_animals/icons/a_pred_wolf_walkA_x2.sld  (icon's top edge 192 pixels above the anchor)
+326 animations, 243888 frames in 371.9 s

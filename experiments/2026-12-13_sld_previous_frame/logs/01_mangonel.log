@@ -1,0 +1,24 @@
+u_sie_mangonel_idleA_x2.sld: SLD -> SLX
+u_sie_mangonel_idleA_x2: 16 frames
+u_sie_mangonel_idleA_x2: SLX -> SLD
+  16 frame(s), read and packed by 8 processes
+  20987 of 54139 blocks were taken unchanged from u_sie_mangonel_idleA_x2.sld.original; the other 33152 hold pixels that are new or changed and were packed anew (shadow 33152)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/01_mangonel/u_sie_mangonel_idleA_x2.sld
+  16 frames in 0.6 s
+u_sie_mangonel_walkA_x2.sld: SLD -> SLX
+u_sie_mangonel_walkA_x2: 960 frames
+u_sie_mangonel_walkA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  1264554 of 3253674 blocks were taken unchanged from u_sie_mangonel_walkA_x2.sld.original; the other 1989120 hold pixels that are new or changed and were packed anew (shadow 1989120)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/01_mangonel/u_sie_mangonel_walkA_x2.sld
+  960 frames in 9.3 s
+u_sie_mangonel_attackA_x2.sld: SLD -> SLX
+u_sie_mangonel_attackA_x2: 960 frames
+u_sie_mangonel_attackA_x2: SLX -> SLD
+  960 frame(s), read and packed by 32 processes
+  1266540 of 3255660 blocks were taken unchanged from u_sie_mangonel_attackA_x2.sld.original; the other 1989120 hold pixels that are new or changed and were packed anew (shadow 1989120)
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/01_mangonel/u_sie_mangonel_attackA_x2.sld
+  960 frames in 8.7 s

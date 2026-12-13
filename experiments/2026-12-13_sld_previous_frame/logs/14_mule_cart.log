@@ -1,0 +1,62 @@
+b_foundation_mule_cart_destruction_x2.sld: SLD -> SLX
+b_foundation_mule_cart_destruction_x2: 135 frames
+b_foundation_mule_cart_destruction_x2: SLX -> SLD
+  135 frame(s), read and packed by 32 processes
+  0 of 146471 blocks were taken unchanged from b_foundation_mule_cart_destruction_x2.sld.original; the other 146471 hold pixels that are new or changed and were packed anew (picture 71100, shadow 71412, player colour 3959)
+  121 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/08_mule_cart/b_foundation_mule_cart_destruction_x2.sld
+  135 frames in 0.8 s
+b_foundation_mule_cart_rubble_x2.sld: SLD -> SLX
+b_foundation_mule_cart_rubble_x2: 3 frames
+b_foundation_mule_cart_rubble_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player
+  0 of 1656 blocks were taken unchanged from b_foundation_mule_cart_rubble_x2.sld.original; the other 1656 hold pixels that are new or changed and were packed anew (picture 695, shadow 927, player colour 34)
+  3 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/08_mule_cart/b_foundation_mule_cart_rubble_x2.sld
+  3 frames in 0.1 s
+b_misc_cart_mule_deathA_x2.sld: SLD -> SLX
+b_misc_cart_mule_deathA_x2: 721 frames
+b_misc_cart_mule_deathA_x2: SLX -> SLD
+  721 frame(s), read and packed by 32 processes
+  13 of 871675 blocks were taken unchanged from b_misc_cart_mule_deathA_x2.sld.original; the other 871662 hold pixels that are new or changed and were packed anew (picture 509413, shadow 274765, player colour 87484)
+  687 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/08_mule_cart/b_misc_cart_mule_deathA_x2.sld
+  721 frames in 2.2 s
+b_misc_cart_mule_decayA_x2.sld: SLD -> SLX
+b_misc_cart_mule_decayA_x2: 481 frames
+b_misc_cart_mule_decayA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  14 of 360175 blocks were taken unchanged from b_misc_cart_mule_decayA_x2.sld.original; the other 360161 hold pixels that are new or changed and were packed anew (picture 189004, shadow 125177, player colour 45980)
+  456 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/08_mule_cart/b_misc_cart_mule_decayA_x2.sld
+  481 frames in 1.2 s
+b_misc_cart_mule_idleA_x2.sld: SLD -> SLX
+b_misc_cart_mule_idleA_x2: 961 frames
+b_misc_cart_mule_idleA_x2: SLX -> SLD
+  961 frame(s), read and packed by 32 processes
+  0 of 1163045 blocks were taken unchanged from b_misc_cart_mule_idleA_x2.sld.original; the other 1163045 hold pixels that are new or changed and were packed anew (picture 651629, shadow 394812, player colour 116604)
+  961 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/08_mule_cart/b_misc_cart_mule_idleA_x2.sld
+  961 frames in 2.7 s
+b_misc_cart_mule_walkA_x2.sld: SLD -> SLX
+b_misc_cart_mule_walkA_x2: 481 frames
+b_misc_cart_mule_walkA_x2: SLX -> SLD
+  481 frame(s), read and packed by 32 processes
+  82 of 583471 blocks were taken unchanged from b_misc_cart_mule_walkA_x2.sld.original; the other 583389 hold pixels that are new or changed and were packed anew (picture 325979, shadow 198943, player colour 58467)
+  448 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  layers: main, shadow, player
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/08_mule_cart/b_misc_cart_mule_walkA_x2.sld
+  481 frames in 1.6 s
+b_misc_foundation_mule_cart_x2.sld: SLD -> SLX
+b_misc_foundation_mule_cart_x2: 3 frames
+b_misc_foundation_mule_cart_x2: SLX -> SLD
+  3 frame(s), layers: main, shadow, player
+  0 of 2881 blocks were taken unchanged from b_misc_foundation_mule_cart_x2.sld.original; the other 2881 hold pixels that are new or changed and were packed anew (picture 1526, shadow 1248, player colour 107)
+  2 frame(s) are moved against the original by a number of pixels that is not a multiple of 4: nothing could be taken over for them, they were packed anew as a whole
+  -> /home/piotr/intel/aoe2-mods-ai/new_mandala/output/08_mule_cart/b_misc_foundation_mule_cart_x2.sld
+  3 frames in 0.1 s
+7 files in 8.7 s

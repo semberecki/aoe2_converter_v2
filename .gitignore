@@ -44,3 +44,8 @@ Desktop.ini
 !/experiments/2026-12-04_data_layout/data/moves.tsv
 !/experiments/2026-12-04_data_layout/data/moves_flat.tsv
 !/experiments/2026-12-04_data_layout/data/moves_numbers.tsv
+
+# The SLD reading fix (experiments/2026-12-13_sld_previous_frame): the mill as
+# built before the fix (19 MB) and the list of pairs its check made
+/experiments/2026-12-13_sld_previous_frame/*.sld
+/experiments/2026-12-13_sld_previous_frame/data/

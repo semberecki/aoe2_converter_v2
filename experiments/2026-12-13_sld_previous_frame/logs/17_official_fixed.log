@@ -1,0 +1,29 @@
+[sempire] official 52155_[Carnival2022] Colorful Siege Ram - fixed
+  u_sie_siege_ram_idleA_x1: 16 frames of u_sie_siege_ram_idleA_x1 (0 of 14875 blocks packed anew)
+  u_sie_siege_ram_idleA_x2: 16 frames of u_sie_siege_ram_idleA_x2 (0 of 51890 blocks packed anew)
+[sempire] official 14787_[AoE25] Golden Bombard Cannons - fixed
+  u_sie_bombard_cannon_decayA_x1: 320 frames of u_sie_bombard_cannon_decayA_x1 (0 of 37557 blocks packed anew)
+  u_sie_bombard_cannon_decayA_x2: 320 frames of u_sie_bombard_cannon_decayA_x2 (0 of 118605 blocks packed anew)
+[sempire] official 21735_[WomensHistory] Gbeto to Princess Yodit - fixed
+  u_inf_gbeto_elite_attackA_x1: u_inf_gbeto_attackA_x1 as it is
+  u_inf_gbeto_elite_deathA_x1: u_inf_gbeto_deathA_x1 as it is
+  u_inf_gbeto_elite_decayA_x1: u_inf_gbeto_decayA_x1 as it is
+  u_inf_gbeto_elite_idleA_x1: u_inf_gbeto_idleA_x1 as it is
+  u_inf_gbeto_elite_idleB_x1: u_inf_gbeto_idleB_x1 as it is
+  u_inf_gbeto_elite_walkA_x1: u_inf_gbeto_walkA_x1 as it is
+  u_inf_gbeto_elite_attackA_x2: u_inf_gbeto_attackA_x2 as it is
+  u_inf_gbeto_elite_deathA_x2: u_inf_gbeto_deathA_x2 as it is
+  u_inf_gbeto_elite_decayA_x2: u_inf_gbeto_decayA_x2 as it is
+  u_inf_gbeto_elite_idleA_x2: u_inf_gbeto_idleA_x2 as it is
+  u_inf_gbeto_elite_idleB_x2: u_inf_gbeto_idleB_x2 as it is
+  u_inf_gbeto_elite_walkA_x2: u_inf_gbeto_walkA_x2 as it is
+[sempire] official 52159_[Carnival2022] Festive Spearman Line - fixed
+  u_inf_spearman_idleC_x1: 960 frames of u_inf_spearman_idleA_x1 (0 of 187008 blocks packed anew)
+  u_inf_pikeman_idleC_x1: 960 frames of u_inf_pikeman_idleA_x1 (0 of 190806 blocks packed anew)
+  u_inf_halberdier_idleC_x1: 960 frames of u_inf_halberdier_idleA_x1 (0 of 209080 blocks packed anew)
+  u_inf_pikeman_idleB_x1: u_inf_pikeman_idleA_x1 as it is
+  u_inf_spearman_idleC_x2: 960 frames of u_inf_spearman_idleA_x2 (0 of 559256 blocks packed anew)
+  u_inf_pikeman_idleC_x2: 960 frames of u_inf_pikeman_idleA_x2 (0 of 580816 blocks packed anew)
+  u_inf_halberdier_idleC_x2: 960 frames of u_inf_halberdier_idleA_x2 (0 of 633514 blocks packed anew)
+  u_inf_pikeman_idleB_x2: u_inf_pikeman_idleA_x2 as it is
+every file has the frames the game reads
