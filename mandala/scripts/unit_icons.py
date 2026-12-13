@@ -207,9 +207,9 @@ GROUPS = [
     # the herded chickens: first the ring of chicken_rings.py, then the herdables' icon
     Group("herd-chickens", "animals", r"a_herd_chicken_(black|brown|white)" + MOVING, SHEEP,
           before=(RING,)),
-    # predators, and the campaign's monkey boy, who attacks as they do (the
-    # snake's animations under water get none)
-    Group("predators", "animals", r"a_(pred_\w+|monkeyboy)" + MOVING, WARNING),
+    # predators (the snake's animations under water get none; nor does the campaign's
+    # monkey boy, who had the sign until 2026-12-05)
+    Group("predators", "animals", r"a_pred_\w+" + MOVING, WARNING),
 ]
 
 PNG = True              # pictures of the SLX projects: PNG, or BMP with False

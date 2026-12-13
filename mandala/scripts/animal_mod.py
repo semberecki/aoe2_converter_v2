@@ -1,10 +1,12 @@
-r"""All the animal changes in one mod for the game: "[sempire] animal icons v3".
+r"""All the animal changes in one mod for the game: "[sempire] animal icons v4".
 
 v2 (2026-12-02): the small hunt's and the unlurable hunt's icons with a thick dark-green
 border instead of red. v3 (2026-12-03): the herd's icons - the sheep and the cow - with a
-thick gold border too, and the javelina's icon a brighter brown. The earlier versions, made before, are left as they were in OUTPUT
-as "[sempire] animal icons" and "[sempire] animal icons v2" (this script does not touch
-them).
+thick gold border too, and the javelina's icon a brighter brown.
+v4 (2026-12-05): the campaigns' monkey boy without the warning sign - the mod no longer
+holds his files, so he is the game's. The earlier versions, made before, are left as they
+were in OUTPUT as "[sempire] animal icons", "... v2" and "... v3" (this script does not
+touch them).
 
     .venv\Scripts\python.exe scripts\animal_mod.py
 
@@ -56,8 +58,8 @@ REINDEERS = OFFICIAL / "2022_12_Frosty_Friends_from_the_North" / "official" / "1
 GOLDEN_SHEEP = OFFICIAL / "2022_08_Dress_to_Impress" / "official" / "96732_[DressToImpress] Golden Sheep"
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 OUTPUT = PROJECT.parent / "output" / "05_animals" / "mod"
-MOD_NAME = "[sempire] animal icons v3"
-DATE = "2026-12-03"
+MOD_NAME = "[sempire] animal icons v4"
+DATE = "2026-12-05"
 
 STAND_INS = [
     # (in place of, the official mod whose files all go in first (None: none),
@@ -80,8 +82,8 @@ DESCRIPTION = (
     "- herdables (sheep, goat, llamas, turkey, pig, goose, capybara): a white sheep with a gold "
     "border; the cows and the water buffalo a cow with a gold border\n"
     "- herded chickens: a ring in their owner's colour at their feet, and the sheep\n"
-    "- predators (wolves, bears, big cats, crocodiles, komodo dragon, snakes) and the "
-    "campaigns' monkey boy: a warning sign\n\n"
+    "- predators (wolves, bears, big cats, crocodiles, komodo dragon, snakes): a warning "
+    "sign\n\n"
     "And three animals in place of the game's, with the same icons:\n"
     "- the deer are Santa's reindeer, with scarf and red nose (the official mod "
     "\"[FrostyFriends] Reindeers\", 126035, by AoE Official)\n"
@@ -93,7 +95,8 @@ DESCRIPTION = (
     "bar the game shows over a selected animal, on every frame of standing, walking, running "
     "and attacking; dying and dead animals have none. v2: the small hunt's and the unlurable "
     "hunt's icons have a thick dark green border instead of red. v3: the herd's, a thick gold "
-    "one, and the javelina's icon a brighter brown. "
+    "one, and the javelina's icon a brighter brown. v4: the campaigns' monkey boy has no "
+    "warning sign any more. "
     "High-resolution graphics (x2) only: at standard graphics the animals are the game's, or "
     "the official mods' reindeer and golden sheep. Turn off other mods that change the same "
     "animals, the two official ones among them.")

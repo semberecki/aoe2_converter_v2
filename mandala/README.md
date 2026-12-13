@@ -356,7 +356,7 @@ The other animals get one icon for each kind:
 | herdables (`herdables`)               | sheep, goat, both llamas, turkey, pig, goose, capybara | `herdables-sheep-gold.png` (gold border), drawn at 53 x 53 | all on the health bar too |
 | cows (`cows`)                         | the four cows, water buffalo  | `herdables-cow-gold.png` (gold border), drawn at 53 x 53 | on the health bar too |
 | herded chickens (`herd-chickens`)     | black, brown and white - first the [player ring](#player-ring) of `chicken_rings.py` at their feet | `herdables-sheep-gold.png` (gold border), drawn at 53 x 53 | on the health bar too |
-| predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes - and the campaign's monkey boy | `predators-warning.png` | on the health bar too |
+| predators (`predators`)               | every `a_pred_` animal - wolves, bears, big cats, crocodile, caiman, komodo dragon, both snakes | `predators-warning.png` | on the health bar too |
 
 Their icons are 256 x 256 pictures, drawn at 72 x 72, all at the same scale,
 so they keep the sizes they have against each other - but for the javelina's,
