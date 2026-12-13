@@ -16,6 +16,14 @@ input/
 output/<NN>_<topic>/   what the scripts wrote; the same names as in input/game
 ```
 
+A third folder is kept local too: `dds/` (in `.gitignore` since 2026-12-13,
+about 360 MB). `dds/dds-original-mods` holds three official particle mods as
+downloaded, and two scripts read one of them from there
+(`relic_icon_propositions.py` and `relic_sun_mod.py`: the Relic Sun Marker,
+which the priest mod's sun comes from) - a run on super needs that folder
+pushed. `dds_icons` and `dds_processor` are the user's older particle work
+(pictures, archives, scripts marked obsolete); no script here reads them.
+
 A mod somebody else made goes into `mods_others` under the folder name the game
 gave it (`<id>_<title>`), unchanged: the user wants the versions from before
 this project easy to find and to put back. A new piece of work is a topic:

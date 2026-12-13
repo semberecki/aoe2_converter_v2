@@ -3,6 +3,9 @@
 /output/
 # the user's old SLX projects with their BMP pictures (about 64,000 files)
 /old_mandala_models/
+# particle mods as downloaded and the user's older particle work (about 360 MB);
+# dds/dds-original-mods is read by two relic scripts, see AGENTS.md
+/dds/
 
 # The event mods review (experiments/2026-12-04_event_mods_smx_sld): what its
 # scripts make again - the game's file lists, the big table, the game's files
