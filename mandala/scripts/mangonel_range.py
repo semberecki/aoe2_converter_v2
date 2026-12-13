@@ -31,6 +31,10 @@ ANIMATIONS = [
 ]
 
 TILES = 7               # the mangonel's range
+MIN_TILES = 3           # its minimum range (3.0 in the game's data, VER 8.9; the onagers'
+                        # too): a second, dotted ring. 0 for none
+MIN_DASH = 0.06         # the length of a dot of that ring, and of a gap, in tiles on the
+                        # ground: the dots of the Dark Age town center's outer ring
 DARKNESS = 255          # how dark the ring is, 0-255 (255 = black)
 WIDTH = 3               # thickness of the ring in pixels
 PNG = True              # pictures of the SLX projects: PNG, or BMP with False
@@ -41,11 +45,13 @@ WORKERS = None          # processes to share the frames out between: None = one 
 
 
 def main(animations=ANIMATIONS, output=OUTPUT):
-    ring = RangeRing(TILES, DARKNESS, WIDTH)
+    rings = [RangeRing(TILES, DARKNESS, WIDTH)]
+    if MIN_TILES:
+        rings.append(RangeRing(MIN_TILES, DARKNESS, WIDTH, dash=MIN_DASH))
     for name in animations:
         started = time.perf_counter()
-        # SLD -> SLX, the ring on every frame, SLX -> SLD
-        result = run(SOURCE / f"{name}.sld", output, [ring], to_sld=True,
+        # SLD -> SLX, the rings on every frame, SLX -> SLD
+        result = run(SOURCE / f"{name}.sld", output, rings, to_sld=True,
                      overwrite=OVERWRITE, png=PNG, log=print, workers=WORKERS)
         print(f"  -> {result.sld}")
         print(f"  {result.frames} frames in {time.perf_counter() - started:.1f} s")
