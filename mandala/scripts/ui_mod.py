@@ -80,6 +80,15 @@ Then:
   the minimap's centre being 480.7, 223.3 in panel pixels). The map panels
   the mod had before are kept in OLD_MAP_PANELS, which the game does not
   read. map-panel_full.png (used by no layout) stays as it was.
+* the black diamond under the minimap is solid in the cultures of
+  SOLID_DIAMOND (2026-12-13). The minimap draws nothing where the map is
+  unexplored, so the black there is the panel's; in these three panels the
+  whole picture is see-through (ANDE 107, NORD 153, PURU 128 of 255), the
+  diamond with it, and unexplored map showed the terrain behind. The
+  diamond is the black area around the centre of the game's own panel:
+  inside it the black gets alpha 255, and the pixels of the ring and the
+  lines are taken from DIAMOND_FROM's panel, where they lie on solid black.
+  The rest of the panel keeps its opacity.
 
 Run it with the project's Python, from any folder:
 
@@ -131,6 +140,9 @@ EMBLEM_DIR = Path("widgetui/textures/ingame/emblems")
 MAP_PANELS = PROJECT.parent / "input" / "game" / "16_ui_mod" / "map_panels_orbit"   # map-panel_<CULTURE>.png
 RING_SHIFT = (5, -1)    # px right and down: the ring onto the crossing of the lines
 OLD_MAP_PANELS = Path("widgetui/old/map-panels-before-orbit")             # <CULTURE>/map-panel.png
+SOLID_DIAMOND = ("ANDE", "NORD", "PURU")    # see-through panels whose minimap diamond is made solid black
+DIAMOND_FROM = "ASIA"                       # a panel with a solid diamond: the ring and lines come from it
+DIAMOND_SEED = (300, 200)                   # x, y of a black pixel inside the diamond, off the ring and lines
 CUT = {                 # culture -> the first row of single-selection-panel.png kept, where its pillars start
     "ANDE": 82,
     "NORD": 82,         # the Vikings
@@ -268,6 +280,50 @@ def fit_command_panel(img: Image.Image, frame_row: int) -> Image.Image:
     return Image.fromarray(rgba)
 
 
+def region(ok: np.ndarray, seed: tuple) -> np.ndarray:
+    """The pixels of ok joined to seed (x, y) by their sides."""
+    grown = np.zeros_like(ok)
+    grown[seed[1], seed[0]] = ok[seed[1], seed[0]]
+    if not grown.any():
+        raise ValueError(f"the pixel at {seed} is not in the area")
+    while True:
+        more = grown.copy()
+        more[1:] |= grown[:-1]
+        more[:-1] |= grown[1:]
+        more[:, 1:] |= grown[:, :-1]
+        more[:, :-1] |= grown[:, 1:]
+        more &= ok
+        if (more == grown).all():
+            return grown
+        grown = more
+
+
+def solid_diamond(panel: Image.Image, game: Image.Image, reference: Image.Image) -> tuple:
+    """The minimap's diamond of a see-through map panel made solid black.
+
+    The diamond is the opaque black area around DIAMOND_SEED in the game's own panel. In it
+    the panel's black gets alpha 255; the other pixels (the ring and the lines, with their
+    soft edges) are copied from reference, a panel where they lie on a solid diamond."""
+    rgba = np.array(panel.convert("RGBA"))
+    own = np.array(game.convert("RGBA"))
+    ref = np.array(reference.convert("RGBA"))
+    if not rgba.shape == own.shape == ref.shape:
+        raise ValueError(f"sizes differ: {rgba.shape}, {own.shape}, {ref.shape}")
+    diamond = region((own[..., :3].sum(2) == 0) & (own[..., 3] == 255), DIAMOND_SEED)
+    black = (rgba[..., :3].sum(2) == 0) & diamond
+    marks = diamond & ~black
+    ref_black = (ref[..., :3].sum(2) == 0) & (ref[..., 3] == 255)
+    if (ref[..., 3][marks] != 255).any():
+        raise ValueError("the reference panel is not solid under the ring and the lines")
+    report = {"diamond": int(diamond.sum()), "black": int(black.sum()), "marks": int(marks.sum()),
+              "alpha_before": sorted(set(rgba[..., 3][black].tolist())),
+              "marks_black_in_reference": int((marks & ref_black).sum()),
+              "black_marked_in_reference": int((black & ~ref_black & (ref[..., 3] == 255)).sum())}
+    rgba[..., 3][black] = 255
+    rgba[marks] = ref[marks]
+    return Image.fromarray(rgba), report
+
+
 def bottom_panels(map_panel: Image.Image, command: Image.Image, selection: Image.Image) -> Image.Image:
     """The three panels as SCREEN places them, over grass green: the part of the screen around the command panel."""
     x0, y0, x1, y1 = 1050, 1690, CLIP + 10, 2124
@@ -362,6 +418,7 @@ def main():
         print(f"emblems/{civ}.png at {opacity}/255: {note}")
         pairs.append((f"{civ} emblem", before, after))
 
+    solid, _ = move_ring(Image.open(MAP_PANELS / f"map-panel_{DIAMOND_FROM}.png"), RING_SHIFT)
     for source in sorted(MAP_PANELS.glob("map-panel_*.png")):
         culture = source.stem.split("_", 1)[1]
         path = out / PANELS / culture / "map-panel.png"
@@ -371,6 +428,11 @@ def main():
         old.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, old)
         after, report = move_ring(Image.open(source), RING_SHIFT)
+        if culture in SOLID_DIAMOND:
+            after, filled = solid_diamond(after, Image.open(GAME / "textures/ingame/panels" / culture / "map-panel.png"),
+                                          solid)
+            print(f"{culture}/map-panel.png: the minimap's diamond solid: {filled}")
+            pairs.append((f"{culture} map panel, solid diamond", move_ring(Image.open(source), RING_SHIFT)[0], after))
         after.save(path)
         print(f"{culture}/map-panel.png: from {MAP_PANELS.name}, ring moved by {RING_SHIFT} "
               f"({report['changed']} pixels; lines under the ring {report['hidden_line_pixels']}, "
