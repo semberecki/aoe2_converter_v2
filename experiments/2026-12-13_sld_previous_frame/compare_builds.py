@@ -53,6 +53,15 @@ MODS = {    # installed mod -> folders of the rebuilt files (the first that has 
 }
 
 
+SUFFIX = " sld_fix"        # at the end of a fixed mod's folder in mods\\local since 2026-12-13
+
+
+def installed(mods, mod):
+    """The mod's folder in mods\\local: under its name, or with SUFFIX if it has been renamed."""
+    renamed = os.path.join(mods, mod + SUFFIX)
+    return renamed if os.path.isdir(long(renamed)) else os.path.join(mods, mod)
+
+
 def long(path):
     return "\\\\?\\" + os.path.abspath(path) if os.name == "nt" else path
 
@@ -101,7 +110,7 @@ if __name__ == "__main__":
     for mod, folders in MODS.items():
         if only not in mod:
             continue
-        graphics = os.path.join(mods, mod, G)
+        graphics = os.path.join(installed(mods, mod), G)
         for d, _, files in os.walk(long(graphics)):
             for f in sorted(files):
                 if not f.lower().endswith(".sld"):

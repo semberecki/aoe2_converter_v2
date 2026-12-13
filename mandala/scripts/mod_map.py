@@ -261,6 +261,15 @@ def compare_loose(folders: List[Path], game: Path) -> Tuple[str, List[str]]:
     return status, details
 
 
+SLD_FIX = " sld_fix"      # at the end of a mod's folder in mods\\local when its files were built again
+                          # after the SLD reading fix of 2026-12-13 (SLD_FIX.md); the build keeps its name
+
+
+def installed(name: str) -> str:
+    """The folder of the mod ``name`` in mods\\local: with SLD_FIX at its end if that is there."""
+    return name + SLD_FIX if (MODS / "local" / (name + SLD_FIX)).is_dir() else name
+
+
 def first_paragraph(text: str) -> str:
     return text.split("\n\n")[0].strip() if text else ""
 
@@ -277,15 +286,17 @@ def main():
         fits = [folder for folder in SCRIPTS if where.startswith(folder + "/")]
         scripts = SCRIPTS_OF_MOD.get(mod.name, SCRIPTS[max(fits, key=len)] if fits else [])
         info = read_info(mod / "info.json")
-        if not (MODS / "local" / mod.name).is_dir():
+        game = installed(mod.name)
+        if not (MODS / "local" / game).is_dir():
             not_installed.append((mod, scripts, info))
             continue
-        entry = Entry(mod.name, [mod], scripts, first_paragraph(info.get("Description", "")))
-        entry.status, entry.details = compare_mod(mod, MODS / "local" / mod.name)
+        entry = Entry(game, [mod], scripts, first_paragraph(info.get("Description", "")))
+        entry.status, entry.details = compare_mod(mod, MODS / "local" / game)
         entry.same = entry.status.startswith("**the same")
         entry.built_date = stamp(files(mod).values())
         entries.append(entry)
     for game, parts, text in LOOSE:
+        game = installed(game)
         folders = [OUTPUT / folder for folder, _ in parts]
         entry = Entry(game, folders, sorted({s for _, s in parts}), text)
         entry.status, entry.details = compare_loose(folders, MODS / "local" / game)

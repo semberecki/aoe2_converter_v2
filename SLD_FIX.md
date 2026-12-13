@@ -53,9 +53,16 @@ files the two readings are nearly the same.
   frames (`test_frames_build_on_the_last_whole_frame`) fails on the old rule.
 * Every mod made from SLD files was built again on super and compared, file
   by file, with what was installed. The files that differ were installed on
-  2026-12-13, and each fixed mod's description in `info.json` now starts with
-  `sld_fix 2026-12-13.` - that is how to tell them in the game's mod list.
-  Titles and folder names are as before.
+  2026-12-13.
+* How to tell the fixed mods: each one's folder in the game's `mods\local`
+  has ` sld_fix` at the end of its name, and its description in `info.json`
+  starts with `sld_fix 2026-12-13.` Titles are as before. The game's
+  `mod-status.json` was pointed at the new folder names, so every mod kept
+  its place in the list and whether it is on (the list from before is beside
+  it: `mod-status - before sld_fix folder names.json`).
+* The folders in `output/` and the names in the build scripts are unchanged:
+  a build of `<name>` belongs to the installed `<name> sld_fix`.
+  `mandala/scripts/mod_map.py` and the scripts of the experiment know this.
 
 The scripts, reports and pictures are in
 `experiments/2026-12-13_sld_previous_frame` (see `experiments/README.md`).

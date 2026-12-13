@@ -16,7 +16,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from compare_builds import G, MODS, long  # noqa: E402
+from compare_builds import G, MODS, installed, long  # noqa: E402
 
 MARK = "sld_fix 2026-12-13. "
 EXTRA = {   # rebuilt the same day, not in compare_builds.MODS
@@ -53,7 +53,7 @@ def mark(path, do):
 def main(mods, output, do):
     total = 0
     for mod, folders in {**MODS, **EXTRA}.items():
-        graphics = long(os.path.join(mods, mod, G))
+        graphics = long(os.path.join(installed(mods, mod), G))
         copied = missing = 0
         for f in sorted(os.listdir(graphics)):
             if not f.lower().endswith(".sld"):
@@ -70,7 +70,7 @@ def main(mods, output, do):
         total += copied
         line = f"{mod[:70]:70s} {copied:3d} files {'copied' if do else 'to copy'}, {missing} without a rebuilt file"
         if copied or mod in ALREADY:
-            line += " | game: " + mark(long(os.path.join(mods, mod, "info.json")), do)
+            line += " | game: " + mark(long(os.path.join(installed(mods, mod), "info.json")), do)
             built = [os.path.join(output, folder[:-len(G) - 1], "info.json") for folder in folders
                      if folder.endswith(G) and os.path.basename(folder[:-len(G) - 1]) == mod]
             for path in built:

@@ -474,3 +474,11 @@ side folders and the mangonel's three `_old` files left alone) and put
 the 15 fixed mods (those 14 and the mill mod), in the game and in the mod's
 folder in output where it has one of the same name. Run without `install` it
 only lists; afterwards it lists 0 files to copy.
+
+Later the same day ("add sld_fix at the end of directory name of mod"): the
+15 fixed mods' folders in `mods\local` renamed to `<name> sld_fix`, the
+`Path` of their entries in the game's `mod-status.json` changed with them
+(nothing else in it; the list from before kept as `mod-status - before
+sld_fix folder names.json`). `compare_builds.py`, `install_fixed.py` and
+`mandala/scripts/mod_map.py` look for the folder with that ending first; the
+map run again says "same" for all 15.
