@@ -32,6 +32,12 @@ itself). What changed since, and what is done about it:
   ``Play_Order_Gate_Close``/``_Open`` - RENAMED;
 * names the game no longer has: cow and llama idles, dim1-3, dis1-3, dolphin
   splash-outs 4 and 5, a copy of ARRG and the silent template - LEFT_OUT;
+* the sheep's bleats (``sselect``, ``sfid1``-``3``) - SHARED, left out since
+  2026-12-14: the Capybara's unit and idle animations name the same two
+  entries of the sound table (458, 456), so these files would make it bleat
+  like a sheep; without them both animals play the game's own events
+  (``Play_Sheep_Select``, ``Play_Capybara_Select``, ...). Copies of the four
+  files are in output/24_sound_mods/removed_sheep_sounds;
 * sounds added since: the second goose idle gets the first one's sound and the
   wild camel's and dromedary's death the camel's (COPIED); dolphin splash-ins
   4 and 5 are muted like 1-3 and the mounted crossbowman's shot like the foot
@@ -83,6 +89,7 @@ RENAMED = {"fdie2": "fdie7", "milibla2": "millbla2", "miliblad": "millblad", "rh
            "Gate_Close": "Order_Gate_Close", "Gate_Open": "Order_Gate_Open"}
 LEFT_OUT = ["cowidle1", "cowidle2", "llamaidle1", "llamaidle2", "dim1", "dim2", "dim3", "dis1", "dis2", "dis3",
             "dolphinsplashout4", "dolphinsplashout5", "ARRG - Copy", "!_empty_ultrasmall_audio_file"]
+SHARED = ["sselect", "sfid1", "sfid2", "sfid3"]     # the sheep's bleats, which the Capybara would play too
 COPIED = {"gooseidle2": "gooseidle1",
           "wcamdie1": "camdie1", "wcamdie2": "camdie2", "wcamdie3": "camdie3", "wcamdie4": "camdie4"}
 MUTED = ["dolphinsplashin4", "dolphinsplashin5"] + [f"Shoot_Mounted_Crossbowman_{i}" for i in range(1, 7)]
@@ -101,7 +108,8 @@ SOUNDS_INFO = {
                    "changed since 2019 follow it (female villager death, mill, rhino death, gate orders); sounds "
                    "added since get the original or are muted by the same rule (dolphin splashes, goose, wild camel "
                    "and dromedary death, mounted crossbowman shot, the calls of seal, lynx, elk, pheasant, walrus, "
-                   "raven and flaming bird); files the game no longer asks for left out.",
+                   "raven and flaming bird); files the game no longer asks for left out. 2026-12-14: the sheep's "
+                   "select and idle bleats left out, as the Capybara would play them too.",
 }
 VILLAGER_INFO = {
     "Author": "ShadowLike66",
@@ -159,7 +167,7 @@ def sounds_plan(files: Dict[str, Path], names: Set[str], events: Set[str]) -> Di
         raise ValueError("the game's data names no calls of the new animals")
     plan: Dict[str, Path] = {}
     for stem, path in files.items():
-        if stem not in LEFT_OUT:
+        if stem not in LEFT_OUT and stem not in SHARED:
             plan[RENAMED.get(stem, stem)] = path
     added = [(stem, files[source]) for stem, source in COPIED.items()]
     added += [(stem, files[SILENT]) for stem in MUTED + new_calls]
@@ -187,7 +195,8 @@ def build_sounds(names: Set[str], events: Set[str]):
     silent = (files[SILENT]).read_bytes()
     muted = sum(1 for p in plan.values() if p.read_bytes() == silent)
     print(f"{SOUNDS_V2}: {len(plan)} files ({len(plan) - muted} sounds, {muted} muted) from {len(files)}: "
-          f"{len(RENAMED)} renamed, {len(LEFT_OUT)} left out, {len(plan) - len(files) + len(LEFT_OUT)} added; "
+          f"{len(RENAMED)} renamed, {len(LEFT_OUT) + len(SHARED)} left out, "
+          f"{len(plan) - len(files) + len(LEFT_OUT) + len(SHARED)} added; "
           f"{sum(1 for s in plan if s in events)} alert/interface sounds by event name")
 
 
