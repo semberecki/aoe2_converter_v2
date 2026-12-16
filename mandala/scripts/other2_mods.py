@@ -51,7 +51,7 @@ colours since; v2 is the game's current file with only the mod's changes
 (those more than DRIFT levels off) but its water (MINIMAP_GAME: the game's
 darker blues, on which the blue player's light blue shows as well as on the
 brown land), and MINIMAP_CHANGES; UIColors.json is the user's, with
-UI_CHANGES (the grey player's minimap dots charcoal, three interface icon
+UI_CHANGES (the grey player's minimap dots as the user had them, three interface icon
 colours as GABES's units). The eleven old copies of UIColors.json are left out.
 """
 import io
@@ -118,20 +118,22 @@ SHADE_TARGETS = [(0, 0, 0), (32, 32, 32), (64, 64, 64), (128, 128, 128), (191, 1
                  (254, 254, 254), (128, 96, 64)]
 
 MINIMAP = MINE / "[sempire] map 21749_Simplified Minimap Colors"
-MINIMAP_MOD = "[sempire] map 21749_Simplified Minimap Colors v3"
+MINIMAP_MOD = "[sempire] map 21749_Simplified Minimap Colors v6"
 DRIFT = 4                      # palette.json: up to this many levels off the game's is the game's own drift
 # palette indices that keep the game's colour, not the mod's: the water (1 deep, 3 medium, 4 azure, 19 shallow and
 # all other water). The mod's lighter water left the blue player's light blue dots nearly invisible on it.
 MINIMAP_GAME = (1, 3, 4, 19)
 MINIMAP_CHANGES = {            # palette index -> (r, g, b), on top of the mod's own
-    # the player colours' own entries (the game's palette: 242 pure blue, 129 grey 67; the dat's player
-    # colours point at them) in the colours of UIColors' MiniMap below, not the old mod's dark blue
-    # (0, 8, 230) and light grey (189, 189, 189) - v3, 2026-12-03, after the audit
+    # the blue player's own entry (the game's: pure blue; the dat's player colours point at it) as
+    # UIColors' MiniMap, not the old mod's dark blue (0, 8, 230) - v3, 2026-12-03, after the audit
     242: (60, 120, 255),        # = UIColors Blue.MiniMap (the user's light blue of 2026-11-11)
-    129: (30, 30, 30),          # = UI_CHANGES Grey.MiniMap (charcoal)
+    129: (189, 189, 189),       # the grey player's, as in the user's old mod (v5, 2026-12-16)
+    131: (70, 70, 70),          # stone (only the stone mine and unit 839, rocks, use it): dark grey, the user's
+    # wish; v5's pure black looked like unexplored map (v6)
 }
 UI_CHANGES = {                 # (colour table, key) -> (r, g, b, a)
-    ("Grey", "MiniMap"): (30, 30, 30, 255),       # charcoal like GABES's units; light grey looked like relics
+    ("Grey", "MiniMap"): (215, 215, 215, 255),    # v5: the user's old mod's own light grey, their pick (2026-12-16)
+    # over 30 (v2, v3: hard to see), 200 (v4), 50 and 80
     ("Blue", "Icons"): (0, 51, 255, 255),         # GABES's unit colours (spritecolors.json TeamColors)
     ("Yellow", "Icons"): (255, 217, 0, 255),
     ("Purple", "Icons"): (189, 19, 247, 255),
@@ -167,7 +169,10 @@ INFO = {
                        "player charcoal on the minimap, like its units, not like relics; the blue, yellow and purple "
                        "interface icons in the units' colours; old copies left out. v3 (2026-12-03): the blue and "
                        "grey players' own minimap palette entries in the same light blue and charcoal (the old "
-                       "mod's dark blue and light grey had stayed there).",
+                       "mod's dark blue and light grey had stayed there). v4 (2026-12-16): the grey player light grey (200) instead "
+                       "of charcoal, which was hard to see on the map. v5 (2026-12-16): the grey player "
+                       "as in the mod before v2, light grey (215 and 189); stone mines black. "
+                       "v6 (2026-12-16): stone mines dark grey (70), not to look like unexplored map.",
         "thumbnail": "thumbnail.jpg",
     },
 }
