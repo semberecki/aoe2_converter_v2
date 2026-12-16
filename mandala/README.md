@@ -1828,14 +1828,15 @@ step does and why.
   take their player colour from, made from the same colours by the rule the
   game's own follow (within 1 level): 8 rows of 16 shades towards black, greys,
   white and a brown.
-- **Simplified Minimap Colors v6**: the game's current `palette.json` with the
+- **Simplified Minimap Colors v10**: the game's current `palette.json` with the
   mod's changes (its 2022 copy was 1-4 levels off in 174 others) except its
   lighter water: the game's darker water blues (MINIMAP_GAME) let the blue
   player's light blue show on water as on the brown land. The user's
   `UIColors.json` with UI_CHANGES: the grey player in the user's own old
   light grey (215, and 189 in `palette.json`; v2 and v3 had 30, hard to see,
-  v4 had 200), stone mines dark grey (palette entry 131: 70, as v5's pure
-  black looked like unexplored map) and the blue, yellow and purple interface
+  v4 had 200), stone mines the game's grey (palette entry 131:
+  145; v5's black looked like unexplored map, 70-90 in v6-v8 faded into the
+  land, v9's pale pink looked like gold) and the blue, yellow and purple interface
   icons in GABES's unit colours; the minimap's yellow stays pure, as golden
   would meet the gold mines.
 

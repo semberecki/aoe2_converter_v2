@@ -64,7 +64,7 @@ GROUPS = [
     ("Terrain, player colours, minimap", [
         "[sempire] 17248_0xDB Ten Five One Grid + Dark Snow Ice Green Arabia v2",
         "[sempire] 14940_GABES Vibrant Color Palette v2",
-        "[sempire] map 21749_Simplified Minimap Colors v6",
+        "[sempire] map 21749_Simplified Minimap Colors v10",
     ]),
     ("Units and animals", [
         "[sempire] units as heroes resynced",  # above the festive spearman: its pikeman wins

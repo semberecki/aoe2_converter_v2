@@ -118,7 +118,7 @@ SHADE_TARGETS = [(0, 0, 0), (32, 32, 32), (64, 64, 64), (128, 128, 128), (191, 1
                  (254, 254, 254), (128, 96, 64)]
 
 MINIMAP = MINE / "[sempire] map 21749_Simplified Minimap Colors"
-MINIMAP_MOD = "[sempire] map 21749_Simplified Minimap Colors v6"
+MINIMAP_MOD = "[sempire] map 21749_Simplified Minimap Colors v10"
 DRIFT = 4                      # palette.json: up to this many levels off the game's is the game's own drift
 # palette indices that keep the game's colour, not the mod's: the water (1 deep, 3 medium, 4 azure, 19 shallow and
 # all other water). The mod's lighter water left the blue player's light blue dots nearly invisible on it.
@@ -128,8 +128,9 @@ MINIMAP_CHANGES = {            # palette index -> (r, g, b), on top of the mod's
     # UIColors' MiniMap, not the old mod's dark blue (0, 8, 230) - v3, 2026-12-03, after the audit
     242: (60, 120, 255),        # = UIColors Blue.MiniMap (the user's light blue of 2026-11-11)
     129: (189, 189, 189),       # the grey player's, as in the user's old mod (v5, 2026-12-16)
-    131: (70, 70, 70),          # stone (only the stone mine and unit 839, rocks, use it): dark grey, the user's
-    # wish; v5's pure black looked like unexplored map (v6)
+    131: (145, 145, 145),       # stone (only the stone mine and unit 839, rocks, use it): the game's own grey, the
+    # user's pick (v10) after trying black (v5: looked like unexplored map), 70, 80, 90 (v6-v8: as bright as the
+    # land and forest, hard to see) and pale pink (255, 170, 185) (v9: as bright as gold, looked like it)
 }
 UI_CHANGES = {                 # (colour table, key) -> (r, g, b, a)
     ("Grey", "MiniMap"): (215, 215, 215, 255),    # v5: the user's old mod's own light grey, their pick (2026-12-16)
@@ -172,7 +173,10 @@ INFO = {
                        "mod's dark blue and light grey had stayed there). v4 (2026-12-16): the grey player light grey (200) instead "
                        "of charcoal, which was hard to see on the map. v5 (2026-12-16): the grey player "
                        "as in the mod before v2, light grey (215 and 189); stone mines black. "
-                       "v6 (2026-12-16): stone mines dark grey (70), not to look like unexplored map.",
+                       "v6 (2026-12-16): stone mines dark grey (70), not to look like unexplored map. "
+                       "v7 (2026-12-16): stone mines a little lighter (80). v8 (2026-12-16): lighter again (90). v9 (2026-12-17): "
+                       "stone mines pale pink, as the dark greys were hard to see. "
+                       "v10 (2026-12-17): stone mines the game's own grey (145) again; the pink looked like gold.",
         "thumbnail": "thumbnail.jpg",
     },
 }
