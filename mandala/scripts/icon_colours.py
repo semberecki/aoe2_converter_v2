@@ -39,6 +39,9 @@ DARK_GREEN = (0, 110, 30)       # (40, 220, 40) bright and (0, 170, 40) medium w
 GOLD = (235, 170, 0)            # (255, 215, 0) bright yellow and (190, 130, 0) dark gold were tried
 ICONS = [                       # (red-bordered icon, the one written, its border's colour)
     ("small-hunt-deer-outline.png", "small-hunt-deer-green.png", DARK_GREEN),
+    # brighter deer, propositions (the user's brighter-icons.zip, 2026-12-19): golden and cream
+    ("small-hunt-deer-gold.png", "small-hunt-deer-gold-green.png", DARK_GREEN),
+    ("small-hunt-deer-cream.png", "small-hunt-deer-cream-green.png", DARK_GREEN),
     ("unlurable-hunt-chicken.png", "unlurable-hunt-chicken-green.png", DARK_GREEN),
     ("herdables-sheep-white.png", "herdables-sheep-gold.png", GOLD),
     ("herdables-cow.png", "herdables-cow-gold.png", GOLD),

@@ -126,7 +126,7 @@ def to_bar_right(picture, width):
 # drawn at 72 x 72, all at the same scale, so the icons keep the sizes they have
 # against each other - but for the javelina's, drawn at 84 x 84, and the icons of the
 # small hunt, the unlurable hunt, the foxes and the herd, drawn smaller and to
-# look as large as each other: the sheep and cow 48 pixels on their longer
+# look as large as each other (but the deer, a quarter larger): the sheep and cow 48 pixels on their longer
 # side, the square fox head a little less, 45 x 43, the chicken and the narrow
 # deer (no taller than the chicken) the same with a thicker green border around
 # them, 49 x 46 and 36 x 47. (The numbers after the lines are the size of the
@@ -158,7 +158,9 @@ LINE = dict(like="a_hunt_zebra", bottom=HEALTH_BAR)
 # the deer and the chicken with a thick dark-green border, the sheep and the cow with a thick
 # gold one (icon_borders.py), their pictures 272 wide instead of 256 for it: drawn as much
 # wider (46, 48, 50 and 50 before), the animals inside keep their size
-DEER = Above(ICONS / "small-hunt-deer-green.png", width=49, **LINE)         # 36 x 47
+# the deer cream and a quarter larger (49 -> 61) since 2026-12-19, the user's pick: brighter than
+# the brown small-hunt-deer-green.png and the golden small-hunt-deer-gold-green.png before it
+DEER = Above(ICONS / "small-hunt-deer-cream-green.png", width=61, **LINE)   # 45 x 59
 CHICKEN = Above(ICONS / "unlurable-hunt-chicken-green.png", width=51, **LINE)   # 49 x 46
 FOX = Above(ICONS / "gold-hunt-fox-golden.png", width=65, **LINE)           # 45 x 43; -fox.png: orange
 SHEEP = Above(ICONS / "herdables-sheep-gold.png", width=53, **LINE)         # 51 x 33
