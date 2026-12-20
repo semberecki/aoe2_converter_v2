@@ -1,4 +1,4 @@
-r"""All the animal changes in one mod for the game: "[sempire] animal icons v6".
+r"""All the animal changes in one mod for the game: "[sempire] animal icons v7".
 
 v2 (2026-12-02): the small hunt's and the unlurable hunt's icons with a thick dark-green
 border instead of red. v3 (2026-12-03): the herd's icons - the sheep and the cow - with a
@@ -6,8 +6,9 @@ thick gold border too, and the javelina's icon a brighter brown.
 v4 (2026-12-05): the campaigns' monkey boy without the warning sign - the mod no longer
 holds his files, so he is the game's. v5 (2026-12-19): the small hunt's deer golden instead
 of brown, brighter on the grass (the user's deer-gold.png). v6 (the same day): the deer
-cream instead (deer-cream.png) and a quarter larger. The earlier versions, made before,
-are left as they were in OUTPUT as "[sempire] animal icons" and "... v2" to "... v5"
+cream instead (deer-cream.png) and a quarter larger. v7 (2026-12-20): the white llama
+(Llama B) is Alfred the alpaca too. The earlier versions, made before,
+are left as they were in OUTPUT as "[sempire] animal icons" and "... v2" to "... v6"
 (this script does not touch them).
 
     .venv\Scripts\python.exe scripts\animal_mod.py
@@ -29,7 +30,7 @@ The mod holds, in this order, each later one in place of what is already there:
     2. STAND_INS - other animals in place of the game's, with the same icons:
        Santa's reindeer for the deer and golden sheep for the sheep (the official
        mods' files, the standing, walking and running ones in x2 with the icon),
-       Alfred the alpaca for the llama (stand_in_animals.py).
+       Alfred the alpaca for the llama and the white llama (stand_in_animals.py).
 
 Only the high-resolution graphics (x2) have the icons; at standard graphics
 (x1) the animals are the game's - or the official mods' reindeer and golden
@@ -53,21 +54,22 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------- settings
 ANIMALS = PROJECT.parent / "output" / "05_animals" / "icons"         # what unit_icons.py wrote
-ANIMALS2 = PROJECT.parent / "output" / "05_animals" / "stand_ins"       # reindeer/, alfred/ (stand_in_animals.py),
+ANIMALS2 = PROJECT.parent / "output" / "05_animals" / "stand_ins"       # reindeer/, alfred/, alfred_white/ (stand_in_animals.py),
                                                         # golden_sheep/ (golden_sheep_icons.py)
 OFFICIAL = PROJECT.parent / "input" / "mods_official"   # the official mods: <event>/official/<mod>
 REINDEERS = OFFICIAL / "2022_12_Frosty_Friends_from_the_North" / "official" / "126035_[FrostyFriends] Reindeers"
 GOLDEN_SHEEP = OFFICIAL / "2022_08_Dress_to_Impress" / "official" / "96732_[DressToImpress] Golden Sheep"
 GRAPHICS = Path("resources") / "_common" / "drs" / "graphics"
 OUTPUT = PROJECT.parent / "output" / "05_animals" / "mod"
-MOD_NAME = "[sempire] animal icons v6"
-DATE = "2026-12-19"
+MOD_NAME = "[sempire] animal icons v7"
+DATE = "2026-12-20"
 
 STAND_INS = [
     # (in place of, the official mod whose files all go in first (None: none),
     #  the files with the icon that go in after them, how many there are)
     ("the deer", REINDEERS, ANIMALS2 / "reindeer", 6),
     ("the llama", None, ANIMALS2 / "alfred", 4),
+    ("the white llama", None, ANIMALS2 / "alfred_white", 4),
     ("the sheep", GOLDEN_SHEEP, ANIMALS2 / "golden_sheep", 3),
 ]
 
@@ -91,15 +93,15 @@ DESCRIPTION = (
     "\"[FrostyFriends] Reindeers\", 126035, by AoE Official)\n"
     "- the sheep have a golden fleece (the official mod \"[DressToImpress] Golden Sheep\", "
     "96732, by AoE Official)\n"
-    "- the llama is Alfred the alpaca, of the campaigns, his animations given as many frames as "
-    "the game expects of a llama; the white llama stays a llama\n\n"
+    "- the llama and the white llama are Alfred the alpaca, of the campaigns, his animations "
+    "given as many frames as the game expects of a llama\n\n"
     "The icons are drawn into the animals' own graphics, every one just on top of the health "
     "bar the game shows over a selected animal, on every frame of standing, walking, running "
     "and attacking; dying and dead animals have none. v2: the small hunt's and the unlurable "
     "hunt's icons have a thick dark green border instead of red. v3: the herd's, a thick gold "
     "one, and the javelina's icon a brighter brown. v4: the campaigns' monkey boy has no "
     "warning sign any more. v5: the small hunt's deer is golden instead of brown, easier to "
-    "see. v6: it is cream and a quarter larger. "
+    "see. v6: it is cream and a quarter larger. v7: the white llama is Alfred too. "
     "High-resolution graphics (x2) only: at standard graphics the animals are the game's, or "
     "the official mods' reindeer and golden sheep. Turn off other mods that change the same "
     "animals, the two official ones among them.")

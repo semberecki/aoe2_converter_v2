@@ -519,7 +519,8 @@ with the icons of `unit_icons.py`, each into a folder of its own in
 | In place of                | The animal                                   | Icon | Folder |
 |----------------------------|----------------------------------------------|------|--------|
 | the deer (`a_hunt_deer_`)  | the reindeer of the "[FrostyFriends] Reindeers" mod (in `input/mods_official`) | the deer's, at the zebra's height, as on all small hunt | `output/05_animals/stand_ins/reindeer` |
-| the llama (`a_herd_llama_`, not the white one) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input/game/05_animals`) | the sheep's, at the zebra's height, as on all herd animals | `output/05_animals/stand_ins/alfred` |
+| the llama (`a_herd_llama_`) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input/game/05_animals`) | the sheep's, at the zebra's height, as on all herd animals | `output/05_animals/stand_ins/alfred` |
+| the white llama (`a_herd_llama_white_`, since 2026-12-20) | Alfred too: the files of `alfred` copied under the white llama's names (`COPIES` in the script) | the same | `output/05_animals/stand_ins/alfred_white` |
 
 ```powershell
 .venv\Scripts\python.exe scripts\stand_in_animals.py
@@ -568,7 +569,7 @@ and `... v2` (the script no longer touches them):
 |-------|------|
 | every animal with its icon, the unlurable hunt half again as large (dying and dead too), the herded chickens with their ring | the 232 SLD files of `output/05_animals/icons` |
 | the deer: Santa's reindeer | all 12 files of the official mod "[FrostyFriends] Reindeers" (x1 and x2), its standing, walking and running x2 files with the deer icon (`output/05_animals/stand_ins/reindeer`) |
-| the llama: Alfred the alpaca | his 4 files as the llama's (`output/05_animals/stand_ins/alfred`) |
+| the llama and, since v7 (2026-12-20), the white llama: Alfred the alpaca | his 4 files as the llama's (`output/05_animals/stand_ins/alfred`) and the same 4 as the white llama's (`.../alfred_white`) |
 | the sheep: golden sheep | all 10 files of the official mod "[DressToImpress] Golden Sheep", its standing and walking x2 files with the sheep icon (`output/05_animals/stand_ins/golden_sheep`) |
 
 ```powershell
@@ -1678,7 +1679,8 @@ stands above it in the mod list, so its sheep and llama deaths win. Since
 2026-12-02 those deaths are the golden sheep's (x1 and x2, from the official
 mod 96732) and Alfred's (x2, from `output/05_animals/stand_ins/alfred`) before the pot,
 so they no longer fall as a white sheep or an ordinary llama (`STAND_INS` in
-the script; `{}` for the stew on the game's animals only). The pots and the
+the script; `{}` for the stew on the game's animals only). Since 2026-12-20 the
+white llama falls as Alfred too (x2, from `.../stand_ins/alfred_white`). The pots and the
 decays are unchanged; `output/17_villager_event/previews/stew_golden_sheep_alfred.png`
 shows one direction of each, before and after.
 

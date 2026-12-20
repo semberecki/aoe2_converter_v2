@@ -1,8 +1,8 @@
 r"""Other animals shown in place of the game's, with the icons of unit_icons.py.
 
 The reindeer of the "[FrostyFriends] Reindeers" mod take the deer's place, with
-the deer's icon; Alfred the alpaca, of the campaigns, takes the llama's, with
-the sheep's icon. Every file is named as the game's file it replaces, and the
+the deer's icon; Alfred the alpaca, of the campaigns, takes the llama's and the
+white llama's, with the sheep's icon. Every file is named as the game's file it replaces, and the
 icon goes where unit_icons.py puts it: the deer's and the sheep's both at the
 zebra's height.
 
@@ -33,6 +33,10 @@ and for those with an icon also:
 
 The animals dying and dead get no icon; they are in OUTPUT all the same, so
 that the animal does not turn back into the game's when it is killed.
+
+The white llama is Alfred as well: alfred_white/ holds the SLD files of alfred/
+under the white llama's names (COPIES), as the game's two llamas have as many
+frames a direction.
 """
 import re
 import shutil
@@ -81,6 +85,14 @@ ANIMALS = [
         ("deathA", "deathA", ONE_OF_TWO, NONE),
         ("decayA", "decayA", ONE_OF_TWO, NONE),
     ]),
+]
+
+# Animals of the game that look like one above: its files are copied under their names.
+COPIES = [
+    # (its folder in OUTPUT, the folder above that is copied, the start of that animal's file
+    #  names, the start of this one's)
+    # the white llama (Llama B, in the game since August 2025) is Alfred too
+    ("alfred_white", "alfred", "a_herd_llama_", "a_herd_llama_white_"),
 ]
 
 PNG = True              # pictures of the SLX projects: PNG, or BMP with False
@@ -145,6 +157,20 @@ def main(animals=ANIMALS, output=OUTPUT):
                 shutil.copyfile(source, result)
                 where = "no icon"
             print(f"  -> {result}  ({where}, {time.perf_counter() - started:.1f} s)")
+            done += 1
+    for folder, copied, start, new_start in COPIES:
+        for source in sorted((output / copied).glob(f"{start}*.sld")):
+            name = new_start + source.name[len(start):]
+            wanted, there = sld.frame_count(GAME / name), sld.frame_count(source)
+            if there // DIRECTIONS != wanted // DIRECTIONS:
+                raise SystemExit(f"{name}: the game's file has {wanted // DIRECTIONS} frames a "
+                                 f"direction, but {source} has {there // DIRECTIONS}.")
+            result = output / folder / name
+            if result.exists() and not OVERWRITE:
+                raise FileExistsError(f"{result} already exists - it was not replaced")
+            result.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, result)
+            print(f"{copied}/{source.name} -> {result}  (a copy)")
             done += 1
     print(f"{done} animations in {time.perf_counter() - began:.1f} s")
 

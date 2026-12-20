@@ -31,9 +31,9 @@ with the game's:
   which the game has nothing of; the official files are copied as they are.
 
 The golden sheep and Alfred the alpaca, which "[sempire] animal icons" puts in
-place of the sheep and the llama, die as themselves before the pot (STAND_INS),
+place of the sheep and the two llamas, die as themselves before the pot (STAND_INS),
 so the stew goes with that mod: the stew stands above it in the mod list and
-wins the files both have (the sheep's and the llama's deaths and decays).
+wins the files both have (the sheep's and the llamas' deaths and decays).
 
 So the stew and the banquet are built from the game's SLD files and the
 official ones, every frame taken over block for block (nothing is packed
@@ -92,6 +92,8 @@ STAND_INS = {
     ("sheep", "x2"): SPECIAL / "resources" / "_common" / "drs" / "graphics" / "a_herd_sheep_deathA_x2.sld",
     # Alfred the alpaca, given the llama's frames by stand_in_animals.py (x2 only, as in the icons mod)
     ("llama", "x2"): PROJECT.parent / "output" / "05_animals" / "stand_ins" / "alfred" / "a_herd_llama_deathA_x2.sld",
+    ("llama_white", "x2"): (PROJECT.parent / "output" / "05_animals" / "stand_ins" / "alfred_white"
+                            / "a_herd_llama_white_deathA_x2.sld"),
 }
 # the hunted animals (a_hunt_<name>_...) that get the boar's platter
 ROASTED = ["boar", "tapir", "javelina", "elk", "walrus", "rhino", "elephant"]
@@ -191,7 +193,9 @@ def jobs(data: Optional[bytes]) -> List[Job]:
             if falls.name != death.name:
                 raise ValueError(f"{falls} cannot stand in for {death.name}")
             per = frames_a_direction(data, falls)
-            if per != frames_a_direction(data, death) or sld.frame_count(falls) != sld.frame_count(death):
+            # the one frame some files have after the last direction does not count (the game's
+            # white llama has it, Alfred has not)
+            if per != frames_a_direction(data, death):
                 raise ValueError(f"{falls}: not as many frames as the game's {death.name}")
             out.append(Job("death", OUTPUT / STEW / graphics / death.name, falls, per,
                            _own_or(STEW, f"a_herd_{animal}_deathA", POT_PICTURE, resolution)))
