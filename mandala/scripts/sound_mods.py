@@ -32,11 +32,12 @@ itself). What changed since, and what is done about it:
   ``Play_Order_Gate_Close``/``_Open`` - RENAMED;
 * names the game no longer has: cow and llama idles, dim1-3, dis1-3, dolphin
   splash-outs 4 and 5, a copy of ARRG and the silent template - LEFT_OUT;
-* the sheep's bleats (``sselect``, ``sfid1``-``3``) - SHARED, left out since
-  2026-12-14: the Capybara's unit and idle animations name the same two
-  entries of the sound table (458, 456), so these files would make it bleat
-  like a sheep; without them both animals play the game's own events
-  (``Play_Sheep_Select``, ``Play_Capybara_Select``, ...). Copies of the four
+* the sheep's bleats (``sselect``, ``smove``, ``sfid1``-``3``) - SHARED, left
+  out since 2026-12-14: the Capybara's unit and idle animations name the same
+  three entries of the sound table (458 select, 457 move and attack order,
+  456 idle), so these files make it bleat like a sheep (heard in game on a
+  move order); without them both animals play the game's own events
+  (``Play_Sheep_Select``, ``Play_Capybara_Move``, ...). Copies of the five
   files are in output/24_sound_mods/removed_sheep_sounds;
 * sounds added since: the second goose idle gets the first one's sound and the
   wild camel's and dromedary's death the camel's (COPIED); dolphin splash-ins
@@ -89,7 +90,7 @@ RENAMED = {"fdie2": "fdie7", "milibla2": "millbla2", "miliblad": "millblad", "rh
            "Gate_Close": "Order_Gate_Close", "Gate_Open": "Order_Gate_Open"}
 LEFT_OUT = ["cowidle1", "cowidle2", "llamaidle1", "llamaidle2", "dim1", "dim2", "dim3", "dis1", "dis2", "dis3",
             "dolphinsplashout4", "dolphinsplashout5", "ARRG - Copy", "!_empty_ultrasmall_audio_file"]
-SHARED = ["sselect", "sfid1", "sfid2", "sfid3"]     # the sheep's bleats, which the Capybara would play too
+SHARED = ["sselect", "smove", "sfid1", "sfid2", "sfid3"]     # the sheep's bleats, which the Capybara would play too
 COPIED = {"gooseidle2": "gooseidle1",
           "wcamdie1": "camdie1", "wcamdie2": "camdie2", "wcamdie3": "camdie3", "wcamdie4": "camdie4"}
 MUTED = ["dolphinsplashin4", "dolphinsplashin5"] + [f"Shoot_Mounted_Crossbowman_{i}" for i in range(1, 7)]
@@ -109,7 +110,7 @@ SOUNDS_INFO = {
                    "added since get the original or are muted by the same rule (dolphin splashes, goose, wild camel "
                    "and dromedary death, mounted crossbowman shot, the calls of seal, lynx, elk, pheasant, walrus, "
                    "raven and flaming bird); files the game no longer asks for left out. 2026-12-14: the sheep's "
-                   "select and idle bleats left out, as the Capybara would play them too.",
+                   "select, move and idle bleats left out, as the Capybara would play them too.",
 }
 VILLAGER_INFO = {
     "Author": "ShadowLike66",
