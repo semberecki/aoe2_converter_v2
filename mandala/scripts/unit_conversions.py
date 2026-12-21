@@ -211,7 +211,7 @@ CONVERSIONS: List[Conversion] = [
                    "decayA": ("decay", SAME_30),
                    "idleA": ("idleA", SAME_60),
                    "walkA": ("walk", SAME_30),
-               }, portraits=["020_50730.dds"]),    # the game's 617 as 020 (skirmisher)
+               }),    # the portrait stays the game's (617 as 020 taken out, 2026-12-13)
     # he has one idling, so it stands for both of the elite skirmisher's
     Conversion("elite_skirmisher-elite_antiquity_skirmisher", "u_arc_eliteskirmisher",
                "u_arc_ant_elite_skirmisher", None, {
@@ -221,7 +221,7 @@ CONVERSIONS: List[Conversion] = [
                    "idleA": ("idleA", SAME_60),
                    "idleB": ("idleA", SAME_60),
                    "walkA": ("walk", SAME_30),
-               }, portraits=["021_50730.dds"]),    # the game's 618 as 021 (elite skirmisher)
+               }),    # the portrait stays the game's (618 as 021 taken out, 2026-12-13)
     # no earlier mod: the guardsman's frames as they are, as for the pikeman;
     # he has one idling, so it stands for all three of the spearman's
     Conversion("spearman-elite_guardsman", "u_inf_spearman", "u_inf_elite_guardsman", None, {
