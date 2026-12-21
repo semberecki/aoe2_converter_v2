@@ -1,6 +1,6 @@
 # The data: what is where, and which script uses it
 
-Made by `mandala/scripts/data_map.py` on 2026-12-20 12:35; run it again after adding a mod, a topic or a script. Neither folder is in git.
+Made by `mandala/scripts/data_map.py` on 2026-12-21 21:06; run it again after adding a mod, a topic or a script. Neither folder is in git.
 
 ```
 input/
@@ -19,7 +19,7 @@ The number in front of a topic is the order in which the topics were developed; 
 - `input/mods_official`: 2,724 files, 5.2 GB
 - `input/game`: 6,919 files, 6.3 GB
 - `input/duplicates`: 1,369 files, 2.6 GB
-- `output`: 210,632 files, 23.4 GB
+- `output`: 210,884 files, 24.3 GB
 
 ## Topics
 
@@ -29,7 +29,7 @@ The number in front of a topic is the order in which the topics were developed; 
 | `02_town_center_dark` | `b_dark_town_center_age1_main_x2-astra/`, `b_dark_town_center_age1_main_x2-astra2/`, `b_dark_town_center_age1_main_x2-astra3/`, `b_dark_town_center_age1_main_x2-farms/`, `b_dark_town_center_age1_main_x2-kob/`, `org/`<br>35 files, 48 MB | `10_tc-dark-ranges-quarters-astra3/`, `11_tc-dark-ranges-upper-left-in-main/`, `12_tc-dark-ranges-overlap/`, `13_tc-dark-ranges-overlap-at-joins/`, `14_tc-dark-ranges-bottom-overlap/`, `15_tc-dark-ranges-all-that-fits/`, `1_tc-dark/`, `2_tc-dark-ranges/`, and 7 more folders, 1 file beside them<br>407 files, 32 MB | `town_center_farms.py`, `town_center_ranges.py`, `town_center_ring_halves.py` | - | loose SLD files of: [sempire] town center farms |
 | `03_building_farms` | `mill/`, `mill_other/`, `town_center/`<br>557 files, 1.3 GB | `mill/`, `mill_other/`, `town_center/`<br>125 files, 755 MB | `buildings_farms.py`, `mill_foundation.py` | - | loose SLD files of: [sempire] town center farms<br>loose SLD files of: [sempire] town center farms - mill |
 | `04_priests` | `carry_2022/`, 127 files beside them<br>130 files, 586 MB | `carry_2022/`, `icons/`, `logs/`, `previews/`, `priest_sunbeam_mod/`, `relic_icons/`<br>124,730 files, 7.1 GB | `priest_sunbeam_mod.py`, `relic_icon_propositions.py`, `relic_sun_mod.py`, `unit_icons.py` | [sempire] relic glow sun light | 3: [sempire] priests with relic sunbeam; [sempire] priests with relic sunbeam v2; [sempire] priests with relic sunbeam v3 |
-| `05_animals` | `animals-new-icons/`, 470 files beside them<br>480 files, 1.1 GB | `animal_previews/`, `chickens/`, `icons/`, `logs/`, `mod/`, `previews/`, `review/`, `stand_ins/`<br>31,075 files, 7.3 GB | `animal_mod.py`, `animal_previews.py`, `chicken_rings.py`, `golden_sheep_icons.py`, `stand_in_animals.py`, `unit_icons.py`, `villager_event_mods.py` | 126035_[FrostyFriends] Reindeers (official); 96732_[DressToImpress] Golden Sheep (official) | 8: [sempire] animal icons; [sempire] animal icons v2; [sempire] animal icons v3; [sempire] animal icons v4; [sempire] animal icons v5; [sempire] animal icons v6; [sempire] animal icons v7; [sempire] official 96732_[DressToImpress] Golden Sheep - with icon |
+| `05_animals` | `animals-new-icons/`, 470 files beside them<br>480 files, 1.1 GB | `animal_previews/`, `chickens/`, `icons/`, `logs/`, `mod/`, `previews/`, `review/`, `stand_ins/`<br>31,327 files, 8.2 GB | `animal_mod.py`, `animal_previews.py`, `chicken_rings.py`, `golden_sheep_icons.py`, `stand_in_animals.py`, `unit_icons.py`, `villager_event_mods.py` | 126035_[FrostyFriends] Reindeers (official); 96732_[DressToImpress] Golden Sheep (official) | 9: [sempire] animal icons; [sempire] animal icons v2; [sempire] animal icons v3; [sempire] animal icons v4; [sempire] animal icons v5; [sempire] animal icons v6; [sempire] animal icons v7; [sempire] animal icons v8; [sempire] official 96732_[DressToImpress] Golden Sheep - with icon |
 | `06_mameluke` | `ismail/`, `jarl-previkings/`, `mame/`, `mame_elite/`<br>30 files, 182 MB | `org/`, `retimed/`, `u_cam_mameluke_attackA_x2/`, `u_cam_mameluke_attackB_x2/`, `u_cam_mameluke_elite_attackA_x2/`, `u_cam_mameluke_elite_attackB_x2/`, `u_cam_mameluke_elite_idleA_x2/`, `u_cam_mameluke_elite_walkA_x2/`, and 2 more folders, 14 files beside them<br>30,810 files, 767 MB | `elite_mameluke_savar.py`, `elite_on_savar.py`, `ismail_on_savar.py`, `ismail_savar.py`, `mameluke_heroes.py`, `white_mameluke.py` | - | loose SLD files of: [sempire] jarl mameluke_range and mule cart |
 | `07_panels` | `afri/`, `ande-ref/`, `org/`<br>346 files, 69 MB | `ANDE/`, `GREEK/`, `MACEDONIAN/`, `NORD/`, `PERSIAN/`, `PURU/`, `THRACIAN/`<br>56 files, 20 MB | `panel_transparency.py` | - | - |
 | `08_mule_cart` | 7 files, 47 MB | `b_foundation_mule_cart_destruction_x2/`, `b_foundation_mule_cart_rubble_x2/`, `b_misc_cart_mule_deathA_x2/`, `b_misc_cart_mule_decayA_x2/`, `b_misc_cart_mule_idleA_x2/`, `b_misc_cart_mule_walkA_x2/`, `b_misc_foundation_mule_cart_x2/`, `org/`, and 1 more folders, 7 files beside them<br>11,176 files, 315 MB | `mule_cart_smaller.py` | - | loose SLD files of: [sempire] jarl mameluke_range and mule cart |

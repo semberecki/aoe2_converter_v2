@@ -31,7 +31,8 @@ and for those with an icon also:
     <name>/                 the frames with the icon, as an SLX project
     org/<name>/             the frames without it, as an SLX project
 
-The animals dying and dead get no icon; they are in OUTPUT all the same, so
+Alfred also gets a ring in his owner's colour at his feet (RINGS), on the same
+animations as the icon. The animals dying and dead get no icon; they are in OUTPUT all the same, so
 that the animal does not turn back into the game's when it is killed.
 
 The white llama is Alfred as well: alfred_white/ holds the SLD files of alfred/
@@ -44,7 +45,7 @@ import sys
 import time
 from pathlib import Path
 
-from mandala import evenly, run, sld, workers
+from mandala import PlayerRing, evenly, run, sld, workers
 from mandala.retime import DIRECTIONS, frame_order
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -86,6 +87,14 @@ ANIMALS = [
         ("decayA", "decayA", ONE_OF_TWO, NONE),
     ]),
 ]
+
+# A ring in the owner's colour on the ground at the animal's feet, as the herded chickens have
+# (chicken_rings.py), on the animations that have an icon. Alfred's only player colour is the
+# band of his crown, about 30 pixels where the llama's blanket has 470 (2026-12-21).
+RINGS = {
+    # its folder in OUTPUT: the ring (radius in tiles to the middle of its stroke, thickness)
+    "alfred": PlayerRing(0.26, 3),
+}
 
 # Animals of the game that look like one above: its files are copied under their names.
 COPIES = [
@@ -145,10 +154,13 @@ def main(animals=ANIMALS, output=OUTPUT):
                 source = picked.path
             if icon is not None:
                 icon = placed(icon, heights)
-                # SLD -> SLX, the icon on every frame, SLX -> SLD
-                result = run(source, out, [icon], to_sld=True, overwrite=OVERWRITE, png=PNG,
+                # SLD -> SLX, the ring and the icon on every frame, SLX -> SLD
+                ring = [RINGS[folder]] if folder in RINGS else []
+                result = run(source, out, ring + [icon], to_sld=True, overwrite=OVERWRITE, png=PNG,
                              log=print, workers=WORKERS, name=name).sld
                 where = f"icon's top edge {icon.top} pixels above the anchor"
+                if ring:
+                    where += f", a ring of {ring[0].tiles} tiles in the player's colour"
             else:
                 result = out / f"{name}.sld"
                 if result.exists() and not OVERWRITE:

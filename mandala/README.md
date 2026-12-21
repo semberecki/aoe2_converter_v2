@@ -519,7 +519,7 @@ with the icons of `unit_icons.py`, each into a folder of its own in
 | In place of                | The animal                                   | Icon | Folder |
 |----------------------------|----------------------------------------------|------|--------|
 | the deer (`a_hunt_deer_`)  | the reindeer of the "[FrostyFriends] Reindeers" mod (in `input/mods_official`) | the deer's, at the zebra's height, as on all small hunt | `output/05_animals/stand_ins/reindeer` |
-| the llama (`a_herd_llama_`) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input/game/05_animals`) | the sheep's, at the zebra's height, as on all herd animals | `output/05_animals/stand_ins/alfred` |
+| the llama (`a_herd_llama_`) | Alfred the alpaca of the campaigns (`a_alfred_`, in `input/game/05_animals`) | the sheep's, at the zebra's height, as on all herd animals; since 2026-12-21 also a ring in his owner's colour at his feet (0.26 tiles, `RINGS` in the script), as only the band of his crown shows it otherwise | `output/05_animals/stand_ins/alfred` |
 | the white llama (`a_herd_llama_white_`, since 2026-12-20) | Alfred too: the files of `alfred` copied under the white llama's names (`COPIES` in the script) | the same | `output/05_animals/stand_ins/alfred_white` |
 
 ```powershell
@@ -569,7 +569,7 @@ and `... v2` (the script no longer touches them):
 |-------|------|
 | every animal with its icon, the unlurable hunt half again as large (dying and dead too), the herded chickens with their ring | the 232 SLD files of `output/05_animals/icons` |
 | the deer: Santa's reindeer | all 12 files of the official mod "[FrostyFriends] Reindeers" (x1 and x2), its standing, walking and running x2 files with the deer icon (`output/05_animals/stand_ins/reindeer`) |
-| the llama and, since v7 (2026-12-20), the white llama: Alfred the alpaca | his 4 files as the llama's (`output/05_animals/stand_ins/alfred`) and the same 4 as the white llama's (`.../alfred_white`) |
+| the llama and, since v7 (2026-12-20), the white llama: Alfred the alpaca, since v8 (2026-12-21) with a ring in his owner's colour | his 4 files as the llama's (`output/05_animals/stand_ins/alfred`) and the same 4 as the white llama's (`.../alfred_white`) |
 | the sheep: golden sheep | all 10 files of the official mod "[DressToImpress] Golden Sheep", its standing and walking x2 files with the sheep icon (`output/05_animals/stand_ins/golden_sheep`) |
 
 ```powershell
