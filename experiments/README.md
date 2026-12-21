@@ -482,3 +482,14 @@ Later the same day ("add sld_fix at the end of directory name of mod"): the
 sld_fix folder names.json`). `compare_builds.py`, `install_fixed.py` and
 `mandala/scripts/mod_map.py` look for the folder with that ending first; the
 map run again says "same" for all 15.
+
+## 2026-12-13_projectile_users
+
+Which units shoot each projectile graphic of the game (`p_*`), to see what
+Laser Beam Arrows v4 leaves as it is. `projectile_users.py` searches the data
+file: the graphic's ids, the projectile units (type 60, class 11) standing
+with them, then the units whose projectile or extra projectile is one of
+those. A search, not a parse: small unit numbers give a few chance hits (an
+archer under `p_bolt`), and the fire variants, which Chemistry swaps in by an
+effect, mostly show nobody. `projectile_users.txt` is the run of that day
+(VER 8.9), with the mod's own files marked.

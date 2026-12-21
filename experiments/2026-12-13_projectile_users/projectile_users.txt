@@ -1,0 +1,161 @@
+empires2_x2_p1.dat: VER 8.9
+
+p_arrow_bwa_elite_fire  [in the mod]
+  projectile units: none
+  shot by: nobody found
+
+p_arrow_bwa_elite  [in the mod]
+  projectile units: 2609 Projectile Elite Blackwood Archer1
+  shot by: ?, EBLCKWOOD
+
+p_arrow_bwa_fire  [in the mod]
+  projectile units: none
+  shot by: nobody found
+
+p_arrow_bwa  [in the mod]
+  projectile units: 2608 Projectile Blackwood Archer0
+  shot by: BLCKWOOD
+
+p_arrow_fire  [in the mod]
+  projectile units: 328 Projectile VOL (Fire)H, 375 Projectile COM (Fire)w, 466 Projectile ARC (Fire), 475 Projectile HAR (Fire), 476 Projectile HHA (Fire), 516 Projectile WTN (Fire), 517 Projectile GTW (Fire), 518 Projectile KEP (Fire), 519 Projectile ACA (Fire), 521 Projectile VIL (Fire), 522 Projectile CKN (Fire), 523 Projectile LBM (Fire), 524 Projectile LBT (Fire), 525 Projectile MPC (Fire), 541 Projectile SGY (Fire), 747 Projectile CST (Fire), 787 Projectile Krepost (Fire), 1782 Projectile ELEAR (Fire), 1868 Projectile SVT (Fire)L, 1879 Projectile LCHUAN (Rocket)W, 1906 Projectile Rocket Cartr, 1931 Projectile ZhouYu, 1937 Projectile LCHUAN Fire (Charge), 1971 Projectile Fire Archer, 1972 Projectile Fire Archer (Red Cliffs), 2062 Projectile SUNQUAN, 2307 Projectile Gastraphetes, 2632 Projectile DOCK (Fire)H
+  shot by: EFIREARCHER, FIREARCHER, HCANR, HOUFNICE_D, HRCKTCRTs, HSUNQUAN (CHARGE), HYIL, HZHOUYU, Invisible object D, JOGAILA_D, LONGHOUSEA, Projectile Hussite Wagon, RCKTCRTp, RMONKY, TURTL, UTURT
+
+p_arrow  [in the mod]
+  projectile units: 54 Projectile VOL6, 363 Projectile ARCk, 364 Projectile Crossbowmanl, 477 Projectile HAR, 478 Projectile HHA, 503 Projectile WTN, 504 Projectile Arrow (Guard Tower), 505 Projectile KEP, 507 Projectile ACA, 509 Projectile VIL, 510 Projectile CKN, 511 Projectile Longbowman, 512 Projectile LBT, 514 Projectile MPC, 540 Projectile SGY, 746 Projectile CST, 786 Projectile Krepost, 1548 Projectile CHURCH, 1781 Projectile ELEAR, 1867 Projectile SVTK, 1930 Projectile Crossbowman (Secondary), 1936 Projectile LCHUAN (Charge), 1982 Projectile Xianbei, 1983 Projectile Xianbei (Secondary), 2631 Projectile DOCKG
+  shot by: ?, ACOAR, AHXBW, ARCHR, Alexander's Eastern Archer, Alexander's Immortal Ranged, Alexander's Mercenary Archer, Amazon ArcherR, Artaphernes, CAMAR, CARCH, CATH, COMPBOW, CSTL4, CSTLR, CSTLr, CUMANDISABLED, CUMANPLACEHOLDER, CVRCH', Canoe, Cretan Archer, Dionysus, ECAMAR, ECOMPBOW, EKIPCHAK, ELEARi, ERATANk, ERATHA2, Elite GalleyT, Elite Immortal Ranged, Elite Persian Archer, GENOE_Ed, GENOEb, Galley - AntiquityR, HCVAR, HDAGNAR, HEINAR, HGKHAN, HGUGLIE0, HKHAN, HKOSHRAU, HKOTYAN, HLEIFj, HLNGS, HLUUNHANCHU, HMUSA, HOSMAN, HPACAL-, HPRIT, HPRITH, HROBN, HSUNQUAN, HTAME, HTAT, HTOF, HURUSK, HYUANSHAO, Heavy Mounted Crossbowman, Immortal Ranged, KIPCHAK, KREPOST, LNGBT, LNGBW, MKIPCHAK, MOSUN, Mounted Crossbowman, OUTLW, PLUME, QUTLUGH, RATANi, RATHA2, RCARCA, RFARC, RTWC2, SEAFORFN, SGALY, SGTWRu, STWR, UELEA, UELEAk, ULGBW, ULNGB, UMOSU1, UPLUM, VFHUN, VMHUNz, WCTW2, WCTW3, WCTWO, WOODENFORT(, War Galley - AntiquityS, XIANBEI
+  as extra projectile: DOCK-, DOCK2, DOCK3, DOCK43, FORTCRCH, GALLY, HARBOR, Port 1, Port 2_, Port 3, Port 4, RTWC1Xm, RTWC2G, RTWC2Xi, RTWC3, RTWC3X, RTWC4, RTWC4XU, RTWCm, Shipyard2G, Shipyard3E, Shipyard4F, WARGA
+
+p_ball
+  projectile units: 368 Projectile Bombard Cannonp, 374 Projectile Cannon Galleonv, 506 Projectile BTW, 537 Projectile BTW (Fire), 767 Projectile CGX
+  shot by: BCANN, CANGA, CNGAU, HBURE, HLORR, HMBRK_, HOUFNICE, WCTW4
+
+p_bolas_elite
+  projectile units: 2573 Projectile EliteBolas, 2575 Projectile EliteBolas (Charge)
+  shot by: EBOLASR
+
+p_bolas
+  projectile units: 2572 Projectile Bolas, 2574 Projectile Bolas (Charge)
+  shot by: BOLASR
+
+p_bolt_fire
+  projectile units: 378 Projectile Scorpion (Fire)z, 470 Projectile Galley (Fire), 471 Projectile War Galley (Fire), 628 Projectile Heavy Scorpion (Fire)t, 1058 Projectile CVB (Fire), 1112 Projectile LBOL (Fire)X, 1114 Projectile Heavy Scorpion (Fire)Z, 1168 Projectile Ballista Elephant (Fire)
+  shot by: nobody found
+
+p_bolt
+  projectile units: 367 Projectile Scorpiono, 372 Projectile GALt, 373 Projectile War Galleyu, 627 Projectile Heavy Scorpions, 1057 Projectile CVB, 1111 Projectile LBOLW, 1113 Projectile Heavy ScorpionY, 1167 Projectile Ballista Elephant, 2342 Projectile Polycritus, 2445 Projectile Helepolis
+  shot by: ARCHR, CARAV, ECARAV, EELEBALIb, ELEBALI, GALLY, HWBAL, SCBAL, SIEGTWR, THIRISADAI, The Aeginetan, UWAGO, WAGON, WARGA
+
+p_chakram_elite
+  projectile units: 1783 Projectile EliteChakram
+  shot by: ECHAKRAM
+
+p_chakram
+  projectile units: 1756 Projectile Chakram
+  shot by: CHAKRAM
+
+p_dart_fire
+  projectile units: 1170 Projectile Arambai (Fire)
+  shot by: nobody found
+
+p_dart
+  projectile units: 1169 Projectile Arambai
+  shot by: ARAMBAIf, EARAMBAIh
+
+p_grenade_large
+  projectile units: none
+  shot by: nobody found
+
+p_grenadier
+  projectile units: 1913 Projectile Grenadiery
+  shot by: GRNADRw
+
+p_hook
+  projectile units: 2636 Projectile HookL
+  shot by: CarrackD, HulkB, War hulkC
+
+p_hussite_wagon
+  projectile units: 1733 Projectile Hussite Wagon
+  shot by: EHUSSITEWAGON, HUSSITEWAGON
+
+p_jarl_axe
+  projectile units: 2710 Projectile Gothikon, 2719 Projectile Jarl
+  shot by: HHAHA, Jarl
+
+p_jarl_elite_axe
+  projectile units: 2623 Projectile Harald, 2720 Projectile EliteJarl
+  shot by: ?, Elite Jarl
+
+p_lubu_arrow
+  projectile units: 2056 Projectile LUBU
+  shot by: HLUBU (CHARGE)
+
+p_mangonel_fire
+  projectile units: 468 Projectile Mangonel (Secondary Fire), 520 Projectile Dromon (Fire), 552 Projectile Onager (Fire)(, 658 Projectile Mangonel (Primary Fire), 1798 Projectile Dromon (Greek Fire), 1935 Projectile Traction (Secondary Fire)
+  shot by: nobody found
+
+p_mangonel
+  projectile units: 369 Projectile Mangonel (Secondary)q, 508 Projectile Dromon, 551 Projectile Onager', 656 Projectile Mangonel (Primary), 1934 Projectile Traction (Secondary)
+  shot by: Catapult ShipZ, DROMON, LOUCHUAN, MANGO, ONAGR, Onager Ship, SNAGRL
+  as extra projectile: TRTREB
+
+p_mounted_trebuchet
+  projectile units: 1926 Projectile Mounted Trebuchet, 1927 Projectile Mounted Trebuchet (Fire)
+  shot by: SIEGECAMEL
+
+p_rock_fire
+  projectile units: 469 Projectile Trebuchet (Fire), 526 Projectile MSU (Fire), 1933 Projectile Traction (Fire), 1939 Projectile LCHUAN (Fire), 2226 Projectile Leviathan
+  shot by: EKIPCHAK, Flagship of Nearchos moveable, Flagship of Nearchos moveable docked, HURUSK, Leviathan, MKIPCHAK
+
+p_rock
+  projectile units: 371 Projectile Trebuchets, 513 Projectile MSU, 1932 Projectile Traction, 1938 Projectile LCHUAN
+  shot by: CATAGAI, HBNB, HGOS, LOUCHUAN, TREBU, TRTREB
+
+p_shot_fire
+  projectile units: 538 Projectile Slinger (Fire)
+  shot by: nobody found
+
+p_shot
+  projectile units: 380 Projectile Gunpowder (Primary), 1119 Projectile Hussite Wagon (Secondary)_, 1789 Projectile Organ Gun, 1830 Projectile Citadels, 1925 Projectile Fire Lancer 
+  shot by: COBRA, CONQI, EORGAN, HCANR, HFORE, HGPIZ, HPASHA,, HVASCO, JANNI., ORGAN, RJANI4, UCONQ, UJANI-
+  as extra projectile: EHUSSITEWAGON, HUSSITEWAGON
+
+p_slinger_fire
+  projectile units: none
+  shot by: nobody found
+
+p_slinger
+  projectile units: 187 Projectile Slinger
+  shot by: Alexander's Slinger, HHUAYNA3, Rhodian Slinger, SLINGR
+
+p_spear_fire  [in the mod]
+  projectile units: 376 Projectile CRS (Fire)x, 377 Projectile HCS (Fire)y, 520 Projectile AHX (Fire), 1780 Projectile THRSD (Fire)
+  shot by: nobody found
+
+p_spear_small_fire  [in the mod]
+  projectile units: none
+  shot by: nobody found
+
+p_spear_small  [in the mod]
+  projectile units: 1957 Projectile War Chariot (Barrage), 1964 Projectile War Chariot (Focus Fire)
+  shot by: ?, HLIUBIAO, WARCHAR
+
+p_spear  [in the mod]
+  projectile units: 365 Projectile CRSm, 366 Projectile HCSn, 1779 Projectile THRSD, 2702 Projectile Hearth Troop, 2707 Projectile Elite Hearth Troop
+  shot by: Alexander's Peltast, Alexander's Skirmisher Cavalry, EGENITO, EGUECHA, GENITG, GENITO, GENITOPLACEHOLDER7, GENITXT, GUECHA, HTARIQ, HXBOW, IHXBOW, Tarantine Cavalry, Thracian Peltast, XBOWM
+  as extra projectile: THIRISADAI
+
+p_throwing_axe
+  projectile units: 515 Projectile TAX
+  shot by: HCHARL, HCMAR, JARL, JARLB, TAXEM, UTAXE
+
+p_throwing_knife
+  projectile units: 1055 Projectile KNIFE
+  shot by: EGBETO, GBETO, HYODIT
+
+p_throwing_scimitar  [in the mod]
+  projectile units: 736 Projectile MLK
+  shot by: DERVI, HSALAD, UDERV,
+
+p_torch
+  projectile units: 2713 Projectile Jomsviking
+  shot by: nobody found
